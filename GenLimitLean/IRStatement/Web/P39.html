@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2608.01320v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2608.01320v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -75,7 +75,7 @@
     (O : OracleFamily) (stream : ℕ → ℕ) {z : ℕ}
     (hP : Presents stream (O.language z)) :
     (1 / 2 : ℝ) ≤ PatientMachine.patientLowerDensity O stream z</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean#L27">Overview.lean, line 27</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean#L27">Overview.lean, line 27</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝓛» : GenLimit.OracleFamily ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( z : ℕ ) , ∀ ( _ : ( Set.range x = ( «𝓛».language z ) ) ) , ( ( 1 / 2 ) ≤ ( GenLimit.PatientMachine.patientLowerDensity «𝓛» x z ) )</code></pre></div>
   </details>
@@ -104,7 +104,7 @@
     (hsub : E ⊆ O.language z) (α : ℝ)
     (hα : PatientScope.relativeLowerDensity E (O.language z) (O.infinite&#x27; z) = α) :
     α / 2 ≤ PartialEnumeration.partialPatientLowerDensity O stream z</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean#L36">Overview.lean, line 36</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean#L36">Overview.lean, line 36</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝓛» : GenLimit.OracleFamily ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( K&#x27; : GenLimit.Language ) , ∀ ( z : ℕ ) , ∀ ( _ : ( Set.range x = K&#x27; ) ) , ∀ ( _ : ( Set.Infinite K&#x27; ) ) , ∀ ( _ : ( binrel% HasSubset.Subset K&#x27; ( «𝓛».language z ) ) ) , ∀ ( α : ℝ ) , ∀ ( _ : ( ( GenLimit.PatientScope.relativeLowerDensity K&#x27; ( «𝓛».language z ) ( GenLimit.OracleFamily.infinite&#x27; «𝓛» z ) ) = α ) ) , ( ( α / 2 ) ≤ ( GenLimit.PartialEnumeration.partialPatientLowerDensity «𝓛» x z ) )</code></pre></div>
   </details>
@@ -123,17 +123,17 @@
           <div class="definition" id="def-GenLimit-Language">
             <h3><em>language</em> <code>GenLimit.Language</code></h3>
             <div class="reading"><p>By definition, a <em title="GenLimit.Language">language</em> is a subset of ℕ.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/Basic.lean#L19">Lean definition, line 19</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/Basic.lean#L19">Lean definition, line 19</a></p>
           </div><div class="definition" id="def-GenLimit-PartialEnumeration-partialPatientLowerDensity">
             <h3><em>partial patient lower density</em> <code>GenLimit.PartialEnumeration.partialPatientLowerDensity</code></h3>
             <div class="reading"><p>Let O be an indexed family of languages L<sub>0</sub>, L<sub>1</sub>, L<sub>2</sub>, … ⊆ ℕ. Each L<sub>i</sub> is infinite. O has a membership oracle. Let x be a sequence of natural numbers. Let z ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.PartialEnumeration.partialPatientLowerDensity">partial patient lower density</em>(O, x, z) = <em title="GenLimit.PatientScope.relativeLowerDensity">relative lower density</em>(<em title="GenLimit.GeneratorFirst">generator first</em>(x, <em title="GenLimit.PatientMachine.output">output</em>(<em title="GenLimit.PartialEnumeration.closure">closure</em>(O), x)) ∩ L<sub>z</sub>, L<sub>z</sub>, <em title="GenLimit.OracleFamily.infinite&#x27;">oracle family infinite</em>(O, z)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper39_DenseGeneration/Partial/Main.lean#L21">Lean definition, line 21</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper39_DenseGeneration/Partial/Main.lean#L21">Lean definition, line 21</a></p>
           </div><div class="definition" id="def-GenLimit-PatientMachine-patientLowerDensity">
             <h3><em>patient lower density</em> <code>GenLimit.PatientMachine.patientLowerDensity</code></h3>
             <div class="reading"><p>Let O be an indexed family of languages L<sub>0</sub>, L<sub>1</sub>, L<sub>2</sub>, … ⊆ ℕ. Each L<sub>i</sub> is infinite. O has a membership oracle. Let x be a sequence of natural numbers. Let z ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.PatientMachine.patientLowerDensity">patient lower density</em>(O, x, z) = <em title="GenLimit.PatientScope.relativeLowerDensity">relative lower density</em>(<em title="GenLimit.GeneratorFirst">generator first</em>(x, <em title="GenLimit.PatientMachine.output">output</em>(O, x)) ∩ L<sub>z</sub>, L<sub>z</sub>, <em title="GenLimit.OracleFamily.infinite&#x27;">oracle family infinite</em>(O, z)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper39_DenseGeneration/Patient/Main.lean#L15">Lean definition, line 15</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper39_DenseGeneration/Patient/Main.lean#L15">Lean definition, line 15</a></p>
           </div>
         </details>
         <footer>

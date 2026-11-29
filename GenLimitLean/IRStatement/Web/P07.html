@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2504.14370v1">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2504.14370v1">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -93,7 +93,7 @@
     <div class="source"><code class="name">GenLimit.KleinbergWei.DensityMeasures.Results.theorem_2_1</code><p class="doc"><span>Docstring.</span> Theorem 2.1. For each family <code>C</code>, the rule <code>indexHistoryRule C</code> uses the finite ordered history. On every exact presentation its guesses are eventually sublanguages of the target and equal the target at arbitrarily late rounds. <code>index_set_counterexample</code> gives a counterexample when the rule receives only the unordered set of observed words, as in Section 2.1.</p><pre><code>theorem theorem_2_1 (C : LanguageFamily) :
     ∃ A : List ℕ → ℕ, ValidIndexRule C A ∧
       ∀ z s, Presents s (C z) → ∀ t, ∃ r ≥ t, C (A (textPrefix s r)) = C z</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L32">Overview.lean, line 32</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L32">Overview.lean, line 32</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ( ∃ «𝒜» : ( ( List ℕ ) → ℕ ) , ( ∀ ( z : ℕ ) , ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = ( «𝒳» z ) ) ) , ( ∀ᶠ ( t : ℕ ) in Filter.atTop , ( binrel% HasSubset.Subset ( «𝒳» ( «𝒜» ( GenLimit.textPrefix E t ) ) ) ( «𝒳» z ) ) ) ) ∧ ( ∀ ( z : ℕ ) , ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = ( «𝒳» z ) ) ) , ∀ ( t : ℕ ) , ( ∃ ( r : ℕ ) , r ≥ t ∧ ( ( «𝒳» ( «𝒜» ( GenLimit.textPrefix E r ) ) ) = ( «𝒳» z ) ) ) ) )</code></pre></div>
   </details>
@@ -124,7 +124,7 @@
     (ordering : OrderedLanguage) (hcarrier : ordering.carrier = C z)
     (hP : Presents stream (C z)) :
     IndexValidInLimit C stream z ∧ indexUpperDensityLimsup C stream ordering = 1</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L42">Overview.lean, line 42</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L42">Overview.lean, line 42</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( z : ℕ ) , ∀ ( ordering : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( _ : ( ( GenLimit.KleinbergWei.OrderedLanguage.carrier ordering ) = ( «𝒳» z ) ) ) , ∀ ( _ : ( Set.range E = ( «𝒳» z ) ) ) , ( depends_only% [ «𝒳» , E , z , ordering ] ( ∃ T : ℕ , ( ∀ ( t : ℕ ) , T ≤ t → ( binrel% HasSubset.Subset ( «𝒳» ( GenLimit.KleinbergWei.DensityMeasures.guessIndex «𝒳» E t ) ) ( «𝒳» z ) ) ) ) ) ∧ ( ( ( Filter.limsup ( GenLimit.KleinbergWei.DensityMeasures.indexUpperDensityAt «𝒳» E ordering ) Filter.atTop ) = 1 ) )</code></pre></div>
   </details>
@@ -146,7 +146,7 @@
     <div class="source"><code class="name">GenLimit.KleinbergWei.DensityMeasures.Results.theorem_2_3</code><p class="doc"><span>Docstring.</span> Theorem 2.3. For rules on the unordered sample, one countable family has a target of zero worst-case index breadth. The finite-history version is <code>GenLimit.KleinbergWei.DensityMeasures.theorem_2_3</code> in <code>VanishingBreadth.lean</code>.</p><pre><code>theorem theorem_2_3 :
     ∃ (C : LanguageFamily) (z : ℕ) (O : OrderedLanguage), (∀ i, (C i).Infinite) ∧
       O.carrier = C z ∧ SetDriven.Vanishing C z O</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L52">Overview.lean, line 52</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L52">Overview.lean, line 52</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝒳» : ( ℕ → GenLimit.Language ) , ∃ z : ℕ , ∃ O : GenLimit.KleinbergWei.OrderedLanguage , ( ( ∀ i : ℕ , ( Set.Infinite ( «𝒳» i ) ) ) ) ∧ ( ( ( ( GenLimit.KleinbergWei.OrderedLanguage.carrier O ) = ( «𝒳» z ) ) ) ∧ ( ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.Vanishing «𝒳» z O ) ) ) )</code></pre></div>
   </details>
@@ -179,7 +179,7 @@
     (z : ℕ) (O : OrderedLanguage) (hc : O.carrier = C z) :
     SetDriven.Vanishing C z O ↔ ∀ ε : ℝ, 0 &lt; ε →
       HasPerfectTowerBound (Set.range C) ⟨C z,z,rfl⟩ O ε</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L60">Overview.lean, line 60</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L60">Overview.lean, line 60</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒳» i ) ) ) ) , ∀ ( z : ℕ ) , ∀ ( O : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( _ : ( ( GenLimit.KleinbergWei.OrderedLanguage.carrier O ) = ( «𝒳» z ) ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.Vanishing «𝒳» z O ) ) ↔ ( ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 &lt; ε ) ) , ( GenLimit.KleinbergWei.DensityMeasures.HasPerfectTowerBound ( Set.range «𝒳» ) ( ⟨ ( «𝒳» z ) , by first | assumption | exact ⟨ _ , rfl ⟩ | simp ⟩ ) O ε ) )</code></pre></div>
   </details>
@@ -210,7 +210,7 @@
     ∃ A : List ℕ → ℕ, ∀ z s, Presents s (O z).carrier →
       ElementValid s (play A s) (O z).carrier ∧
         c ≤ (O z).upperDensity (generatedIn A s (O z).carrier)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L69">Overview.lean, line 69</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L69">Overview.lean, line 69</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( c : ℝ ) , ∀ ( _ : ( c &lt; ( 1 / 2 ) ) ) , ∀ ( O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) , depends_only% [ c , O ] ( ∃ «𝒜» : ( ( List ℕ ) → ℕ ) , ∀ ( z : ℕ ) , let K := ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ; ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = K ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid E ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) K ) ∧ ( c ≤ ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity ( O z ) ( ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) ) ∩ K ) ) ) ) )</code></pre></div>
   </details>
@@ -234,7 +234,7 @@
       ∃ A : List ℕ → ℕ, ∀ z s, Presents s (O z).carrier →
         ElementValid s (play A s) (O z).carrier ∧
           c ≤ (O z).lowerDensity (generatedIn A s (O z).carrier)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L81">Overview.lean, line 81</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L81">Overview.lean, line 81</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ c : ℝ , ( ( 0 &lt; c ) ) ∧ ( ∀ ( O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) , depends_only% [ c , O ] ( ∃ «𝒜» : ( ( List ℕ ) → ℕ ) , ∀ ( z : ℕ ) , let K := ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ; ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = K ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid E ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) K ) ∧ ( c ≤ ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) ( ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) ) ∩ K ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -258,7 +258,7 @@
     <div class="source"><code class="name">GenLimit.KleinbergWei.DensityMeasures.Results.theorem_3_1</code><p class="doc"><span>Docstring.</span> Detailed Theorem 3.1. The selector on finite ordered histories works for any index naming the target, including duplicates.</p><pre><code>theorem theorem_3_1 {C : LanguageFamily} {stream : ℕ → ℕ} {z : ℕ}
     (hP : Presents stream (C z)) :
     IndexValidInLimit C stream z ∧ ∀ t, ∃ r, t ≤ r ∧ AccurateAt C stream z r</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L92">Overview.lean, line 92</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L92">Overview.lean, line 92</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( z : ℕ ) , ∀ ( _ : ( Set.range E = ( «𝒳» z ) ) ) , ( depends_only% [ «𝒳» , E , z ] ( ∃ T : ℕ , ( ∀ ( t : ℕ ) , T ≤ t → ( binrel% HasSubset.Subset ( «𝒳» ( GenLimit.KleinbergWei.DensityMeasures.guessIndex «𝒳» E t ) ) ( «𝒳» z ) ) ) ) ) ∧ ( ∀ ( t : ℕ ) , ( ∃ r : ℕ , ( ( t ≤ r ) ∧ ( GenLimit.KleinbergWei.DensityMeasures.AccurateAt «𝒳» E z r ) ) ) )</code></pre></div>
   </details>
@@ -290,7 +290,7 @@
     (z : ℕ) (O : OrderedLanguage) (hc : O.carrier = C z) :
     SetDriven.Vanishing C z O ↔ ∀ ε : ℝ, 0 &lt; ε →
       HasPerfectTowerBound (Set.range C) ⟨C z,z,rfl⟩ O ε</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L98">Overview.lean, line 98</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L98">Overview.lean, line 98</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒳» i ) ) ) ) , ∀ ( z : ℕ ) , ∀ ( O : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( _ : ( ( GenLimit.KleinbergWei.OrderedLanguage.carrier O ) = ( «𝒳» z ) ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.Vanishing «𝒳» z O ) ) ↔ ( ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 &lt; ε ) ) , ( GenLimit.KleinbergWei.DensityMeasures.HasPerfectTowerBound ( Set.range «𝒳» ) ( ⟨ ( «𝒳» z ) , by first | assumption | exact ⟨ _ , rfl ⟩ | simp ⟩ ) O ε ) )</code></pre></div>
   </details>
@@ -325,7 +325,7 @@
       (∀ A, ValidIndex C A → ∃ s, Presents s (C z) ∧ indexBreadth C O (asHistory A) s ≤ τ) ∧
       ValidIndex C (selector C) ∧
       ∀ s, Presents s (C z) → τ ≤ indexBreadth C O (asHistory (selector C)) s</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L109">Overview.lean, line 109</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L109">Overview.lean, line 109</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒳» i ) ) ) ) , ∀ ( z : ℕ ) , ∀ ( O : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( _ : ( ( GenLimit.KleinbergWei.OrderedLanguage.carrier O ) = ( «𝒳» z ) ) ) , ( ∃ τ : ℝ , ( ( GenLimit.KleinbergWei.DensityMeasures.IsTruthIndex ( Set.range «𝒳» ) ( ⟨ ( «𝒳» z ) , by first | assumption | exact ⟨ _ , rfl ⟩ | simp ⟩ ) O τ ) ) ∧ ( ( ∀ ( «𝒜» : ( ( Finset ℕ ) → ℕ ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.ValidIndex «𝒳» «𝒜» ) ) , ( ∃ E : ( ℕ → ℕ ) , ( ( Set.range E = ( «𝒳» z ) ) ∧ ( ( GenLimit.KleinbergWei.DensityMeasures.indexBreadth «𝒳» O ( fun xs =&gt; ( «𝒜» ( List.toFinset xs ) ) ) E ) ≤ τ ) ) ) ) ∧ ( ( ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.ValidIndex «𝒳» ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.selector «𝒳» ) ) ) ∧ ( ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = ( «𝒳» z ) ) ) , ( τ ≤ ( GenLimit.KleinbergWei.DensityMeasures.indexBreadth «𝒳» O ( fun xs =&gt; ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.selector «𝒳» ( List.toFinset xs ) ) ) E ) ) ) ) ) )</code></pre></div>
   </details>
@@ -353,7 +353,7 @@
     ∃ A : List ℕ → ℕ, ∀ z s, Presents s (O z).carrier →
       ElementValid s (play A s) (O z).carrier ∧ ∀ c : ℝ, c &lt; 1 →
         c / 2 ≤ (O z).upperDensity (generatedIn A s (O z).carrier)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L120">Overview.lean, line 120</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L120">Overview.lean, line 120</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) , depends_only% [ O ] ( ∃ «𝒜» : ( ( List ℕ ) → ℕ ) , ∀ ( z : ℕ ) , let K := ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ; ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = K ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid E ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) K ) ) ∧ ( ∀ ( c : ℝ ) , ∀ ( _ : ( c &lt; 1 ) ) , ( ( c / 2 ) ≤ ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity ( O z ) ( ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) ) ∩ K ) ) ) ) )</code></pre></div>
   </details>
@@ -377,7 +377,7 @@
     <div class="source"><code class="name">GenLimit.KleinbergWei.DensityMeasures.Results.claim_6_1</code><p class="doc"><span>Docstring.</span> Claim 6.1. The limit points are exactly the terminals of infinite perfect towers.</p><pre><code>theorem claim_6_1 {X : Set Language} {K : TowerTopology.Point X}
     (s : ℕ → ℕ) (hs : Presents s K.val) :
     TowerTopology.IsLimitPoint K ↔ ∃ tower : ℕ → TowerTopology.Point X, PerfectTower X tower K</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L129">Overview.lean, line 129</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L129">Overview.lean, line 129</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : ( Set GenLimit.Language ) ) , ∀ ( L&#x27; : ( ↥ «𝒳» ) ) , ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = ( ↑ L&#x27; ) ) ) , ( ( GenLimit.KleinbergWei.TowerTopology.IsLimitPoint L&#x27; ) ) ↔ ( ( ∃ Λ : ( ℕ → ( ↥ «𝒳» ) ) , ( GenLimit.KleinbergWei.DensityMeasures.PerfectTower «𝒳» Λ L&#x27; ) ) )</code></pre></div>
   </details>
@@ -409,7 +409,7 @@
       ∀ z s, Presents s (O z).carrier →
         ElementValid s (play A s) (O z).carrier ∧
           1 / (3 * ((r : ℝ) + 1)) ≤ (O z).lowerDensity (generatedIn A s (O z).carrier)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L137">Overview.lean, line 137</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L137">Overview.lean, line 137</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) , depends_only% [ O ] ( ∃ «𝒜» : ( ( List ℕ ) → ℕ ) , ∀ ( r : ℕ ) , ∀ ( _ : ( 0 &lt; r ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range ( fun i =&gt; ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O i ) ) ) ) r ) ) , ∀ ( z : ℕ ) , let K := ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ; ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = K ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid E ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) K ) ∧ ( ( 1 / ( 3 * ( ( ↑ r ) + 1 ) ) ) ≤ ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) ( ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) ) ∩ K ) ) ) ) )</code></pre></div>
   </details>
@@ -434,7 +434,7 @@
       (hr : FiniteRankAtMost (FamilySpace C) 1) (s : ℕ → ℕ) (O : OrderedLanguage),
       O.carrier = C 0 ∧ Presents s (C 0) ∧
       ¬ EventuallyNoBadRun 1 O (badInputs O s (canonicalRunOutput hi s 1 hr))</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L150">Overview.lean, line 150</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L150">Overview.lean, line 150</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝒳» : ( ℕ → GenLimit.Language ) , ( ∃ ( hi : ( ∀ i : ℕ , ( Set.Infinite ( «𝒳» i ) ) ) ) , ( ∃ ( hr : ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range «𝒳» ) 1 ) ) , ( ∃ E : ( ℕ → ℕ ) , ∃ O : GenLimit.KleinbergWei.OrderedLanguage , ( ( ( GenLimit.KleinbergWei.OrderedLanguage.carrier O ) = ( «𝒳» 0 ) ) ) ∧ ( ( ( Set.range E = ( «𝒳» 0 ) ) ) ∧ ( ( ¬ ( ∃ m : ℕ , ( ∀ ( start : ℕ ) , m ≤ start → ( ¬ ( ( GenLimit.KleinbergWei.DensityMeasures.FiniteRankFallback.HasBadRunFrom O ( GenLimit.KleinbergWei.DensityMeasures.FiniteRankFallback.badInputs O E ( GenLimit.KleinbergWei.DensityMeasures.FiniteRankFallback.canonicalRunOutput (hInfinite := by assumption) (hr := by assumption) E 1 ) ) start ( 1 + 1 ) ) ) ) ) ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -462,7 +462,7 @@
     ∃ A : List ℕ → ℕ, ∀ z s, Presents s (O z).carrier →
       ElementValid s (play A s) (O z).carrier ∧
         (1/8 : ℝ) ≤ (O z).lowerDensity (generatedIn A s (O z).carrier)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L161">Overview.lean, line 161</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L161">Overview.lean, line 161</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) , depends_only% [ O ] ( ∃ «𝒜» : ( ( List ℕ ) → ℕ ) , ∀ ( z : ℕ ) , let K := ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ; ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = K ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid E ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) K ) ∧ ( ( 1 / 8 ) ≤ ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) ( ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) ) ∩ K ) ) ) ) )</code></pre></div>
   </details>
@@ -493,7 +493,7 @@
         ∃ s, Function.Injective s ∧ Presents s (C z) ∧
           (∀ᶠ t in atTop, C (output A s t) ≠ C z) ∧
           limsup (fun t ↦ O.upperDensity (C (output A s t))) atTop = 0</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L175">Overview.lean, line 175</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L175">Overview.lean, line 175</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝒳» : ( ℕ → GenLimit.Language ) , ∃ z : ℕ , ∃ O : GenLimit.KleinbergWei.OrderedLanguage , ( ( ∀ i : ℕ , ( Set.Infinite ( «𝒳» i ) ) ) ) ∧ ( ( ( ( GenLimit.KleinbergWei.OrderedLanguage.carrier O ) = ( «𝒳» z ) ) ) ∧ ( ∀ ( «𝒜» : ( ( Finset ℕ ) → ℕ ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.ValidIndexOnInjective «𝒳» «𝒜» ) ) , ( ∃ E : ( ℕ → ℕ ) , ( ( Function.Injective E ) ∧ ( ( Set.range E = ( «𝒳» z ) ) ∧ ( ( ∀ᶠ ( t : ℕ ) in Filter.atTop , ( ( «𝒳» ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.output «𝒜» E t ) ) ≠ ( «𝒳» z ) ) ) ∧ ( ( Filter.limsup ( fun t =&gt; ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity O ( «𝒳» ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.output «𝒜» E t ) ) ) ) Filter.atTop ) = 0 ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -519,7 +519,7 @@
         ∃ s, Function.Injective s ∧ Presents s (O z).carrier ∧
           (O z).upperDensity (Set.range (output A s)) = 0 ∧
           (O z).lowerDensity (Set.range (output A s)) = 0</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L189">Overview.lean, line 189</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Results/Overview.lean#L189">Overview.lean, line 189</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) , ∃ z : ℕ , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) ∧ ( ( ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range ( fun i =&gt; ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O i ) ) ) ) 2 ) ) ∧ ( ∀ ( «𝒜» : ( ( Finset ℕ ) → ℕ ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.ValidElementOnInjective ( fun i =&gt; ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O i ) ) ) «𝒜» ) ) , ( ∃ E : ( ℕ → ℕ ) , ( ( Function.Injective E ) ∧ ( ( Set.range E = ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ∧ ( ( ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity ( O z ) ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.output «𝒜» E ) ) ) = 0 ) ∧ ( ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.output «𝒜» E ) ) ) = 0 ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -539,12 +539,12 @@
             <h3><em>accurate at</em> <code>GenLimit.KleinbergWei.DensityMeasures.AccurateAt</code></h3>
             <div class="reading"><p>Let C be a <em title="GenLimit.LanguageFamily">language family</em>. Let x be a sequence of natural numbers. Let z and r be natural numbers.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.DensityMeasures.AccurateAt">accurate at</em>(C, x, z, r) if and only if C(<em title="GenLimit.KleinbergWei.DensityMeasures.guessIndex">guess index</em>(C, x, r)) = C(z).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/InfinitelyOften.lean#L74">Lean definition, line 74</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/InfinitelyOften.lean#L74">Lean definition, line 74</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-FiniteRankFallback-badInputs">
             <h3><em>bad inputs</em> <code>GenLimit.KleinbergWei.DensityMeasures.FiniteRankFallback.badInputs</code></h3>
             <div class="reading"><p>Let K be an <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered language</em>. Let input and output be sequences of natural numbers.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.DensityMeasures.FiniteRankFallback.badInputs">bad inputs</em>(K, input, output) = {x ∈ ℕ : there is t ∈ ℕ such that input(t) = x and <em title="GenLimit.KleinbergWei.DensityMeasures.FiniteRankFallback.BadAt">bad at</em>(K, input, output, t)}.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Fallback.lean#L1057">Lean definition, line 1057</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Fallback.lean#L1057">Lean definition, line 1057</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-OrderedFocus-Compatible">
             <h3><em>compatible</em> <code>GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible</code></h3>
             <div class="reading"><p>Let O be a sequence of <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered languages</em>.</p>
@@ -552,7 +552,7 @@
 <p>Let i, j, a, b, c and d be natural numbers.</p>
 <p>Suppose that <em title="GenLimit.KleinbergWei.OrderedLanguage.enumeration">enumeration</em>(O(i), a) = <em title="GenLimit.KleinbergWei.OrderedLanguage.enumeration">enumeration</em>(O(j), c). Suppose that <em title="GenLimit.KleinbergWei.OrderedLanguage.enumeration">enumeration</em>(O(i), b) = <em title="GenLimit.KleinbergWei.OrderedLanguage.enumeration">enumeration</em>(O(j), d). Suppose that a &lt; b.</p>
 <p>Then c &lt; d.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Bridges/Paper39ToPaper07.lean#L16">Lean definition, line 16</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Bridges/Paper39ToPaper07.lean#L16">Lean definition, line 16</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-OrderedFocus-ElementValid">
             <h3><em>element valid</em> <code>GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid</code></h3>
             <div class="reading"><p>Let s and g be sequences of natural numbers. Let K be a <em title="GenLimit.Language">language</em>.</p>
@@ -561,12 +561,12 @@
 <p>Let t ∈ ℕ.</p>
 <p>Suppose that t ≥ T.</p>
 <p>All of the following hold:</p><ul><li>g(t) ∈ K.</li><li>Let i ∈ ℕ with i ≤ t. Then s(i) ≠ g(t).</li><li>g(i) ≠ g(t) for every i &lt; t.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Bridges/Paper39ToPaper07.lean#L162">Lean definition, line 162</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Bridges/Paper39ToPaper07.lean#L162">Lean definition, line 162</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-TowerTopology-FiniteRankAtMost">
             <h3><em>finite rank at most</em> <code>GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost</code></h3>
             <div class="reading"><p>Let X be a set of <em title="GenLimit.Language">languages</em>. Let r ∈ ℕ.</p>
 <p>By definition, X has <em title="GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost">finite rank at most</em> r if and only if <em title="GenLimit.KleinbergWei.TowerTopology.cbDerivative">cb derivative</em>(X, r) = <em title="EmptyCollection.emptyCollection">empty collection</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Support/KleinbergWei/CantorBendixson.lean#L84">Lean definition, line 84</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Support/KleinbergWei/CantorBendixson.lean#L84">Lean definition, line 84</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-FiniteRankFallback-HasBadRunFrom">
             <h3><em>has bad run from</em> <code>GenLimit.KleinbergWei.DensityMeasures.FiniteRankFallback.HasBadRunFrom</code></h3>
             <div class="reading"><p>Let K be an <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered language</em>. Let bad be a <em title="GenLimit.Language">language</em>. Let start and length be natural numbers.</p>
@@ -574,23 +574,23 @@
 <p>Let offset ∈ ℕ.</p>
 <p>Suppose that offset &lt; length.</p>
 <p>Then <em title="GenLimit.KleinbergWei.OrderedLanguage.enumeration">enumeration</em>(K, start + offset) ∈ bad.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Fallback.lean#L1063">Lean definition, line 1063</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Fallback.lean#L1063">Lean definition, line 1063</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-HasPerfectTowerBound">
             <h3><em>has perfect tower bound</em> <code>GenLimit.KleinbergWei.DensityMeasures.HasPerfectTowerBound</code></h3>
             <div class="reading"><p>Let X be a set of <em title="GenLimit.Language">languages</em>. Let terminal be a <em title="GenLimit.KleinbergWei.TowerTopology.Point">point</em> over X. Let ordering be an <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered language</em>. Let bound ∈ ℝ.</p>
 <p>By definition, X <em title="GenLimit.KleinbergWei.DensityMeasures.HasPerfectTowerBound">has perfect tower bound</em> bound for terminal under ordering if and only if the following holds.</p>
 <p>All of the following hold:</p><ul><li>the <em title="GenLimit.KleinbergWei.OrderedLanguage.carrier">carrier</em> of ordering = ↑terminal.</li><li>There is a sequence tower of <em title="GenLimit.KleinbergWei.TowerTopology.Point">points</em> over X with the following properties:<ul><li><em title="GenLimit.KleinbergWei.TowerTopology.PerfectTower">tower topology perfect tower</em>(X, tower, terminal).</li><li><a class="label" href="#def-GenLimit-KleinbergWei-OrderedLanguage-upperDensity" title="GenLimit.KleinbergWei.OrderedLanguage.upperDensity"><em>upper density</em></a>(ordering, ↑tower(n)) ≤ bound for every n ∈ ℕ.</li></ul></li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/TruthIndex.lean#L16">Lean definition, line 16</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/TruthIndex.lean#L16">Lean definition, line 16</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-indexBreadth">
             <h3><em>index breadth</em> <code>GenLimit.KleinbergWei.DensityMeasures.indexBreadth</code></h3>
             <div class="reading"><p>Let C be a <em title="GenLimit.LanguageFamily">language family</em>. Let O be an <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered language</em>. Let A be a function from lists of natural numbers to ℕ. Let s be a sequence of natural numbers.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.DensityMeasures.indexBreadth">index breadth</em>(C, O, A, s) = <em title="Filter.liminf">liminf</em>((t ↦ <a class="label" href="#def-GenLimit-KleinbergWei-OrderedLanguage-upperDensity" title="GenLimit.KleinbergWei.OrderedLanguage.upperDensity"><em>upper density</em></a>(O, C(A(<a class="label" href="#def-GenLimit-textPrefix" title="GenLimit.textPrefix"><em>text prefix</em></a>(s, t))))), <em title="Filter.atTop">at top</em>).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/IndexMinimax.lean#L47">Lean definition, line 47</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/IndexMinimax.lean#L47">Lean definition, line 47</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-indexUpperDensityAt">
             <h3><em>index upper density at</em> <code>GenLimit.KleinbergWei.DensityMeasures.indexUpperDensityAt</code></h3>
             <div class="reading"><p>Let C be a <em title="GenLimit.LanguageFamily">language family</em>. Let x be a sequence of natural numbers. Let ordering be an <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered language</em>. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.DensityMeasures.indexUpperDensityAt">index upper density at</em>(C, x, ordering, t) = <a class="label" href="#def-GenLimit-KleinbergWei-OrderedLanguage-upperDensity" title="GenLimit.KleinbergWei.OrderedLanguage.upperDensity"><em>upper density</em></a>(ordering, C(<em title="GenLimit.KleinbergWei.DensityMeasures.guessIndex">guess index</em>(C, x, t))).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/IndexLimsup.lean#L17">Lean definition, line 17</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/IndexLimsup.lean#L17">Lean definition, line 17</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-TowerTopology-IsLimitPoint">
             <h3><em>is limit point</em> <code>GenLimit.KleinbergWei.TowerTopology.IsLimitPoint</code></h3>
             <div class="reading"><p>Let X be a set of <em title="GenLimit.Language">languages</em>. Let K be a <em title="GenLimit.KleinbergWei.TowerTopology.Point">point</em> over X.</p>
@@ -598,43 +598,43 @@
 <p>Let O be a set of <em title="GenLimit.KleinbergWei.TowerTopology.Point">points</em> over X.</p>
 <p>Suppose that <em title="GenLimit.KleinbergWei.TowerTopology.KWOpen">KW open</em>(X, O). Suppose that K ∈ O.</p>
 <p>Then there is L ∈ O such that L ≠ K.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Support/KleinbergWei/TowerTopology.lean#L91">Lean definition, line 91</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Support/KleinbergWei/TowerTopology.lean#L91">Lean definition, line 91</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-IsTruthIndex">
             <h3><em>is truth index</em> <code>GenLimit.KleinbergWei.DensityMeasures.IsTruthIndex</code></h3>
             <div class="reading"><p>Let X be a set of <em title="GenLimit.Language">languages</em>. Let terminal be a <em title="GenLimit.KleinbergWei.TowerTopology.Point">point</em> over X. Let ordering be an <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered language</em>. Let τ ∈ ℝ.</p>
 <p>By definition, τ <em title="GenLimit.KleinbergWei.DensityMeasures.IsTruthIndex">is truth index</em> for terminal in X under ordering if and only if the following holds.</p>
 <p>All of the following hold:</p><ul><li>0 ≤ τ.</li><li>τ ≤ 1.</li><li>Suppose that <em title="GenLimit.KleinbergWei.DensityMeasures.HasAnyPerfectTower">has any perfect tower</em>(X, terminal). All of the following hold:<ul><li>Let ε ∈ ℝ. Suppose that 0 &lt; ε. Then X <a class="label" href="#def-GenLimit-KleinbergWei-DensityMeasures-HasPerfectTowerBound" title="GenLimit.KleinbergWei.DensityMeasures.HasPerfectTowerBound"><em>has perfect tower bound</em></a> τ + ε for terminal under ordering.</li><li>Let σ ∈ ℝ. Suppose that for every ε ∈ ℝ, if 0 &lt; ε, then X <a class="label" href="#def-GenLimit-KleinbergWei-DensityMeasures-HasPerfectTowerBound" title="GenLimit.KleinbergWei.DensityMeasures.HasPerfectTowerBound"><em>has perfect tower bound</em></a> σ + ε for terminal under ordering. Then τ ≤ σ.</li></ul></li><li>Suppose that <em title="GenLimit.KleinbergWei.DensityMeasures.HasAnyPerfectTower">has any perfect tower</em>(X, terminal) does not hold. Then τ = 1.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/TruthIndex.lean#L29">Lean definition, line 29</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/TruthIndex.lean#L29">Lean definition, line 29</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-OrderedLanguage-lowerDensity">
             <h3><em>lower density</em> <code>GenLimit.KleinbergWei.OrderedLanguage.lowerDensity</code></h3>
             <div class="reading"><p>Let K be an <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered language</em>. Let A be a <em title="GenLimit.Language">language</em>.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.OrderedLanguage.lowerDensity">lower density</em>(K, A) = <em title="Filter.liminf">liminf</em>(<em title="GenLimit.KleinbergWei.OrderedLanguage.prefixRatio">prefix ratio</em>(K, A), <em title="Filter.atTop">at top</em>).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/OrderedDensity.lean#L236">Lean definition, line 236</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/OrderedDensity.lean#L236">Lean definition, line 236</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-PerfectTower">
             <h3><em>perfect tower</em> <code>GenLimit.KleinbergWei.DensityMeasures.PerfectTower</code></h3>
             <div class="reading"><p>Let X be a set of <em title="GenLimit.Language">languages</em>. Let tower be a sequence of <em title="GenLimit.KleinbergWei.TowerTopology.Point">points</em> over X. Let terminal be a <em title="GenLimit.KleinbergWei.TowerTopology.Point">point</em> over X.</p>
 <p>By definition, tower is a <em title="GenLimit.KleinbergWei.DensityMeasures.PerfectTower">perfect tower</em> in X for terminal if and only if <em title="GenLimit.KleinbergWei.TowerTopology.PerfectTower">tower topology perfect tower</em>(X, tower, terminal).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Topology.lean#L14">Lean definition, line 14</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/Topology.lean#L14">Lean definition, line 14</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-OrderedFocus-play">
             <h3><em>play</em> <code>GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play</code></h3>
             <div class="reading"><p>Let A be a function from lists of natural numbers to ℕ. Let s be a sequence of natural numbers. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play">play</em>(A, s, t) = A(<a class="label" href="#def-GenLimit-textPrefix" title="GenLimit.textPrefix"><em>text prefix</em></a>(s, t + 1)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/FiniteHistory.lean#L59">Lean definition, line 59</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/FiniteHistory.lean#L59">Lean definition, line 59</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-SetDriven-selector">
             <h3><em>selector</em> <code>GenLimit.KleinbergWei.DensityMeasures.SetDriven.selector</code></h3>
             <div class="reading"><p>Let C be a <em title="GenLimit.LanguageFamily">language family</em>. Let S be a finite set of natural numbers.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.DensityMeasures.SetDriven.selector">selector</em>(C, S) = <em title="GenLimit.KleinbergWei.DensityMeasures.breadthSelector">breadth selector</em>(C, <em title="Finset.toList">to list</em>(S)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/SetIndex.lean#L20">Lean definition, line 20</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/SetIndex.lean#L20">Lean definition, line 20</a></p>
           </div><div class="definition" id="def-GenLimit-textPrefix">
             <h3><em>text prefix</em> <code>GenLimit.textPrefix</code></h3>
             <div class="reading"><p>Let α be a type. Let x be a sequence of elements of α. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.textPrefix">text prefix</em>(x, t) = <em title="List.map">map</em>(x, <em title="List.range">list range</em>(t)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/Text.lean#L15">Lean definition, line 15</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/Text.lean#L15">Lean definition, line 15</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-OrderedLanguage-upperDensity">
             <h3><em>upper density</em> <code>GenLimit.KleinbergWei.OrderedLanguage.upperDensity</code></h3>
             <div class="reading"><p>Let K be an <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered language</em>. Let A be a <em title="GenLimit.Language">language</em>.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.OrderedLanguage.upperDensity">upper density</em>(K, A) = <em title="Filter.limsup">limsup</em>(<em title="GenLimit.KleinbergWei.OrderedLanguage.prefixRatio">prefix ratio</em>(K, A), <em title="Filter.atTop">at top</em>).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/OrderedDensity.lean#L232">Lean definition, line 232</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/OrderedDensity.lean#L232">Lean definition, line 232</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-SetDriven-ValidElementOnInjective">
             <h3><em>valid element on injective</em> <code>GenLimit.KleinbergWei.DensityMeasures.SetDriven.ValidElementOnInjective</code></h3>
             <div class="reading"><p>Let C be a <em title="GenLimit.LanguageFamily">language family</em>. Let A be a function from finite sets of natural numbers to ℕ.</p>
@@ -642,7 +642,7 @@
 <p>Let z ∈ ℕ. Let s be a sequence of natural numbers.</p>
 <p>Suppose that s is injective. Suppose that <em title="GenLimit.Presents">presents</em>(s, C(z)).</p>
 <p>Then for all sufficiently large t ∈ ℕ, A({s(n) : n &lt; t}) ∈ C(z) ∖ {s(n) : n &lt; t}.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/SetDrivenObstruction.lean#L18">Lean definition, line 18</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/SetDrivenObstruction.lean#L18">Lean definition, line 18</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-SetDriven-ValidIndex">
             <h3><em>valid index</em> <code>GenLimit.KleinbergWei.DensityMeasures.SetDriven.ValidIndex</code></h3>
             <div class="reading"><p>Let C be a <em title="GenLimit.LanguageFamily">language family</em>. Let A be a function from finite sets of natural numbers to ℕ.</p>
@@ -650,7 +650,7 @@
 <p>Let z ∈ ℕ. Let s be a sequence of natural numbers.</p>
 <p>Suppose that <em title="GenLimit.Presents">presents</em>(s, C(z)).</p>
 <p>Then for all sufficiently large t ∈ ℕ, C(A({s(n) : n &lt; t})) ⊆ C(z).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/SetIndex.lean#L11">Lean definition, line 11</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/SetIndex.lean#L11">Lean definition, line 11</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-SetDriven-ValidIndexOnInjective">
             <h3><em>valid index on injective</em> <code>GenLimit.KleinbergWei.DensityMeasures.SetDriven.ValidIndexOnInjective</code></h3>
             <div class="reading"><p>Let C be a <em title="GenLimit.LanguageFamily">language family</em>. Let A be a function from finite sets of natural numbers to ℕ.</p>
@@ -658,7 +658,7 @@
 <p>Let z ∈ ℕ. Let s be a sequence of natural numbers.</p>
 <p>Suppose that s is injective. Suppose that <em title="GenLimit.Presents">presents</em>(s, C(z)).</p>
 <p>Then for all sufficiently large t ∈ ℕ, C(A({s(n) : n &lt; t})) ⊆ C(z).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/SetDrivenObstruction.lean#L23">Lean definition, line 23</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/SetDrivenObstruction.lean#L23">Lean definition, line 23</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-SetDriven-Vanishing">
             <h3><em>vanishing</em> <code>GenLimit.KleinbergWei.DensityMeasures.SetDriven.Vanishing</code></h3>
             <div class="reading"><p>Let C be a <em title="GenLimit.LanguageFamily">language family</em>. Let z ∈ ℕ. Let O be an <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered language</em>.</p>
@@ -666,7 +666,7 @@
 <p>Let A be a function from finite sets of natural numbers to ℕ.</p>
 <p>Suppose that A gives <a class="label" href="#def-GenLimit-KleinbergWei-DensityMeasures-SetDriven-ValidIndex" title="GenLimit.KleinbergWei.DensityMeasures.SetDriven.ValidIndex"><em>valid index</em></a> for C.</p>
 <p>Then there is a sequence s of natural numbers such that <em title="GenLimit.Presents">presents</em>(s, C(z)) and <a class="label" href="#def-GenLimit-KleinbergWei-DensityMeasures-indexBreadth" title="GenLimit.KleinbergWei.DensityMeasures.indexBreadth"><em>index breadth</em></a>(C, O, <em title="GenLimit.KleinbergWei.DensityMeasures.SetDriven.asHistory">as history</em>(A), s) = 0.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/SetIndex.lean#L56">Lean definition, line 56</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/SetIndex.lean#L56">Lean definition, line 56</a></p>
           </div>
         </details>
         <footer>

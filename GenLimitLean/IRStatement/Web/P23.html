@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2604.02385v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2604.02385v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -95,7 +95,7 @@
           ∃ T, ∀ t ≥ T, A (textPrefix s t) ∈ K ∧ A (textPrefix s t) ∉ textPrefix s t) →
         ∃ s : ℕ → ℕ, Function.Injective s ∧ Set.range s = Set.univ ∧
           lowerBanachDensity (Set.range fun t =&gt; A (textPrefix s (t+1))) = 0</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L21">Overview.lean, line 21</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L21">Overview.lean, line 21</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝒳» : ( Set ( Set ℕ ) ) , ( ( Set.Countable «𝒳» ) ) ∧ ( ( ( Set.univ ∈ «𝒳» ) ) ∧ ( ( ( ∀ K ∈ «𝒳» , ( Set.Infinite K ) ) ) ∧ ( ∀ ( A : ( ( List ℕ ) → ℕ ) ) , ∀ ( _ : ( ∀ K ∈ «𝒳» , ( ∀ s : ( ℕ → ℕ ) , ( ( Set.range s = K ) → ( ( Function.Injective s ) → ( ∃ T : ℕ , ( ∀ t : ℕ , ( ( t ≥ T ) → ( ( ( A ( GenLimit.textPrefix s t ) ) ∈ K ) ∧ ( ( A ( GenLimit.textPrefix s t ) ) ∉ ( GenLimit.textPrefix s t ) ) ) ) ) ) ) ) ) ) ) , ( ∃ s : ( ℕ → ℕ ) , ( ( Function.Injective s ) ∧ ( ( Set.range s = Set.univ ) ∧ ( ( GenLimit.KleinbergWei.Banach.lowerBanachDensity ( Set.range ( fun t =&gt; ( A ( GenLimit.textPrefix s ( t + 1 ) ) ) ) ) ) = 0 ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -122,7 +122,7 @@
       ∃ K ∈ C, ∀ A : List ℕ → Finset ℕ, Adversary.ValidOn A C →
         ∃ s : ℕ → ℕ, Set.range s = K ∧ Function.Injective s ∧
           Adversary.ambientRelativeWindowDensity f {x | ∃ t, x ∈ A (textPrefix s (t+1))} K = 0</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L41">Overview.lean, line 41</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L41">Overview.lean, line 41</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( f : ( ℕ → ( WithTop ℕ ) ) ) , ∀ ( _ : ( Monotone f ) ) , ∀ ( _ : ( ∀ n : ℕ , ( ∃ k : ℕ , ( ( ↑ n ) ≤ ( f k ) ) ) ) ) , ( ∃ «𝒳» : ( Set ( Set ℕ ) ) , ( ( Set.Countable «𝒳» ) ) ∧ ( ( ( ∀ L ∈ «𝒳» , ( Set.Infinite L ) ) ) ∧ ( ( ∃ K : ( Set ℕ ) , ( ( K ∈ «𝒳» ) ) ∧ ( ∀ ( A : ( ( List ℕ ) → ( Finset ℕ ) ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.Banach.Adversary.ValidOn A «𝒳» ) ) , ( ∃ s : ( ℕ → ℕ ) , ( ( Set.range s = K ) ∧ ( ( Function.Injective s ) ∧ ( ( GenLimit.KleinbergWei.Banach.Adversary.ambientRelativeWindowDensity f { x : ℕ | ( ∃ t : ℕ , ( x ∈ ( A ( GenLimit.textPrefix s ( t + 1 ) ) ) ) ) } K ) = 0 ) ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -146,7 +146,7 @@
       ∀ A : List ℕ → Finset ℕ, Adversary.ValidOn A C →
         ∃ s : ℕ → ℕ, Function.Injective s ∧ Set.range s = Set.univ ∧
           lowerBanachDensity {x | ∃ t, x ∈ A (textPrefix s (t+1))} = 0</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L51">Overview.lean, line 51</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L51">Overview.lean, line 51</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝒳» : ( Set ( Set ℕ ) ) , ( ( Set.Countable «𝒳» ) ) ∧ ( ( ( Set.univ ∈ «𝒳» ) ) ∧ ( ( ( ∀ K ∈ «𝒳» , ( Set.Infinite K ) ) ) ∧ ( ∀ ( A : ( ( List ℕ ) → ( Finset ℕ ) ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.Banach.Adversary.ValidOn A «𝒳» ) ) , ( ∃ s : ( ℕ → ℕ ) , ( ( Function.Injective s ) ∧ ( ( Set.range s = Set.univ ) ∧ ( ( GenLimit.KleinbergWei.Banach.lowerBanachDensity { x : ℕ | ( ∃ t : ℕ , ( x ∈ ( A ( GenLimit.textPrefix s ( t + 1 ) ) ) ) ) } ) = 0 ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -178,7 +178,7 @@
         OrderedFocus.ElementValid s (OrderedFocus.play A s) Set.univ) →
         ∃ s, Function.Injective s ∧ Presents s Set.univ ∧
           lowerBanachDensity (Set.range (OrderedFocus.play A s)) ≤ ENNReal.ofReal (1/2))</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L65">Overview.lean, line 65</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L65">Overview.lean, line 65</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>let O := ( ENNReal.ofReal ( 1 / 2 ) ) ; ( ∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ∀ ( _ : ( ∀ z : ℕ , ( Set.Infinite ( «𝒳» z ) ) ) ) , ∀ ( R : ℕ ) , ∀ ( _ : ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range «𝒳» ) R ) ) , depends_only% [ «𝒳» , R ] ( ∃ A : ( ( List ℕ ) → ℕ ) , ∀ ( z : ℕ ) , ∀ ( s : ( ℕ → ℕ ) ) , let B := { i : ℕ | ( ( GenLimit.KleinbergWei.OrderedLanguage.enumeration ( GenLimit.KleinbergWei.OrderedLanguage.increasing (hK := by first | assumption | linarith | positivity | simp_all +zetaDelta) ( «𝒳» z ) ) i ) ∈ ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play A s ) ) ) } ; ∀ ( _ : ( Set.range s = ( «𝒳» z ) ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid s ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play A s ) ( «𝒳» z ) ) ∧ ( O ≤ ( GenLimit.KleinbergWei.Banach.lowerBanachDensity B ) ) ) ) ) ∧ ( ( ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range ( fun ( x : ℕ ) =&gt; Set.univ ) ) 1 ) ) ∧ ( ∀ ( A : ( ( List ℕ ) → ℕ ) ) , ∀ ( _ : ( ∀ s : ( ℕ → ℕ ) , ( ( Set.range s = Set.univ ) → ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid s ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play A s ) Set.univ ) ) ) ) , ( ∃ s : ( ℕ → ℕ ) , ( ( Function.Injective s ) ∧ ( ( Set.range s = Set.univ ) ∧ ( ( GenLimit.KleinbergWei.Banach.lowerBanachDensity ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play A s ) ) ) ≤ O ) ) ) ) ) )</code></pre></div>
   </details>
@@ -210,7 +210,7 @@
       OrderedFocus.ElementValid s (OrderedFocus.play A s) (C z) ∧
       ∀ f, AdmissibleWindowBound f → ENNReal.ofReal (1/2) ≤ lowerWindowDensity f
         ((OrderedLanguage.increasing (C z) (inf z)).rankSet (Set.range (OrderedFocus.play A s)))</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L84">Overview.lean, line 84</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L84">Overview.lean, line 84</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ∀ ( _ : ( ∀ z : ℕ , ( Set.Infinite ( «𝒳» z ) ) ) ) , ∀ ( R : ℕ ) , ∀ ( _ : ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range «𝒳» ) R ) ) , depends_only% [ «𝒳» , R ] ( ∃ A : ( ( List ℕ ) → ℕ ) , ∀ ( z : ℕ ) , ∀ ( s : ( ℕ → ℕ ) ) , let B := { i : ℕ | ( ( GenLimit.KleinbergWei.OrderedLanguage.enumeration ( GenLimit.KleinbergWei.OrderedLanguage.increasing (hK := by first | assumption | linarith | positivity | simp_all +zetaDelta) ( «𝒳» z ) ) i ) ∈ ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play A s ) ) ) } ; ∀ ( _ : ( Set.range s = ( «𝒳» z ) ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid s ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play A s ) ( «𝒳» z ) ) ) ∧ ( ∀ ( f : ( ℕ → ( WithTop ℕ ) ) ) , ∀ ( _ : ( ( Monotone f ) ∧ ( ∀ k : ℕ , ( 1 ≤ ( f k ) ) ) ) ) , ( ( ENNReal.ofReal ( 1 / 2 ) ) ≤ ( GenLimit.KleinbergWei.Banach.lowerWindowDensity f B ) ) ) )</code></pre></div>
   </details>
@@ -244,7 +244,7 @@
       ENNReal.ofReal (1/2) ≤ lowerBanachDensity
         ((OrderedLanguage.increasing (e ⁻¹&#x27; C z) ((inf z).preimage (fun x _ =&gt; e.surjective x))).rankSet
           (e ⁻¹&#x27; Set.range (OrderedFocus.play A s)))</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L97">Overview.lean, line 97</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L97">Overview.lean, line 97</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ∀ ( _ : ( ∀ z : ℕ , ( Set.Infinite ( «𝒳» z ) ) ) ) , ∀ ( R : ℕ ) , ∀ ( _ : ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range «𝒳» ) R ) ) , ∀ ( e : ( ℕ ≃ ℕ ) ) , depends_only% [ «𝒳» , R , e ] ( ∃ A : ( ( List ℕ ) → ℕ ) , ∀ ( z : ℕ ) , ∀ ( s : ( ℕ → ℕ ) ) , let B := { i : ℕ | ( ( GenLimit.KleinbergWei.OrderedLanguage.enumeration ( GenLimit.KleinbergWei.OrderedLanguage.increasing ( Set.preimage ( DFunLike.coe e ) ( «𝒳» z ) ) ( Set.Infinite.preimage (hs := by first | assumption | linarith | positivity | simp_all +zetaDelta) ( fun x =&gt; ( fun ( h : ( Membership.mem ( «𝒳» z ) x ) ) =&gt; ( Equiv.surjective e x ) ) ) ) ) i ) ∈ ( Set.preimage ( DFunLike.coe e ) ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play A s ) ) ) ) } ; ∀ ( _ : ( Set.range s = ( «𝒳» z ) ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid s ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play A s ) ( «𝒳» z ) ) ∧ ( ( ENNReal.ofReal ( 1 / 2 ) ) ≤ ( GenLimit.KleinbergWei.Banach.lowerBanachDensity B ) ) ) )</code></pre></div>
   </details>
@@ -272,7 +272,7 @@
         ∃ s : ℕ → Lattice (d+2), Set.range s = K ∧ Function.Injective s ∧
           Rectangles.lowerDensity (Set.range (cubePlay A s)) K = 0 ∧
           Rectangles.outputThresholdDensity (Set.range (cubePlay A s)) K = 0</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L109">Overview.lean, line 109</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L109">Overview.lean, line 109</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( d : ℕ ) , ( ∃ K : ( Set ( GenLimit.KleinbergWei.Banach.Lattice ( d + 2 ) ) ) , ( ( Set.Infinite K ) ) ∧ ( ∀ ( A : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice ( d + 2 ) ) ) → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 2 ) ) ) ) , ∀ ( _ : ( ∀ s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 2 ) ) ) , ( ( Set.range s = K ) → ( ( Function.Injective s ) → ( ∃ T : ℕ , ( ∀ t : ℕ , ( ( t ≥ T ) → ( ( ( A ( GenLimit.textPrefix s t ) ) ∈ K ) ∧ ( ( A ( GenLimit.textPrefix s t ) ) ∉ ( GenLimit.textPrefix s t ) ) ) ) ) ) ) ) ) ) , ( ∃ s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 2 ) ) ) , ( ( Set.range s = K ) ∧ ( ( Function.Injective s ) ∧ ( ( ( GenLimit.KleinbergWei.Banach.Rectangles.lowerDensity ( Set.range ( GenLimit.KleinbergWei.Banach.cubePlay A s ) ) K ) = 0 ) ∧ ( ( GenLimit.KleinbergWei.Banach.Rectangles.outputThresholdDensity ( Set.range ( GenLimit.KleinbergWei.Banach.cubePlay A s ) ) K ) = 0 ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -301,7 +301,7 @@
           ∀ f : ℕ → ℝ, Monotone f → Filter.Tendsto f Filter.atTop Filter.atTop →
           FilteredObstruction.feasible f →
           filteredRectangularDensityOn MovingCubes.IsCube f {x | ∃ j, x ∈ A (textPrefix s (j+1))} K = 0</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L122">Overview.lean, line 122</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L122">Overview.lean, line 122</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( d : ℕ ) , ( ∃ «𝒳» : ( Set ( Set ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) ) , ( ( Set.Countable «𝒳» ) ) ∧ ( ( ( ∀ L ∈ «𝒳» , ( Set.Infinite L ) ) ) ∧ ( ( ∃ K : ( Set ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( K ∈ «𝒳» ) ) ∧ ( ∀ ( A : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) → ( Finset ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) ) ) , ∀ ( _ : ( ∀ L ∈ «𝒳» , ( ∀ s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( Set.range s = L ) → ( ( Function.Injective s ) → ( ∃ T : ℕ , ( ∀ t : ℕ , ( ( t ≥ T ) → ( ∀ x ∈ ( A ( GenLimit.textPrefix s t ) ) , ( ( x ∈ L ) ∧ ( x ∉ ( GenLimit.textPrefix s t ) ) ) ) ) ) ) ) ) ) ) ) , ( ∃ s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( Set.range s = K ) ) ∧ ( ( ( Function.Injective s ) ) ∧ ( ∀ ( f : ( ℕ → ℝ ) ) , ∀ ( _ : ( Monotone f ) ) , ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , ∀ ( _ : ( ∀ n : ℕ , ( ∃ V : ℕ , ( ( 2 ≤ V ) ∧ ( ( n ≤ V ) ∧ ( ( 0 &lt; ( f V ) ) ∧ ( ( ↑ n ) ≤ ( ( ↑ V ) / ( ( f V ) * ( Real.log ( ↑ V ) ) ) ) ) ) ) ) ) ) ) , ( ( GenLimit.KleinbergWei.Banach.filteredRectangularDensityOn GenLimit.KleinbergWei.Banach.MovingCubes.IsCube f { x : ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) | ( ∃ j : ℕ , ( x ∈ ( A ( GenLimit.textPrefix s ( j + 1 ) ) ) ) ) } K ) = 0 ) ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -345,7 +345,7 @@
       cubeValid G s (e &#x27;&#x27; C z) ∧
         ((∀ x ∈ C z, ∀ y ∈ C z, e x ≤ e y ∨ e y ≤ e x) →
           ENNReal.ofReal (1/2) ≤ filteredRectangularDensity f (Set.range (cubePlay G s)) (e &#x27;&#x27; C z))</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L142">Overview.lean, line 142</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L142">Overview.lean, line 142</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( d : ℕ ) , ∀ ( e : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( _ : ( Function.Injective e ) ) , ∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ∀ ( _ : ( ∀ z : ℕ , ( Set.Infinite ( «𝒳» z ) ) ) ) , ∀ ( R : ℕ ) , ∀ ( _ : ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range «𝒳» ) R ) ) , ∀ ( f : ( ℕ → ℝ ) ) , ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , depends_only% [ d , e , «𝒳» , R , f ] ( ∃ G : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice d ) ) → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) , ∀ ( z : ℕ ) , ∀ ( s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( _ : ( Set.range s = ( Set.image e ( «𝒳» z ) ) ) ) , ( ( GenLimit.KleinbergWei.Banach.cubeValid G s ( Set.image e ( «𝒳» z ) ) ) ) ∧ ( ∀ ( _ : ( ∀ x ∈ ( «𝒳» z ) , ( ∀ y ∈ ( «𝒳» z ) , ( ( ( e x ) ≤ ( e y ) ) ∨ ( ( e y ) ≤ ( e x ) ) ) ) ) ) , ( ( ENNReal.ofReal ( 1 / 2 ) ) ≤ ( GenLimit.KleinbergWei.Banach.filteredRectangularDensity f ( Set.range ( GenLimit.KleinbergWei.Banach.cubePlay G s ) ) ( Set.image e ( «𝒳» z ) ) ) ) ) )</code></pre></div>
   </details>
@@ -390,7 +390,7 @@
         (∃ N : ℕ, ∀ l u, admissibleBox f (e &#x27;&#x27; C z) N (l,u) →
           ρ*geometricVolume l u ≤ (Rectangles.box (e &#x27;&#x27; C z) l u).card) →
         ENNReal.ofReal (1/2-ε) ≤ filteredRectangularDensity f (Set.range (cubePlay A s)) (e &#x27;&#x27; C z)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L154">Overview.lean, line 154</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L154">Overview.lean, line 154</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( d : ℕ ) , ∀ ( e : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( _ : ( Function.Injective e ) ) , ∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ∀ ( _ : ( ∀ z : ℕ , ( Set.Infinite ( «𝒳» z ) ) ) ) , ∀ ( R : ℕ ) , ∀ ( _ : ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range «𝒳» ) R ) ) , ∀ ( ε ρ : ℝ ) , ∀ ( _ : ( 0 &lt; ε ) ) , ∀ ( _ : ( 0 &lt; ρ ) ) , depends_only% [ d , e , «𝒳» , R , ε , ρ ] ( ∃ A : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice d ) ) → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) , ∀ ( z : ℕ ) , ∀ ( s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( _ : ( Set.range s = ( Set.image e ( «𝒳» z ) ) ) ) , ( ( GenLimit.KleinbergWei.Banach.cubeValid A s ( Set.image e ( «𝒳» z ) ) ) ) ∧ ( ∀ ( f : ( ℕ → ℝ ) ) , ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , ∀ ( _ : ( ∃ N : ℕ , ( ∀ ( l u : ( GenLimit.KleinbergWei.Banach.Lattice d ) ) , ( ( GenLimit.KleinbergWei.Banach.admissibleBox f ( Set.image e ( «𝒳» z ) ) N ( l , u ) ) → ( ( ρ * ( ↑ ( GenLimit.KleinbergWei.Banach.geometricVolume l u ) ) ) ≤ ( ↑ ( Finset.card ( GenLimit.KleinbergWei.Banach.Rectangles.box ( Set.image e ( «𝒳» z ) ) l u ) ) ) ) ) ) ) ) , ( ( ENNReal.ofReal ( ( 1 / 2 ) - ε ) ) ≤ ( GenLimit.KleinbergWei.Banach.filteredRectangularDensity f ( Set.range ( GenLimit.KleinbergWei.Banach.cubePlay A s ) ) ( Set.image e ( «𝒳» z ) ) ) ) ) )</code></pre></div>
   </details>
@@ -424,7 +424,7 @@
         ∀ z s, Set.range s = e &#x27;&#x27; C z → Function.Injective s →
           (∃ T, ∀ t ≥ T, M (textPrefix s t) = e &#x27;&#x27; C z) ∧
           ENNReal.ofReal (1/2-ε) ≤ FixedShape.density R (Set.range (cubePlay G s)) (e &#x27;&#x27; C z)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L169">Overview.lean, line 169</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L169">Overview.lean, line 169</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( d : ℕ ) , ∀ ( R : ( ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) × ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) ) , ∀ ( _ : ( ∀ i : ( Fin ( d + 1 ) ) , ( ( Prod.fst R i ) &lt; ( Prod.snd R i ) ) ) ) , ∀ ( ε : ℝ ) , ( ∃ «𝒳» : ( ℕ → GenLimit.Language ) , ∃ e : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( Function.Injective e ) ) ∧ ( ( ( ∀ z : ℕ , ( Set.Infinite ( «𝒳» z ) ) ) ) ∧ ( ( ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range «𝒳» ) 2 ) ) ∧ ( ( depends_only% [ d , R , ε , «𝒳» , e ] ( ∃ G : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ∀ ( z : ℕ ) , ∀ ( s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) ) , ∀ ( _ : ( Set.range s = ( Set.image e ( «𝒳» z ) ) ) ) , ( ( GenLimit.KleinbergWei.Banach.cubeValid G s ( Set.image e ( «𝒳» z ) ) ) ∧ ( ( ENNReal.ofReal ( 1 / 2 ) ) ≤ ( GenLimit.KleinbergWei.Banach.FixedShape.density R ( Set.range ( GenLimit.KleinbergWei.Banach.cubePlay G s ) ) ( Set.image e ( «𝒳» z ) ) ) ) ) ) ) ∧ ( ( ¬ ( ∃ M : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) → ( Set ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) ) , ( ∃ G : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ∀ z : ℕ , ( ∀ s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( Set.range s = ( Set.image e ( «𝒳» z ) ) ) → ( ( Function.Injective s ) → ( ( ∃ T : ℕ , ( ∀ t : ℕ , ( ( t ≥ T ) → ( ( M ( GenLimit.textPrefix s t ) ) = ( Set.image e ( «𝒳» z ) ) ) ) ) ) ∧ ( ( ENNReal.ofReal ( ( 1 / 2 ) - ε ) ) ≤ ( GenLimit.KleinbergWei.Banach.FixedShape.density R ( Set.range ( GenLimit.KleinbergWei.Banach.cubePlay G s ) ) ( Set.image e ( «𝒳» z ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -453,7 +453,7 @@
         (∀ s, Set.range s = K → cubeValid A s K) →
         ∃ s, Function.Injective s ∧ Set.range s = K ∧
           centeredLowerDensity (Set.range (cubePlay A s)) K ≤ 1 / 2)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L190">Overview.lean, line 190</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L190">Overview.lean, line 190</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∀ ( d : ℕ ) , ∀ ( «𝒳» : ( ℕ → ( Set ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) ) , ∀ ( _ : ( ∀ z : ℕ , ( Set.Infinite ( «𝒳» z ) ) ) ) , depends_only% [ d , «𝒳» ] ( ∃ A : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice d ) ) → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) , ∀ ( z : ℕ ) , ∀ ( s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( _ : ( Set.range s = ( «𝒳» z ) ) ) , ( ( GenLimit.KleinbergWei.Banach.cubeValid A s ( «𝒳» z ) ) ∧ ( ( 1 / 2 ) ≤ ( GenLimit.KleinbergWei.Banach.centeredLowerDensity ( Set.range ( GenLimit.KleinbergWei.Banach.cubePlay A s ) ) ( «𝒳» z ) ) ) ) ) ) ∧ ( ∀ ( d : ℕ ) , ( ∃ K : ( Set ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( Set.Infinite K ) ) ∧ ( ∀ ( A : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) ) , ∀ ( _ : ( ∀ s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( Set.range s = K ) → ( GenLimit.KleinbergWei.Banach.cubeValid A s K ) ) ) ) , ( ∃ s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( Function.Injective s ) ∧ ( ( Set.range s = K ) ∧ ( ( GenLimit.KleinbergWei.Banach.centeredLowerDensity ( Set.range ( GenLimit.KleinbergWei.Banach.cubePlay A s ) ) K ) ≤ ( 1 / 2 ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -484,7 +484,7 @@
     (ε α : ℝ) (he : 0 &lt; ε) (ha : 0 &lt; α) :
     ∃ color : Lattice d → Bool, ∀ l u, ∀ h : (Rectangles.box P l u).Nonempty,
       let m</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L206">Overview.lean, line 206</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Overview.lean#L206">Overview.lean, line 206</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( d : ℕ ) , ∀ ( _ : ( 0 &lt; d ) ) , ∀ ( P : ( Set ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( ε α : ℝ ) , ∀ ( _ : ( 0 &lt; ε ) ) , ∀ ( _ : ( 0 &lt; α ) ) , depends_only% [ d , P , ε , α ] ( ∃ χ : ( ( GenLimit.KleinbergWei.Banach.Lattice d ) → Bool ) , ∀ ( l u : ( GenLimit.KleinbergWei.Banach.Lattice d ) ) , let B := ( GenLimit.KleinbergWei.Banach.Rectangles.box P l u ) ; ∀ ( _ : ( Finset.Nonempty B ) ) , let m := ( Finset.card B ) ; let j := ( GenLimit.KleinbergWei.Banach.TierGeometry.tier (positive := by first | assumption | linarith | positivity | simp_all +zetaDelta) ( ( GenLimit.KleinbergWei.Banach.TierGeometry.baseline ε α d ) * ( ( ↑ ( GenLimit.KleinbergWei.Banach.TierGeometry.span l u ) ) ^ α ) ) m ) ; ( ( abs ( Finset.sum B ( fun v =&gt; ( GenLimit.KleinbergWei.Banach.RandomSigns.sign ( χ v ) ) ) ) ) ≤ ( GenLimit.KleinbergWei.Banach.TierWeights.threshold ε ( GenLimit.KleinbergWei.Banach.TierGeometry.scale d α ) m j ) ) )</code></pre></div>
   </details>
@@ -506,12 +506,12 @@
 <p>By definition, r is an <em title="GenLimit.KleinbergWei.Banach.admissibleBox">admissible box</em> for P at threshold n under f if and only if the following holds.</p>
 <p>Let V = <a class="label" href="#def-GenLimit-KleinbergWei-Banach-geometricVolume" title="GenLimit.KleinbergWei.Banach.geometricVolume"><em>geometric volume</em></a>(<em title="Prod.fst">fst</em>(r), <em title="Prod.snd">snd</em>(r)).</p>
 <p>All of the following hold:</p><ul><li><em title="Prod.fst">fst</em>(r, j) &lt; <em title="Prod.snd">snd</em>(r, j) for every j ∈ {0, …, d − 1}.</li><li>2 ≤ V.</li><li>0 &lt; f(V).</li><li>↑n ≤ ↑<em title="Finset.card">card</em>(<em title="GenLimit.KleinbergWei.Banach.Rectangles.box">box</em>(P, <em title="Prod.fst">fst</em>(r), <em title="Prod.snd">snd</em>(r))) / (f(V) · <em title="Real.log">log</em>(↑V)).</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/FilteredDensity.lean#L25">Lean definition, line 25</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/FilteredDensity.lean#L25">Lean definition, line 25</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-Banach-cubePlay">
             <h3><em>cube play</em> <code>GenLimit.KleinbergWei.Banach.cubePlay</code></h3>
             <div class="reading"><p>Let d ∈ ℕ. Let A be a function from lists of <a class="label" href="#def-GenLimit-KleinbergWei-Banach-Lattice" title="GenLimit.KleinbergWei.Banach.Lattice"><em>lattices</em></a> over d to <a class="label" href="#def-GenLimit-KleinbergWei-Banach-Lattice" title="GenLimit.KleinbergWei.Banach.Lattice"><em>lattice</em></a>(d). Let s be a sequence of <a class="label" href="#def-GenLimit-KleinbergWei-Banach-Lattice" title="GenLimit.KleinbergWei.Banach.Lattice"><em>lattices</em></a> over d. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.Banach.cubePlay">cube play</em>(A, s, t) = A(<a class="label" href="#def-GenLimit-textPrefix" title="GenLimit.textPrefix"><em>text prefix</em></a>(s, t + 1)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/CenteredCubes.lean#L139">Lean definition, line 139</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/CenteredCubes.lean#L139">Lean definition, line 139</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-Banach-cubeValid">
             <h3><em>cube valid</em> <code>GenLimit.KleinbergWei.Banach.cubeValid</code></h3>
             <div class="reading"><p>Let d ∈ ℕ. Let A be a function from lists of <a class="label" href="#def-GenLimit-KleinbergWei-Banach-Lattice" title="GenLimit.KleinbergWei.Banach.Lattice"><em>lattices</em></a> over d to <a class="label" href="#def-GenLimit-KleinbergWei-Banach-Lattice" title="GenLimit.KleinbergWei.Banach.Lattice"><em>lattice</em></a>(d). Let s be a sequence of <a class="label" href="#def-GenLimit-KleinbergWei-Banach-Lattice" title="GenLimit.KleinbergWei.Banach.Lattice"><em>lattices</em></a> over d. Let K be a set of <a class="label" href="#def-GenLimit-KleinbergWei-Banach-Lattice" title="GenLimit.KleinbergWei.Banach.Lattice"><em>lattices</em></a> over d.</p>
@@ -520,7 +520,7 @@
 <p>Let t ∈ ℕ. Let M = <a class="label" href="#def-GenLimit-KleinbergWei-Banach-cubePlay" title="GenLimit.KleinbergWei.Banach.cubePlay"><em>cube play</em></a>(A, s, t).</p>
 <p>Suppose that t ≥ T.</p>
 <p>All of the following hold:</p><ul><li>M ∈ K.</li><li>Let i ∈ ℕ with i ≤ t. Then s(i) ≠ M.</li><li><a class="label" href="#def-GenLimit-KleinbergWei-Banach-cubePlay" title="GenLimit.KleinbergWei.Banach.cubePlay"><em>cube play</em></a>(A, s, i) ≠ M for every i &lt; t.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/CenteredCubes.lean#L143">Lean definition, line 143</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/CenteredCubes.lean#L143">Lean definition, line 143</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-OrderedFocus-ElementValid">
             <h3><em>element valid</em> <code>GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid</code></h3>
             <div class="reading"><p>Let s and g be sequences of natural numbers. Let K be a <em title="GenLimit.Language">language</em>.</p>
@@ -529,58 +529,58 @@
 <p>Let t ∈ ℕ.</p>
 <p>Suppose that t ≥ T.</p>
 <p>All of the following hold:</p><ul><li>g(t) ∈ K.</li><li>Let i ∈ ℕ with i ≤ t. Then s(i) ≠ g(t).</li><li>g(i) ≠ g(t) for every i &lt; t.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Bridges/Paper39ToPaper07.lean#L162">Lean definition, line 162</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Bridges/Paper39ToPaper07.lean#L162">Lean definition, line 162</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-TowerTopology-FiniteRankAtMost">
             <h3><em>finite rank at most</em> <code>GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost</code></h3>
             <div class="reading"><p>Let X be a set of <em title="GenLimit.Language">languages</em>. Let r ∈ ℕ.</p>
 <p>By definition, X has <em title="GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost">finite rank at most</em> r if and only if <em title="GenLimit.KleinbergWei.TowerTopology.cbDerivative">cb derivative</em>(X, r) = <em title="EmptyCollection.emptyCollection">empty collection</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Support/KleinbergWei/CantorBendixson.lean#L84">Lean definition, line 84</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Support/KleinbergWei/CantorBendixson.lean#L84">Lean definition, line 84</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-Banach-geometricVolume">
             <h3><em>geometric volume</em> <code>GenLimit.KleinbergWei.Banach.geometricVolume</code></h3>
             <div class="reading"><p>Let d ∈ ℕ. Let l and u be <a class="label" href="#def-GenLimit-KleinbergWei-Banach-Lattice" title="GenLimit.KleinbergWei.Banach.Lattice"><em>lattices</em></a> over d.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.Banach.geometricVolume">geometric volume</em>(l, u) = <em title="Finset.prod">prod</em>(<em title="Finset.univ">finset univ</em>, (i ↦ <em title="Int.toNat">to nat</em>(u(i) − l(i)))).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/FilteredBoxes.lean#L13">Lean definition, line 13</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/FilteredBoxes.lean#L13">Lean definition, line 13</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-Banach-MovingCubes-IsCube">
             <h3><em>is cube</em> <code>GenLimit.KleinbergWei.Banach.MovingCubes.IsCube</code></h3>
             <div class="reading"><p>Let d ∈ ℕ. Let R be a <em title="GenLimit.KleinbergWei.Banach.MovingCubes.Box">moving cubes box</em> over d.</p>
 <p>By definition, R <em title="GenLimit.KleinbergWei.Banach.MovingCubes.IsCube">is cube</em> if and only if the following holds.</p>
 <p>There are a <a class="label" href="#def-GenLimit-KleinbergWei-Banach-Lattice" title="GenLimit.KleinbergWei.Banach.Lattice"><em>lattice</em></a> z over d and k ∈ ℕ with the following properties:</p><ul><li>0 &lt; k.</li><li><em title="Prod.fst">fst</em>(R, i) = z(i) − ↑k for every i ∈ {0, …, d − 1}.</li><li><em title="Prod.snd">snd</em>(R, i) = z(i) + ↑k for every i ∈ {0, …, d − 1}.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/MovingCubes.lean#L15">Lean definition, line 15</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/MovingCubes.lean#L15">Lean definition, line 15</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-Banach-Lattice">
             <h3><em>lattice</em> <code>GenLimit.KleinbergWei.Banach.Lattice</code></h3>
             <div class="reading"><p>Let d ∈ ℕ.</p>
 <p>By definition, a <em title="GenLimit.KleinbergWei.Banach.Lattice">lattice</em> over d is a function from {0, …, d − 1} to ℤ.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/CenteredCubes.lean#L16">Lean definition, line 16</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/CenteredCubes.lean#L16">Lean definition, line 16</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-Banach-lowerBanachDensity">
             <h3><em>lower banach density</em> <code>GenLimit.KleinbergWei.Banach.lowerBanachDensity</code></h3>
             <div class="reading"><p>Let A be a <em title="GenLimit.Language">language</em>.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.Banach.lowerBanachDensity">lower banach density</em>(A) = <em title="Filter.liminf">liminf</em>(<em title="GenLimit.KleinbergWei.Banach.banachMinimum">banach minimum</em>(A), <em title="Filter.atTop">at top</em>).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/WindowDensity.lean#L53">Lean definition, line 53</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/WindowDensity.lean#L53">Lean definition, line 53</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-Banach-lowerWindowDensity">
             <h3><em>lower window density</em> <code>GenLimit.KleinbergWei.Banach.lowerWindowDensity</code></h3>
             <div class="reading"><p>Let f be a sequence of <em>with tops</em> over ℕ. Let A be a <em title="GenLimit.Language">language</em>.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.Banach.lowerWindowDensity">lower window density</em>(f, A) = <em title="Filter.liminf">liminf</em>(<em title="GenLimit.KleinbergWei.Banach.windowMinimum">window minimum</em>(f, A), <em title="Filter.atTop">at top</em>).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/WindowDensity.lean#L43">Lean definition, line 43</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/WindowDensity.lean#L43">Lean definition, line 43</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-OrderedFocus-play">
             <h3><em>play</em> <code>GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play</code></h3>
             <div class="reading"><p>Let A be a function from lists of natural numbers to ℕ. Let s be a sequence of natural numbers. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play">play</em>(A, s, t) = A(<a class="label" href="#def-GenLimit-textPrefix" title="GenLimit.textPrefix"><em>text prefix</em></a>(s, t + 1)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/FiniteHistory.lean#L59">Lean definition, line 59</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper07_DensityMeasuresForLanguageGeneration/FiniteHistory.lean#L59">Lean definition, line 59</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-Banach-RandomSigns-sign">
             <h3><em>sign</em> <code>GenLimit.KleinbergWei.Banach.RandomSigns.sign</code></h3>
             <div class="reading"><p>Let b be a Boolean.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.Banach.RandomSigns.sign">sign</em>(b) = <em title="ite">ite</em>(<em title="Eq">eq</em>(b, <em title="Bool.true">true</em>), 1, −1).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/RandomSigns.lean#L17">Lean definition, line 17</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/RandomSigns.lean#L17">Lean definition, line 17</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-Banach-TierGeometry-span">
             <h3><em>span</em> <code>GenLimit.KleinbergWei.Banach.TierGeometry.span</code></h3>
             <div class="reading"><p>Let d ∈ ℕ. Let l and u be <a class="label" href="#def-GenLimit-KleinbergWei-Banach-Lattice" title="GenLimit.KleinbergWei.Banach.Lattice"><em>lattices</em></a> over d.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.Banach.TierGeometry.span">span</em>(l, u) = <em title="Finset.sup">sup</em>(<em title="Finset.univ">finset univ</em>, (i ↦ <em title="Int.toNat">to nat</em>(u(i) − l(i)))) + 1.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/TierGeometry.lean#L13">Lean definition, line 13</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/TierGeometry.lean#L13">Lean definition, line 13</a></p>
           </div><div class="definition" id="def-GenLimit-textPrefix">
             <h3><em>text prefix</em> <code>GenLimit.textPrefix</code></h3>
             <div class="reading"><p>Let α be a type. Let x be a sequence of elements of α. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.textPrefix">text prefix</em>(x, t) = <em title="List.map">map</em>(x, <em title="List.range">list range</em>(t)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/Text.lean#L15">Lean definition, line 15</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/Text.lean#L15">Lean definition, line 15</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-Banach-Adversary-ValidOn">
             <h3><em>valid on</em> <code>GenLimit.KleinbergWei.Banach.Adversary.ValidOn</code></h3>
             <div class="reading"><p>Let A be a function from lists of natural numbers to finite sets of natural numbers. Let C be a set of subsets of ℕ.</p>
@@ -592,7 +592,7 @@
 <p>Suppose that t ≥ T.</p>
 <p>Let x ∈ A(<a class="label" href="#def-GenLimit-textPrefix" title="GenLimit.textPrefix"><em>text prefix</em></a>(s, t)).</p>
 <p>Then x ∈ K and x ∉ <a class="label" href="#def-GenLimit-textPrefix" title="GenLimit.textPrefix"><em>text prefix</em></a>(s, t).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/PeriodicLocks.lean#L33">Lean definition, line 33</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper23_BanachDensityTopologyAndGeometry/PeriodicLocks.lean#L33">Lean definition, line 33</a></p>
           </div>
         </details>
         <footer>

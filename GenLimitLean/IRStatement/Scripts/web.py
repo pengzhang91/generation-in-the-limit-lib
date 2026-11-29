@@ -524,7 +524,8 @@ def build_paper(key, cache, fetch):
 
 
 def project_links():
-    return {"rules_url": escape(repository_link(BASE / "RULES.md")),
+    return {"readme_url": escape(repository_link(BASE / "README.md")),
+            "rules_url": escape(repository_link(BASE / "RULES.md")),
             "cards_url": escape(repository_link(BASE / "RULE-CARDS.md"))}
 
 
@@ -539,14 +540,8 @@ def build_index(results):
         rows.append(f'''<tr><th scope="row"><a href="P{r["key"]}.html">P{r["key"]}</a></th>
   <td><a href="P{r["key"]}.html">{escape(r["title"])}</a><span class="by">{escape(", ".join(r["authors"]))} · {escape(r["venue"])}</span></td>
   <td class="num">{r["count"]}{f' <span class="by">+{r["unread"]} unread</span>' if r["unread"] else ""}</td><td class="num">{status}</td></tr>''')
-    total = sum(r["count"] for r in results if not r.get("stale"))
-    unread = sum(r["unread"] for r in results)
-    quoted = sum(r["quoted"] for r in results)
     html = Template((WEB / "index-template.html").read_text()).substitute(
-        rows="\n".join(rows), total=total, quoted=quoted, papers=len(results),
-        unread=("No declaration lacks an IR statement." if not unread else
-                "1 declaration has no IR statement yet; its page lists it." if unread == 1 else
-                f"{unread} declarations have no IR statement yet; their pages list them."),
+        rows="\n".join(rows), papers=len(results),
         first=results[0]["key"], last=results[-1]["key"], **project_links())
     (WEB / "index.html").write_text(html)
 

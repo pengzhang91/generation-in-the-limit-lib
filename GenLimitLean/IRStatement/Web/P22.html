@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2603.11784v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2603.11784v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -75,7 +75,7 @@
     (∃ gen : Generator α, IsUniformGeneratorAt gen H d) ↔
       ∃ gen : Generator α,
         IsUniformReplayGeneratorAt gen H d</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean#L38">Overview.lean, line 38</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean#L38">Overview.lean, line 38</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Inhabited «𝒳» ] , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( «d⋆» : ℕ ) , ∀ ( _ : ( 0 &lt; «d⋆» ) ) , ( ( ∃ «𝒢» : ( GenLimit.Generic.Generator «𝒳» ) , ( GenLimit.Generic.IsUniformGeneratorAt «𝒢» «ℋ» «d⋆» ) ) ) ↔ ( ( ∃ «𝒢» : ( GenLimit.Generic.Generator «𝒳» ) , ( GenLimit.Replay.IsUniformReplayGeneratorAt «𝒢» «ℋ» «d⋆» ) ) )</code></pre></div>
   </details>
@@ -97,7 +97,7 @@
     <div class="source"><code class="name">GenLimit.Replay.Results.theorem_5_1</code><p class="doc"><span>Docstring.</span> Theorem 5.1's explicit countable separation.</p><pre><code>theorem theorem_5_1 :
     NonuniformlyGeneratable nonuniformHardClass ∧
       ¬NonuniformlyGeneratableWithReplay nonuniformHardClass</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean#L47">Overview.lean, line 47</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean#L47">Overview.lean, line 47</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ( GenLimit.Generic.NonuniformlyGeneratable GenLimit.Replay.nonuniformHardClass ) ∧ ( ¬ ( GenLimit.Replay.NonuniformlyGeneratableWithReplay GenLimit.Replay.nonuniformHardClass ) ) )</code></pre></div>
   </details>
@@ -129,7 +129,7 @@
     ∃ e : α ≃ ℕ,
       IsLimitReplayGenerator (F.carriedWitnessProtectionGenerator e) (Set.range F.language) ∧
       (F.encode e).CarriedWitnessProtectionUsesFiniteQueries</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean#L57">Overview.lean, line 57</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean#L57">Overview.lean, line 57</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( F : ( GenLimit.Replay.CountableDomainOracleFamily «𝒳» ) ) , ∀ [ Countable «𝒳» ] , ( ∃ e : ( «𝒳» ≃ ℕ ) , ( ( GenLimit.Replay.IsLimitReplayGenerator ( GenLimit.Replay.CountableDomainOracleFamily.carriedWitnessProtectionGenerator F e ) ( Set.range ( GenLimit.Replay.CountableDomainOracleFamily.language F ) ) ) ∧ ( GenLimit.OracleFamily.CarriedWitnessProtectionUsesFiniteQueries ( GenLimit.Replay.CountableDomainOracleFamily.encode F e ) ) ) )</code></pre></div>
   </details>
@@ -165,7 +165,7 @@
       ¬H.Countable ∧ UUS H ∧
         GeneratableInLimit H ∧
         ¬GeneratableInLimitWithReplay H</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean#L67">Overview.lean, line 67</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean#L67">Overview.lean, line 67</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «ℋ» : ( GenLimit.Generic.LanguageClass ( ℤ ⊕ ℕ ) ) , ( ( ¬ ( Set.Countable «ℋ» ) ) ∧ ( ( GenLimit.Generic.UUS «ℋ» ) ∧ ( ( GenLimit.Generic.GeneratableInLimit «ℋ» ) ∧ ( ¬ ( GenLimit.Replay.GeneratableInLimitWithReplay «ℋ» ) ) ) ) ) )</code></pre></div>
   </details>
@@ -186,7 +186,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_7_1</code></summary>
     <div class="source"><code class="name">GenLimit.Replay.Results.theorem_7_1</code><p class="doc"><span>Docstring.</span> Theorem 7.1. No single computable proper generator using only adaptive membership queries succeeds on all uniformly recursive indexed families of infinite languages.</p><pre><code>theorem theorem_7_1 :
     ¬ ∃ A : ProperMembershipAlgorithm, UniversalProperMembershipGenerator A</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean#L78">Overview.lean, line 78</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean#L78">Overview.lean, line 78</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ¬ ( ∃ «𝒢» : GenLimit.Replay.ProperMembershipAlgorithm , ( ( Computable «𝒢» ) ∧ ( ∀ «ℋ» : GenLimit.LanguageFamily , ( ( GenLimit.Replay.IsRecursiveUUSFamily «ℋ» ) → ( GenLimit.Replay.ProperlyGeneratesInLimitUsingMembership «𝒢» «ℋ» ) ) ) ) ) )</code></pre></div>
   </details>
@@ -215,7 +215,7 @@
       Fintype.card HardHypothesis = 4 ∧
       (∀ i, (family i).Infinite) ∧
       ¬ProperlyGeneratableInLimitWithReplay family</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean#L83">Overview.lean, line 83</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Results/Overview.lean#L83">Overview.lean, line 83</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «ℋ» : ( GenLimit.Replay.HardHypothesis → ( Set ℤ ) ) , ( ( ( Fintype.card GenLimit.Replay.HardHypothesis ) = 4 ) ) ∧ ( ( ( ∀ i : GenLimit.Replay.HardHypothesis , ( Set.Infinite ( «ℋ» i ) ) ) ) ∧ ( ( ¬ ( GenLimit.Replay.ProperlyGeneratableInLimitWithReplay «ℋ» ) ) ) ) )</code></pre></div>
   </details>
@@ -235,24 +235,24 @@
             <h3><em>carried witness protection generator</em> <code>GenLimit.Replay.CountableDomainOracleFamily.carriedWitnessProtectionGenerator</code></h3>
             <div class="reading"><p>Let α be a type. Let F be a <em title="GenLimit.Replay.CountableDomainOracleFamily">countable domain oracle family</em> over α. Let e be a bijection from elements of α to ℕ.</p>
 <p>By definition, <em title="GenLimit.Replay.CountableDomainOracleFamily.carriedWitnessProtectionGenerator">carried witness protection generator</em>(F, e) = <em title="GenLimit.Replay.CountableDomainOracleFamily.pullGenerator">pull generator</em>(e, <em title="GenLimit.OracleFamily.carriedWitnessProtectionGenerator">oracle family carried witness protection generator</em>(<em title="GenLimit.Replay.CountableDomainOracleFamily.encode">encode</em>(F, e))).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/CarriedCutoff.lean#L976">Lean definition, line 976</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/CarriedCutoff.lean#L976">Lean definition, line 976</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-GeneratableInLimit">
             <h3><em>generatable in limit</em> <code>GenLimit.Generic.GeneratableInLimit</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α.</p>
 <p>By definition, H is <em title="GenLimit.Generic.GeneratableInLimit">generatable in limit</em> if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that <em title="GenLimit.Generic.IsLimitGenerator">is limit generator</em>(gen, H).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/ClassGeneration.lean#L21">Lean definition, line 21</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/ClassGeneration.lean#L21">Lean definition, line 21</a></p>
           </div><div class="definition" id="def-GenLimit-Replay-GeneratableInLimitWithReplay">
             <h3><em>generatable in limit with replay</em> <code>GenLimit.Replay.GeneratableInLimitWithReplay</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α.</p>
 <p>By definition, H is <em title="GenLimit.Replay.GeneratableInLimitWithReplay">generatable in limit with replay</em> if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that gen <a class="label" href="#def-GenLimit-Replay-IsLimitReplayGenerator" title="GenLimit.Replay.IsLimitReplayGenerator"><em>is limit replay generator</em></a> for H.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/LimitSeparation.lean#L52">Lean definition, line 52</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/LimitSeparation.lean#L52">Lean definition, line 52</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-Generator">
             <h3><em>generator</em> <code>GenLimit.Generic.Generator</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.Generic.Generator">generator</em> over α is a <em title="GenLimit.Generic.FiniteHistoryOperator">finite history operator</em> over α and α.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L40">Lean definition, line 40</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L40">Lean definition, line 40</a></p>
           </div><div class="definition" id="def-GenLimit-Replay-IsLimitReplayGenerator">
             <h3><em>is limit replay generator</em> <code>GenLimit.Replay.IsLimitReplayGenerator</code></h3>
             <div class="reading"><p>Let α be a type. Let gen be a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> over α. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α.</p>
@@ -260,13 +260,13 @@
 <p>Let L ∈ H. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α.</p>
 <p>Suppose that <em title="GenLimit.Replay.IsReplayEnumeration">is replay enumeration</em>(gen, L, x).</p>
 <p>Then there is T ∈ ℕ, depending only on α, gen, H, L and x, with the following property. For every t ≥ T, <em title="GenLimit.Generic.CorrectAt">correct at</em>(gen, L, x, t).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/LimitSeparation.lean#L44">Lean definition, line 44</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/LimitSeparation.lean#L44">Lean definition, line 44</a></p>
           </div><div class="definition" id="def-GenLimit-Replay-IsRecursiveUUSFamily">
             <h3><em>is recursive UUS family</em> <code>GenLimit.Replay.IsRecursiveUUSFamily</code></h3>
             <div class="reading"><p>Let family be a <a class="label" href="#def-GenLimit-LanguageFamily" title="GenLimit.LanguageFamily"><em>language family</em></a>.</p>
 <p>By definition, family <em title="GenLimit.Replay.IsRecursiveUUSFamily">is recursive UUS family</em> if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.MembershipOracle">membership oracle</em> oracle over family with the following properties:</p><ul><li><em title="GenLimit.MembershipOracle.query">query</em>(oracle) is <em title="Computable₂">computable₂</em>.</li><li>family(i) is <em title="Set.Infinite">infinite</em> for every i ∈ ℕ.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/ProperMembershipLowerBound.lean#L121">Lean definition, line 121</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/ProperMembershipLowerBound.lean#L121">Lean definition, line 121</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-IsUniformGeneratorAt">
             <h3><em>is uniform generator at</em> <code>GenLimit.Generic.IsUniformGeneratorAt</code></h3>
             <div class="reading"><p>Let α be a type. Let gen be a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> over α. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α. Let d ∈ ℕ.</p>
@@ -276,7 +276,7 @@
 <p>Let t ∈ ℕ.</p>
 <p>Suppose that <em title="Finset.card">finset card</em>({x(n) : n &lt; t}) = d.</p>
 <p>For every s ≥ t, <em title="GenLimit.Generic.CorrectAt">correct at</em>(gen, L, x, s).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/ClassGeneration.lean#L25">Lean definition, line 25</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/ClassGeneration.lean#L25">Lean definition, line 25</a></p>
           </div><div class="definition" id="def-GenLimit-Replay-IsUniformReplayGeneratorAt">
             <h3><em>is uniform replay generator at</em> <code>GenLimit.Replay.IsUniformReplayGeneratorAt</code></h3>
             <div class="reading"><p>Let α be a type. Let gen be a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> over α. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α. Let d ∈ ℕ.</p>
@@ -286,42 +286,42 @@
 <p>Let t ∈ ℕ.</p>
 <p>Suppose that 0 &lt; t. Suppose that <em title="Finset.card">finset card</em>({x(n) : n &lt; t}) = d.</p>
 <p>For every s ≥ t, <em title="GenLimit.Generic.CorrectAt">correct at</em>(gen, L, x, s).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Uniform.lean#L34">Lean definition, line 34</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/Uniform.lean#L34">Lean definition, line 34</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-LanguageClass">
             <h3><em>language class</em> <code>GenLimit.Generic.LanguageClass</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.Generic.LanguageClass">language class</em> over α is a set of <em title="GenLimit.Generic.Language">generic languages</em> over α.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L23">Lean definition, line 23</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L23">Lean definition, line 23</a></p>
           </div><div class="definition" id="def-GenLimit-LanguageFamily">
             <h3><em>language family</em> <code>GenLimit.LanguageFamily</code></h3>
             <div class="reading"><p>By definition, a <em title="GenLimit.LanguageFamily">language family</em> is a sequence of <em>gen limit languages</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/Basic.lean#L22">Lean definition, line 22</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/Basic.lean#L22">Lean definition, line 22</a></p>
           </div><div class="definition" id="def-GenLimit-Replay-nonuniformHardClass">
             <h3><em>nonuniform hard class</em> <code>GenLimit.Replay.nonuniformHardClass</code></h3>
             <div class="reading"><p>By definition, <em title="GenLimit.Replay.nonuniformHardClass">nonuniform hard class</em> = <em title="Singleton.singleton">singleton</em>(<em title="GenLimit.Replay.upperLanguage">upper language</em>) ∪ (the <em title="Set.range">range</em> of <em title="GenLimit.Replay.cutoffLanguage">cutoff language</em>).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/NonuniformSeparation.lean#L43">Lean definition, line 43</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/NonuniformSeparation.lean#L43">Lean definition, line 43</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-NonuniformlyGeneratable">
             <h3><em>nonuniformly generatable</em> <code>GenLimit.Generic.NonuniformlyGeneratable</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α.</p>
 <p>By definition, H is <em title="GenLimit.Generic.NonuniformlyGeneratable">nonuniformly generatable</em> if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that <em title="GenLimit.Generic.IsNonuniformGenerator">is nonuniform generator</em>(gen, H).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/ClassGeneration.lean#L43">Lean definition, line 43</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/ClassGeneration.lean#L43">Lean definition, line 43</a></p>
           </div><div class="definition" id="def-GenLimit-Replay-NonuniformlyGeneratableWithReplay">
             <h3><em>nonuniformly generatable with replay</em> <code>GenLimit.Replay.NonuniformlyGeneratableWithReplay</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α.</p>
 <p>By definition, H is <em title="GenLimit.Replay.NonuniformlyGeneratableWithReplay">nonuniformly generatable with replay</em> if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that <em title="GenLimit.Replay.IsNonuniformReplayGenerator">is nonuniform replay generator</em>(gen, H).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/NonuniformSeparation.lean#L99">Lean definition, line 99</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/NonuniformSeparation.lean#L99">Lean definition, line 99</a></p>
           </div><div class="definition" id="def-GenLimit-Replay-ProperMembershipAlgorithm">
             <h3><em>proper membership algorithm</em> <code>GenLimit.Replay.ProperMembershipAlgorithm</code></h3>
             <div class="reading"><p>By definition, a <em title="GenLimit.Replay.ProperMembershipAlgorithm">proper membership algorithm</em> is an <em title="GenLimit.Support.AdaptiveMembershipDialogue.Algorithm">algorithm</em> over ℕ, <em title="GenLimit.Replay.ProperMembershipQuery">proper membership query</em> and ℕ.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/ProperMembershipLowerBound.lean#L51">Lean definition, line 51</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/ProperMembershipLowerBound.lean#L51">Lean definition, line 51</a></p>
           </div><div class="definition" id="def-GenLimit-Replay-ProperlyGeneratableInLimitWithReplay">
             <h3><em>properly generatable in limit with replay</em> <code>GenLimit.Replay.ProperlyGeneratableInLimitWithReplay</code></h3>
             <div class="reading"><p>Let ι and α be types. Let family be a function from ι to <em title="GenLimit.Generic.Language">generic language</em>(α).</p>
 <p>By definition, family is <em title="GenLimit.Replay.ProperlyGeneratableInLimitWithReplay">properly generatable in limit with replay</em> if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.Replay.ProperGenerator">proper generator</em> gen over ι and α such that <em title="GenLimit.Replay.IsProperLimitReplayGenerator">is proper limit replay generator</em>(family, gen).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/ProperSeparation.lean#L67">Lean definition, line 67</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/ProperSeparation.lean#L67">Lean definition, line 67</a></p>
           </div><div class="definition" id="def-GenLimit-Replay-ProperlyGeneratesInLimitUsingMembership">
             <h3><em>properly generates in limit using membership</em> <code>GenLimit.Replay.ProperlyGeneratesInLimitUsingMembership</code></h3>
             <div class="reading"><p>Let A be a <a class="label" href="#def-GenLimit-Replay-ProperMembershipAlgorithm" title="GenLimit.Replay.ProperMembershipAlgorithm"><em>proper membership algorithm</em></a>. Let family be a <a class="label" href="#def-GenLimit-LanguageFamily" title="GenLimit.LanguageFamily"><em>language family</em></a>.</p>
@@ -329,14 +329,14 @@
 <p>Let target ∈ ℕ. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over ℕ.</p>
 <p>Suppose that <em title="GenLimit.Generic.Presents">presents</em>(x, family(target)).</p>
 <p>All of the following hold:</p><ul><li>Let t ∈ ℕ. Then there is i ∈ ℕ such that <em title="GenLimit.Replay.ProperMembershipExecutionOutputsAt">proper membership execution outputs at</em>(A, family, x, t, i).</li><li>There is T ∈ ℕ, depending only on A, family, target and x, with the following property. Let t ≥ T. Let i ∈ ℕ. Suppose that <em title="GenLimit.Replay.ProperMembershipExecutionOutputsAt">proper membership execution outputs at</em>(A, family, x, t, i). Then family(i) ⊆ family(target).</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/ProperMembershipLowerBound.lean#L105">Lean definition, line 105</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper22_LanguageGenerationWithReplay/ProperMembershipLowerBound.lean#L105">Lean definition, line 105</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-UUS">
             <h3><em>UUS</em> <code>GenLimit.Generic.UUS</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α.</p>
 <p>By definition, H is <em title="GenLimit.Generic.UUS">UUS</em> if and only if the following holds.</p>
 <p>Let L ∈ H.</p>
 <p>Then L is <em title="Set.Infinite">infinite</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/ClassGeneration.lean#L12">Lean definition, line 12</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/ClassGeneration.lean#L12">Lean definition, line 12</a></p>
           </div>
         </details>
         <footer>

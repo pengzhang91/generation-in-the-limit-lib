@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://doi.org/10.1016/S0019-9958(80)90285-5">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://doi.org/10.1016/S0019-9958(80)90285-5">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -76,7 +76,7 @@
     {α : Type*} [Nonempty α] [Countable α]
     (C : GenLimit.Generic.LanguageFamily α) :
     SemanticallyInferrable C ↔ ConditionTwo C</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L22">Overview.lean, line 22</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L22">Overview.lean, line 22</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ Nonempty α ] , ∀ [ Countable α ] , ∀ ( C : ( GenLimit.Generic.LanguageFamily α ) ) , ( ( GenLimit.Angluin.SemanticallyInferrable C ) ↔ ( GenLimit.Angluin.ConditionTwo C ) )</code></pre></div>
   </details>
@@ -104,7 +104,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_1</code></summary>
     <div class="source"><code class="name">GenLimit.Angluin.Results.theorem_1</code><p class="doc"><span>Docstring.</span> Theorem 1. An indexed family is effectively inferable exactly when one computable procedure enumerates a finite tell-tale for each language index.</p><pre><code>theorem theorem_1 (F : EffectiveIndexedFamily) :
     EffectiveInferrable F ↔ ConditionOne F</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L30">Overview.lean, line 30</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L30">Overview.lean, line 30</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( F : GenLimit.Angluin.EffectiveIndexedFamily ) , ( ( GenLimit.Angluin.EffectiveInferrable F ) ↔ ( GenLimit.Angluin.ConditionOne F ) )</code></pre></div>
   </details>
@@ -125,7 +125,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_2</code></summary>
     <div class="source"><code class="name">GenLimit.Angluin.Results.theorem_2</code><p class="doc"><span>Docstring.</span> Nonuniform tell-tales can exist for an effectively unlearnable family.</p><pre><code>theorem theorem_2 :
     ∃ F : EffectiveIndexedFamily, ConditionTwo F.language ∧ ¬ EffectiveInferrable F</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L35">Overview.lean, line 35</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L35">Overview.lean, line 35</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ F : GenLimit.Angluin.EffectiveIndexedFamily , ( ( GenLimit.Angluin.ConditionTwo ( GenLimit.Angluin.EffectiveIndexedFamily.language F ) ) ∧ ( ¬ ( GenLimit.Angluin.EffectiveInferrable F ) ) ) )</code></pre></div>
   </details>
@@ -146,7 +146,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_3</code></summary>
     <div class="source"><code class="name">GenLimit.Angluin.Results.theorem_3</code><p class="doc"><span>Docstring.</span> An inferable family can lack uniformly terminating tell-tale output.</p><pre><code>theorem theorem_3 : ∃ F : EffectiveIndexedFamily,
     EffectiveInferrable F ∧ ¬ ConditionOnePrime F</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L40">Overview.lean, line 40</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L40">Overview.lean, line 40</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ F : GenLimit.Angluin.EffectiveIndexedFamily , ( ( GenLimit.Angluin.EffectiveInferrable F ) ∧ ( ¬ ( GenLimit.Angluin.ConditionOnePrime F ) ) ) )</code></pre></div>
   </details>
@@ -167,7 +167,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_4</code></summary>
     <div class="source"><code class="name">GenLimit.Angluin.Results.theorem_4</code><p class="doc"><span>Docstring.</span> A family admitting ordinary effective inference can defeat every conservative inference machine.</p><pre><code>theorem theorem_4 : ∃ F : EffectiveIndexedFamily, EffectiveInferrable F ∧
     ¬ ∃ M : InferenceMachine, M.Identifies F ∧ M.Conservative F</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L45">Overview.lean, line 45</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L45">Overview.lean, line 45</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ F : GenLimit.Angluin.EffectiveIndexedFamily , ( ( GenLimit.Angluin.EffectiveInferrable F ) ) ∧ ( ( ¬ ( ∃ M : GenLimit.Angluin.InferenceMachine , ( ( GenLimit.Angluin.InferenceMachine.Identifies M F ) ∧ ( GenLimit.Angluin.InferenceMachine.Conservative M F ) ) ) ) ) )</code></pre></div>
   </details>
@@ -193,7 +193,7 @@
     (h3 : ConditionThree F.language) (h5 : ConditionFive F) :
     ∃ M : InferenceMachine, M.Identifies F ∧ M.Consistent F ∧ M.Responsive F ∧
       M.Conservative F</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L49">Overview.lean, line 49</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L49">Overview.lean, line 49</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( F : GenLimit.Angluin.EffectiveIndexedFamily ) , ∀ ( _ : ( GenLimit.Angluin.ConditionThree ( GenLimit.Angluin.EffectiveIndexedFamily.language F ) ) ) , ∀ ( _ : ( GenLimit.Angluin.ConditionFive F ) ) , ( ∃ M : GenLimit.Angluin.InferenceMachine , ( ( GenLimit.Angluin.InferenceMachine.Identifies M F ) ∧ ( ( GenLimit.Angluin.InferenceMachine.Consistent M F ) ∧ ( ( GenLimit.Angluin.InferenceMachine.Responsive M F ) ∧ ( GenLimit.Angluin.InferenceMachine.Conservative M F ) ) ) ) )</code></pre></div>
   </details>
@@ -216,7 +216,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">corollary_1</code></summary>
     <div class="source"><code class="name">GenLimit.Angluin.Results.corollary_1</code><p class="doc"><span>Docstring.</span> Corollary 1. In an effectively inferable family, every language has a finite tell-tale.</p><pre><code>theorem corollary_1 (F : EffectiveIndexedFamily) :
     EffectiveInferrable F → ConditionTwo F.language</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L55">Overview.lean, line 55</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L55">Overview.lean, line 55</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( F : GenLimit.Angluin.EffectiveIndexedFamily ) , ∀ ( _ : ( GenLimit.Angluin.EffectiveInferrable F ) ) , ( GenLimit.Angluin.ConditionTwo ( GenLimit.Angluin.EffectiveIndexedFamily.language F ) )</code></pre></div>
   </details>
@@ -239,7 +239,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">corollary_2</code></summary>
     <div class="source"><code class="name">GenLimit.Angluin.Results.corollary_2</code><p class="doc"><span>Docstring.</span> Corollary 2. Finite thickness suffices for effective inference.</p><pre><code>theorem corollary_2 (F : EffectiveIndexedFamily) :
     ConditionThree F.language → EffectiveInferrable F</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L60">Overview.lean, line 60</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L60">Overview.lean, line 60</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( F : GenLimit.Angluin.EffectiveIndexedFamily ) , ∀ ( _ : ( GenLimit.Angluin.ConditionThree ( GenLimit.Angluin.EffectiveIndexedFamily.language F ) ) ) , ( GenLimit.Angluin.EffectiveInferrable F )</code></pre></div>
   </details>
@@ -262,7 +262,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">corollary_3</code></summary>
     <div class="source"><code class="name">GenLimit.Angluin.Results.corollary_3</code><p class="doc"><span>Docstring.</span> Corollary 3. Finite tell-tales and uniformly computable language inclusion suffice for effective inference.</p><pre><code>theorem corollary_3 (F : EffectiveIndexedFamily) :
     ConditionTwo F.language → ConditionFour F → EffectiveInferrable F</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L66">Overview.lean, line 66</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Results/Overview.lean#L66">Overview.lean, line 66</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( F : GenLimit.Angluin.EffectiveIndexedFamily ) , ∀ ( _ : ( GenLimit.Angluin.ConditionTwo ( GenLimit.Angluin.EffectiveIndexedFamily.language F ) ) ) , ∀ ( _ : ( GenLimit.Angluin.ConditionFour F ) ) , ( GenLimit.Angluin.EffectiveInferrable F )</code></pre></div>
   </details>
@@ -276,25 +276,25 @@
             <div class="reading"><p>Let F be an <em title="GenLimit.Angluin.EffectiveIndexedFamily">effective indexed family</em>.</p>
 <p>By definition, F is <em title="GenLimit.Angluin.ConditionFive">condition five</em> if and only if the following holds.</p>
 <p>There is a <em title="PFun">p fun</em> select over (Finset ℕ) and ℕ with the following properties:</p><ul><li>(h ↦ select(<em title="List.toFinset">to finset</em>(h))) is <em title="Partrec">partrec</em>.</li><li>Let S be a finite set of natural numbers. Suppose that S is <em title="Finset.Nonempty">finset nonempty</em>. Suppose that there is j ∈ ℕ such that <em title="GenLimit.Angluin.Descriptive">descriptive</em>(F, S, j). Then there is j ∈ select(S) such that <em title="GenLimit.Angluin.Descriptive">descriptive</em>(F, S, j).</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/DescriptiveLearner.lean#L22">Lean definition, line 22</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/DescriptiveLearner.lean#L22">Lean definition, line 22</a></p>
           </div><div class="definition" id="def-GenLimit-Angluin-ConditionFour">
             <h3><em>condition four</em> <code>GenLimit.Angluin.ConditionFour</code></h3>
             <div class="reading"><p>Let F be an <em title="GenLimit.Angluin.EffectiveIndexedFamily">effective indexed family</em>.</p>
 <p>By definition, F is <em title="GenLimit.Angluin.ConditionFour">condition four</em> if and only if the following holds.</p>
 <p>There is a sequence inclusion of sequences of Booleans with the following properties:</p><ul><li>inclusion is <em title="Computable₂">computable₂</em>.</li><li>Let i and j be natural numbers. Then inclusion(i, j) = <em title="Bool.true">true</em> if and only if <em title="GenLimit.Angluin.EffectiveIndexedFamily.language">language</em>(F, i) ⊆ <em title="GenLimit.Angluin.EffectiveIndexedFamily.language">language</em>(F, j).</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/Definitions.lean#L59">Lean definition, line 59</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/Definitions.lean#L59">Lean definition, line 59</a></p>
           </div><div class="definition" id="def-GenLimit-Angluin-ConditionOne">
             <h3><em>condition one</em> <code>GenLimit.Angluin.ConditionOne</code></h3>
             <div class="reading"><p>Let F be an <em title="GenLimit.Angluin.EffectiveIndexedFamily">effective indexed family</em>.</p>
 <p>By definition, F is <em title="GenLimit.Angluin.ConditionOne">condition one</em> if and only if the following holds.</p>
 <p>There is a sequence emit of sequences of optional elements of ℕ with the following properties:</p><ul><li>emit is <em title="Computable₂">computable₂</em>.</li><li><em title="GenLimit.Angluin.IsEnumeratedTellTale">is enumerated tell tale</em>(<em title="GenLimit.Angluin.EffectiveIndexedFamily.language">language</em>(F), i, <em title="GenLimit.Angluin.enumeratedSet">enumerated set</em>(emit, i)) for every i ∈ ℕ.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/Definitions.lean#L47">Lean definition, line 47</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/Definitions.lean#L47">Lean definition, line 47</a></p>
           </div><div class="definition" id="def-GenLimit-Angluin-ConditionOnePrime">
             <h3><em>condition one prime</em> <code>GenLimit.Angluin.ConditionOnePrime</code></h3>
             <div class="reading"><p>Let F be an <em title="GenLimit.Angluin.EffectiveIndexedFamily">effective indexed family</em>.</p>
 <p>By definition, F is <em title="GenLimit.Angluin.ConditionOnePrime">condition one prime</em> if and only if the following holds.</p>
 <p>There is a sequence output of lists of natural numbers with the following properties:</p><ul><li>output is <em title="Computable">computable</em>.</li><li><em title="GenLimit.Angluin.IsTellTale">is tell tale</em>(<em title="GenLimit.Angluin.EffectiveIndexedFamily.language">language</em>(F), i, <em title="List.toFinset">to finset</em>(output(i))) for every i ∈ ℕ.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/HaltingTellTales.lean#L18">Lean definition, line 18</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/HaltingTellTales.lean#L18">Lean definition, line 18</a></p>
           </div><div class="definition" id="def-GenLimit-Angluin-ConditionThree">
             <h3><em>condition three</em> <code>GenLimit.Angluin.ConditionThree</code></h3>
             <div class="reading"><p>Let C be a <a class="label" href="#def-GenLimit-Generic-LanguageFamily" title="GenLimit.Generic.LanguageFamily"><em>language family</em></a> over ℕ.</p>
@@ -302,14 +302,14 @@
 <p>Let S be a finite set of natural numbers.</p>
 <p>Suppose that S is <em title="Finset.Nonempty">finset nonempty</em>.</p>
 <p>Then {L ⊆ ℕ : L ∈ the <em title="Set.range">range</em> of C and S ⊆ L} is <em title="Set.Finite">finite</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/Definitions.lean#L53">Lean definition, line 53</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/Definitions.lean#L53">Lean definition, line 53</a></p>
           </div><div class="definition" id="def-GenLimit-Angluin-ConditionTwo">
             <h3><em>condition two</em> <code>GenLimit.Angluin.ConditionTwo</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <a class="label" href="#def-GenLimit-Generic-LanguageFamily" title="GenLimit.Generic.LanguageFamily"><em>language family</em></a> over α.</p>
 <p>By definition, C is <em title="GenLimit.Angluin.ConditionTwo">condition two</em> if and only if the following holds.</p>
 <p>Let i ∈ ℕ.</p>
 <p>Then there is a finite set T of elements of α such that <em title="GenLimit.Angluin.IsTellTale">is tell tale</em>(C, i, T).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Semantic/Definitions.lean#L51">Lean definition, line 51</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Semantic/Definitions.lean#L51">Lean definition, line 51</a></p>
           </div><div class="definition" id="def-GenLimit-Angluin-InferenceMachine-Conservative">
             <h3><em>conservative</em> <code>GenLimit.Angluin.InferenceMachine.Conservative</code></h3>
             <div class="reading"><p>Let M be an <em title="GenLimit.Angluin.InferenceMachine">inference machine</em>. Let F be an <em title="GenLimit.Angluin.EffectiveIndexedFamily">effective indexed family</em>.</p>
@@ -319,7 +319,7 @@
 <p>Let n, k, j, m, l and g be natural numbers.</p>
 <p>Suppose that <em title="GenLimit.Angluin.InferenceMachine.Earlier">earlier</em>(n, k, m, l). Suppose that <em title="GenLimit.Angluin.InferenceMachine.Guesses">guesses</em>(M, s, n, k, j). Suppose that <em title="GenLimit.Angluin.InferenceMachine.Guesses">guesses</em>(M, s, m, l, g). Suppose that g ≠ j.</p>
 <p>Then there is t &lt; m such that s(t) ∉ <em title="GenLimit.Angluin.EffectiveIndexedFamily.language">language</em>(F, j).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/InferenceMachine.lean#L43">Lean definition, line 43</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/InferenceMachine.lean#L43">Lean definition, line 43</a></p>
           </div><div class="definition" id="def-GenLimit-Angluin-InferenceMachine-Consistent">
             <h3><em>consistent</em> <code>GenLimit.Angluin.InferenceMachine.Consistent</code></h3>
             <div class="reading"><p>Let M be an <em title="GenLimit.Angluin.InferenceMachine">inference machine</em>. Let F be an <em title="GenLimit.Angluin.EffectiveIndexedFamily">effective indexed family</em>.</p>
@@ -331,13 +331,13 @@
 <p>Let t ∈ ℕ.</p>
 <p>Suppose that t &lt; n.</p>
 <p>Then s(t) ∈ <em title="GenLimit.Angluin.EffectiveIndexedFamily.language">language</em>(F, j).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/InferenceMachine.lean#L48">Lean definition, line 48</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/InferenceMachine.lean#L48">Lean definition, line 48</a></p>
           </div><div class="definition" id="def-GenLimit-Angluin-EffectiveInferrable">
             <h3><em>effective inferrable</em> <code>GenLimit.Angluin.EffectiveInferrable</code></h3>
             <div class="reading"><p>Let F be an <em title="GenLimit.Angluin.EffectiveIndexedFamily">effective indexed family</em>.</p>
 <p>By definition, F is <em title="GenLimit.Angluin.EffectiveInferrable">effective inferrable</em> if and only if the following holds.</p>
 <p>There is an <em title="GenLimit.Angluin.EffectiveIdentifier">effective identifier</em> M such that M is <em title="Computable">computable</em> and M <em title="GenLimit.Angluin.SemanticallyIdentifies">semantically identifies</em> <em title="GenLimit.Angluin.EffectiveIndexedFamily.language">language</em>(F).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/Definitions.lean#L29">Lean definition, line 29</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/Definitions.lean#L29">Lean definition, line 29</a></p>
           </div><div class="definition" id="def-GenLimit-Angluin-InferenceMachine-Identifies">
             <h3><em>identifies</em> <code>GenLimit.Angluin.InferenceMachine.Identifies</code></h3>
             <div class="reading"><p>Let M be an <em title="GenLimit.Angluin.InferenceMachine">inference machine</em>. Let F be an <em title="GenLimit.Angluin.EffectiveIndexedFamily">effective indexed family</em>.</p>
@@ -345,12 +345,12 @@
 <p>Let i ∈ ℕ. Let s be a <em title="GenLimit.Generic.Stream">stream</em> over ℕ.</p>
 <p>Suppose that <em title="GenLimit.Generic.Presents">presents</em>(s, <em title="GenLimit.Angluin.EffectiveIndexedFamily.language">language</em>(F, i)).</p>
 <p>Then there are n ∈ ℕ, k ∈ ℕ and j ∈ ℕ with the following properties:</p><ul><li><em title="GenLimit.Angluin.InferenceMachine.Guesses">guesses</em>(M, s, n, k, j).</li><li><em title="GenLimit.Angluin.EffectiveIndexedFamily.language">language</em>(F, j) = <em title="GenLimit.Angluin.EffectiveIndexedFamily.language">language</em>(F, i).</li><li>Let m, l and g be natural numbers. Suppose that <em title="GenLimit.Angluin.InferenceMachine.Earlier">earlier</em>(n, k, m, l). Suppose that <em title="GenLimit.Angluin.InferenceMachine.Guesses">guesses</em>(M, s, m, l, g). Then g = j.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/InferenceMachine.lean#L36">Lean definition, line 36</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/InferenceMachine.lean#L36">Lean definition, line 36</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-LanguageFamily">
             <h3><em>language family</em> <code>GenLimit.Generic.LanguageFamily</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α is a sequence of <em>generic languages</em> over α.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L26">Lean definition, line 26</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L26">Lean definition, line 26</a></p>
           </div><div class="definition" id="def-GenLimit-Angluin-InferenceMachine-Responsive">
             <h3><em>responsive</em> <code>GenLimit.Angluin.InferenceMachine.Responsive</code></h3>
             <div class="reading"><p>Let M be an <em title="GenLimit.Angluin.InferenceMachine">inference machine</em>. Let F be an <em title="GenLimit.Angluin.EffectiveIndexedFamily">effective indexed family</em>.</p>
@@ -359,13 +359,13 @@
 <p>Suppose that <em title="GenLimit.Generic.Presents">presents</em>(s, <em title="GenLimit.Angluin.EffectiveIndexedFamily.language">language</em>(F, i)).</p>
 <p>Let n ∈ ℕ. Let k ∈ ℕ with <em title="Option.none">none</em> ∈ <em title="GenLimit.Angluin.InferenceMachine.event">event</em>(M, <em title="GenLimit.textPrefix">text prefix</em>(s, n + 1), k).</p>
 <p>Then 0 &lt; k.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/InferenceMachine.lean#L52">Lean definition, line 52</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Effective/InferenceMachine.lean#L52">Lean definition, line 52</a></p>
           </div><div class="definition" id="def-GenLimit-Angluin-SemanticallyInferrable">
             <h3><em>semantically inferrable</em> <code>GenLimit.Angluin.SemanticallyInferrable</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <a class="label" href="#def-GenLimit-Generic-LanguageFamily" title="GenLimit.Generic.LanguageFamily"><em>language family</em></a> over α.</p>
 <p>By definition, C is <em title="GenLimit.Angluin.SemanticallyInferrable">semantically inferrable</em> if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.Angluin.SemanticIdentifier">semantic identifier</em> M over α such that M <em title="GenLimit.Angluin.SemanticallyIdentifies">semantically identifies</em> C.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Semantic/Definitions.lean#L29">Lean definition, line 29</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper00A_PositiveDataInference/Semantic/Definitions.lean#L29">Lean definition, line 29</a></p>
           </div>
         </details>
         <footer>

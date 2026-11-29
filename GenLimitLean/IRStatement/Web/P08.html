@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2504.17004v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2504.17004v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -64,7 +64,7 @@
     {α : Type*} [Nonempty α] [Countable α]
     (C : GenLimit.Generic.LanguageFamily α) :
     HallucinationDetectable C ↔ IdentifiableInLimit C</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Results/Overview.lean#L28">Overview.lean, line 28</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Results/Overview.lean#L28">Overview.lean, line 28</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Nonempty «𝒳» ] , ∀ [ Countable «𝒳» ] , ∀ ( «𝓛» : ( ℕ → ( GenLimit.Generic.Language «𝒳» ) ) ) , ( ( ∃ D : ( GenLimit.HallucinationDetection.Detector «𝒳» ) , ( GenLimit.HallucinationDetection.DetectsHallucinations D «𝓛» ) ) ) ↔ ( ( GenLimit.HallucinationDetection.IdentifiableInLimit «𝓛» ) )</code></pre></div>
   </details>
@@ -88,7 +88,7 @@
     {α : Type*}
     (C : GenLimit.Generic.LanguageFamily α) :
     DetectableWithNegativeExamples C</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Results/Overview.lean#L39">Overview.lean, line 39</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Results/Overview.lean#L39">Overview.lean, line 39</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( «𝓛» : ( ℕ → ( GenLimit.Generic.Language «𝒳» ) ) ) , ( ∃ D : ( GenLimit.HallucinationDetection.NegativeExampleDetector «𝒳» ) , ( GenLimit.HallucinationDetection.DetectsWithNegativeExamples D «𝓛» ) )</code></pre></div>
   </details>
@@ -108,7 +108,7 @@
             <h3><em>detector</em> <code>GenLimit.HallucinationDetection.Detector</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.HallucinationDetection.Detector">detector</em> over α is a <em title="GenLimit.Generic.FiniteHistoryOperator">finite history operator</em> over α and <em title="GenLimit.HallucinationDetection.OracleTree">oracle tree</em>(α).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Definitions.lean#L56">Lean definition, line 56</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Definitions.lean#L56">Lean definition, line 56</a></p>
           </div><div class="definition" id="def-GenLimit-HallucinationDetection-DetectsHallucinations">
             <h3><em>detects hallucinations</em> <code>GenLimit.HallucinationDetection.DetectsHallucinations</code></h3>
             <div class="reading"><p>Let α be a type. Let D be a <a class="label" href="#def-GenLimit-HallucinationDetection-Detector" title="GenLimit.HallucinationDetection.Detector"><em>detector</em></a> over α. Let C be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α.</p>
@@ -117,7 +117,7 @@
 <p>Suppose that <em title="GenLimit.Generic.Presents">presents</em>(x, C(z)).</p>
 <p>Let G ⊆ α.</p>
 <p>There is T ∈ ℕ, depending only on α, D, C, z, x and G, with the following property. For every t ≥ T, <em title="GenLimit.HallucinationDetection.DetectorCorrectAt">detector correct at</em>(D, G, C(z), x, t).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Definitions.lean#L73">Lean definition, line 73</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Definitions.lean#L73">Lean definition, line 73</a></p>
           </div><div class="definition" id="def-GenLimit-HallucinationDetection-DetectsWithNegativeExamples">
             <h3><em>detects with negative examples</em> <code>GenLimit.HallucinationDetection.DetectsWithNegativeExamples</code></h3>
             <div class="reading"><p>Let α be a type. Let D be a <a class="label" href="#def-GenLimit-HallucinationDetection-NegativeExampleDetector" title="GenLimit.HallucinationDetection.NegativeExampleDetector"><em>negative example detector</em></a> over α. Let C be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α.</p>
@@ -126,17 +126,17 @@
 <p>Suppose that <em title="GenLimit.HallucinationDetection.IsLabeledEnumeration">is labeled enumeration</em>(x, C(z)).</p>
 <p>Let G ⊆ α.</p>
 <p>There is T ∈ ℕ, depending only on α, D, C, z, x and G, with the following property. For every t ≥ T, <em title="GenLimit.HallucinationDetection.NegativeDetectorCorrectAt">negative detector correct at</em>(D, G, C(z), x, t).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Definitions.lean#L117">Lean definition, line 117</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Definitions.lean#L117">Lean definition, line 117</a></p>
           </div><div class="definition" id="def-GenLimit-HallucinationDetection-IdentifiableInLimit">
             <h3><em>identifiable in limit</em> <code>GenLimit.HallucinationDetection.IdentifiableInLimit</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.HallucinationDetection.IdentifiableInLimit">identifiable in limit</em> if and only if C is <em title="GenLimit.Angluin.SemanticallyInferrable">semantically inferrable</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Definitions.lean#L86">Lean definition, line 86</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Definitions.lean#L86">Lean definition, line 86</a></p>
           </div><div class="definition" id="def-GenLimit-HallucinationDetection-NegativeExampleDetector">
             <h3><em>negative example detector</em> <code>GenLimit.HallucinationDetection.NegativeExampleDetector</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.HallucinationDetection.NegativeExampleDetector">negative example detector</em> over α is a <em title="GenLimit.Generic.FiniteHistoryOperator">finite history operator</em> over (α × Bool) and <em title="GenLimit.HallucinationDetection.OracleTree">oracle tree</em>(α).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Definitions.lean#L102">Lean definition, line 102</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper08_HallucinationDetection/Definitions.lean#L102">Lean definition, line 102</a></p>
           </div>
         </details>
         <footer>

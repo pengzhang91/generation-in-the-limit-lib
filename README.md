@@ -25,6 +25,11 @@ Lean formalization developed and maintained by
 [GenLimitLib: A Formal Library for Language Generation in the Limit and
 AI-Assisted Mathematical Research](https://arxiv.org/abs/2609.36663), arXiv:2609.36663, 2026.
 
+[Web pages](https://pengzhang91.github.io/generation-in-the-limit-lib/IRStatement/)
+show each formalized result in the paper's words, in Lean, and as an
+[IR (Intermediate Representation) statement](GenLimitLean/IRStatement/): short English that the Lean kernel checks
+against the Lean statement.
+
 ## Current scope
 
 We follow the order in the
