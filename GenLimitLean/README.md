@@ -14,7 +14,7 @@ Generation with Replay, #23 Banach
 Density, #26 Identification with Computational Trace, #27 Feedback Queries and Mistakes, #28
 Contrastive Generation, #29 Mistake-Bounded Language Generation, #30
 Time-Sensitive Language Generation, #31 Bounded Memory, #32 Infinitely Many
-Hallucinations, and #39 Dense
+Hallucinations, #38 Hallucination Rates, and #39 Dense
 Generation, while
 keeping shared mathematics,
 paper-specific developments, and cross-paper comparisons separate.
@@ -477,6 +477,7 @@ GenLimit.Core
 ├── GenLimit.Paper30_TimeSensitiveLanguageGeneration
 ├── GenLimit.Paper31_BoundedMemory
 ├── GenLimit.Paper32_InfinitelyManyHallucinations
+├── GenLimit.Paper38_HallucinationRates
 └── GenLimit.Paper39_DenseGeneration
 
 GenLimit.Bridges  (explicit cross-paper results)
@@ -621,6 +622,11 @@ GenLimit.Bridges  (explicit cross-paper results)
 - `GenLimit.Paper32_InfinitelyManyHallucinations` contains #32's precision,
   recall, tail precision, novelty, compressed pod chains and source-algorithm
   counterexamples. The public theorem statements are in `Results.Overview`.
+- `GenLimit.Paper38_HallucinationRates` contains definitions, Lemma 2.5, and
+  Theorems 1.1–1.7 of arXiv:2607.23361v1. The seven explicit theorem statements
+  in `Results.Overview` cover arbitrary countably infinite universes and fixed
+  breadth orderings, including every rate/breadth endpoint and both independent
+  impossibility bounds.
 - `GenLimit.Paper39_DenseGeneration` contains the #39 abstract counting argument and the
   exact- and partial-enumeration patient-scope developments. Its
   `Results.Overview` states only Theorems 3.15 and B.3 with explicit theorem
@@ -793,6 +799,7 @@ interactive theorem goals and diagnostics.
 | #31 Bounded Memory — density, windows, and buffers | [`GenLimit/Core/OrderedDensity.lean`](GenLimit/Core/OrderedDensity.lean), [`GenLimit/Paper31_BoundedMemory/MemorylessDensity.lean`](GenLimit/Paper31_BoundedMemory/MemorylessDensity.lean), [`MinimaxClosure.lean`](GenLimit/Paper31_BoundedMemory/MinimaxClosure.lean), [`WindowHardInstance.lean`](GenLimit/Paper31_BoundedMemory/WindowHardInstance.lean), then [`AdaptiveBuffer.lean`](GenLimit/Paper31_BoundedMemory/AdaptiveBuffer.lean) |
 | #31 Bounded Memory — incremental and Appendix results | [`GenLimit/Paper31_BoundedMemory/IncrementalIdentification.lean`](GenLimit/Paper31_BoundedMemory/IncrementalIdentification.lean), [`ExactIdentificationObstruction.lean`](GenLimit/Paper31_BoundedMemory/ExactIdentificationObstruction.lean), [`IncrementalIndexObstruction.lean`](GenLimit/Paper31_BoundedMemory/IncrementalIndexObstruction.lean), then [`IncrementalElementCoding.lean`](GenLimit/Paper31_BoundedMemory/IncrementalElementCoding.lean) |
 | #32 Infinitely Many Hallucinations | Start with the qualified [`Results/Overview.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Results/Overview.lean); read [`Definitions.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Definitions.lean), [`ExhaustionOperations.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/ExhaustionOperations.lean), [`SupremumCharacterizations.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/SupremumCharacterizations.lean), [`BoundedPrecision.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/BoundedPrecision.lean), [`TailPrecision.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/TailPrecision.lean), [`Recall.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Recall.lean), and [`Diagnostics.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Diagnostics.lean) for the metric layer, then [`Exploration.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Exploration.lean), [`NoNoveltyExploration.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/NoNoveltyExploration.lean), and [`Certificates.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Certificates.lean) for Section 4 |
+| #38 Hallucination Rates | [`Results/Overview.lean`](GenLimit/Paper38_HallucinationRates/Results/Overview.lean), then [the paper map](PaperMaps/Paper38_HallucinationRates.md) for the alternative witnesses and actual reuse |
 | #39 Dense Generation — arXiv v2 overview | Start with the edition-pinned [`Results/Overview.lean`](GenLimit/Paper39_DenseGeneration/Results/Overview.lean) |
 | #39 Dense Generation — criticality and machine | [`GenLimit/Paper39_DenseGeneration/Critical.lean`](GenLimit/Paper39_DenseGeneration/Critical.lean), then [`GenLimit/Paper39_DenseGeneration/Patient/Machine.lean`](GenLimit/Paper39_DenseGeneration/Patient/Machine.lean) |
 | #39 Dense Generation — proof chain | `Patient/Validity.lean`, `Patient/Fact313.lean` (reusing `Fact312.lean`), `Patient/Charging.lean`, then [`Patient/Main.lean`](GenLimit/Paper39_DenseGeneration/Patient/Main.lean) |
@@ -883,6 +890,9 @@ interactive theorem goals and diagnostics.
   including native countable alphabets, fixed-order minimax values and the scope of the earlier human audit.
 - [`PaperMaps/Paper32_InfinitelyManyHallucinations.md`](PaperMaps/Paper32_InfinitelyManyHallucinations.md)
   maps #32’s source algorithms, precision and recall guarantees, verified counterexamples and earlier human audit.
+- [`PaperMaps/Paper38_HallucinationRates.md`](PaperMaps/Paper38_HallucinationRates.md)
+  maps #38 definitions, Lemma 2.5, all seven main theorems, alternative
+  witnesses, shared infrastructure, and source-proof correspondence.
 - [`PaperMaps/Paper39_DenseGeneration.md`](PaperMaps/Paper39_DenseGeneration.md) maps #39
   Dense Generation to arXiv v2 declarations, with an edition transition table,
   compatibility aliases, open claims, and the historical audit boundary.

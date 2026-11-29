@@ -1,0 +1,648 @@
+{
+  "schema_version": "0.2.0",
+  "paper": {
+    "id": "paper:panigrahi-wei-zhang-hallucination-rates",
+    "inventory_label": "#38",
+    "aliases": [
+      "PWZ26",
+      "Paper38_HallucinationRates",
+      "GENLIMIT-P38"
+    ],
+    "title": "Hallucination Rates in Language Generation",
+    "authors": [
+      "Debmalya Panigrahi",
+      "Fan Wei",
+      "Ian Zhang"
+    ],
+    "year": 2026,
+    "citation_key": "PWZ26",
+    "summary": "Studies time hallucination rates and their interaction with breadth and output nonrepetition. The checked development proves definitions, Lemma 2.5, and Theorems 1.1--1.7, with all endpoint parameters and arbitrary fixed ambient orders.",
+    "topics": [
+      "hallucination-rate",
+      "time-density",
+      "breadth",
+      "strict-hierarchy",
+      "no-output-repetitions"
+    ],
+    "paper_map": "GenLimitLean/PaperMaps/Paper38_HallucinationRates.md",
+    "umbrella_module": "GenLimit.Paper38_HallucinationRates",
+    "declaration_namespaces": [
+      "GenLimit.HallucinationRates"
+    ],
+    "formalization_scope": {
+      "coverage": "full",
+      "summary": "All eight inventoried claims are fully proved: Theorems 1.1--1.7 and Lemma 2.5. Alternative existential witnesses preserve the complete statements; literal supporting constructions are outside this inventory.",
+      "specializations": [
+        "The model uses zero-based rounds, injective exact inputs, and fresh possibly repeated outputs.",
+        "The hierarchy uses independent blocks and ceiling budgets; the source uses a branching tree and ratios approaching from below. The existential main statements and arbitrary-universe quantifiers are unchanged.",
+        "Theorem 1.4 uses the squares instead of powers of two and is transported to every fixed ambient ordering.",
+        "Semantic classical constructions; no executable algorithm or complexity guarantee is claimed.",
+        "Theorem 1.5 uses finite labeled bins and a prescribed-density rank map with finite fibers, refined to a genuine fixed ambient order. The full existential statement and all endpoint parameters are preserved.",
+        "Theorem 1.6 uses square-root box sizes and square-time cleanup. Forbidden outputs are recorded before choosing the next input, and all cleanup overlaps and missed mirrors are explicitly counted.",
+        "Theorem 1.7 uses a three-component class with a concrete nonrepeating policy and two full-history exact adversaries. A finite-fiber rank order gives target density (1+theta)/2 and sharp correct-output density theta/2; theta=alpha/(1-alpha) covers every endpoint. No projected-generator causality assumption is introduced."
+      ],
+      "gaps": [
+        "Literal source tree constructions and their numbered supporting lemmas are replaced by an alternative proof of the existential statements.",
+        "No P38 human audit has been reported."
+      ]
+    },
+    "audit_refs": [
+      {
+        "kind": "kernel-audit",
+        "path": "GenLimitLean/RegistryAudit.lean",
+        "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked declarations. No human correspondence audit is asserted."
+      }
+    ]
+  },
+  "source_editions": [
+    {
+      "id": "arxiv-2607-23361-v1",
+      "kind": "arxiv",
+      "label": "arXiv:2607.23361v1",
+      "identifier": "arXiv:2607.23361v1",
+      "url": "https://arxiv.org/abs/2607.23361v1",
+      "version_date": "2026-07-25",
+      "pdf_sha256": "bc26688e18f53775057c100f7cafd61eb66762b657cd7415d52d9dc12d247412",
+      "relations": []
+    }
+  ],
+  "claim_inventory": [
+    {
+      "source_edition": "arxiv-2607-23361-v1",
+      "scope": "custom",
+      "scope_description": "All seven headline Theorems 1.1--1.7, plus the defining rate-equivalence Lemma 2.5.",
+      "completeness": "complete",
+      "exclusions": [
+        "Definitions 2.1--2.4 and 2.6 are represented in the model and PaperMap, without separate claim cards.",
+        "Numbered support lemmas, witness-specific tree claims, related work, and informal proof steps are outside this result inventory.",
+        "No computability or complexity claim is inventoried."
+      ],
+      "notes": "Complete is relative to these eight source claims, not to every numbered item in the paper."
+    }
+  ],
+  "lean_declaration_inventory": {
+    "scope": "claim-linked",
+    "scope_description": "Seven explicit Overview main-theorem wrappers and the canonical quantified Lemma 2.5.",
+    "completeness": "complete",
+    "exclusions": [
+      "Definitions, construction helpers, counting lemmas, canonical proof endpoints duplicated by the Overview, and universe-transport helpers have no additional claim links."
+    ],
+    "notes": "The generated audit checks linked declarations; supporting declarations are exported by the declaration index."
+  },
+  "claims": [
+    {
+      "id": "claim:pwz26:zero-rate-separation",
+      "kind": "theorem",
+      "title": "Zero hallucination rate strictly extends finite error",
+      "statement_summary": "A collection of infinite languages is generatable with time hallucination rate zero but is not generatable with finite error.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-23361-v1",
+          "locator": "Theorem 1.1",
+          "item_kind": "theorem",
+          "pages": "7--9",
+          "section": "Section 3.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Pinned to the supplied v1 PDF. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "separation"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "injective-exact-presentations",
+        "deterministic-fresh-generator"
+      ],
+      "tags": [
+        "hallucination-rate",
+        "time-density"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Independent growing blocks replace the binary-tree witness. The generator and exact adaptive adversary are constructed; the result is transported to every countably infinite universe.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.HallucinationRates.Results.theorem_1_1",
+          "module": "GenLimit.Paper38_HallucinationRates.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-23361-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-countably-infinite-with-fixed-order-for-breadth",
+            "presentation": "injective-exact-enumeration",
+            "access": "entire-finite-ordered-input-history",
+            "computability": "classical-deterministic-semantic",
+            "output": "fresh-single-string-repetitions-allowed"
+          },
+          "notes": "Independent growing blocks replace the binary-tree witness. The generator and exact adaptive adversary are constructed; the result is transported to every countably infinite universe."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked declarations. No human correspondence audit is asserted."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26:strict-rate-hierarchy",
+      "kind": "theorem",
+      "title": "Strict hierarchy at every positive hallucination rate",
+      "statement_summary": "For every real beta in (0,1], a collection is beta-generatable but not beta-prime-generatable for any beta-prime below beta.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-23361-v1",
+          "locator": "Theorem 1.2",
+          "item_kind": "theorem",
+          "pages": "10--13",
+          "section": "Section 3.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Pinned to the supplied v1 PDF. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "separation"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "injective-exact-presentations",
+        "deterministic-fresh-generator"
+      ],
+      "tags": [
+        "hallucination-rate",
+        "time-density"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Independent labeled blocks with ceiling budgets replace the source tree and rational approximations from below. Both directions and transport to every countably infinite universe are proved.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.HallucinationRates.Results.theorem_1_2",
+          "module": "GenLimit.Paper38_HallucinationRates.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-23361-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-countably-infinite-with-fixed-order-for-breadth",
+            "presentation": "injective-exact-enumeration",
+            "access": "entire-finite-ordered-input-history",
+            "computability": "classical-deterministic-semantic",
+            "output": "fresh-single-string-repetitions-allowed"
+          },
+          "notes": "Independent labeled blocks with ceiling budgets replace the source tree and rational approximations from below. Both directions and transport to every countably infinite universe are proved."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked declarations. No human correspondence audit is asserted."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26:all-infinite-languages",
+      "kind": "theorem",
+      "title": "Rate-one impossibility for all infinite languages",
+      "statement_summary": "All infinite languages resist every rate below one; every generator has an exact injective presentation on which every prediction is outside the target.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-23361-v1",
+          "locator": "Theorem 1.3",
+          "item_kind": "theorem",
+          "pages": "9--10",
+          "section": "Section 3.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Pinned to the supplied v1 PDF. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "separation"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "injective-exact-presentations",
+        "deterministic-fresh-generator"
+      ],
+      "tags": [
+        "hallucination-rate",
+        "time-density"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Reuses P10 Proposition A.1\u2019s concrete deterministic diagonal and its pointwise failure lemma, then transports to arbitrary countably infinite universes.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.HallucinationRates.Results.theorem_1_3",
+          "module": "GenLimit.Paper38_HallucinationRates.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-23361-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-countably-infinite-with-fixed-order-for-breadth",
+            "presentation": "injective-exact-enumeration",
+            "access": "entire-finite-ordered-input-history",
+            "computability": "classical-deterministic-semantic",
+            "output": "fresh-single-string-repetitions-allowed"
+          },
+          "notes": "Reuses P10 Proposition A.1\u2019s concrete deterministic diagonal and its pointwise failure lemma, then transports to arbitrary countably infinite universes."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:hkmv25:all-infinite-nat-deterministic-impossibility",
+          "notes": "The P10 deterministic diagonal already forces every positive-time output to fail; freshness turns this into target nonmembership."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked declarations. No human correspondence audit is asserted."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26:zero-breadth-separation",
+      "kind": "theorem",
+      "title": "Finite-error generation with no positive upper breadth",
+      "statement_summary": "For any fixed ambient ordering, a collection admits finite-error generation but no generator guarantees positive upper breadth, regardless of hallucination rate.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-23361-v1",
+          "locator": "Theorem 1.4",
+          "item_kind": "theorem",
+          "pages": "13--14",
+          "section": "Section 3.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Pinned to the supplied v1 PDF. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "separation"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "injective-exact-presentations",
+        "deterministic-fresh-generator"
+      ],
+      "tags": [
+        "hallucination-rate",
+        "time-density",
+        "breadth"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Supersets of the squares replace supersets of powers of two. The concrete adversary has a linearly bounded increasing target enumeration; shared square-density estimates give breadth zero. The negative conclusion has no rate restriction.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.HallucinationRates.Results.theorem_1_4",
+          "module": "GenLimit.Paper38_HallucinationRates.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-23361-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-countably-infinite-with-fixed-order-for-breadth",
+            "presentation": "injective-exact-enumeration",
+            "access": "entire-finite-ordered-input-history",
+            "computability": "classical-deterministic-semantic",
+            "output": "fresh-single-string-repetitions-allowed"
+          },
+          "notes": "Supersets of the squares replace supersets of powers of two. The concrete adversary has a linearly bounded increasing target enumeration; shared square-density estimates give breadth zero. The negative conclusion has no rate restriction."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked declarations. No human correspondence audit is asserted."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26:joint-rate-breadth-hierarchy",
+      "kind": "theorem",
+      "title": "Joint hierarchy of hallucination rate and breadth",
+      "statement_summary": "For every alpha in [0,1/2] and beta in (0,1], a collection achieves rate beta and lower breadth alpha, while neither a smaller rate nor larger upper breadth is achievable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-23361-v1",
+          "locator": "Theorem 1.5",
+          "item_kind": "theorem",
+          "pages": "14--16",
+          "section": "Section 3.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Pinned to the supplied v1 PDF. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "separation"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "injective-exact-presentations",
+        "deterministic-fresh-generator"
+      ],
+      "tags": [
+        "hallucination-rate",
+        "time-density",
+        "breadth"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "A concrete finite-bin class, priority generator, exact adversary, prescribed-density partition, and finite-fiber ambient ordering prove both independent obstructions and the simultaneous positive bound. All endpoints and arbitrary fixed ambient orderings are covered.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.HallucinationRates.Results.theorem_1_5",
+          "module": "GenLimit.Paper38_HallucinationRates.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-23361-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-countably-infinite-with-fixed-order-for-breadth",
+            "presentation": "injective-exact-enumeration",
+            "access": "entire-finite-ordered-input-history",
+            "computability": "classical-deterministic-semantic",
+            "output": "fresh-single-string-repetitions-allowed"
+          },
+          "notes": "A concrete finite-bin class, priority generator, exact adversary, prescribed-density partition, and finite-fiber ambient ordering prove both independent obstructions and the simultaneous positive bound. All endpoints and arbitrary fixed ambient orderings are covered."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked declarations. No human correspondence audit is asserted."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26:nonrepeating-rate-hierarchy",
+      "kind": "theorem",
+      "title": "Rate hierarchy without repeated outputs",
+      "statement_summary": "For every beta in (0,1], a collection is beta-generatable without output repetitions but is not beta-prime-generatable without output repetitions for any beta-prime below beta.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-23361-v1",
+          "locator": "Theorem 1.6",
+          "item_kind": "theorem",
+          "pages": "16--18",
+          "section": "Section 4.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Pinned to the supplied v1 PDF. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "separation"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "injective-exact-presentations",
+        "deterministic-fresh-generator"
+      ],
+      "tags": [
+        "hallucination-rate",
+        "time-density",
+        "no-output-repetitions"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "A concrete nonrepeating policy, finite-box class, and exact adaptive adversary prove both bounds for every 0 < beta <= 1. Finite-prefix bounds charge input/output overlap and missed mirrors to sparse cleanup; the result is transported to every countably infinite universe.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.HallucinationRates.Results.theorem_1_6",
+          "module": "GenLimit.Paper38_HallucinationRates.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-23361-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-countably-infinite",
+            "presentation": "injective-exact-enumeration",
+            "access": "entire-finite-ordered-input-history",
+            "computability": "classical-deterministic-semantic",
+            "output": "fresh-single-string-without-output-repetitions"
+          },
+          "notes": "A concrete nonrepeating policy, finite-box class, and exact adaptive adversary prove both bounds for every 0 < beta <= 1. Finite-prefix bounds charge input/output overlap and missed mirrors to sparse cleanup; the result is transported to every countably infinite universe."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked declarations. No human correspondence audit is asserted."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26:nonrepeating-joint-hierarchy",
+      "kind": "theorem",
+      "title": "Joint hierarchy without repeated outputs",
+      "statement_summary": "For every alpha in [0,1/2] and beta in (0,1], a collection has exact thresholds beta for hallucination rate and alpha for breadth when outputs cannot repeat.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-23361-v1",
+          "locator": "Theorem 1.7",
+          "item_kind": "theorem",
+          "pages": "18--24",
+          "section": "Section 4.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Pinned to the supplied v1 PDF. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "separation"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "injective-exact-presentations",
+        "deterministic-fresh-generator"
+      ],
+      "tags": [
+        "hallucination-rate",
+        "time-density",
+        "breadth",
+        "no-output-repetitions"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "A concrete three-component class, nonrepeating generator, exact rate and breadth adversaries, and a fixed finite-fiber rank order prove both independent obstructions and the simultaneous positive bound. All 0 < beta <= 1 and 0 <= alpha <= 1/2, including endpoints and every fixed ambient ordering, are covered. The source interpolation construction is replaced by an explicit full-history protocol and relative-density calculation.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.HallucinationRates.Results.theorem_1_7",
+          "module": "GenLimit.Paper38_HallucinationRates.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-23361-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-countably-infinite-with-fixed-order-for-breadth",
+            "presentation": "injective-exact-enumeration",
+            "access": "entire-finite-ordered-input-history",
+            "computability": "classical-deterministic-semantic",
+            "output": "fresh-single-string-without-output-repetitions"
+          },
+          "notes": "A concrete three-component class, nonrepeating generator, exact rate and breadth adversaries, and a fixed finite-fiber rank order prove both independent obstructions and the simultaneous positive bound. All 0 < beta <= 1 and 0 <= alpha <= 1/2, including endpoints and every fixed ambient ordering, are covered. The source interpolation construction is replaced by an explicit full-history protocol and relative-density calculation."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked declarations. No human correspondence audit is asserted."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26:rate-complement-identity",
+      "kind": "lemma",
+      "title": "Complement identity for hallucination rate",
+      "statement_summary": "A generator has upper wrong-time density at most beta exactly when every admissible run has lower correct-time density at least one minus beta.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-23361-v1",
+          "locator": "Lemma 2.5",
+          "item_kind": "lemma",
+          "pages": "6",
+          "section": "Section 2.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Pinned to the supplied v1 PDF. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "equivalence"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "injective-exact-presentations",
+        "deterministic-fresh-generator"
+      ],
+      "tags": [
+        "hallucination-rate",
+        "time-density"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The shared OrderedLanguage.lowerDensity_diff identity supplies the analytic proof, with unchanged generator and adversary quantifiers.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.HallucinationRates.lemma_2_5",
+          "module": "GenLimit.Paper38_HallucinationRates.Rates",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-23361-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-countably-infinite-with-fixed-order-for-breadth",
+            "presentation": "injective-exact-enumeration",
+            "access": "entire-finite-ordered-input-history",
+            "computability": "classical-deterministic-semantic",
+            "output": "fresh-single-string-repetitions-allowed"
+          },
+          "notes": "The shared OrderedLanguage.lowerDensity_diff identity supplies the analytic proof, with unchanged generator and adversary quantifiers."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked declarations. No human correspondence audit is asserted."
+        }
+      ]
+    }
+  ]
+}
