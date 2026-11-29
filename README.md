@@ -27,7 +27,7 @@ AI-Assisted Mathematical Research](https://arxiv.org/abs/2609.36663), arXiv:2609
 
 [Web pages](https://pengzhang91.github.io/generation-in-the-limit-lib/IRStatement/)
 show each formalized result in the paper's words, in Lean, and as an
-[IR (Intermediate Representation) statement](GenLimitLean/IRStatement/): short English that the Lean kernel checks
+[IR (Intermediate Representation) statement](GenLimitLean/IRStatement/README.md): short English that the Lean kernel checks
 against the Lean statement.
 
 ## Current scope
@@ -111,7 +111,7 @@ Detailed human and AI-assisted audit records are maintained under
 [`AuditRecords`](GenLimitLean/AuditRecords/), while kernel and logical-dependency
 checks are documented in [`AUDIT.md`](GenLimitLean/AUDIT.md).
 
-To help with Level 1, [IRStatement](GenLimitLean/IRStatement/) reads the Lean statement
+To help with Level 1, [IRStatement](GenLimitLean/IRStatement/README.md) reads the Lean statement
 of each result as kernel-checked English and shows it next to the paper's own words
 on [web pages](https://pengzhang91.github.io/generation-in-the-limit-lib/IRStatement/).
 
