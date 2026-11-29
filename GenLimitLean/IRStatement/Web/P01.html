@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://papers.neurips.cc/paper_files/paper/2024/file/7988e9b3876ad689e921ce05d711442f-Paper-Conference.pdf">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper01_LanguageGeneration/Results/Overview.lean">Lean source</a><a href="../RULES.md">Rules</a><a href="../RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://papers.neurips.cc/paper_files/paper/2024/file/7988e9b3876ad689e921ce05d711442f-Paper-Conference.pdf">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper01_LanguageGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -69,7 +69,7 @@
     {stream : ℕ → ℕ} {z : ℕ}
     (hP : GenLimit.Presents stream (O.language z)) :
     O.GeneratesInLimit stream z</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper01_LanguageGeneration/Results/Overview.lean#L22">Overview.lean, line 22</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper01_LanguageGeneration/Results/Overview.lean#L22">Overview.lean, line 22</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( C : GenLimit.OracleFamily ) , let G := ( GenLimit.OracleFamily.kmGenerator C ) ; ∀ ( x : ( ℕ → ℕ ) ) , let o := fun t =&gt; ( G x t ) ; ∀ ( z : ℕ ) , ∀ ( _ : ( Set.range x = ( C.language z ) ) ) , depends_only% [ C , x , z ] ( ∃ «t⋆» : ℕ , ( ∀ ( t : ℕ ) , «t⋆» ≤ t → ( ( o t ) ∈ ( ( C.language z ) \ ( IRStatement.FirstTerms.firstTerms x t ) ) ) ) )</code></pre></div>
   </details>
@@ -100,7 +100,7 @@
           GenLimit.KM.FiniteFamily.ProducesFromSample O S z
             (GenLimit.KM.FiniteFamily.enumerateAccepted
               O members S hInfinite)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper01_LanguageGeneration/Results/Overview.lean#L30">Overview.lean, line 30</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper01_LanguageGeneration/Results/Overview.lean#L30">Overview.lean, line 30</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( O : GenLimit.OracleFamily ) , ∀ ( C : ( Finset ℕ ) ) , depends_only% [ O , C ] ( ∃ t_C : ℕ , ∀ ( S : ( Finset ℕ ) ) , ∀ ( _ : ( t_C ≤ Finset.card S ) ) , let I := ( Finset.filter ( fun i =&gt; ( ∀ x ∈ S , ( O.query i x = true ) ) ) C ) ; let A := { x : ℕ | ( x ∉ S ) ∧ ( ( ∀ i ∈ I , ( O.query i x = true ) ) ) } ; ∀ z ∈ C , ∀ ( _ : ( binrel% HasSubset.Subset S ( O.language z ) ) ) , ∃ ( _ : Set.Infinite A ) , let u := IRStatement.increasingEnumeration A ( by assumption ) ; ( ( Function.Injective u ) ∧ ( Set.range u ⊆ ( ( O.language z ) \ S ) ) ) )</code></pre></div>
   </details>
@@ -131,14 +131,14 @@
     (prompts : ℕ → List A)
     (hrob : ∀ t, GenLimit.KM.Prompted.RobustPrompt O (prompts t)) :
     GenLimit.KM.Prompted.GeneratesInLimit e O stream prompts hrob z</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper01_LanguageGeneration/Results/Overview.lean#L43">Overview.lean, line 43</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper01_LanguageGeneration/Results/Overview.lean#L43">Overview.lean, line 43</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( A : Type _ ) , ∀ [ DecidableEq A ] , ∀ ( e : ( ( List A ) ≃ ℕ ) ) , ∀ ( C : ( GenLimit.KM.Transport.IndexedOracleFamily ( List A ) ) ) , let robust := fun ( subject : ( List A ) ) =&gt; ∀ ( i n : ℕ ) , ∃ c , n ≤ List.length c ∧ ( subject ++ c ) ∈ C.language i ; let G := ( GenLimit.KM.Prompted.generatorOfEquiv e C ) ; ∀ ( x : ( ℕ → ( List A ) ) ) , ∀ ( z : ℕ ) , ∀ ( _ : ( Set.range x = ( C.language z ) ) ) , ∀ ( p : ( ℕ → ( List A ) ) ) , ∀ ( _ : ( ∀ t : ℕ , ( robust ( p t ) ) ) ) , let w := fun t =&gt; ( G x p ( by assumption ) t ) ; depends_only% [ A , e , C , x , z , p ] ( ∃ «t⋆» : ℕ , ( ∀ ( t : ℕ ) , «t⋆» ≤ t → ( ( List.IsPrefix ( p t ) ( w t ) ) ∧ ( ( w t ) ∈ ( ( C.language z ) \ ( IRStatement.FirstTerms.firstTerms x t ) ) ) ) ) )</code></pre></div>
   </details>
   
 </article>
         <footer>
-          Built from <a href="../Readings/P01.md">the checked readings</a> (SHA-256 <code>7bdfa945e333…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 3185 of 3185 random sentences made from the same rules parse back to their own tree and to no other. Negative control: a copy of the reading of Theorem 2.2, edited so that the threshold may depend on the sample, is rejected by the kernel. The quotations are verbatim from <a href="https://papers.neurips.cc/paper_files/paper/2024/file/7988e9b3876ad689e921ce05d711442f-Paper-Conference.pdf">the PDF</a> (SHA-256 <code>4b29159d3d11…</code>; matches the registry). 
+          Built from <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/Readings/P01.md">the checked readings</a> (SHA-256 <code>7bdfa945e333…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 3188 of 3188 random sentences made from the same rules parse back to their own tree and to no other. Negative control: a copy of the reading of Theorem 2.2, edited so that the threshold may depend on the sample, is rejected by the kernel. The quotations are verbatim from <a href="https://papers.neurips.cc/paper_files/paper/2024/file/7988e9b3876ad689e921ce05d711442f-Paper-Conference.pdf">the PDF</a> (SHA-256 <code>4b29159d3d11…</code>; matches the registry). 
         </footer>
       </main>
     </div>

@@ -3,11 +3,11 @@ Reading	plumbing	The whole reading is one outline.
 RVar	plumbing	A variable listed by name.
 RFam	plumbing	A family listed by name.
 OneName	plumbing	A list with one name.
-MoreNames	plumbing	Lists read "x and y", "x, y and z".
+MoreNames	plumbing	Lists read “x and y”, “x, y and z”.
 V	plumbing	A variable used as a term.
 Finally	plumbing	The last claim of a conclusion.
-TNat	type	"natural number", ℕ.
-TFinset	type	"finite set of …" is Finset, not Set.
+TNat	type	“natural number”, ℕ.
+TFinset	type	“finite set of …” is Finset, not Set.
 TEquiv	type	A bijection is an Equiv, which carries its inverse.
 Mem	notation	∈ as membership.
 NotMem	notation	∉ as non-membership.
@@ -16,44 +16,48 @@ NotSub	notation	⊈ as the negation of ⊆.
 Diff	notation	∖ as set difference; a finite set on the right is coerced.
 Lang	notation	L_i is the i-th language of the family introduced with letter L.
 CardAtLeast	notation	|S| ≥ n means n ≤ card S.
-LengthAtLeast	notation	"has length at least n" means n ≤ length.
-IsPrefix	notation	"p is a prefix of w" is List.IsPrefix p w.
-ValuesExactly	notation	"the set of values of f is exactly X" is range f = X: every value lies in X and every element of X occurs.
-ValuesIn	notation	"every value of f lies in X" is range f ⊆ X.
+LengthAtLeast	notation	“has length at least n” means n ≤ length.
+HasLength	notation	“X has length n” means length X = n.	
+FinsetRange	notation	{0, 1, …, n − 1} is Finset.range n, the finite set of the natural numbers below n. The type Fin n is written {0, …, n − 1}, without the 1.	
+InfiniteType	structure	“X is an infinite type” is the class Infinite X as a claim: X has infinitely many elements.	
+IsPrefix	notation	“p is a prefix of w” is List.IsPrefix p w.
+ValuesExactly	notation	“the set of values of f is exactly X” is range f = X: every value lies in X and every element of X occurs.
+ValuesIn	notation	“every value of f lies in X” is range f ⊆ X.
 Injective	notation	Injective.
-And	notation	"and" is ∧; a compound left conjunct is bracketed.
+And	notation	“and” is ∧; a compound left conjunct is bracketed.
 FilterSet	notation	{i ∈ X : P} for a finite X is a finite set (Finset.filter).
-LetTy	structure	"Let x ∈ ℕ." / "Let x be a T." binds x for the rest of the text.
-LetTyWith	structure	"Let x be a T with P." binds x and assumes P for the rest of the text.
-LetIn	structure	"Let x ∈ X." binds x with x ∈ X assumed.
+LetTy	structure	“Let x ∈ ℕ.” / “Let x be a T.” binds x for the rest of the text.
+LetTyWith	structure	“Let x be a T with P.” binds x and assumes P for the rest of the text.
+LetIn	structure	“Let x ∈ X.” binds x with x ∈ X assumed.
 LetInWith	structure	As LetIn, with one further assumption.
-LetGe	structure	"Let t ≥ T." binds a natural number t with T ≤ t assumed.
-AssumeDecEq	structure	"Assume that equality on A is decidable." is an instance argument, not a hypothesis about A.
-Define	structure	"Let x be …" or "Let x = …" is a local definition, not an assumption.
-DefineSeq	structure	"Let o(t) be …" defines a sequence; t is a dummy.
-DefinePred	structure	"Call a T adj if it …" defines a property; later "x is adj" means exactly that property.
-Holds	structure	"x is adj" applies a property defined earlier in the text.
-Suppose	hidden	"Suppose that P." assumes P for the rest of the text. The proof of P has no name; a later term may use it through `by assumption`.
-ThereIs	hidden	"There is x ∈ ℕ, depending only on …, with the following property." The rest of the text is the property. The dependency list is checked at elaboration (depends_only%), not by the kernel.
-Then	structure	"Then …" states the conclusion.
-Also	structure	"P. Also, Q." is P ∧ Q.
-ForallIn	structure	"P for every x ∈ X" covers only P; "for every x ∈ X, P" covers all of P.
-ForallAtLeast	structure	"for every t ≥ T, P" inside a claim; t is a natural number.
-ForallOne	structure	"P for every x ∈ ℕ" covers only the atomic claim P.
-ForallMany	structure	"for all natural numbers x, y and z, P".
-ExistsSuch	structure	"there is … such that P".
-ThenInfinite	hidden	"Then A is infinite." also supplies the proof that the next sentence uses.
-ListIncreasing	hidden	"Let u list the elements of A in increasing order." is IRStatement.increasingEnumeration: least element, then least element above the previous one. Review that definition once.
+LetGe	structure	“Let t ≥ T.” binds a natural number t with T ≤ t assumed.
+AssumeDecEq	structure	“Assume that equality on A is decidable.” is an instance argument, not a hypothesis about A.
+AssumeInfinite	structure	“Assume that A is infinite.” is the instance argument [Infinite A]: the type A has infinitely many elements.
+Define	structure	“Let x be …” or “Let x = …” is a local definition, not an assumption.
+DefineSeq	structure	“Let o(t) be …” defines a sequence; t is a dummy.
+DefinePred	structure	“Call a T adj if it …” defines a property; later “x is adj” means exactly that property.
+Holds	structure	“x is adj” applies a property defined earlier in the text.
+Suppose	hidden	“Suppose that P.” assumes P for the rest of the text. The proof of P has no name; a later term may use it through `by assumption`.
+ThereIs	hidden	“There is x ∈ ℕ, depending only on …, with the following property.” The rest of the text is the property. The dependency list is checked at elaboration (depends_only%), not by the kernel.
+Then	structure	“Then …” states the conclusion.
+Also	structure	“P. Also, Q.” is P ∧ Q.
+ForallIn	structure	“P for every x ∈ X” covers only P; “for every x ∈ X, P” covers all of P.
+ForallAtLeast	structure	“for every t ≥ T, P” inside a claim; t is a natural number.
+ForallOne	structure	“P for every x ∈ ℕ” covers only the atomic claim P.
+ForallMany	structure	“for all natural numbers x, y and z, P”.
+ExistsSuch	structure	“there is … such that P”.
+ThenInfinite	hidden	“Then A is infinite.” also supplies the proof that the next sentence uses.
+ListIncreasing	hidden	“Let u list the elements of A in increasing order.” is IRStatement.increasingEnumeration: least element, then least element above the previous one. Review that definition once.
 FirstTerms	hidden	{x(n) : n < t} is GenLimit.sample for ℕ-valued x and GenLimit.Generic.sample otherwise (IRStatement.FirstTerms).
-LetFamily	domain	"An indexed family of languages L_0, L_1, … Each L_i is infinite. O has a membership oracle." is GenLimit.OracleFamily or IndexedOracleFamily: languages, infinitude, a Boolean query and its correctness.
-NatLanguages	domain	"⊆ ℕ" selects GenLimit.OracleFamily.
-LanguagesOver	domain	"of words over A" selects IndexedOracleFamily (List A).
-Confirms	domain	"the oracle confirms x ∈ L_i" is O.query i x = true, not x ∈ L_i itself.
-KMGenerator	domain	"the membership-query generator for O" is GenLimit.OracleFamily.kmGenerator O, the paper's Section 5 algorithm.
-PromptedGenerator	domain	"the prompted membership-query generator for O with coding e" is GenLimit.KM.Prompted.generatorOfEquiv e O, the Appendix A.5 algorithm.
-RunAt	domain	"the output of G on x at step t" is G x t: the output after the first t observations.
-RunPromptedAt	hidden	"the output of G on x and p at step t" is G x p h t, where h is the robustness hypothesis found by `by assumption`.
-LongExtensions	domain	"has arbitrarily long extensions in every L_i" means: for all i and n, some word c with length at least n has subject · c ∈ L_i.
+LetFamily	domain	“An indexed family of languages L_0, L_1, … Each L_i is infinite. O has a membership oracle.” is GenLimit.OracleFamily or IndexedOracleFamily: languages, infinitude, a Boolean query and its correctness.
+NatLanguages	domain	“⊆ ℕ” selects GenLimit.OracleFamily.
+LanguagesOver	domain	“of words over A” selects IndexedOracleFamily (List A).
+Confirms	domain	“the oracle confirms x ∈ L_i” is O.query i x = true, not x ∈ L_i itself.
+KMGenerator	domain	“the membership-query generator for O” is GenLimit.OracleFamily.kmGenerator O, the paper's Section 5 algorithm.
+PromptedGenerator	domain	“the prompted membership-query generator for O with coding e” is GenLimit.KM.Prompted.generatorOfEquiv e O, the Appendix A.5 algorithm.
+RunAt	domain	“the output of G on x at step t” is G x t: the output after the first t observations.
+RunPromptedAt	hidden	“the output of G on x and p at step t” is G x p h t, where h is the robustness hypothesis found by `by assumption`.
+LongExtensions	domain	“has arbitrarily long extensions in every L_i” means: for all i and n, some word c with length at least n has subject · c ∈ L_i.
 OneItem	plumbing	A list with one item.	
 MoreItems	plumbing	Items of a bullet list, joined by ∧.	
 OneTy	plumbing	One type argument.	
@@ -78,12 +82,19 @@ TLbl	label	A type constant: “a *label*”.
 TLblOver	label	A type constant with type arguments: “a *label* over A and B”.	
 LblT	label	A constant with no explicit argument: “*label*”.	
 LblApp	label	A function constant: “*label*(X₁, …, Xₖ)”, arguments in Lean's order.	
+LblOf	label	A function constant of one argument whose row in Frames.tsv is “the {label} of {1}”: “the *label* of X”.	
 IsLbl	label	A predicate constant with one argument: “X is *label*”, or “X *label*” when the label begins with a verb (has, is, can, …).	
 IsNotLbl	label	Its negation: “X is not *label*”, or “it is false that X *label*” for a verb label.	
 LblHolds	label	A predicate constant with several arguments: “*label*(X₁, …, Xₖ)”.	
 LblFails	label	Its negation: “*label*(X₁, …, Xₖ) does not hold”; no quantifier follows it.	
 LblProp	label	A proposition constant: “*label* holds”.	
 AssumeClass	label	An instance argument for a class constant: “Assume that α is *label*”.	
+AssumeClassTwo	label	“Assume that α and β are *label*.” is the two instance arguments [c α] [c β], in this order: the same as “Assume that α is *label*. Assume that β is *label*.”	
+AssumeClassThree	label	“Assume that α, β and γ are *label*.” is the three instance arguments [c α] [c β] [c γ], in this order.	
+AssumeIsTwo	label	“Assume that α is X and Y.” is the two instance arguments [X α] [Y α], in this order: the same as “Assume that α is X. Assume that α is Y.” X and Y are labels or “infinite”.	
+AssumeIsThree	label	“Assume that α is X, Y and Z.” is the three instance arguments [X α] [Y α] [Z α], in this order.	
+ClassLbl	label	A class constant c in “Assume that α is X and Y.”: its label, standing for c.	
+ClassInfinite	structure	“infinite” in “Assume that α is X and Y.” is the class Infinite: the type has infinitely many elements.	
 Call	notation	f(X₁, …, Xₖ) applies a variable to arguments.	
 VarHolds	notation	P(X₁, …, Xₖ) applies a predicate variable.	
 VarFails	notation	Its negation: “P(X₁, …, Xₖ) does not hold”; no quantifier follows it.	

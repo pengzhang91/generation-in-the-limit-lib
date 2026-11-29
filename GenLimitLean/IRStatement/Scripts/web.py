@@ -7,6 +7,9 @@ Every page is built from files on disk:
   downloaded PDF and LaTeX source on every build (see quotes.py), so no unchecked quotation is shown;
 - Results/Overview.lean for the Lean statements and docstrings, and the registry for titles.
 
+Web/ is published alone on GitHub Pages (.github/workflows/pages.yml), so every link to a file outside
+Web/ goes to GitHub.
+
 Usage, from the repository root:
     python3 GenLimitLean/IRStatement/Scripts/web.py --fetch       # all papers
     python3 GenLimitLean/IRStatement/Scripts/web.py --papers 05   # one page
@@ -17,7 +20,6 @@ import argparse
 import hashlib
 from html import escape
 import json
-import os
 from pathlib import Path
 import re
 from string import Template
@@ -201,12 +203,18 @@ def checked(key, page_bytes):
     raise ValueError(f"No check log records a pass for the current P{key} page; run reader.py first")
 
 
+def repository_link(path):
+    """The file on the main branch. Pages are built before their commit, so the commit is not known yet."""
+    return f"{REPOSITORY_URL}/blob/main/{path.relative_to(ROOT).as_posix()}"
+
+
 def source_url(path, source):
+    """The Lean source at the current commit, or on main if the file has changed since."""
     relative = path.relative_to(ROOT).as_posix()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     committed = subprocess.run(["git", "show", f"{revision}:{relative}"], cwd=ROOT, capture_output=True).stdout
     if committed != source:
-        return os.path.relpath(path, WEB)
+        return repository_link(path)
     return f"{REPOSITORY_URL}/blob/{revision}/{relative}"
 
 
@@ -506,13 +514,18 @@ def build_paper(key, cache, fetch):
         venue=escape(edition["label"]), paper_url=escape((quoted or {}).get("pdf") or edition.get("url", "")),
         overview_url=escape(rows[0]["url"]), nav="\n".join(nav), setting=setting,
         articles="\n".join(articles), summary=escape(side), tests=escape(tests), count=len(rows),
-        page_link=escape(os.path.relpath(page, WEB)), page_sha=hashlib.sha256(page_bytes).hexdigest()[:12],
-        footer_pdf=footer_pdf, pager=pager)
+        page_link=escape(repository_link(page)), page_sha=hashlib.sha256(page_bytes).hexdigest()[:12],
+        footer_pdf=footer_pdf, pager=pager, **project_links())
     (WEB / f"P{key}.html").write_text(html)
     quoted_count = sum(1 for r in rows if quoted and quoted["declarations"].get(r["name"], {}).get("quotes"))
     return {"key": key, "title": paper_meta["title"], "authors": paper_meta["authors"],
             "year": paper_meta.get("year"), "venue": edition["label"], "count": len(rows), "unread": len(unread),
             "quoted": quoted_count, "why": why if not quoted else ""}
+
+
+def project_links():
+    return {"rules_url": escape(repository_link(BASE / "RULES.md")),
+            "cards_url": escape(repository_link(BASE / "RULE-CARDS.md"))}
 
 
 def build_index(results):
@@ -534,7 +547,7 @@ def build_index(results):
         unread=("No declaration lacks an IR statement." if not unread else
                 "1 declaration has no IR statement yet; its page lists it." if unread == 1 else
                 f"{unread} declarations have no IR statement yet; their pages list them."),
-        first=results[0]["key"], last=results[-1]["key"])
+        first=results[0]["key"], last=results[-1]["key"], **project_links())
     (WEB / "index.html").write_text(html)
 
 

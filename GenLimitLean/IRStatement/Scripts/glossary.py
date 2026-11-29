@@ -28,12 +28,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cards
 import reader
 from reader import (KEYS, LATER, LAKE, LEAN, READINGS, EXPORTER, VOCABULARY, compile_grammar, complete, display, inventory,
-                   lean_file, lean_text, messages, page_path, parse, roundtrip, run, stage)
+                   lean_file, lean_text, messages, page_path, parse, roundtrip, run, stage, OWN)
 from selector import label_words, paper_names, select
 
 GLOSSARY = READINGS / "Glossary"
 MODULE = "IRStatement.Glossary"
-OWN = "GenLimit."  # only the library's own definitions; Mathlib's are notation the reader knows
+# OWN: only the library's own definitions get a glossary entry; Mathlib's are notation the reader knows.
 SAMPLE = (("Prop", 3, 20), ("Term", 3, 10), ("Doc", 4, 20))
 
 

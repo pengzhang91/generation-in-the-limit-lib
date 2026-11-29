@@ -106,6 +106,10 @@ Detailed human and AI-assisted audit records are maintained under
 [`AuditRecords`](GenLimitLean/AuditRecords/), while kernel and logical-dependency
 checks are documented in [`AUDIT.md`](GenLimitLean/AUDIT.md).
 
+To help with Level 1, [IRStatement](GenLimitLean/IRStatement/) reads the Lean statement
+of each result as kernel-checked English and shows it next to the paper's own words
+on [web pages](https://pengzhang91.github.io/generation-in-the-limit-lib/IRStatement/).
+
 ## Build and reading path
 
 The project pins Lean 4.24.0 and Mathlib 4.24.0.

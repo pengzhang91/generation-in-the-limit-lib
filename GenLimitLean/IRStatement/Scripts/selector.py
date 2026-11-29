@@ -3,8 +3,8 @@
 Constructions are chosen by the shape of the expression: binder types, hypotheses,
 logical connectives and the head constants of atoms. The theorem name is never consulted.
 The P01 vocabulary comes first; every other constant is shown by its label, a phrase made
-from its Lean name by `label_words`, with its arguments in Lean's order, or as a short sentence
-when Frames.tsv gives one.
+from its Lean name by `label_words`, with its arguments in Lean's order, or in the words that
+Frames.tsv gives it.
 """
 import csv
 import hashlib
@@ -30,8 +30,11 @@ for _r in _rows:
             _r["display name"]
 with (BASE / "Tables" / "Frames.tsv").open() as source:
     # A label with several arguments may read as a short sentence: {label} is the label in italics and
-    # {1}, {2}, … are the shown arguments in Lean's order, e.g. "{1} {label} {3} on {2}".
+    # {1}, {2}, … are the shown arguments in Lean's order, e.g. "{1} {label} {3} on {2}". A function of one
+    # argument may instead have the frame OF_FRAME: "the {label} of {1}" (the rule LblOf). An empty paper
+    # means every paper.
     FRAMES = {r["constant"]: r["frame"] for r in csv.DictReader(source, delimiter="\t")}
+OF_FRAME = "the {label} of {1}"
 FRAME_WORD = re.compile(r"[a-z]+")
 # Words a frame may not add: the grammar's own connectives and quantifier words, which would make the
 # sentence ambiguous or look like logic the label does not have.
@@ -52,7 +55,8 @@ def frame_arity(frame):
 
 
 for _f in FRAMES.values():
-    frame_arity(_f)
+    if _f != OF_FRAME:
+        frame_arity(_f)
 
 
 def frame_negation(frame):
@@ -634,13 +638,67 @@ class Selector:
         if n[0] == "forall":
             _, x, info, prop, dependent, dom, body = n
             if info == "inst":
-                inner = self.outline(body, scope + [(x, "inst")], True)
                 d = core(dom)
+
+                def rest(last, names):
+                    return self.outline(last[6], scope + [(g, "inst") for g in names], True)
+
+                def unary(b):
+                    """(class, argument) of an instance binder of a class with one argument, or None."""
+                    if b[0] != "forall" or b[2] != "inst":
+                        return None
+                    e = core(b[5])
+                    if e[0] != "const" or len(e[2]) != 1 or e[1] == "DecidableEq":
+                        return None
+                    return e[1], e[2][0]
+
+                # Each branch reads the rest of the outline first, as before: that order fixes which
+                # pending definitions come where.
                 if is_const(d, "DecidableEq"):
+                    inner = rest(n, [x])
                     return node("AssumeDecEq", self.var(var_name(d[2][0])), inner)
-                if d[0] == "const" and len(d[2]) == 1:
-                    return node("AssumeClass", self.var(var_name(d[2][0])), self.lbl(d[1]), inner)
+                if unary(n):
+                    c, a = unary(n)
+                    # Adjacent instance arguments of the same class, one argument each, share a sentence:
+                    # "Assume that A and B are *label*." Their order stays Lean's.
+                    group, last = [(x, a)], n
+                    while c != "Infinite" and len(group) < 3:
+                        nxt = unary(core(last[6]))
+                        if not nxt or nxt[0] != c:
+                            break
+                        last = core(last[6])
+                        group.append((last[1], nxt[1]))
+                    if len(group) > 1:
+                        inner = rest(last, [g for g, _ in group])
+                        args = [self.var(var_name(arg)) for _, arg in group]
+                        rule = "AssumeClassTwo" if len(group) == 2 else "AssumeClassThree"
+                        return node(rule, *args, self.lbl(c), inner)
+                    # Adjacent instance arguments of different classes on the same argument share a sentence:
+                    # "Assume that A is X and Y." A binder that starts a pair of the kind above stays out, so
+                    # "A is X. A and B are Y." keeps that pair.
+                    group, last = [(x, c)], n
+                    while len(group) < 3:
+                        b = core(last[6])
+                        nxt = unary(b)
+                        if not nxt or nxt[1] != a or nxt[0] in [k for _, k in group]:
+                            break
+                        after = unary(core(b[6]))
+                        if after and after[0] == nxt[0] and nxt[0] != "Infinite":
+                            break
+                        group.append((b[1], nxt[0]))
+                        last = b
+                    if len(group) > 1:
+                        inner = rest(last, [g for g, _ in group])
+                        adjs = [node("ClassInfinite") if k == "Infinite" else node("ClassLbl", self.lbl(k))
+                                for _, k in group]
+                        rule = "AssumeIsTwo" if len(group) == 2 else "AssumeIsThree"
+                        return node(rule, self.var(var_name(a)), *adjs, inner)
+                    inner = rest(n, [x])
+                    if c == "Infinite":
+                        return node("AssumeInfinite", self.var(var_name(a)), inner)
+                    return node("AssumeClass", self.var(var_name(a)), self.lbl(c), inner)
                 if d[0] == "const" and len(d[2]) > 1:
+                    inner = rest(n, [x])
                     return node("AssumeClassOver", self.lbl(d[1]), chain("OneTy", "MoreTy", [self.ty(a) for a in d[2]]),
                                 inner)
                 raise ValueError(f"Unsupported instance {dom}")
@@ -985,10 +1043,14 @@ class Selector:
                 return node("Sub", self.term(args[0], scope), self.term(args[1], scope))
             if c == "Function.Injective" and self.is_var(args[0]):
                 return node("Injective", self.var(var_name(args[0])))
+            if c == "Infinite" and len(args) == 1:
+                return node("InfiniteType", self.term(args[0], scope))
             if c == "LE.le" and is_const(args[1], "Finset.card"):
                 return node("CardAtLeast", self.term(core(args[1])[2][0], scope), self.term(args[0], scope))
             if c == "LE.le" and is_const(args[1], "List.length"):
                 return node("LengthAtLeast", self.term(core(args[1])[2][0], scope), self.term(args[0], scope))
+            if c == "Eq" and is_const(args[0], "List.length"):
+                return node("HasLength", self.term(core(args[0])[2][0], scope), self.term(args[1], scope))
             if c == "List.IsPrefix":
                 return node("IsPrefix", self.term(args[0], scope), self.term(args[1], scope))
             if c == "Eq" and is_const(args[0], "Set.range") and self.is_var(core(args[0])[2][0]):
@@ -1008,7 +1070,7 @@ class Selector:
             if len(args) == 1:
                 return node("IsLbl", self.term(args[0], scope), self.lbl(c))
             frame = FRAMES.get(label_constant(c)[0])
-            if frame and frame_arity(frame) == len(args):
+            if frame and frame != OF_FRAME and frame_arity(frame) == len(args):
                 self.lbl(c)
                 self.frames.add(c)
                 return node(tag("s_", c), *self.arg_terms(args, scope))
@@ -1103,8 +1165,12 @@ class Selector:
             if c == "Finset.filter" and args[0][0] == "lam":
                 _, i, _, body = args[0][:4]
                 return node("FilterSet", self.var(i), self.term(args[1], scope), self.prop(body, scope + [(i, "var")]))
+            if c == "Finset.range" and len(args) == 1:
+                return node("FinsetRange", self.term(args[0], scope))
             if not args:
                 return node("LblT", self.lbl(c))
+            if len(args) == 1 and FRAMES.get(label_constant(c)[0]) == OF_FRAME:
+                return node("LblOf", self.lbl(c), self.arg_terms(args, scope)[0])
             return node("LblApp", self.lbl(c), self.args(args, scope))
         raise NotInline(f"No term construction for {n}")
 

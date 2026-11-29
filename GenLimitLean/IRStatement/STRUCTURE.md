@@ -7,7 +7,7 @@ IRStatement reads each theorem's full type directly from Lean. A grammar in [GF]
 ```text
 IRStatement/
 ├── Grammar/
-│   ├── IR.gf              The grammar: 158 rules (abstract syntax)
+│   ├── IR.gf              The grammar: 169 rules (abstract syntax)
 │   ├── IREng.gf           English for each rule
 │   └── IRLean.gf          Lean for each rule
 ├── Check.lean             #check_statement: the kernel comparison (38 lines)
@@ -26,7 +26,7 @@ IRStatement/
 │   ├── quotes.py          Fetches papers, checks every quotation, renders it with pandoc
 │   └── web.py             Builds Web/ from checked pages, quotations and the Lean source
 ├── Tables/
-│   ├── Frames.tsv         174 sentence frames: “𝒢 *achieves time vector* t on 𝒞”
+│   ├── Frames.tsv         174 sentence frames (“𝒢 *achieves time vector* t on 𝒞”), 5 noun phrases (“the *range* of f”)
 │   ├── Renaming.tsv       Display names of variables and named terms (180 rows)
 │   ├── Unfold.tsv         10 definitions always shown by their bodies, in every paper
 │   ├── Unfolding.tsv      Per paper and constant: show the body or keep the label (603 rows)
@@ -58,6 +58,7 @@ Outside this folder (paths from the repository root):
 | `GenLimitLean/lakefile.toml` | Declares this folder as the Lean library `IRStatement` |
 | `GenLimitLean/GenLimit/PaperXX_*/Results/Overview.lean` | The declarations that are read |
 | `registry/papers/PXX.json` | Titles, authors, editions and PDF hashes |
+| `.github/workflows/pages.yml` | Publishes `Web/` on GitHub Pages when it changes on `main`; links to files outside `Web/` go to GitHub |
 | GF binary | `GF_BIN` or `gf` on the path; see [README.md](README.md), “Run it” |
 
 ## Follow one reading through the files
@@ -88,13 +89,13 @@ There are five ways. Pick the one that gives the effect you want; it is usually 
 
 | Effect | Change | Review |
 | --- | --- | --- |
-| 1. Read a predicate as a short sentence instead of *label*(X, Y) | A row in [Frames.tsv](Tables/Frames.tsv) | Yes, that row |
+| 1. Read a predicate as a short sentence instead of *label*(X, Y), or a function as “the *label* of X” instead of *label*(X) | A row in [Frames.tsv](Tables/Frames.tsv) | Yes, that row |
 | 2. Show the definition's body instead of its label, or keep the label | A row in [Unfolding.tsv](Tables/Unfolding.tsv) (one paper) or [Unfold.tsv](Tables/Unfold.tsv) (every paper) | No: the kernel checks the unfolding |
 | 3. Use the paper's letter for a variable or a named term ("Let K = …") | A row in [Renaming.tsv](Tables/Renaming.tsv) | No: only names change |
 | 4. Change the words of the label itself | No table; see below | Depends on the way |
 | 5. Give the constant its own English wording | A new GF rule | Yes, that rule's card |
 
-1. **Frame.** The columns are `paper`, `constant`, `frame` and `why`. In the frame, `{label}` is the label and `{1}`, `{2}`, … are the shown arguments in Lean's order. The other words must be plain lower-case words, not the grammar's connectives or quantifier words (and, or, not, every, …). For example, P13's frame `{1} {label} {3} on {2}` turns *achieves time vector*(𝒢, 𝒞, t) into “𝒢 *achieves time vector* t on 𝒞”. The kernel checks which argument goes where. A person checks that “on” names the right role, by reading the label's glossary entry.
+1. **Frame.** The columns are `paper`, `constant`, `frame` and `why`. In the frame, `{label}` is the label and `{1}`, `{2}`, … are the shown arguments in Lean's order. The other words must be plain lower-case words, not the grammar's connectives or quantifier words (and, or, not, every, …). For example, P13's frame `{1} {label} {3} on {2}` turns *achieves time vector*(𝒢, 𝒞, t) into “𝒢 *achieves time vector* t on 𝒞”. The kernel checks which argument goes where. A person checks that “on” names the right role, by reading the label's glossary entry. A function of one argument may instead have the frame `the {label} of {1}`: *range*(f) then reads “the *range* of f”. A row with an empty `paper` applies to every paper.
 2. **Unfold or keep.** The columns are `paper`, `constant`, `decision` (`unfold` or `keep`), `page`, `evidence` and `reason`. A `keep` because “this is the paper's term” must cite the paper: the PDF page and verbatim TeX. `reader.py` checks the citation against the PDF and the source, and stops if it fails. To unfold a definition in every paper, add it to [Unfold.tsv](Tables/Unfold.tsv) (columns `definition`, `local word`, `why`).
 3. **Names.** The columns are `paper`, `Lean name`, `display name` and `why`.
    - A binder name renames that variable in every reading of the paper (P13: F → 𝒞).

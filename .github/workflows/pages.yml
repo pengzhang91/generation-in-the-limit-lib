@@ -1,0 +1,60 @@
+name: Pages
+
+# Publishes the IRStatement web pages (GenLimitLean/IRStatement/Web) on GitHub Pages,
+# at https://pengzhang91.github.io/generation-in-the-limit-lib/IRStatement/.
+# The pages are built and checked locally by web.py and committed; this workflow only copies them.
+# Settings → Pages → Source must be "GitHub Actions".
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - GenLimitLean/IRStatement/Web/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publish the web pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Collect the pages
+        # The pages go to <site>/IRStatement/. The templates are inputs of web.py, not pages.
+        run: |
+          mkdir -p _site/IRStatement
+          cp GenLimitLean/IRStatement/Web/style.css _site/IRStatement/
+          for f in GenLimitLean/IRStatement/Web/*.html; do
+            case "$(basename "$f")" in
+              *template.html) ;;
+              *) cp "$f" _site/IRStatement/ ;;
+            esac
+          done
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload the pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

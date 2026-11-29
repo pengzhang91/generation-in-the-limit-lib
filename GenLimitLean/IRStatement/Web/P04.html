@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2411.15364v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Results/Overview.lean">Lean source</a><a href="../RULES.md">Rules</a><a href="../RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2411.15364v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -61,8 +61,8 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.CharikarPabbaraju.Results.theorem_1"><p>Let α be a type. Assume that α is <em title="Infinite">infinite</em>. Assume that α is <em title="Countable">countable</em>. Let 𝒞 be a sequence of <em>languages</em> over α.</p>
-<p>Suppose that L is <em title="Set.Infinite">set infinite</em> for every L ∈ <em title="Set.range">range</em>(𝒞).</p>
+    <div class="reading" data-declaration="GenLimit.CharikarPabbaraju.Results.theorem_1"><p>Let α be a type. Assume that α is infinite and <em title="Countable">countable</em>. Let 𝒞 be a sequence of <em>languages</em> over α.</p>
+<p>Suppose that L is <em title="Set.Infinite">infinite</em> for every L ∈ the <em title="Set.range">range</em> of 𝒞.</p>
 <p>Then 𝒞 is <a class="label" href="#def-GenLimit-CharikarPabbaraju-NonuniformlyGeneratable" title="GenLimit.CharikarPabbaraju.NonuniformlyGeneratable"><em>nonuniformly generatable</em></a>.</p></div>
     
   </section>
@@ -72,7 +72,7 @@
     (C : GenLimit.Generic.LanguageFamily α)
     (hLanguagesInfinite : GenLimit.Generic.UUS (Set.range C)) :
     GenLimit.CharikarPabbaraju.NonuniformlyGeneratable C</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Results/Overview.lean#L22">Overview.lean, line 22</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Results/Overview.lean#L22">Overview.lean, line 22</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ Infinite α ] , ∀ [ Countable α ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( _ : ( ∀ L ∈ ( Set.range «𝒞» ) , ( Set.Infinite L ) ) ) , ( GenLimit.CharikarPabbaraju.NonuniformlyGeneratable «𝒞» )</code></pre></div>
   </details>
@@ -86,7 +86,7 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.CharikarPabbaraju.Results.theorem_2"><p>There is no <a class="label" href="#def-GenLimit-CharikarPabbaraju-TwoLanguageMembershipAlgorithm" title="GenLimit.CharikarPabbaraju.TwoLanguageMembershipAlgorithm"><em>two language membership algorithm</em></a> A such that A is <em title="Computable">computable</em> and for all subsets L₀ and L₁ of ℕ, if L₀ ≠ L₁, then if L₀ is <em title="Set.Infinite">set infinite</em>, then if L₁ is <em title="Set.Infinite">set infinite</em>, then <em title="GenLimit.CharikarPabbaraju.NonuniformTwoLanguageMembershipGuarantee">nonuniform two language membership guarantee</em>(A, L₀, L₁).</p></div>
+    <div class="reading" data-declaration="GenLimit.CharikarPabbaraju.Results.theorem_2"><p>There is no <a class="label" href="#def-GenLimit-CharikarPabbaraju-TwoLanguageMembershipAlgorithm" title="GenLimit.CharikarPabbaraju.TwoLanguageMembershipAlgorithm"><em>two language membership algorithm</em></a> A such that A is <em title="Computable">computable</em> and for all subsets L₀ and L₁ of ℕ, if L₀ ≠ L₁, then if L₀ is <em title="Set.Infinite">infinite</em>, then if L₁ is <em title="Set.Infinite">infinite</em>, then <em title="GenLimit.CharikarPabbaraju.NonuniformTwoLanguageMembershipGuarantee">nonuniform two language membership guarantee</em>(A, L₀, L₁).</p></div>
     
   </section>
   <details class="form lean" aria-label="Lean statement">
@@ -95,7 +95,7 @@
     ¬ ∃ A : TwoLanguageMembershipAlgorithm, Computable A ∧
       ∀ L₀ L₁ : Set ℕ, L₀ ≠ L₁ → L₀.Infinite → L₁.Infinite →
         NonuniformTwoLanguageMembershipGuarantee A L₀ L₁</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Results/Overview.lean#L34">Overview.lean, line 34</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Results/Overview.lean#L34">Overview.lean, line 34</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ¬ ( ∃ A : GenLimit.CharikarPabbaraju.TwoLanguageMembershipAlgorithm , ( ( Computable A ) ∧ ( ∀ ( L₀ L₁ : ( Set ℕ ) ) , ( ( L₀ ≠ L₁ ) → ( ( Set.Infinite L₀ ) → ( ( Set.Infinite L₁ ) → ( GenLimit.CharikarPabbaraju.NonuniformTwoLanguageMembershipGuarantee A L₀ L₁ ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -109,7 +109,7 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.CharikarPabbaraju.Results.theorem_3"><p>There is a set 𝒞 of <em>languages</em> over (List Bool) with the following properties:</p><ul><li>𝒞 is <em title="Set.Countable">set countable</em>.</li><li>L is <em title="Set.Infinite">set infinite</em> for every L ∈ 𝒞.</li><li>K <em title="Language.IsRegular">is regular</em> for every K ∈ 𝒞.</li><li>𝒞 is not <a class="label" href="#def-GenLimit-CharikarPabbaraju-ExhaustivelyGeneratable" title="GenLimit.CharikarPabbaraju.ExhaustivelyGeneratable"><em>exhaustively generatable</em></a>.</li></ul></div>
+    <div class="reading" data-declaration="GenLimit.CharikarPabbaraju.Results.theorem_3"><p>There is a set 𝒞 of <em>languages</em> over (List Bool) with the following properties:</p><ul><li>𝒞 is <em title="Set.Countable">set countable</em>.</li><li>L is <em title="Set.Infinite">infinite</em> for every L ∈ 𝒞.</li><li>K <em title="Language.IsRegular">is regular</em> for every K ∈ 𝒞.</li><li>𝒞 is not <a class="label" href="#def-GenLimit-CharikarPabbaraju-ExhaustivelyGeneratable" title="GenLimit.CharikarPabbaraju.ExhaustivelyGeneratable"><em>exhaustively generatable</em></a>.</li></ul></div>
     
   </section>
   <details class="form lean" aria-label="Lean statement">
@@ -120,7 +120,7 @@
       GenLimit.Generic.UUS C ∧
       (∀ K, K ∈ C → _root_.Language.IsRegular K) ∧
       ¬ GenLimit.CharikarPabbaraju.ExhaustivelyGeneratable C</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Results/Overview.lean#L41">Overview.lean, line 41</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Results/Overview.lean#L41">Overview.lean, line 41</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝒞» : ( Set ( GenLimit.Generic.Language ( List Bool ) ) ) , ( ( Set.Countable «𝒞» ) ) ∧ ( ( ( ∀ L ∈ «𝒞» , ( Set.Infinite L ) ) ) ∧ ( ( ( ∀ K ∈ «𝒞» , ( Language.IsRegular K ) ) ) ∧ ( ( ¬ ( GenLimit.CharikarPabbaraju.ExhaustivelyGeneratable «𝒞» ) ) ) ) ) )</code></pre></div>
   </details>
@@ -135,8 +135,8 @@
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
     <div class="reading" data-declaration="GenLimit.CharikarPabbaraju.Results.theorem_4"><p>Let α be a type. Assume that α is <em title="Countable">countable</em>. Let 𝒞 be a sequence of <em>languages</em> over α.</p>
-<p>Suppose that L is <em title="Set.Infinite">set infinite</em> for every L ∈ <em title="Set.range">range</em>(𝒞).</p>
-<p>Then <em title="Set.range">range</em>(𝒞) is <a class="label" href="#def-GenLimit-CharikarPabbaraju-ExhaustivelyGeneratable" title="GenLimit.CharikarPabbaraju.ExhaustivelyGeneratable"><em>exhaustively generatable</em></a> if and only if <em title="Set.range">range</em>(𝒞) is <a class="label" href="#def-GenLimit-CharikarPabbaraju-WeakAngluinExistence" title="GenLimit.CharikarPabbaraju.WeakAngluinExistence"><em>weak angluin existence</em></a>.</p></div>
+<p>Suppose that L is <em title="Set.Infinite">infinite</em> for every L ∈ the <em title="Set.range">range</em> of 𝒞.</p>
+<p>Then the <em title="Set.range">range</em> of 𝒞 is <a class="label" href="#def-GenLimit-CharikarPabbaraju-ExhaustivelyGeneratable" title="GenLimit.CharikarPabbaraju.ExhaustivelyGeneratable"><em>exhaustively generatable</em></a> if and only if the <em title="Set.range">range</em> of 𝒞 is <a class="label" href="#def-GenLimit-CharikarPabbaraju-WeakAngluinExistence" title="GenLimit.CharikarPabbaraju.WeakAngluinExistence"><em>weak angluin existence</em></a>.</p></div>
     
   </section>
   <details class="form lean" aria-label="Lean statement">
@@ -146,7 +146,7 @@
     (hLanguagesInfinite : GenLimit.Generic.UUS (Set.range F)) :
     GenLimit.CharikarPabbaraju.ExhaustivelyGeneratable (Set.range F) ↔
       GenLimit.CharikarPabbaraju.WeakAngluinExistence (Set.range F)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Results/Overview.lean#L50">Overview.lean, line 50</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Results/Overview.lean#L50">Overview.lean, line 50</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( _ : ( ∀ L ∈ ( Set.range «𝒞» ) , ( Set.Infinite L ) ) ) , ( ( GenLimit.CharikarPabbaraju.ExhaustivelyGeneratable ( Set.range «𝒞» ) ) ↔ ( GenLimit.CharikarPabbaraju.WeakAngluinExistence ( Set.range «𝒞» ) ) )</code></pre></div>
   </details>
@@ -161,7 +161,7 @@
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
     <div class="reading" data-declaration="GenLimit.CharikarPabbaraju.Results.theorem_5"><p>Let α be a type. Assume that α is <em title="Countable">countable</em>. Let 𝒞 be a set of <em>languages</em> over α.</p>
-<p>Suppose that L is <em title="Set.Infinite">set infinite</em> for every L ∈ 𝒞.</p>
+<p>Suppose that L is <em title="Set.Infinite">infinite</em> for every L ∈ 𝒞.</p>
 <p>Then 𝒞 is <a class="label" href="#def-GenLimit-CharikarPabbaraju-UniformlyGeneratableWithFeedback" title="GenLimit.CharikarPabbaraju.UniformlyGeneratableWithFeedback"><em>uniformly generatable with feedback</em></a> if and only if 𝒞 <a class="label" href="#def-GenLimit-CharikarPabbaraju-HasFiniteGFDimension" title="GenLimit.CharikarPabbaraju.HasFiniteGFDimension"><em>has finite GF dimension</em></a>.</p></div>
     
   </section>
@@ -172,7 +172,7 @@
     (hLanguagesInfinite : GenLimit.Generic.UUS C) :
     GenLimit.CharikarPabbaraju.UniformlyGeneratableWithFeedback C ↔
       GenLimit.CharikarPabbaraju.HasFiniteGFDimension C</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Results/Overview.lean#L59">Overview.lean, line 59</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Results/Overview.lean#L59">Overview.lean, line 59</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ ( «𝒞» : ( Set ( GenLimit.Generic.Language α ) ) ) , ∀ ( _ : ( ∀ L ∈ «𝒞» , ( Set.Infinite L ) ) ) , ( ( GenLimit.CharikarPabbaraju.UniformlyGeneratableWithFeedback «𝒞» ) ↔ ( GenLimit.CharikarPabbaraju.HasFiniteGFDimension «𝒞» ) )</code></pre></div>
   </details>
@@ -193,40 +193,40 @@
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.CharikarPabbaraju.ExhaustivelyGeneratable">exhaustively generatable</em> if and only if the following holds.</p>
 <p>There is an <em title="GenLimit.CharikarPabbaraju.ExhaustiveAlgorithm">exhaustive algorithm</em> A over α such that <em title="GenLimit.CharikarPabbaraju.IsExhaustiveGenerator">is exhaustive generator</em>(A, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Exhaustive.lean#L77">Lean definition, line 77</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Exhaustive.lean#L77">Lean definition, line 77</a></p>
           </div><div class="definition" id="def-GenLimit-CharikarPabbaraju-HasFiniteGFDimension">
             <h3><em>has finite GF dimension</em> <code>GenLimit.CharikarPabbaraju.HasFiniteGFDimension</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C <em title="GenLimit.CharikarPabbaraju.HasFiniteGFDimension">has finite GF dimension</em> if and only if the following holds.</p>
 <p>There is d ∈ ℕ such that <em title="GenLimit.CharikarPabbaraju.GFDimensionAtLeast">GF dimension at least</em>(C, d) does not hold.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Feedback.lean#L426">Lean definition, line 426</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Feedback.lean#L426">Lean definition, line 426</a></p>
           </div><div class="definition" id="def-GenLimit-CharikarPabbaraju-NonuniformlyGeneratable">
             <h3><em>nonuniformly generatable</em> <code>GenLimit.CharikarPabbaraju.NonuniformlyGeneratable</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.CharikarPabbaraju.NonuniformlyGeneratable">nonuniformly generatable</em> if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.Generic.Generator">generator</em> gen over α such that <em title="GenLimit.CharikarPabbaraju.IsNonuniformGenerator">is nonuniform generator</em>(gen, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Definitions.lean#L27">Lean definition, line 27</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Definitions.lean#L27">Lean definition, line 27</a></p>
           </div><div class="definition" id="def-GenLimit-CharikarPabbaraju-TwoLanguageMembershipAlgorithm">
             <h3><em>two language membership algorithm</em> <code>GenLimit.CharikarPabbaraju.TwoLanguageMembershipAlgorithm</code></h3>
             <div class="reading"><p>By definition, a <em title="GenLimit.CharikarPabbaraju.TwoLanguageMembershipAlgorithm">two language membership algorithm</em> is an <em title="GenLimit.Support.AdaptiveMembershipDialogue.Algorithm">algorithm</em> over ℕ, <em title="GenLimit.CharikarPabbaraju.TwoLanguageQuery">two language query</em> and ℕ.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/MembershipQueryLowerBoundStatement.lean#L51">Lean definition, line 51</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/MembershipQueryLowerBoundStatement.lean#L51">Lean definition, line 51</a></p>
           </div><div class="definition" id="def-GenLimit-CharikarPabbaraju-UniformlyGeneratableWithFeedback">
             <h3><em>uniformly generatable with feedback</em> <code>GenLimit.CharikarPabbaraju.UniformlyGeneratableWithFeedback</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.CharikarPabbaraju.UniformlyGeneratableWithFeedback">uniformly generatable with feedback</em> if and only if the following holds.</p>
 <p>There are a <em title="GenLimit.CharikarPabbaraju.FeedbackGeneratorStrategy">feedback generator strategy</em> G over α and d ∈ ℕ with the following property. <em title="GenLimit.CharikarPabbaraju.IsUniformFeedbackGeneratorAt">is uniform feedback generator at</em>(G, C, d).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Feedback.lean#L403">Lean definition, line 403</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Feedback.lean#L403">Lean definition, line 403</a></p>
           </div><div class="definition" id="def-GenLimit-CharikarPabbaraju-WeakAngluinExistence">
             <h3><em>weak angluin existence</em> <code>GenLimit.CharikarPabbaraju.WeakAngluinExistence</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.CharikarPabbaraju.WeakAngluinExistence">weak angluin existence</em> if and only if the following holds.</p>
 <p>Let L ∈ C.</p>
 <p>There is a finite set T of elements of α with the following properties:</p><ul><li>T ⊆ L.</li><li>Let L' ∈ C with T ⊆ L'. Suppose that <em title="HasSSubset.SSubset">s subset</em>(L', L). Then L ∖ L' is <em title="Set.Finite">finite</em>.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Exhaustive.lean#L251">Lean definition, line 251</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper04_ExploringFacetsOfLanguageGeneration/Exhaustive.lean#L251">Lean definition, line 251</a></p>
           </div>
         </details>
         <footer>
-          Built from <a href="../Readings/P04.md">the checked readings</a> (SHA-256 <code>616880369c05…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 500 of 500 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2411.15364v2">the PDF</a> (SHA-256 <code>52e1f0d2111d…</code>; the registry records a different copy). LaTeX from <a href="https://arxiv.org/e-print/2411.15364v2">the source</a> (SHA-256 <code>47eb58bec952…</code>). 
+          Built from <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/Readings/P04.md">the checked readings</a> (SHA-256 <code>3cd3292493f1…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 495 of 495 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2411.15364v2">the PDF</a> (SHA-256 <code>52e1f0d2111d…</code>; the registry records a different copy). LaTeX from <a href="https://arxiv.org/e-print/2411.15364v2">the source</a> (SHA-256 <code>47eb58bec952…</code>). 
         </footer>
       </main>
     </div>

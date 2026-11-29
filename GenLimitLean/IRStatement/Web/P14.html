@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2511.04103v1">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Results/Overview.lean">Lean source</a><a href="../RULES.md">Rules</a><a href="../RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2511.04103v1">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -83,7 +83,7 @@
       GenLimit.Generic.Presents stream (F i))
     (k : ℕ) :
     ListIdentifiable F k ↔ KAngluinCondition F k</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Results/Overview.lean#L35">Overview.lean, line 35</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Results/Overview.lean#L35">Overview.lean, line 35</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ DecidableEq α ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( _ : ( ∀ i : ℕ , ( ∃ x : ( ℕ → α ) , ( Set.range x = ( «𝒞» i ) ) ) ) ) , ∀ ( k : ℕ ) , ( ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) ↔ ( GenLimit.ListIdentification.KAngluinCondition «𝒞» k ) )</code></pre></div>
   </details>
@@ -112,7 +112,7 @@
       GenLimit.Generic.Presents stream (F i))
     (k : ℕ) :
     ListIdentifiable F k ↔ HasAngluinStratification F k</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Results/Overview.lean#L47">Overview.lean, line 47</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Results/Overview.lean#L47">Overview.lean, line 47</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ DecidableEq α ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( _ : ( ∀ i : ℕ , ( ∃ x : ( ℕ → α ) , ( Set.range x = ( «𝒞» i ) ) ) ) ) , ∀ ( k : ℕ ) , ( ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) ↔ ( GenLimit.ListIdentification.HasAngluinStratification «𝒞» k ) )</code></pre></div>
   </details>
@@ -128,7 +128,7 @@
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
     <div class="reading" data-declaration="GenLimit.ListIdentification.Results.theorem_3"><p>Let α be a type. Assume that α is <em title="Countable">countable</em>. Assume that equality on α is decidable. Let 𝒞 be a sequence of <em>languages</em> over α. Let k ∈ ℕ.</p>
 <p>Suppose that 𝒞(i) is <em title="Set.Nonempty">nonempty</em> for every i ∈ ℕ.</p>
-<p>All of the following hold:</p><ul><li>Suppose that 𝒞 is <a class="label" href="#def-GenLimit-ListIdentification-ListIdentifiable" title="GenLimit.ListIdentification.ListIdentifiable"><em>list identifiable</em></a> with list size k. Then there is a <a class="label" href="#def-GenLimit-ListIdentification-Statistical-Kernel" title="GenLimit.ListIdentification.Statistical.Kernel"><em>kernel</em></a> 𝒜 over α and k such that 𝒜 identifies 𝒞 at <a class="label" href="#def-GenLimit-ListIdentification-Statistical-Exponential" title="GenLimit.ListIdentification.Statistical.Exponential"><em>exponential</em></a> rate.</li><li>Suppose that 𝒞 is <a class="label" href="#def-GenLimit-ListIdentification-Statistical-NontrivialFor" title="GenLimit.ListIdentification.Statistical.NontrivialFor"><em>nontrivial for</em></a> k. Let 𝒜 be a <a class="label" href="#def-GenLimit-ListIdentification-Statistical-Kernel" title="GenLimit.ListIdentification.Statistical.Kernel"><em>kernel</em></a> over α and k. There are i ∈ ℕ and a <em title="PMF">PMF</em> p over α with the following property. <em title="PMF.support">support</em>(p) = 𝒞(i) and <em title="Real.exp">exp</em>(−2 · ↑t) ≤ <a class="label" href="#def-GenLimit-ListIdentification-Statistical-error" title="GenLimit.ListIdentification.Statistical.error"><em>error</em></a>(𝒞, 𝒜, p, 𝒞(i), t) for infinitely many t ∈ ℕ.</li><li>Suppose that 𝒞 is not <a class="label" href="#def-GenLimit-ListIdentification-ListIdentifiable" title="GenLimit.ListIdentification.ListIdentifiable"><em>list identifiable</em></a> with list size k. Let 𝒜 be a <a class="label" href="#def-GenLimit-ListIdentification-Statistical-Kernel" title="GenLimit.ListIdentification.Statistical.Kernel"><em>kernel</em></a> over α and k. There are i ∈ ℕ and a <em title="PMF">PMF</em> p over α with the following property. <em title="PMF.support">support</em>(p) = 𝒞(i) and 1 / (↑k + 2) &lt; <a class="label" href="#def-GenLimit-ListIdentification-Statistical-error" title="GenLimit.ListIdentification.Statistical.error"><em>error</em></a>(𝒞, 𝒜, p, 𝒞(i), t) for infinitely many t ∈ ℕ.</li></ul></div>
+<p>All of the following hold:</p><ul><li>Suppose that 𝒞 is <a class="label" href="#def-GenLimit-ListIdentification-ListIdentifiable" title="GenLimit.ListIdentification.ListIdentifiable"><em>list identifiable</em></a> with list size k. Then there is a <a class="label" href="#def-GenLimit-ListIdentification-Statistical-Kernel" title="GenLimit.ListIdentification.Statistical.Kernel"><em>kernel</em></a> 𝒜 over α and k such that 𝒜 identifies 𝒞 at <a class="label" href="#def-GenLimit-ListIdentification-Statistical-Exponential" title="GenLimit.ListIdentification.Statistical.Exponential"><em>exponential</em></a> rate.</li><li>Suppose that 𝒞 is <a class="label" href="#def-GenLimit-ListIdentification-Statistical-NontrivialFor" title="GenLimit.ListIdentification.Statistical.NontrivialFor"><em>nontrivial for</em></a> k. Let 𝒜 be a <a class="label" href="#def-GenLimit-ListIdentification-Statistical-Kernel" title="GenLimit.ListIdentification.Statistical.Kernel"><em>kernel</em></a> over α and k. There are i ∈ ℕ and a <em title="PMF">PMF</em> p over α with the following property. the <em title="PMF.support">support</em> of p = 𝒞(i) and <em title="Real.exp">exp</em>(−2 · ↑t) ≤ <a class="label" href="#def-GenLimit-ListIdentification-Statistical-error" title="GenLimit.ListIdentification.Statistical.error"><em>error</em></a>(𝒞, 𝒜, p, 𝒞(i), t) for infinitely many t ∈ ℕ.</li><li>Suppose that 𝒞 is not <a class="label" href="#def-GenLimit-ListIdentification-ListIdentifiable" title="GenLimit.ListIdentification.ListIdentifiable"><em>list identifiable</em></a> with list size k. Let 𝒜 be a <a class="label" href="#def-GenLimit-ListIdentification-Statistical-Kernel" title="GenLimit.ListIdentification.Statistical.Kernel"><em>kernel</em></a> over α and k. There are i ∈ ℕ and a <em title="PMF">PMF</em> p over α with the following property. the <em title="PMF.support">support</em> of p = 𝒞(i) and 1 / (↑k + 2) &lt; <a class="label" href="#def-GenLimit-ListIdentification-Statistical-error" title="GenLimit.ListIdentification.Statistical.error"><em>error</em></a>(𝒞, 𝒜, p, 𝒞(i), t) for infinitely many t ∈ ℕ.</li></ul></div>
     
   </section>
   <details class="form lean" aria-label="Lean statement">
@@ -140,7 +140,7 @@
       ∃ᶠ n : ℕ in atTop, Real.exp (-2*(n : ℝ)) ≤ error F A p (F i) n) ∧
     (¬ ListIdentifiable F k → ∀ A : Kernel α k, ∃ (i : ℕ) (p : PMF α), p.support = F i ∧
       ∃ᶠ n : ℕ in atTop, 1 / ((k : ℝ)+2) &lt; error F A p (F i) n)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Results/Overview.lean#L59">Overview.lean, line 59</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Results/Overview.lean#L59">Overview.lean, line 59</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ [ DecidableEq α ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( k : ℕ ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Nonempty ( «𝒞» i ) ) ) ) , ( ∀ ( _ : ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) ) , ( ∃ «𝒜» : ( GenLimit.ListIdentification.Statistical.Kernel α k ) , ( GenLimit.ListIdentification.Statistical.Exponential «𝒞» «𝒜» ) ) ) ∧ ( ( ∀ ( _ : ( GenLimit.ListIdentification.Statistical.NontrivialFor «𝒞» k ) ) , ∀ ( «𝒜» : ( GenLimit.ListIdentification.Statistical.Kernel α k ) ) , ( ∃ i : ℕ , ∃ p : ( PMF α ) , ( ( ( PMF.support p ) = ( «𝒞» i ) ) ∧ ( ∃ᶠ ( t : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 2 ) * ( ↑ t ) ) ) ≤ ( GenLimit.ListIdentification.Statistical.error «𝒞» «𝒜» p ( «𝒞» i ) t ) ) ) ) ) ) ∧ ( ∀ ( _ : ( ¬ ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) ) ) , ∀ ( «𝒜» : ( GenLimit.ListIdentification.Statistical.Kernel α k ) ) , ( ∃ i : ℕ , ∃ p : ( PMF α ) , ( ( ( PMF.support p ) = ( «𝒞» i ) ) ∧ ( ∃ᶠ ( t : ℕ ) in Filter.atTop , ( ( 1 / ( ( ↑ k ) + 2 ) ) &lt; ( GenLimit.ListIdentification.Statistical.error «𝒞» «𝒜» p ( «𝒞» i ) t ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -167,7 +167,7 @@
     <div class="source"><code class="name">GenLimit.ListIdentification.Results.theorem_9</code><p class="doc"><span>Docstring.</span> Theorem 9 on a fair infinite bit tape, with one bit per input symbol.</p><pre><code>theorem theorem_9 (F : Generic.LanguageFamily α) (k : ℕ) (p : ℝ) (hp : p ≤ 1) :
     (ListIdentifiable F k → Probabilistic.Identifies F k p) ∧
       ((k : ℝ)/(k+1) &lt; p → Probabilistic.Identifies F k p → ListIdentifiable F k)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Results/Overview.lean#L69">Overview.lean, line 69</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Results/Overview.lean#L69">Overview.lean, line 69</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( k : ℕ ) , ∀ ( p : ℝ ) , ∀ ( _ : ( p ≤ 1 ) ) , ( ∀ ( _ : ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) ) , ( GenLimit.ListIdentification.Probabilistic.Identifies «𝒞» k p ) ) ∧ ( ∀ ( _ : ( ( ( ↑ k ) / ( ( ↑ k ) + 1 ) ) &lt; p ) ) , ∀ ( _ : ( GenLimit.ListIdentification.Probabilistic.Identifies «𝒞» k p ) ) , ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) )</code></pre></div>
   </details>
@@ -181,7 +181,7 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.ListIdentification.Results.theorem_10"><p>Let α be a type. Assume that α is <em title="MeasurableSpace">measurable space</em>. Assume that α is <em title="Countable">countable</em>. Assume that α is <em title="MeasurableSingletonClass">measurable singleton class</em>. Let 𝒞 be a sequence of <em>languages</em> over α. Let k ∈ ℕ. Let p ∈ ℝ with p ≤ 1.</p>
+    <div class="reading" data-declaration="GenLimit.ListIdentification.Results.theorem_10"><p>Let α be a type. Assume that α is <em title="MeasurableSpace">measurable space</em>, <em title="Countable">countable</em> and <em title="MeasurableSingletonClass">measurable singleton class</em>. Let 𝒞 be a sequence of <em>languages</em> over α. Let k ∈ ℕ. Let p ∈ ℝ with p ≤ 1.</p>
 <p>Then <a class="label" href="#def-GenLimit-ListIdentification-InfiniteDraws-Identifies" title="GenLimit.ListIdentification.InfiniteDraws.Identifies"><em>infinite draws identifies</em></a> 𝒞 with list size k with probability at least p if and only if <a class="label" href="#def-GenLimit-ListIdentification-Probabilistic-Identifies" title="GenLimit.ListIdentification.Probabilistic.Identifies"><em>probabilistic identifies</em></a> 𝒞 with list size k with probability at least p.</p></div>
     
   </section>
@@ -190,7 +190,7 @@
     <div class="source"><code class="name">GenLimit.ListIdentification.Results.theorem_10</code><p class="doc"><span>Docstring.</span> Theorem 10 compares eventual success probabilities on genuine IID draws and on each exact presentation with a fair bit tape.</p><pre><code>theorem theorem_10 [MeasurableSpace α] [Countable α] [MeasurableSingletonClass α]
     (F : Generic.LanguageFamily α) (k : ℕ) (p : ℝ) (hp : p ≤ 1) :
     InfiniteDraws.Identifies F k p ↔ Probabilistic.Identifies F k p</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Results/Overview.lean#L76">Overview.lean, line 76</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Results/Overview.lean#L76">Overview.lean, line 76</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ MeasurableSpace α ] , ∀ [ Countable α ] , ∀ [ MeasurableSingletonClass α ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( k : ℕ ) , ∀ ( p : ℝ ) , ∀ ( _ : ( p ≤ 1 ) ) , ( ( GenLimit.ListIdentification.InfiniteDraws.Identifies «𝒞» k p ) ↔ ( GenLimit.ListIdentification.Probabilistic.Identifies «𝒞» k p ) )</code></pre></div>
   </details>
@@ -210,54 +210,54 @@
             <h3><em>error</em> <code>GenLimit.ListIdentification.Statistical.error</code></h3>
             <div class="reading"><p>Let α be a type. Let k ∈ ℕ. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let A be a <a class="label" href="#def-GenLimit-ListIdentification-Statistical-Kernel" title="GenLimit.ListIdentification.Statistical.Kernel"><em>kernel</em></a> over α and k. Let p be a <em title="PMF">PMF</em> over α. Let K be a <em title="GenLimit.Generic.Language">language</em> over α. Let n ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.ListIdentification.Statistical.error">error</em>(F, A, p, K, n) = <em title="GenLimit.DiscreteIID.probability">probability</em>(<em title="PMF.bind">bind</em>(<em title="GenLimit.DiscreteIID.samples">samples</em>(p, n), A), <em title="GenLimit.ListIdentification.Statistical.misses">misses</em>(F, K)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Statistical.lean#L18">Lean definition, line 18</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Statistical.lean#L18">Lean definition, line 18</a></p>
           </div><div class="definition" id="def-GenLimit-ListIdentification-Statistical-Exponential">
             <h3><em>exponential</em> <code>GenLimit.ListIdentification.Statistical.Exponential</code></h3>
             <div class="reading"><p>Let α be a type. Let k ∈ ℕ. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let A be a <a class="label" href="#def-GenLimit-ListIdentification-Statistical-Kernel" title="GenLimit.ListIdentification.Statistical.Kernel"><em>kernel</em></a> over α and k.</p>
 <p>By definition, A identifies F at <em title="GenLimit.ListIdentification.Statistical.Exponential">exponential</em> rate if and only if the following holds.</p>
 <p>Let i ∈ ℕ. Let p be a <em title="PMF">PMF</em> over α.</p>
-<p>Suppose that <em title="PMF.support">support</em>(p) = F(i).</p>
+<p>Suppose that the <em title="PMF.support">support</em> of p = F(i).</p>
 <p>Then there is c ∈ ℝ with the following properties:</p><ul><li>c &gt; 0.</li><li>There is D ∈ ℝ with the following properties:<ul><li>D &gt; 0.</li><li><a class="label" href="#def-GenLimit-ListIdentification-Statistical-error" title="GenLimit.ListIdentification.Statistical.error"><em>error</em></a>(F, A, p, F(i), n) ≤ D · <em title="Real.exp">exp</em>(−c · ↑n) for every n ∈ ℕ.</li></ul></li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Statistical.lean#L22">Lean definition, line 22</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Statistical.lean#L22">Lean definition, line 22</a></p>
           </div><div class="definition" id="def-GenLimit-ListIdentification-HasAngluinStratification">
             <h3><em>has angluin stratification</em> <code>GenLimit.ListIdentification.HasAngluinStratification</code></h3>
             <div class="reading"><p>Let α be a type. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let k ∈ ℕ.</p>
 <p>By definition, F <em title="GenLimit.ListIdentification.HasAngluinStratification">has angluin stratification</em> with k layers if and only if the following holds.</p>
-<p>There is a list layers of subsets of ℕ with the following properties:</p><ul><li><em title="List.length">length</em>(layers) = k.</li><li>layers <em title="GenLimit.ListIdentification.CoversAllIndices">covers all indices</em>.</li><li><em title="GenLimit.ListIdentification.RelativeConditionTwo">relative condition two</em>(F, I) for every I ∈ layers.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Stratification.lean#L43">Lean definition, line 43</a></p>
+<p>There is a list layers of subsets of ℕ with the following properties:</p><ul><li>layers has length k.</li><li>layers <em title="GenLimit.ListIdentification.CoversAllIndices">covers all indices</em>.</li><li><em title="GenLimit.ListIdentification.RelativeConditionTwo">relative condition two</em>(F, I) for every I ∈ layers.</li></ul></div>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Stratification.lean#L43">Lean definition, line 43</a></p>
           </div><div class="definition" id="def-GenLimit-ListIdentification-InfiniteDraws-Identifies">
             <h3><em>infinite draws identifies</em> <code>GenLimit.ListIdentification.InfiniteDraws.Identifies</code></h3>
             <div class="reading"><p>Let α be a type. Assume that α is <em title="MeasurableSpace">measurable space</em>. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let k ∈ ℕ. Let p ∈ ℝ.</p>
 <p>By definition, <em title="GenLimit.ListIdentification.InfiniteDraws.Identifies">infinite draws identifies</em> F with list size k with probability at least p if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.ListIdentification.ListIdentifier">list identifier</em> D over α and k, depending only on α, F, k and p, with the following property.</p>
 <p>Let z ∈ ℕ. Let q be a <em title="PMF">PMF</em> over α.</p>
-<p>Suppose that <em title="PMF.support">support</em>(q) = F(z).</p>
+<p>Suppose that the <em title="PMF.support">support</em> of q = F(z).</p>
 <p>Then p ≤ <em title="MeasureTheory.Measure.real">real</em>(<em title="GenLimit.ListIdentification.InfiniteDraws.iid">iid</em>(<em title="PMF.toMeasure">to measure</em>(q)), <em title="GenLimit.ListIdentification.InfiniteDraws.success">success</em>(F, D, z)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/DrawSimulation.lean#L26">Lean definition, line 26</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/DrawSimulation.lean#L26">Lean definition, line 26</a></p>
           </div><div class="definition" id="def-GenLimit-ListIdentification-KAngluinCondition">
             <h3><em>k angluin condition</em> <code>GenLimit.ListIdentification.KAngluinCondition</code></h3>
             <div class="reading"><p>Let α be a type. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let k ∈ ℕ.</p>
 <p>By definition, F satisfies <em title="GenLimit.ListIdentification.KAngluinCondition">k angluin condition</em> for k if and only if the following holds.</p>
 <p>Let i ∈ ℕ.</p>
 <p>Then <em title="GenLimit.ListIdentification.Psi">psi</em>(F, i, k).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Psi.lean#L37">Lean definition, line 37</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Psi.lean#L37">Lean definition, line 37</a></p>
           </div><div class="definition" id="def-GenLimit-ListIdentification-Statistical-Kernel">
             <h3><em>kernel</em> <code>GenLimit.ListIdentification.Statistical.Kernel</code></h3>
             <div class="reading"><p>Let α be a type. Let k ∈ ℕ.</p>
 <p>By definition, a <em title="GenLimit.ListIdentification.Statistical.Kernel">kernel</em> over α and k is a function from words over α to <em title="PMF">PMF</em>(({0, …, k − 1} → ℕ)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Statistical.lean#L13">Lean definition, line 13</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Statistical.lean#L13">Lean definition, line 13</a></p>
           </div><div class="definition" id="def-GenLimit-ListIdentification-ListIdentifiable">
             <h3><em>list identifiable</em> <code>GenLimit.ListIdentification.ListIdentifiable</code></h3>
             <div class="reading"><p>Let α be a type. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let k ∈ ℕ.</p>
 <p>By definition, F is <em title="GenLimit.ListIdentification.ListIdentifiable">list identifiable</em> with list size k if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.ListIdentification.ListIdentifier">list identifier</em> A over α and k such that <em title="GenLimit.ListIdentification.ListIdentifies">list identifies</em>(A, F).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Definitions.lean#L52">Lean definition, line 52</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Definitions.lean#L52">Lean definition, line 52</a></p>
           </div><div class="definition" id="def-GenLimit-ListIdentification-Statistical-NontrivialFor">
             <h3><em>nontrivial for</em> <code>GenLimit.ListIdentification.Statistical.NontrivialFor</code></h3>
             <div class="reading"><p>Let α be a type. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let k ∈ ℕ.</p>
 <p>By definition, F is <em title="GenLimit.ListIdentification.Statistical.NontrivialFor">nontrivial for</em> k if and only if the following holds.</p>
-<p>There are a finite set S of <em title="GenLimit.Generic.Language">languages</em> over α and an element x of α with the following properties:</p><ul><li><em title="Finset.card">card</em>(S) = k + 1.</li><li>Let K ∈ S. Then K ∈ <em title="Set.range">range</em>(F) and x ∈ K.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/StatisticalRates.lean#L9">Lean definition, line 9</a></p>
+<p>There are a finite set S of <em title="GenLimit.Generic.Language">languages</em> over α and an element x of α with the following properties:</p><ul><li><em title="Finset.card">card</em>(S) = k + 1.</li><li>Let K ∈ S. Then K ∈ the <em title="Set.range">range</em> of F and x ∈ K.</li></ul></div>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/StatisticalRates.lean#L9">Lean definition, line 9</a></p>
           </div><div class="definition" id="def-GenLimit-ListIdentification-Probabilistic-Identifies">
             <h3><em>probabilistic identifies</em> <code>GenLimit.ListIdentification.Probabilistic.Identifies</code></h3>
             <div class="reading"><p>Let α be a type. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let k ∈ ℕ. Let p ∈ ℝ.</p>
@@ -266,11 +266,11 @@
 <p>Let z ∈ ℕ. Let s be a <em title="GenLimit.Generic.Stream">stream</em> over α.</p>
 <p>Suppose that <em title="GenLimit.Generic.Presents">presents</em>(s, F(z)).</p>
 <p>Then p ≤ <em title="MeasureTheory.Measure.real">real</em>(<em title="GenLimit.ListIdentification.Probabilistic.fair">fair</em>, <em title="GenLimit.ListIdentification.Probabilistic.stableEvent">stable event</em>(F, A, s, z)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Probabilistic.lean#L36">Lean definition, line 36</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper14_ListLanguageIdentification/Probabilistic.lean#L36">Lean definition, line 36</a></p>
           </div>
         </details>
         <footer>
-          Built from <a href="../Readings/P14.md">the checked readings</a> (SHA-256 <code>0c5e83025949…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 497 of 497 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2511.04103v1">the PDF</a> (SHA-256 <code>fdc00078c5ca…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2511.04103v1">the source</a> (SHA-256 <code>ed5d5a97c182…</code>). 
+          Built from <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/Readings/P14.md">the checked readings</a> (SHA-256 <code>d38e24391adf…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 495 of 495 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2511.04103v1">the PDF</a> (SHA-256 <code>fdc00078c5ca…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2511.04103v1">the source</a> (SHA-256 <code>ed5d5a97c182…</code>). 
         </footer>
       </main>
     </div>

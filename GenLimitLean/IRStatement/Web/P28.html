@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2605.06211v1">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean">Lean source</a><a href="../RULES.md">Rules</a><a href="../RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2605.06211v1">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -81,7 +81,7 @@
     <div class="source"><code class="name">GenLimit.ContrastiveGeneration.Results.infinite_defect_identification</code><p class="doc"><span>Docstring.</span> Section 1.1, result (4), for every finite corruption budget.</p><pre><code>theorem infinite_defect_identification (F : Generic.LanguageFamily α)
     (gap : ∀ i j, F i ≠ F j → defectNumber (F i) (F j) = ⊤) :
     FinitelyCorruptionContrastivelyIdentifiable F</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L29">Overview.lean, line 29</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L29">Overview.lean, line 29</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ ( F : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( _ : ( ∀ ( i j : ℕ ) , ( ( ( F i ) ≠ ( F j ) ) → ( ( GenLimit.ContrastiveGeneration.defectNumber ( F i ) ( F j ) ) = Top.top ) ) ) ) , ( GenLimit.ContrastiveGeneration.FinitelyCorruptionContrastivelyIdentifiable F )</code></pre></div>
   </details>
@@ -95,7 +95,7 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.ContrastiveGeneration.Results.proposition_4_2"><p>Let α be a type. Let h and g be subsets of α. Let x₀ ∈ h. Let enumeration be a sequence of elements of α with h ⊆ <em title="Set.range">range</em>(enumeration).</p>
+    <div class="reading" data-declaration="GenLimit.ContrastiveGeneration.Results.proposition_4_2"><p>Let α be a type. Let h and g be subsets of α. Let x₀ ∈ h. Let enumeration be a sequence of elements of α with h ⊆ the <em title="Set.range">range</em> of enumeration.</p>
 <p>Then g is <a class="label" href="#def-GenLimit-ContrastiveGeneration-NotEliminableFrom" title="GenLimit.ContrastiveGeneration.NotEliminableFrom"><em>not eliminable from</em></a> h if and only if h ⊆ <a class="label" href="#def-GenLimit-ContrastiveGeneration-commonVertices" title="GenLimit.ContrastiveGeneration.commonVertices"><em>common vertices</em></a>(h, g).</p></div>
     
   </section>
@@ -104,7 +104,7 @@
     <div class="source"><code class="name">GenLimit.ContrastiveGeneration.Results.proposition_4_2</code><p class="doc"><span>Docstring.</span> Proposition 4.2 characterizes non-eliminability by coverage of the target.</p><pre><code>theorem proposition_4_2 {h g : Set α} (x₀ : α) (hx₀ : x₀ ∈ h)
     (enumeration : ℕ → α) (henum : h ⊆ Set.range enumeration) :
     NotEliminableFrom g h ↔ h ⊆ commonVertices h g</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L35">Overview.lean, line 35</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L35">Overview.lean, line 35</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ ( h g : ( Set α ) ) , ∀ x₀ ∈ h , ∀ ( enumeration : ( ℕ → α ) ) , ∀ ( _ : ( binrel% HasSubset.Subset h ( Set.range enumeration ) ) ) , ( ( GenLimit.ContrastiveGeneration.NotEliminableFrom g h ) ↔ ( binrel% HasSubset.Subset h ( GenLimit.ContrastiveGeneration.commonVertices h g ) ) )</code></pre></div>
   </details>
@@ -132,7 +132,7 @@
       (NotEliminableFrom g h ↔ h ⊂ g ∨
         (Incomparable h g ∧ Disjoint h g) ∨
         (Incomparable h g ∧ (h ∩ g).Nonempty ∧ h ∪ g ≠ Set.univ)))</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L43">Overview.lean, line 43</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L43">Overview.lean, line 43</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ ( h g : ( Set α ) ) , ( ( ( binrel% HasSubset.Subset h ( GenLimit.ContrastiveGeneration.commonVertices h g ) ) ) ↔ ( ( ∀ ( _ : ( Set.Nonempty ( h ∩ g ) ) ) , ( Set.Nonempty ( HasCompl.compl ( h ∪ g ) ) ) ) ∧ ( ∀ ( _ : ( Set.Nonempty ( h \ g ) ) ) , ( Set.Nonempty ( g \ h ) ) ) ) ) ∧ ( ∀ [ Countable α ] , ∀ ( _ : ( Set.Nonempty h ) ) , ∀ ( _ : ( Set.Nonempty ( HasCompl.compl g ) ) ) , ∀ ( _ : ( h ≠ g ) ) , ( ( GenLimit.ContrastiveGeneration.NotEliminableFrom g h ) ) ↔ ( ( ( HasSSubset.SSubset h g ) ) ∨ ( ( ( ( GenLimit.ContrastiveGeneration.Incomparable h g ) ∧ ( Disjoint h g ) ) ) ∨ ( ( ( GenLimit.ContrastiveGeneration.Incomparable h g ) ∧ ( ( Set.Nonempty ( h ∩ g ) ) ∧ ( ( h ∪ g ) ≠ Set.univ ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -146,9 +146,9 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.ContrastiveGeneration.Results.theorem_4_7"><p>Let α be a type. Assume that α is <em title="Nonempty">nonempty</em>. Assume that α is <em title="Countable">countable</em>. Assume that α is <em title="Infinite">infinite</em>. Let F be a sequence of <em>languages</em> over α.</p>
+    <div class="reading" data-declaration="GenLimit.ContrastiveGeneration.Results.theorem_4_7"><p>Let α be a type. Assume that α is <em title="Nonempty">nonempty</em>, <em title="Countable">countable</em> and infinite. Let F be a sequence of <em>languages</em> over α.</p>
 <p>Suppose that F is <a class="label" href="#def-GenLimit-ContrastiveGeneration-AllProperNontrivial" title="GenLimit.ContrastiveGeneration.AllProperNontrivial"><em>all proper nontrivial</em></a>.</p>
-<p>The following are equivalent:</p><ul><li>F is <a class="label" href="#def-GenLimit-ContrastiveGeneration-ContrastivelyIdentifiable" title="GenLimit.ContrastiveGeneration.ContrastivelyIdentifiable"><em>contrastively identifiable</em></a>.</li><li>All of the following hold:<ul><li>F is <a class="label" href="#def-GenLimit-ContrastiveGeneration-TextIdentifiable" title="GenLimit.ContrastiveGeneration.TextIdentifiable"><em>text identifiable</em></a>.</li><li>Let h<sub>3</sub> ∈ <em title="Set.range">range</em>(F). Let g ∈ <em title="Set.range">range</em>(F). Suppose that h<sub>3</sub> is <a class="label" href="#def-GenLimit-ContrastiveGeneration-Incomparable" title="GenLimit.ContrastiveGeneration.Incomparable"><em>incomparable</em></a> with g. Then <a class="label" href="#def-GenLimit-ContrastiveGeneration-OverlappingCover" title="GenLimit.ContrastiveGeneration.OverlappingCover"><em>overlapping cover</em></a>(h<sub>3</sub>, g).</li></ul></li></ul></div>
+<p>The following are equivalent:</p><ul><li>F is <a class="label" href="#def-GenLimit-ContrastiveGeneration-ContrastivelyIdentifiable" title="GenLimit.ContrastiveGeneration.ContrastivelyIdentifiable"><em>contrastively identifiable</em></a>.</li><li>All of the following hold:<ul><li>F is <a class="label" href="#def-GenLimit-ContrastiveGeneration-TextIdentifiable" title="GenLimit.ContrastiveGeneration.TextIdentifiable"><em>text identifiable</em></a>.</li><li>Let h<sub>3</sub> ∈ the <em title="Set.range">range</em> of F. Let g ∈ the <em title="Set.range">range</em> of F. Suppose that h<sub>3</sub> is <a class="label" href="#def-GenLimit-ContrastiveGeneration-Incomparable" title="GenLimit.ContrastiveGeneration.Incomparable"><em>incomparable</em></a> with g. Then <a class="label" href="#def-GenLimit-ContrastiveGeneration-OverlappingCover" title="GenLimit.ContrastiveGeneration.OverlappingCover"><em>overlapping cover</em></a>(h<sub>3</sub>, g).</li></ul></li></ul></div>
     
   </section>
   <details class="form lean" aria-label="Lean statement">
@@ -157,7 +157,7 @@
     (F : Generic.LanguageFamily α) (hproper : AllProperNontrivial F) :
     ContrastivelyIdentifiable F ↔
       TextIdentifiable F ∧ IncomparablePairsOverlap (Set.range F)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L55">Overview.lean, line 55</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L55">Overview.lean, line 55</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ Nonempty α ] , ∀ [ Countable α ] , ∀ [ Infinite α ] , ∀ ( F : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( _ : ( GenLimit.ContrastiveGeneration.AllProperNontrivial F ) ) , ( ( GenLimit.ContrastiveGeneration.ContrastivelyIdentifiable F ) ) ↔ ( ( ( GenLimit.ContrastiveGeneration.TextIdentifiable F ) ) ∧ ( ∀ h_3 ∈ ( Set.range F ) , ∀ g ∈ ( Set.range F ) , ∀ ( _ : ( GenLimit.ContrastiveGeneration.Incomparable h_3 g ) ) , ( GenLimit.ContrastiveGeneration.OverlappingCover h_3 g ) ) )</code></pre></div>
   </details>
@@ -181,7 +181,7 @@
     (UniformlyContrastivelyGeneratable 𝓗 ↔ FiniteContrastiveClosureDimension 𝓗) ∧
       ∀ d : ℕ, ContrastiveClosureDimensionEquals 𝓗 d →
         IsLeastPositiveUniformThreshold 𝓗 (d + 1)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L64">Overview.lean, line 64</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L64">Overview.lean, line 64</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ Nonempty α ] , ∀ ( «𝓗» : ( Set ( Set α ) ) ) , ( ( ( GenLimit.ContrastiveGeneration.UniformlyContrastivelyGeneratable «𝓗» ) ↔ ( GenLimit.ContrastiveGeneration.FiniteContrastiveClosureDimension «𝓗» ) ) ) ∧ ( ∀ ( d : ℕ ) , ∀ ( _ : ( GenLimit.ContrastiveGeneration.ContrastiveClosureDimensionEquals «𝓗» d ) ) , ( GenLimit.ContrastiveGeneration.IsLeastPositiveUniformThreshold «𝓗» ( d + 1 ) ) )</code></pre></div>
   </details>
@@ -206,7 +206,7 @@
       ∃ classes : ℕ → Set (Set α),
         Generic.IsNondecreasingCover 𝓗 classes ∧
         ∀ n, FiniteContrastiveClosureDimension (classes n)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L73">Overview.lean, line 73</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L73">Overview.lean, line 73</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ Nonempty α ] , ∀ ( «𝓗» : ( Set ( Set α ) ) ) , ( ( GenLimit.ContrastiveGeneration.NonuniformlyContrastivelyGeneratable «𝓗» ) ) ↔ ( ( ∃ classes : ( ℕ → ( Set ( Set α ) ) ) , ( ( ( Monotone classes ) ∧ ( «𝓗» = ( Set.iUnion ( fun n =&gt; ( classes n ) ) ) ) ) ) ∧ ( ( ∀ n : ℕ , ( GenLimit.ContrastiveGeneration.FiniteContrastiveClosureDimension ( classes n ) ) ) ) ) )</code></pre></div>
   </details>
@@ -221,7 +221,7 @@
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
     <div class="reading" data-declaration="GenLimit.ContrastiveGeneration.Results.proposition_5_8"><p>Let α be a type. Assume that α is <em title="Nonempty">nonempty</em>. Let 𝓗 be a set of subsets of α.</p>
-<p>Suppose that for every h<sub>1</sub> ∈ 𝓗, for every sequence P of <em>edges</em> over α, if <a class="label" href="#def-GenLimit-ContrastiveGeneration-IsContrastivePresentation" title="GenLimit.ContrastiveGeneration.IsContrastivePresentation"><em>is contrastive presentation</em></a>(P, h<sub>1</sub>), then <em title="GenLimit.ContrastiveGeneration.edgeClosure">edge closure</em>(𝓗, <a class="label" href="#def-GenLimit-ContrastiveGeneration-streamPrefix" title="GenLimit.ContrastiveGeneration.streamPrefix"><em>stream prefix</em></a>(P, t)) is <em title="Set.Infinite">set infinite</em> for every t ∈ ℕ.</p>
+<p>Suppose that for every h<sub>1</sub> ∈ 𝓗, for every sequence P of <em>edges</em> over α, if <a class="label" href="#def-GenLimit-ContrastiveGeneration-IsContrastivePresentation" title="GenLimit.ContrastiveGeneration.IsContrastivePresentation"><em>is contrastive presentation</em></a>(P, h<sub>1</sub>), then <em title="GenLimit.ContrastiveGeneration.edgeClosure">edge closure</em>(𝓗, <a class="label" href="#def-GenLimit-ContrastiveGeneration-streamPrefix" title="GenLimit.ContrastiveGeneration.streamPrefix"><em>stream prefix</em></a>(P, t)) is <em title="Set.Infinite">infinite</em> for every t ∈ ℕ.</p>
 <p>Then 𝓗 is <a class="label" href="#def-GenLimit-ContrastiveGeneration-ContrastivelyGeneratable" title="GenLimit.ContrastiveGeneration.ContrastivelyGeneratable"><em>contrastively generatable</em></a>.</p></div>
     
   </section>
@@ -229,7 +229,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">proposition_5_8</code></summary>
     <div class="source"><code class="name">GenLimit.ContrastiveGeneration.Results.proposition_5_8</code><p class="doc"><span>Docstring.</span> Proposition 5.8 gives generation from infinite safe cores.</p><pre><code>theorem proposition_5_8 [Nonempty α] (𝓗 : Set (Set α)) (hsafe : InfiniteSafeCores 𝓗) :
     ContrastivelyGeneratable 𝓗</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L81">Overview.lean, line 81</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L81">Overview.lean, line 81</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ Nonempty α ] , ∀ ( «𝓗» : ( Set ( Set α ) ) ) , ∀ ( _ : ( ∀ h_1 ∈ «𝓗» , ( ∀ P : ( ℕ → ( GenLimit.ContrastiveGeneration.Edge α ) ) , ( ( GenLimit.ContrastiveGeneration.IsContrastivePresentation P h_1 ) → ( ∀ t : ℕ , ( Set.Infinite ( GenLimit.ContrastiveGeneration.edgeClosure «𝓗» ( GenLimit.ContrastiveGeneration.streamPrefix P t ) ) ) ) ) ) ) ) , ( GenLimit.ContrastiveGeneration.ContrastivelyGeneratable «𝓗» )</code></pre></div>
   </details>
@@ -252,7 +252,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">proposition_5_11</code></summary>
     <div class="source"><code class="name">GenLimit.ContrastiveGeneration.Results.proposition_5_11</code><p class="doc"><span>Docstring.</span> Proposition 5.11 gives generation from an eventual core.</p><pre><code>theorem proposition_5_11 (𝓗 : Set (Set α)) (core : ℕ → α) (hcore : IsEventualCore 𝓗 core) :
     ContrastivelyGeneratable 𝓗</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L86">Overview.lean, line 86</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L86">Overview.lean, line 86</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ ( «𝓗» : ( Set ( Set α ) ) ) , ∀ ( core : ( ℕ → α ) ) , ∀ ( _ : ( GenLimit.ContrastiveGeneration.IsEventualCore «𝓗» core ) ) , ( GenLimit.ContrastiveGeneration.ContrastivelyGeneratable «𝓗» )</code></pre></div>
   </details>
@@ -279,7 +279,7 @@
     (hshared : IsSharedPresentation stream family)
     (hcore : IsFiniteFamilyIntersection family core) :
     ¬ContrastivelyGeneratable 𝓗</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L92">Overview.lean, line 92</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L92">Overview.lean, line 92</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ ( «𝓗» : ( Set ( Set α ) ) ) , ∀ ( «ℱ» : ( Finset ( Set α ) ) ) , ∀ ( core : ( Finset α ) ) , ∀ ( P : ( ℕ → ( GenLimit.ContrastiveGeneration.Edge α ) ) ) , ∀ ( _ : ( Finset.Nonempty «ℱ» ) ) , ∀ ( _ : ( ∀ h ∈ «ℱ» , ( h ∈ «𝓗» ) ) ) , ∀ ( _ : ( GenLimit.ContrastiveGeneration.IsSharedPresentation P «ℱ» ) ) , ∀ ( _ : ( ∀ x : α , ( ( x ∈ core ) ↔ ( ∀ h ∈ «ℱ» , ( x ∈ h ) ) ) ) ) , ( ¬ ( GenLimit.ContrastiveGeneration.ContrastivelyGeneratable «𝓗» ) )</code></pre></div>
   </details>
@@ -293,7 +293,7 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.ContrastiveGeneration.Results.theorem_5_13"><p>Let CI = <a class="label" href="#def-GenLimit-ContrastiveGeneration-cleanFamilies" title="GenLimit.ContrastiveGeneration.cleanFamilies"><em>clean families</em></a>(<a class="label" href="#def-GenLimit-ContrastiveGeneration-ContrastivelyIdentifiable" title="GenLimit.ContrastiveGeneration.ContrastivelyIdentifiable"><em>contrastively identifiable</em></a>). Let TI = <a class="label" href="#def-GenLimit-ContrastiveGeneration-cleanFamilies" title="GenLimit.ContrastiveGeneration.cleanFamilies"><em>clean families</em></a>(<a class="label" href="#def-GenLimit-ContrastiveGeneration-TextIdentifiable" title="GenLimit.ContrastiveGeneration.TextIdentifiable"><em>text identifiable</em></a>). Let CG = <a class="label" href="#def-GenLimit-ContrastiveGeneration-cleanFamilies" title="GenLimit.ContrastiveGeneration.cleanFamilies"><em>clean families</em></a>((the property F ↦ <em title="Set.range">range</em>(F) is <a class="label" href="#def-GenLimit-ContrastiveGeneration-ContrastivelyGeneratable" title="GenLimit.ContrastiveGeneration.ContrastivelyGeneratable"><em>contrastively generatable</em></a>)). Let TG = <a class="label" href="#def-GenLimit-ContrastiveGeneration-cleanFamilies" title="GenLimit.ContrastiveGeneration.cleanFamilies"><em>clean families</em></a>((the property F ↦ <em title="Set.range">range</em>(F) is <a class="label" href="#def-GenLimit-Generic-GeneratableInLimit" title="GenLimit.Generic.GeneratableInLimit"><em>generatable in limit</em></a>)).</p>
+    <div class="reading" data-declaration="GenLimit.ContrastiveGeneration.Results.theorem_5_13"><p>Let CI = <a class="label" href="#def-GenLimit-ContrastiveGeneration-cleanFamilies" title="GenLimit.ContrastiveGeneration.cleanFamilies"><em>clean families</em></a>(<a class="label" href="#def-GenLimit-ContrastiveGeneration-ContrastivelyIdentifiable" title="GenLimit.ContrastiveGeneration.ContrastivelyIdentifiable"><em>contrastively identifiable</em></a>). Let TI = <a class="label" href="#def-GenLimit-ContrastiveGeneration-cleanFamilies" title="GenLimit.ContrastiveGeneration.cleanFamilies"><em>clean families</em></a>(<a class="label" href="#def-GenLimit-ContrastiveGeneration-TextIdentifiable" title="GenLimit.ContrastiveGeneration.TextIdentifiable"><em>text identifiable</em></a>). Let CG = <a class="label" href="#def-GenLimit-ContrastiveGeneration-cleanFamilies" title="GenLimit.ContrastiveGeneration.cleanFamilies"><em>clean families</em></a>((the property F ↦ the <em title="Set.range">range</em> of F is <a class="label" href="#def-GenLimit-ContrastiveGeneration-ContrastivelyGeneratable" title="GenLimit.ContrastiveGeneration.ContrastivelyGeneratable"><em>contrastively generatable</em></a>)). Let TG = <a class="label" href="#def-GenLimit-ContrastiveGeneration-cleanFamilies" title="GenLimit.ContrastiveGeneration.cleanFamilies"><em>clean families</em></a>((the property F ↦ the <em title="Set.range">range</em> of F is <a class="label" href="#def-GenLimit-Generic-GeneratableInLimit" title="GenLimit.Generic.GeneratableInLimit"><em>generatable in limit</em></a>)).</p>
 <p>Then <em title="HasSSubset.SSubset">s subset</em>(CI, CG). Also, <em title="HasSSubset.SSubset">s subset</em>(CG, TG). Also, <em title="HasSSubset.SSubset">s subset</em>(CI, TI). Also, <em title="HasSSubset.SSubset">s subset</em>(TI, TG).</p></div>
     
   </section>
@@ -301,7 +301,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_5_13</code></summary>
     <div class="source"><code class="name">GenLimit.ContrastiveGeneration.Results.theorem_5_13</code><p class="doc"><span>Docstring.</span> Theorem 5.13. On countable classes of infinite proper supports, the punctured and disjoint families witness the four strict inclusions below.</p><pre><code>theorem theorem_5_13 :
     let CI</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L102">Overview.lean, line 102</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L102">Overview.lean, line 102</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>let CI := ( GenLimit.ContrastiveGeneration.cleanFamilies GenLimit.ContrastiveGeneration.ContrastivelyIdentifiable ) ; let TI := ( GenLimit.ContrastiveGeneration.cleanFamilies GenLimit.ContrastiveGeneration.TextIdentifiable ) ; let CG := ( GenLimit.ContrastiveGeneration.cleanFamilies ( fun F =&gt; ( GenLimit.ContrastiveGeneration.ContrastivelyGeneratable ( Set.range F ) ) ) ) ; let TG := ( GenLimit.ContrastiveGeneration.cleanFamilies ( fun F =&gt; ( GenLimit.Generic.GeneratableInLimit ( Set.range F ) ) ) ) ; ( ( HasSSubset.SSubset CI CG ) ) ∧ ( ( ( HasSSubset.SSubset CG TG ) ) ∧ ( ( ( HasSSubset.SSubset CI TI ) ) ∧ ( ( HasSSubset.SSubset TI TG ) ) ) )</code></pre></div>
   </details>
@@ -315,7 +315,7 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.ContrastiveGeneration.Results.theorem_5_14"><p>Let CG = <a class="label" href="#def-GenLimit-ContrastiveGeneration-cleanFamilies" title="GenLimit.ContrastiveGeneration.cleanFamilies"><em>clean families</em></a>((the property F ↦ <em title="Set.range">range</em>(F) is <a class="label" href="#def-GenLimit-ContrastiveGeneration-ContrastivelyGeneratable" title="GenLimit.ContrastiveGeneration.ContrastivelyGeneratable"><em>contrastively generatable</em></a>)). Let TI = <a class="label" href="#def-GenLimit-ContrastiveGeneration-cleanFamilies" title="GenLimit.ContrastiveGeneration.cleanFamilies"><em>clean families</em></a>(<a class="label" href="#def-GenLimit-ContrastiveGeneration-TextIdentifiable" title="GenLimit.ContrastiveGeneration.TextIdentifiable"><em>text identifiable</em></a>).</p>
+    <div class="reading" data-declaration="GenLimit.ContrastiveGeneration.Results.theorem_5_14"><p>Let CG = <a class="label" href="#def-GenLimit-ContrastiveGeneration-cleanFamilies" title="GenLimit.ContrastiveGeneration.cleanFamilies"><em>clean families</em></a>((the property F ↦ the <em title="Set.range">range</em> of F is <a class="label" href="#def-GenLimit-ContrastiveGeneration-ContrastivelyGeneratable" title="GenLimit.ContrastiveGeneration.ContrastivelyGeneratable"><em>contrastively generatable</em></a>)). Let TI = <a class="label" href="#def-GenLimit-ContrastiveGeneration-cleanFamilies" title="GenLimit.ContrastiveGeneration.cleanFamilies"><em>clean families</em></a>(<a class="label" href="#def-GenLimit-ContrastiveGeneration-TextIdentifiable" title="GenLimit.ContrastiveGeneration.TextIdentifiable"><em>text identifiable</em></a>).</p>
 <p>Then CG ⊈ TI and TI ⊈ CG.</p></div>
     
   </section>
@@ -323,7 +323,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_5_14</code></summary>
     <div class="source"><code class="name">GenLimit.ContrastiveGeneration.Results.theorem_5_14</code><p class="doc"><span>Docstring.</span> Theorem 5.14. The punctured family witnesses contrastive generation without text identification, and the disjoint family witnesses text identification without contrastive generation.</p><pre><code>theorem theorem_5_14 :
     let CG</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L113">Overview.lean, line 113</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L113">Overview.lean, line 113</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>let CG := ( GenLimit.ContrastiveGeneration.cleanFamilies ( fun F =&gt; ( GenLimit.ContrastiveGeneration.ContrastivelyGeneratable ( Set.range F ) ) ) ) ; let TI := ( GenLimit.ContrastiveGeneration.cleanFamilies GenLimit.ContrastiveGeneration.TextIdentifiable ) ; ( ( ¬ ( binrel% HasSubset.Subset CG TI ) ) ∧ ( ¬ ( binrel% HasSubset.Subset TI CG ) ) )</code></pre></div>
   </details>
@@ -348,7 +348,7 @@
     (hne : h ≠ g) (hh : ProperNontrivialSupport h) (hg : ProperNontrivialSupport g) :
     forcedWrongCutViolationInfimum h g = defectNumber h g ∧
       (NotEliminableFrom g h ↔ defectNumber h g = 0)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L121">Overview.lean, line 121</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L121">Overview.lean, line 121</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ ( h_1 g : ( Set α ) ) , let κ := ( GenLimit.ContrastiveGeneration.defectNumber h_1 g ) ; ∀ ( _ : ( h_1 ≠ g ) ) , ∀ ( _ : ( GenLimit.ContrastiveGeneration.ProperNontrivialSupport h_1 ) ) , ∀ ( _ : ( GenLimit.ContrastiveGeneration.ProperNontrivialSupport g ) ) , ( ( ( GenLimit.ContrastiveGeneration.forcedWrongCutViolationInfimum h_1 g ) = κ ) ) ∧ ( ( ( GenLimit.ContrastiveGeneration.NotEliminableFrom g h_1 ) ↔ ( κ = 0 ) ) )</code></pre></div>
   </details>
@@ -368,7 +368,7 @@
   <details class="form lean" aria-label="Lean statement">
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_6_5</code></summary>
     <div class="source"><code class="name">GenLimit.ContrastiveGeneration.Results.theorem_6_5</code><p class="doc"><span>Docstring.</span> Theorem 6.5 rules out text identification of the co-singleton family with one corruption.</p><pre><code>theorem theorem_6_5 : ¬KTextIdentifiable 1 coSingletonFamily</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L129">Overview.lean, line 129</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L129">Overview.lean, line 129</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ¬ ( GenLimit.ContrastiveGeneration.KTextIdentifiable 1 GenLimit.ContrastiveGeneration.coSingletonFamily ) )</code></pre></div>
   </details>
@@ -388,7 +388,7 @@
   <details class="form lean" aria-label="Lean statement">
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_6_6</code></summary>
     <div class="source"><code class="name">GenLimit.ContrastiveGeneration.Results.theorem_6_6</code><p class="doc"><span>Docstring.</span> Theorem 6.6 gives one contrastive identifier for the co-singleton family that works for every finite corruption budget.</p><pre><code>theorem theorem_6_6 : FinitelyCorruptionContrastivelyIdentifiable coSingletonFamily</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L134">Overview.lean, line 134</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L134">Overview.lean, line 134</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( GenLimit.ContrastiveGeneration.FinitelyCorruptionContrastivelyIdentifiable GenLimit.ContrastiveGeneration.coSingletonFamily )</code></pre></div>
   </details>
@@ -412,7 +412,7 @@
     (KContrastivelyIdentifiable k coSingletonFamily ∧ ¬KTextIdentifiable k coSingletonFamily) ∧
     (KTextIdentifiable k (robustBlockFamily k) ∧
       ¬KContrastivelyIdentifiable k (robustBlockFamily k))</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L138">Overview.lean, line 138</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Results/Overview.lean#L138">Overview.lean, line 138</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( k : ℕ ) , ∀ ( _ : 1 ≤ k ) , let «ℋ_k» := ( GenLimit.ContrastiveGeneration.robustBlockFamily k ) ; ( ( ( GenLimit.ContrastiveGeneration.KContrastivelyIdentifiable k GenLimit.ContrastiveGeneration.coSingletonFamily ) ∧ ( ¬ ( GenLimit.ContrastiveGeneration.KTextIdentifiable k GenLimit.ContrastiveGeneration.coSingletonFamily ) ) ) ) ∧ ( ( ( GenLimit.ContrastiveGeneration.KTextIdentifiable k «ℋ_k» ) ) ∧ ( ( ¬ ( GenLimit.ContrastiveGeneration.KContrastivelyIdentifiable k «ℋ_k» ) ) ) )</code></pre></div>
   </details>
@@ -434,27 +434,27 @@
 <p>By definition, F is <em title="GenLimit.ContrastiveGeneration.AllProperNontrivial">all proper nontrivial</em> if and only if the following holds.</p>
 <p>Let i ∈ ℕ.</p>
 <p>Then F(i) is <em title="Set.Nonempty">set nonempty</em> and <em title="HasCompl.compl">compl</em>(F(i)) is <em title="Set.Nonempty">set nonempty</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/IdentifierCharacterization.lean#L64">Lean definition, line 64</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/IdentifierCharacterization.lean#L64">Lean definition, line 64</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-cleanFamilies">
             <h3><em>clean families</em> <code>GenLimit.ContrastiveGeneration.cleanFamilies</code></h3>
             <div class="reading"><p>Let P be a function from <em title="GenLimit.Generic.LanguageFamily">language family</em>(ℕ) to Prop.</p>
-<p>By definition, <em title="GenLimit.ContrastiveGeneration.cleanFamilies">clean families</em>(P) = (the set of <em title="GenLimit.Generic.LanguageFamily">language families</em> F over ℕ such that (F(i) is <em title="Set.Infinite">set infinite</em> for every i ∈ ℕ) and F is <a class="label" href="#def-GenLimit-ContrastiveGeneration-AllProperNontrivial" title="GenLimit.ContrastiveGeneration.AllProperNontrivial"><em>all proper nontrivial</em></a> and P(F)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/CleanHierarchy.lean#L40">Lean definition, line 40</a></p>
+<p>By definition, <em title="GenLimit.ContrastiveGeneration.cleanFamilies">clean families</em>(P) = (the set of <em title="GenLimit.Generic.LanguageFamily">language families</em> F over ℕ such that (F(i) is <em title="Set.Infinite">infinite</em> for every i ∈ ℕ) and F is <a class="label" href="#def-GenLimit-ContrastiveGeneration-AllProperNontrivial" title="GenLimit.ContrastiveGeneration.AllProperNontrivial"><em>all proper nontrivial</em></a> and P(F)).</p></div>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/CleanHierarchy.lean#L40">Lean definition, line 40</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-coSingletonFamily">
             <h3><em>co singleton family</em> <code>GenLimit.ContrastiveGeneration.coSingletonFamily</code></h3>
             <div class="reading"><p>By definition, <em title="GenLimit.ContrastiveGeneration.coSingletonFamily">co singleton family</em> = <em title="GenLimit.ContrastiveGeneration.coSingletonSupport">co singleton support</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/CorruptedPresentations.lean#L78">Lean definition, line 78</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/CorruptedPresentations.lean#L78">Lean definition, line 78</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-commonVertices">
             <h3><em>common vertices</em> <code>GenLimit.ContrastiveGeneration.commonVertices</code></h3>
             <div class="reading"><p>Let α be a type. Let h and g be subsets of α.</p>
 <p>By definition, <em title="GenLimit.ContrastiveGeneration.commonVertices">common vertices</em>(h, g) = (the set of elements x of α such that there is an <em title="GenLimit.ContrastiveGeneration.Edge">edge</em> e over α such that <em title="GenLimit.ContrastiveGeneration.CommonCrossing">common crossing</em>(h, g, e) and <em title="GenLimit.ContrastiveGeneration.Incident">incident</em>(x, e)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Geometry.lean#L44">Lean definition, line 44</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Geometry.lean#L44">Lean definition, line 44</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-ContrastiveClosureDimensionEquals">
             <h3><em>contrastive closure dimension equals</em> <code>GenLimit.ContrastiveGeneration.ContrastiveClosureDimensionEquals</code></h3>
             <div class="reading"><p>Let α be a type. Let 𝓗 be a set of subsets of α. Let d ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.ContrastiveGeneration.ContrastiveClosureDimensionEquals">contrastive closure dimension equals</em> d for 𝓗 if and only if the following holds.</p>
 <p>All of the following hold:</p><ul><li><em title="GenLimit.ContrastiveGeneration.ContrastiveClosureDimensionAtMost">contrastive closure dimension at most</em>(𝓗, d).</li><li>Let b ∈ ℕ. Suppose that <em title="GenLimit.ContrastiveGeneration.ContrastiveClosureDimensionAtMost">contrastive closure dimension at most</em>(𝓗, b). Then d ≤ b.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/ClosureDimension.lean#L178">Lean definition, line 178</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/ClosureDimension.lean#L178">Lean definition, line 178</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-ContrastivelyGeneratable">
             <h3><em>contrastively generatable</em> <code>GenLimit.ContrastiveGeneration.ContrastivelyGeneratable</code></h3>
             <div class="reading"><p>Let α be a type. Let 𝓗 be a set of subsets of α.</p>
@@ -462,24 +462,24 @@
 <p>There is a <em title="GenLimit.ContrastiveGeneration.ContrastiveGenerator">contrastive generator</em> G over α, depending only on α and 𝓗, with the following property.</p>
 <p>Let h ∈ 𝓗.</p>
 <p>Then <em title="GenLimit.ContrastiveGeneration.GeneratesFrom">generates from</em>(G, h).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/GenerationCores.lean#L60">Lean definition, line 60</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/GenerationCores.lean#L60">Lean definition, line 60</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-ContrastivelyIdentifiable">
             <h3><em>contrastively identifiable</em> <code>GenLimit.ContrastiveGeneration.ContrastivelyIdentifiable</code></h3>
             <div class="reading"><p>Let α be a type. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α.</p>
 <p>By definition, F is <em title="GenLimit.ContrastiveGeneration.ContrastivelyIdentifiable">contrastively identifiable</em> if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.ContrastiveGeneration.ContrastiveIdentifier">contrastive identifier</em> I over α such that <em title="GenLimit.ContrastiveGeneration.ContrastivelyIdentifies">contrastively identifies</em>(I, F).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/IdentifierCharacterization.lean#L53">Lean definition, line 53</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/IdentifierCharacterization.lean#L53">Lean definition, line 53</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-defectNumber">
             <h3><em>defect number</em> <code>GenLimit.ContrastiveGeneration.defectNumber</code></h3>
             <div class="reading"><p>Let α be a type. Let h and g be subsets of α.</p>
 <p>By definition, <em title="GenLimit.ContrastiveGeneration.defectNumber">defect number</em>(h, g) = <em title="Set.encard">encard</em>(<em title="GenLimit.ContrastiveGeneration.positiveDefectSet">positive defect set</em>(h, g)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/DefectInfimum.lean#L42">Lean definition, line 42</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/DefectInfimum.lean#L42">Lean definition, line 42</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-FiniteContrastiveClosureDimension">
             <h3><em>finite contrastive closure dimension</em> <code>GenLimit.ContrastiveGeneration.FiniteContrastiveClosureDimension</code></h3>
             <div class="reading"><p>Let α be a type. Let 𝓗 be a set of subsets of α.</p>
 <p>By definition, 𝓗 is <em title="GenLimit.ContrastiveGeneration.FiniteContrastiveClosureDimension">finite contrastive closure dimension</em> if and only if the following holds.</p>
 <p>There is d ∈ ℕ such that <em title="GenLimit.ContrastiveGeneration.ContrastiveClosureDimensionAtMost">contrastive closure dimension at most</em>(𝓗, d).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/ClosureDimension.lean#L173">Lean definition, line 173</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/ClosureDimension.lean#L173">Lean definition, line 173</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-FinitelyCorruptionContrastivelyIdentifiable">
             <h3><em>finitely corruption contrastively identifiable</em> <code>GenLimit.ContrastiveGeneration.FinitelyCorruptionContrastivelyIdentifiable</code></h3>
             <div class="reading"><p>Let α be a type. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α.</p>
@@ -487,44 +487,44 @@
 <p>There is a <em title="GenLimit.ContrastiveGeneration.ContrastiveIdentifier">contrastive identifier</em> I over α, depending only on α and F, with the following property.</p>
 <p>Let k and z be natural numbers. Let x be a sequence of <em title="GenLimit.ContrastiveGeneration.Edge">edges</em> over α.</p>
 <p>Then <em title="GenLimit.ContrastiveGeneration.KContrastivelyIdentifiesFrom">k contrastively identifies from</em>(k, I, F, z, x).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/CorruptedPresentations.lean#L67">Lean definition, line 67</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/CorruptedPresentations.lean#L67">Lean definition, line 67</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-GeneratableInLimit">
             <h3><em>generatable in limit</em> <code>GenLimit.Generic.GeneratableInLimit</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, H is <em title="GenLimit.Generic.GeneratableInLimit">generatable in limit</em> if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.Generic.Generator">generator</em> gen over α such that <em title="GenLimit.Generic.IsLimitGenerator">is limit generator</em>(gen, H).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Core/ClassGeneration.lean#L21">Lean definition, line 21</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/ClassGeneration.lean#L21">Lean definition, line 21</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-Incomparable">
             <h3><em>incomparable</em> <code>GenLimit.ContrastiveGeneration.Incomparable</code></h3>
             <div class="reading"><p>Let α be a type. Let h and g be subsets of α.</p>
 <p>By definition, h is <em title="GenLimit.ContrastiveGeneration.Incomparable">incomparable</em> with g if and only if the following holds.</p>
 <p>h ⊈ g and g ⊈ h.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/IdentificationGeometry.lean#L16">Lean definition, line 16</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/IdentificationGeometry.lean#L16">Lean definition, line 16</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-IsContrastivePresentation">
             <h3><em>is contrastive presentation</em> <code>GenLimit.ContrastiveGeneration.IsContrastivePresentation</code></h3>
             <div class="reading"><p>Let α be a type. Let stream be a sequence of <em title="GenLimit.ContrastiveGeneration.Edge">edges</em> over α. Let h ⊆ α.</p>
 <p>By definition, <em title="GenLimit.ContrastiveGeneration.IsContrastivePresentation">is contrastive presentation</em>(stream, h) if and only if the following holds.</p>
 <p>All of the following hold:</p><ul><li><em title="GenLimit.ContrastiveGeneration.Crosses">crosses</em>(h, stream(n)) for every n ∈ ℕ.</li><li>h ⊆ (the set of elements x of α such that there is n ∈ ℕ such that <em title="GenLimit.ContrastiveGeneration.Incident">incident</em>(x, stream(n))).</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Geometry.lean#L142">Lean definition, line 142</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Geometry.lean#L142">Lean definition, line 142</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-IsEventualCore">
             <h3><em>is eventual core</em> <code>GenLimit.ContrastiveGeneration.IsEventualCore</code></h3>
             <div class="reading"><p>Let α be a type. Let 𝓗 be a set of subsets of α. Let core be a sequence of elements of α.</p>
 <p>By definition, core <em title="GenLimit.ContrastiveGeneration.IsEventualCore">is eventual core</em> for 𝓗 if and only if the following holds.</p>
 <p>All of the following hold:</p><ul><li>core is injective.</li><li>{m ∈ ℕ : core(m) ∉ h} is <em title="Set.Finite">finite</em> for every h ∈ 𝓗.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/GenerationCores.lean#L154">Lean definition, line 154</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/GenerationCores.lean#L154">Lean definition, line 154</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-IsLeastPositiveUniformThreshold">
             <h3><em>is least positive uniform threshold</em> <code>GenLimit.ContrastiveGeneration.IsLeastPositiveUniformThreshold</code></h3>
             <div class="reading"><p>Let α be a type. Let 𝓗 be a set of subsets of α. Let d ∈ ℕ.</p>
 <p>By definition, d <em title="GenLimit.ContrastiveGeneration.IsLeastPositiveUniformThreshold">is least positive uniform threshold</em> for 𝓗 if and only if the following holds.</p>
 <p>All of the following hold:</p><ul><li>0 &lt; d.</li><li><em title="GenLimit.ContrastiveGeneration.UniformlyContrastivelyGeneratableAt">uniformly contrastively generatable at</em>(𝓗, d).</li><li>Let k ∈ ℕ. Suppose that 0 &lt; k. Suppose that <em title="GenLimit.ContrastiveGeneration.UniformlyContrastivelyGeneratableAt">uniformly contrastively generatable at</em>(𝓗, k). Then d ≤ k.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/ClosureDimension.lean#L210">Lean definition, line 210</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/ClosureDimension.lean#L210">Lean definition, line 210</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-IsSharedPresentation">
             <h3><em>is shared presentation</em> <code>GenLimit.ContrastiveGeneration.IsSharedPresentation</code></h3>
             <div class="reading"><p>Let α be a type. Let x be a sequence of <em title="GenLimit.ContrastiveGeneration.Edge">edges</em> over α. Let family be a finite set of subsets of α.</p>
 <p>By definition, x <em title="GenLimit.ContrastiveGeneration.IsSharedPresentation">is shared presentation</em> for family if and only if the following holds.</p>
 <p>Let h ∈ family.</p>
 <p>Then <a class="label" href="#def-GenLimit-ContrastiveGeneration-IsContrastivePresentation" title="GenLimit.ContrastiveGeneration.IsContrastivePresentation"><em>is contrastive presentation</em></a>(x, h).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Hierarchy.lean#L135">Lean definition, line 135</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Hierarchy.lean#L135">Lean definition, line 135</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-KContrastivelyIdentifiable">
             <h3><em>k contrastively identifiable</em> <code>GenLimit.ContrastiveGeneration.KContrastivelyIdentifiable</code></h3>
             <div class="reading"><p>Let α be a type. Let k ∈ ℕ. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α.</p>
@@ -532,7 +532,7 @@
 <p>There is a <em title="GenLimit.ContrastiveGeneration.ContrastiveIdentifier">contrastive identifier</em> I over α, depending only on α, k and F, with the following property.</p>
 <p>Let z ∈ ℕ. Let x be a sequence of <em title="GenLimit.ContrastiveGeneration.Edge">edges</em> over α.</p>
 <p>Then <em title="GenLimit.ContrastiveGeneration.KContrastivelyIdentifiesFrom">k contrastively identifies from</em>(k, I, F, z, x).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/CorruptedPresentations.lean#L61">Lean definition, line 61</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/CorruptedPresentations.lean#L61">Lean definition, line 61</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-KTextIdentifiable">
             <h3><em>k text identifiable</em> <code>GenLimit.ContrastiveGeneration.KTextIdentifiable</code></h3>
             <div class="reading"><p>Let α be a type. Let k ∈ ℕ. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α.</p>
@@ -540,57 +540,57 @@
 <p>There is a <em title="GenLimit.Angluin.SemanticIdentifier">semantic identifier</em> M over α, depending only on α, k and F, with the following property.</p>
 <p>Let z ∈ ℕ. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α.</p>
 <p>Then <em title="GenLimit.ContrastiveGeneration.KTextIdentifiesFrom">k text identifies from</em>(k, M, F, z, x).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/CorruptedPresentations.lean#L46">Lean definition, line 46</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/CorruptedPresentations.lean#L46">Lean definition, line 46</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-NonuniformlyContrastivelyGeneratable">
             <h3><em>nonuniformly contrastively generatable</em> <code>GenLimit.ContrastiveGeneration.NonuniformlyContrastivelyGeneratable</code></h3>
             <div class="reading"><p>Let α be a type. Let 𝓗 be a set of subsets of α.</p>
 <p>By definition, 𝓗 is <em title="GenLimit.ContrastiveGeneration.NonuniformlyContrastivelyGeneratable">nonuniformly contrastively generatable</em> if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.ContrastiveGeneration.ContrastiveGenerator">contrastive generator</em> G over α such that <em title="GenLimit.ContrastiveGeneration.NonuniformlyContrastivelyGenerates">nonuniformly contrastively generates</em>(G, 𝓗).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/NonuniformClosure.lean#L35">Lean definition, line 35</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/NonuniformClosure.lean#L35">Lean definition, line 35</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-NotEliminableFrom">
             <h3><em>not eliminable from</em> <code>GenLimit.ContrastiveGeneration.NotEliminableFrom</code></h3>
             <div class="reading"><p>Let α be a type. Let g and h be subsets of α.</p>
 <p>By definition, g is <em title="GenLimit.ContrastiveGeneration.NotEliminableFrom">not eliminable from</em> h if and only if the following holds.</p>
 <p>There is a sequence x of <em title="GenLimit.ContrastiveGeneration.Edge">edges</em> over α with the following properties:</p><ul><li><a class="label" href="#def-GenLimit-ContrastiveGeneration-IsContrastivePresentation" title="GenLimit.ContrastiveGeneration.IsContrastivePresentation"><em>is contrastive presentation</em></a>(x, h).</li><li><em title="GenLimit.ContrastiveGeneration.Crosses">crosses</em>(g, x(n)) for every n ∈ ℕ.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Geometry.lean#L149">Lean definition, line 149</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/Geometry.lean#L149">Lean definition, line 149</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-OverlappingCover">
             <h3><em>overlapping cover</em> <code>GenLimit.ContrastiveGeneration.OverlappingCover</code></h3>
             <div class="reading"><p>Let α be a type. Let h and g be subsets of α.</p>
 <p>By definition, <em title="GenLimit.ContrastiveGeneration.OverlappingCover">overlapping cover</em>(h, g) if and only if the following holds.</p>
 <p>h ∩ g is <em title="Set.Nonempty">set nonempty</em> and h ∪ g = <em title="Set.univ">univ</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/IdentificationGeometry.lean#L20">Lean definition, line 20</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/IdentificationGeometry.lean#L20">Lean definition, line 20</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-ProperNontrivialSupport">
             <h3><em>proper nontrivial support</em> <code>GenLimit.ContrastiveGeneration.ProperNontrivialSupport</code></h3>
             <div class="reading"><p>Let α be a type. Let h ⊆ α.</p>
 <p>By definition, h is <em title="GenLimit.ContrastiveGeneration.ProperNontrivialSupport">proper nontrivial support</em> if and only if the following holds.</p>
 <p>h is <em title="Set.Nonempty">set nonempty</em> and <em title="HasCompl.compl">compl</em>(h) is <em title="Set.Nonempty">set nonempty</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/DefectInfimum.lean#L69">Lean definition, line 69</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/DefectInfimum.lean#L69">Lean definition, line 69</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-robustBlockFamily">
             <h3><em>robust block family</em> <code>GenLimit.ContrastiveGeneration.robustBlockFamily</code></h3>
             <div class="reading"><p>Let k ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.ContrastiveGeneration.robustBlockFamily">robust block family</em>(k) = <em title="GenLimit.ContrastiveGeneration.robustBlockSupport">robust block support</em>(k).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/CorruptedIncomparability.lean#L81">Lean definition, line 81</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/CorruptedIncomparability.lean#L81">Lean definition, line 81</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-streamPrefix">
             <h3><em>stream prefix</em> <code>GenLimit.ContrastiveGeneration.streamPrefix</code></h3>
             <div class="reading"><p>Let α be a type. Let x be a sequence of <em title="GenLimit.ContrastiveGeneration.Edge">edges</em> over α. Let t ∈ ℕ. Let i ∈ {0, …, t − 1}.</p>
 <p>By definition, <em title="GenLimit.ContrastiveGeneration.streamPrefix">stream prefix</em>(x, t, i) = x(<em title="Fin.val">val</em>(i)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/GenerationCores.lean#L37">Lean definition, line 37</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/GenerationCores.lean#L37">Lean definition, line 37</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-TextIdentifiable">
             <h3><em>text identifiable</em> <code>GenLimit.ContrastiveGeneration.TextIdentifiable</code></h3>
             <div class="reading"><p>Let α be a type. Let F be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α.</p>
 <p>By definition, F is <em title="GenLimit.ContrastiveGeneration.TextIdentifiable">text identifiable</em> if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.Angluin.SemanticIdentifier">semantic identifier</em> M over α such that M <em title="GenLimit.Angluin.SemanticallyIdentifies">semantically identifies</em> F.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/IdentifierCharacterization.lean#L58">Lean definition, line 58</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/IdentifierCharacterization.lean#L58">Lean definition, line 58</a></p>
           </div><div class="definition" id="def-GenLimit-ContrastiveGeneration-UniformlyContrastivelyGeneratable">
             <h3><em>uniformly contrastively generatable</em> <code>GenLimit.ContrastiveGeneration.UniformlyContrastivelyGeneratable</code></h3>
             <div class="reading"><p>Let α be a type. Let 𝓗 be a set of subsets of α.</p>
 <p>By definition, 𝓗 is <em title="GenLimit.ContrastiveGeneration.UniformlyContrastivelyGeneratable">uniformly contrastively generatable</em> if and only if the following holds.</p>
 <p>There is d ∈ ℕ such that <em title="GenLimit.ContrastiveGeneration.UniformlyContrastivelyGeneratableAt">uniformly contrastively generatable at</em>(𝓗, d).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/ClosureDimension.lean#L204">Lean definition, line 204</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper28_ContrastiveGeneration/ClosureDimension.lean#L204">Lean definition, line 204</a></p>
           </div>
         </details>
         <footer>
-          Built from <a href="../Readings/P28.md">the checked readings</a> (SHA-256 <code>adcb161a81b0…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 1475 of 1475 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2605.06211v1">the PDF</a> (SHA-256 <code>40af9564b206…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2605.06211v1">the source</a> (SHA-256 <code>45c5d911f8f8…</code>). 
+          Built from <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/Readings/P28.md">the checked readings</a> (SHA-256 <code>6fbc0fd27981…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 1484 of 1484 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2605.06211v1">the PDF</a> (SHA-256 <code>40af9564b206…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2605.06211v1">the source</a> (SHA-256 <code>45c5d911f8f8…</code>). 
         </footer>
       </main>
     </div>

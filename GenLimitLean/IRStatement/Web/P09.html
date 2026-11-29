@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/peale25a/peale25a.pdf">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Results/Overview.lean">Lean source</a><a href="../RULES.md">Rules</a><a href="../RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/peale25a/peale25a.pdf">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -55,7 +55,7 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.RepresentativeGeneration.Published.theorem_3_3"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Nonempty">nonempty</em>. Assume that 𝒳 is <em title="Countable">countable</em>. Let ℋ be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over 𝒳. Let 𝒜 be a sequence of subsets of 𝒳. Let α ∈ ℝ.</p>
+    <div class="reading" data-declaration="GenLimit.RepresentativeGeneration.Published.theorem_3_3"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Nonempty">nonempty</em> and <em title="Countable">countable</em>. Let ℋ be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over 𝒳. Let 𝒜 be a sequence of subsets of 𝒳. Let α ∈ ℝ.</p>
 <p>Suppose that ℋ is <a class="label" href="#def-GenLimit-Generic-UUS" title="GenLimit.Generic.UUS"><em>UUS</em></a>. Suppose that 𝒜 <a class="label" href="#def-GenLimit-RepresentativeGeneration-IsCountablePartition" title="GenLimit.RepresentativeGeneration.IsCountablePartition"><em>is countable partition</em></a>. Suppose that 0 &lt; α.</p>
 <p>Then ℋ is <a class="label" href="#def-GenLimit-RepresentativeGeneration-AlphaRepresentativeUniformlyGeneratable" title="GenLimit.RepresentativeGeneration.AlphaRepresentativeUniformlyGeneratable"><em>alpha representative uniformly generatable</em></a> for 𝒜 at α if and only if ℋ <a class="label" href="#def-GenLimit-RepresentativeGeneration-HasFiniteGroupClosureDimension" title="GenLimit.RepresentativeGeneration.HasFiniteGroupClosureDimension"><em>has finite group closure dimension</em></a> for 𝒜 at α.</p></div>
     
@@ -71,7 +71,7 @@
     (halpha : 0 &lt; alpha) :
     AlphaRepresentativeUniformlyGeneratable H groups alpha ↔
       HasFiniteGroupClosureDimension H groups alpha</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Results/Overview.lean#L24">Overview.lean, line 24</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Results/Overview.lean#L24">Overview.lean, line 24</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Nonempty «𝒳» ] , ∀ [ Countable «𝒳» ] , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( «𝒜» : ( ℕ → ( Set «𝒳» ) ) ) , ∀ ( α : ℝ ) , ∀ ( _ : ( GenLimit.Generic.UUS «ℋ» ) ) , ∀ ( _ : ( GenLimit.RepresentativeGeneration.IsCountablePartition «𝒜» ) ) , ∀ ( _ : ( 0 &lt; α ) ) , ( ( GenLimit.RepresentativeGeneration.AlphaRepresentativeUniformlyGeneratable «ℋ» «𝒜» α ) ↔ ( GenLimit.RepresentativeGeneration.HasFiniteGroupClosureDimension «ℋ» «𝒜» α ) )</code></pre></div>
   </details>
@@ -100,7 +100,7 @@
           GenLimit.Generic.IsNondecreasingCover H classes ∧
           ∀ n, AlphaRepresentativeUniformlyGeneratable
             (classes n) groups alpha</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Results/Overview.lean#L44">Overview.lean, line 44</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Results/Overview.lean#L44">Overview.lean, line 44</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( «𝒜» : ( ℕ → ( Set «𝒳» ) ) ) , ( ( GenLimit.RepresentativeGeneration.RepresentativelyNonuniformlyGeneratable «ℋ» «𝒜» ) ) ↔ ( ∀ ( α : ℝ ) , ∀ ( _ : ( 0 &lt; α ) ) , ( ∃ classes : ( ℕ → ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ( ( ( Monotone classes ) ∧ ( «ℋ» = ( Set.iUnion ( fun n =&gt; ( classes n ) ) ) ) ) ) ∧ ( ( ∀ n : ℕ , ( GenLimit.RepresentativeGeneration.AlphaRepresentativeUniformlyGeneratable ( classes n ) «𝒜» α ) ) ) ) )</code></pre></div>
   </details>
@@ -114,7 +114,7 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.RepresentativeGeneration.Published.corrected_theorem_4_4"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Nonempty">nonempty</em>. Assume that 𝒳 is <em title="Countable">countable</em>. Let ℋ be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over 𝒳. Let 𝒜 be a sequence of subsets of 𝒳.</p>
+    <div class="reading" data-declaration="GenLimit.RepresentativeGeneration.Published.corrected_theorem_4_4"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Nonempty">nonempty</em> and <em title="Countable">countable</em>. Let ℋ be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over 𝒳. Let 𝒜 be a sequence of subsets of 𝒳.</p>
 <p>Suppose that ℋ is <em title="Set.Countable">set countable</em>. Suppose that ℋ is <a class="label" href="#def-GenLimit-Generic-UUS" title="GenLimit.Generic.UUS"><em>UUS</em></a>. Suppose that <em title="Set.iUnion">i union</em>((i ↦ 𝒜(i))) = <em title="Set.univ">univ</em>. Suppose that <a class="label" href="#def-GenLimit-RepresentativeGeneration-finiteExactProfilePoints" title="GenLimit.RepresentativeGeneration.finiteExactProfilePoints"><em>finite exact profile points</em></a>(L, 𝒜) is <em title="Set.Finite">finite</em> for every L ∈ ℋ.</p>
 <p>Then ℋ is <a class="label" href="#def-GenLimit-RepresentativeGeneration-RepresentativelyGeneratableInLimit" title="GenLimit.RepresentativeGeneration.RepresentativelyGeneratableInLimit"><em>representatively generatable in limit</em></a> for 𝒜.</p></div>
     
@@ -130,7 +130,7 @@
     (hcover : GroupsCover groups)
     (hsupport : HasFiniteExactProfileSupport H groups) :
     RepresentativelyGeneratableInLimit H groups</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Results/Overview.lean#L56">Overview.lean, line 56</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Results/Overview.lean#L56">Overview.lean, line 56</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Nonempty «𝒳» ] , ∀ [ Countable «𝒳» ] , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( «𝒜» : ( ℕ → ( Set «𝒳» ) ) ) , ∀ ( _ : ( Set.Countable «ℋ» ) ) , ∀ ( _ : ( GenLimit.Generic.UUS «ℋ» ) ) , ∀ ( _ : ( ( Set.iUnion ( fun i =&gt; ( «𝒜» i ) ) ) = Set.univ ) ) , ∀ ( _ : ( ∀ L ∈ «ℋ» , ( Set.Finite ( GenLimit.RepresentativeGeneration.finiteExactProfilePoints L «𝒜» ) ) ) ) , ( GenLimit.RepresentativeGeneration.RepresentativelyGeneratableInLimit «ℋ» «𝒜» )</code></pre></div>
   </details>
@@ -151,12 +151,12 @@
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α. Let groups be a sequence of subsets of α. Let alpha ∈ ℝ.</p>
 <p>By definition, H is <em title="GenLimit.RepresentativeGeneration.AlphaRepresentativeUniformlyGeneratable">alpha representative uniformly generatable</em> for groups at alpha if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.RepresentativeGeneration.RandomizedGenerator">randomized generator</em> gen over α with the following properties:</p><ul><li><em title="GenLimit.RepresentativeGeneration.IsAlphaRepresentative">is alpha representative</em>(gen, groups, alpha).</li><li>There is d ∈ ℕ, depending only on α, H, groups, alpha and gen, with the following property. Let L ∈ H. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α. Suppose that x is a <em title="GenLimit.Generic.StreamIn">stream in</em> L. Let t ∈ ℕ. Suppose that <em title="Finset.card">card</em>({x(n) : n &lt; t}) = d. Then <em title="GenLimit.RepresentativeGeneration.IsConsistentFrom">is consistent from</em>(gen, L, x, t).</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Definitions.lean#L91">Lean definition, line 91</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Definitions.lean#L91">Lean definition, line 91</a></p>
           </div><div class="definition" id="def-GenLimit-RepresentativeGeneration-finiteExactProfilePoints">
             <h3><em>finite exact profile points</em> <code>GenLimit.RepresentativeGeneration.finiteExactProfilePoints</code></h3>
             <div class="reading"><p>Let α be a type. Let L be a <em title="GenLimit.Generic.Language">language</em> over α. Let groups be a sequence of subsets of α.</p>
 <p>By definition, <em title="GenLimit.RepresentativeGeneration.finiteExactProfilePoints">finite exact profile points</em>(L, groups) = (the set of elements x of α such that x ∈ L and L ∩ <em title="GenLimit.RepresentativeGeneration.exactGroupCell">exact group cell</em>(groups, x) is <em title="Set.Finite">finite</em>).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/ExactProfileSupport.lean#L48">Lean definition, line 48</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/ExactProfileSupport.lean#L48">Lean definition, line 48</a></p>
           </div><div class="definition" id="def-GenLimit-RepresentativeGeneration-HasFiniteGroupClosureDimension">
             <h3><em>has finite group closure dimension</em> <code>GenLimit.RepresentativeGeneration.HasFiniteGroupClosureDimension</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α. Let groups be a sequence of subsets of α. Let alpha ∈ ℝ.</p>
@@ -165,18 +165,18 @@
 <p>Let S be a finite set of elements of α.</p>
 <p>Suppose that <em title="GenLimit.RepresentativeGeneration.IsGroupClosureWitness">is group closure witness</em>(H, groups, alpha, S).</p>
 <p>Then <em title="Finset.card">card</em>(S) ≤ d.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/GroupClosure.lean#L877">Lean definition, line 877</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/GroupClosure.lean#L877">Lean definition, line 877</a></p>
           </div><div class="definition" id="def-GenLimit-RepresentativeGeneration-IsCountablePartition">
             <h3><em>is countable partition</em> <code>GenLimit.RepresentativeGeneration.IsCountablePartition</code></h3>
             <div class="reading"><p>Let α be a type. Let groups be a sequence of subsets of α.</p>
 <p>By definition, groups <em title="GenLimit.RepresentativeGeneration.IsCountablePartition">is countable partition</em> if and only if the following holds.</p>
 <p>All of the following hold:</p><ul><li>Let i and j be natural numbers. Suppose that i ≠ j. Then <em title="Disjoint">disjoint</em>(groups(i), groups(j)).</li><li><em title="Set.iUnion">i union</em>((i ↦ groups(i))) = <em title="Set.univ">univ</em>.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Definitions.lean#L19">Lean definition, line 19</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Definitions.lean#L19">Lean definition, line 19</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-LanguageClass">
             <h3><em>language class</em> <code>GenLimit.Generic.LanguageClass</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.Generic.LanguageClass">language class</em> over α is a set of <em title="GenLimit.Generic.Language">languages</em> over α.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L23">Lean definition, line 23</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L23">Lean definition, line 23</a></p>
           </div><div class="definition" id="def-GenLimit-RepresentativeGeneration-RepresentativelyGeneratableInLimit">
             <h3><em>representatively generatable in limit</em> <code>GenLimit.RepresentativeGeneration.RepresentativelyGeneratableInLimit</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α. Let groups be a sequence of subsets of α.</p>
@@ -184,7 +184,7 @@
 <p>Let alpha ∈ ℝ.</p>
 <p>Suppose that 0 &lt; alpha.</p>
 <p>Then there is a <em title="GenLimit.RepresentativeGeneration.RandomizedGenerator">randomized generator</em> gen over α with the following properties:</p><ul><li><em title="GenLimit.RepresentativeGeneration.IsAlphaRepresentative">is alpha representative</em>(gen, groups, alpha).</li><li>Let L ∈ H. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α. Suppose that <em title="GenLimit.Generic.Presents">presents</em>(x, L). Then there is T ∈ ℕ such that <em title="GenLimit.RepresentativeGeneration.IsConsistentFrom">is consistent from</em>(gen, L, x, T).</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Definitions.lean#L124">Lean definition, line 124</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Definitions.lean#L124">Lean definition, line 124</a></p>
           </div><div class="definition" id="def-GenLimit-RepresentativeGeneration-RepresentativelyNonuniformlyGeneratable">
             <h3><em>representatively nonuniformly generatable</em> <code>GenLimit.RepresentativeGeneration.RepresentativelyNonuniformlyGeneratable</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α. Let groups be a sequence of subsets of α.</p>
@@ -192,18 +192,18 @@
 <p>Let alpha ∈ ℝ.</p>
 <p>Suppose that 0 &lt; alpha.</p>
 <p>Then there is a <em title="GenLimit.RepresentativeGeneration.RandomizedGenerator">randomized generator</em> gen over α with the following properties:</p><ul><li><em title="GenLimit.RepresentativeGeneration.IsAlphaRepresentative">is alpha representative</em>(gen, groups, alpha).</li><li>Let L ∈ H. There is d ∈ ℕ, depending only on α, H, groups, alpha, gen and L, with the following property. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α. Suppose that x is a <em title="GenLimit.Generic.StreamIn">stream in</em> L. Let t ∈ ℕ. Suppose that <em title="Finset.card">card</em>({x(n) : n &lt; t}) = d. Then <em title="GenLimit.RepresentativeGeneration.IsConsistentFrom">is consistent from</em>(gen, L, x, t).</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Definitions.lean#L110">Lean definition, line 110</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper09_RepresentativeLanguageGeneration/Definitions.lean#L110">Lean definition, line 110</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-UUS">
             <h3><em>UUS</em> <code>GenLimit.Generic.UUS</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>language class</em></a> over α.</p>
 <p>By definition, H is <em title="GenLimit.Generic.UUS">UUS</em> if and only if the following holds.</p>
 <p>Let L ∈ H.</p>
 <p>Then L is <em title="Set.Infinite">infinite</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Core/ClassGeneration.lean#L12">Lean definition, line 12</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/ClassGeneration.lean#L12">Lean definition, line 12</a></p>
           </div>
         </details>
         <footer>
-          Built from <a href="../Readings/P09.md">the checked readings</a> (SHA-256 <code>a534af986f65…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 296 of 296 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/peale25a/peale25a.pdf">the PDF</a> (SHA-256 <code>647dff8492c3…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2505.21819v1">the source</a> (SHA-256 <code>4e1a2a29f5d8…</code>). 
+          Built from <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/Readings/P09.md">the checked readings</a> (SHA-256 <code>a277f8e548e7…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 299 of 299 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/peale25a/peale25a.pdf">the PDF</a> (SHA-256 <code>647dff8492c3…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2505.21819v1">the source</a> (SHA-256 <code>4e1a2a29f5d8…</code>). 
         </footer>
       </main>
     </div>

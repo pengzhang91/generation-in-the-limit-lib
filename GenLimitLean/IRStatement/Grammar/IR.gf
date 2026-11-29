@@ -6,7 +6,7 @@
 abstract IR = {
   flags startcat = Doc ;
   cat Doc ; Outline ; Concl ; Items ; Prop ; Term ; Args ; Ty ; TyArgs ; FamTy ;
-      Var ; Fam ; Lbl ; Numeral ; Ref ; Names ; Pred ; Binds ;
+      Var ; Fam ; Lbl ; Numeral ; Ref ; Names ; Pred ; Binds ; ClassAdj ;
   fun
     Reading : Outline -> Doc ;
 
@@ -18,7 +18,14 @@ abstract IR = {
     LetInWith : Var -> Term -> Prop -> Outline -> Outline ;
     LetGe : Var -> Term -> Outline -> Outline ;
     AssumeDecEq : Var -> Outline -> Outline ;
+    AssumeInfinite : Var -> Outline -> Outline ;
     AssumeClass : Var -> Lbl -> Outline -> Outline ;
+    AssumeClassTwo : Var -> Var -> Lbl -> Outline -> Outline ;
+    AssumeClassThree : Var -> Var -> Var -> Lbl -> Outline -> Outline ;
+    AssumeIsTwo : Var -> ClassAdj -> ClassAdj -> Outline -> Outline ;
+    AssumeIsThree : Var -> ClassAdj -> ClassAdj -> ClassAdj -> Outline -> Outline ;
+    ClassLbl : Lbl -> ClassAdj ;
+    ClassInfinite : ClassAdj ;
     LetFamily : Fam -> FamTy -> Outline -> Outline ;
     DefineFam : Fam -> Term -> Outline -> Outline ;
     AssumeClassOver : Lbl -> TyArgs -> Outline -> Outline ;
@@ -85,6 +92,8 @@ abstract IR = {
     NumT : Numeral -> Term ;
     LblT : Lbl -> Term ;
     LblApp : Lbl -> Args -> Term ;
+    LblOf : Lbl -> Term -> Term ;
+    FinsetRange : Term -> Term ;
     Call : Var -> Args -> Term ;
     Lang : Fam -> Var -> Term ;
     LangFamily : Fam -> Term ;
@@ -110,10 +119,11 @@ abstract IR = {
     MoreArgs : Term -> Args -> Args ;
 
     -- Propositions.
-    Mem, NotMem, Sub, NotSub, CardAtLeast, LengthAtLeast, IsPrefix : Term -> Term -> Prop ;
+    Mem, NotMem, Sub, NotSub, CardAtLeast, LengthAtLeast, HasLength, IsPrefix : Term -> Term -> Prop ;
     Eq, Ne, Le, Lt, Ge, Gt : Term -> Term -> Prop ;
     ValuesExactly, ValuesIn : Var -> Term -> Prop ;
     Injective : Var -> Prop ;
+    InfiniteType : Term -> Prop ;
     Confirms : Fam -> Term -> Var -> Prop ;
     Holds : Term -> Var -> Prop ;
     IsLbl, IsNotLbl : Term -> Lbl -> Prop ;

@@ -4,7 +4,7 @@ IRStatement reads the full Lean type of each theorem in this repository (35 pape
 
 ![For each theorem: the Lean statement, the IR statement and the paper statement. The Lean kernel checks the IR statement against the Lean statement; a human checks it against the paper statement.](layers.svg)
 
-[Web pages](Web/index.html) · [Readings](Readings/README.md) · [Results](RULES.md#current-results) · [Rules](RULES.md) · [File structure](STRUCTURE.md) · [Rule cards](RULE-CARDS.md)
+[Web pages](https://pengzhang91.github.io/generation-in-the-limit-lib/IRStatement/) · [Readings](Readings/README.md) · [Results](RULES.md#current-results) · [Rules](RULES.md) · [File structure](STRUCTURE.md) · [Rule cards](RULE-CARDS.md)
 
 ## How it works
 
@@ -21,7 +21,7 @@ Example: [one theorem, P39 Theorem 3.15, through every step](STRUCTURE.md#follow
 ## What is checked by Lean, and what a person still checks
 
 - **Trusted base:** the tokenizer, GF, `#check_statement` ([Check.lean](Check.lean), 38 lines) and the Lean kernel.
-- **Reviewed once:** the rule cards, the sentence frames, `Vocabulary.lean`, the label algorithm, `#ir_glossary` and the Throughout substitution. After that, every reading says what its Lean declaration says. [RULES.md](RULES.md), "How to review", lists the steps.
+- **Reviewed once:** the rule cards, the frames, `Vocabulary.lean`, the label algorithm, `#ir_glossary` and the Throughout substitution. After that, every reading says what its Lean declaration says. [RULES.md](RULES.md), "How to review", lists the steps.
 
 ## Run it
 
