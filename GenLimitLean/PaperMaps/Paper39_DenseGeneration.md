@@ -17,13 +17,20 @@ namespace `GenLimit.DenseGeneration.Results`.
 Canonical declarations retain `GenLimit.PatientMachine`,
 `GenLimit.PatientScope`, and `GenLimit.PartialEnumeration`.
 
-**Coverage: partial paper, complete deterministic achievability and
-partial-enumeration guarantees.** This is semantic mathematics on indexed
-families of infinite subsets of `ℕ`. It includes Lemma 3.12, Fact 3.13,
-Lemma 3.14, the achievability clause of Theorem 3.15, and Example B.1,
-Lemma B.2, and Theorem B.3. Randomized and multi-order results, the separate
-optimality upper bound, and the additional remarks listed below are open.
-No executable algorithm or complexity guarantee is claimed.
+**Coverage: all numbered theorems, the appendices, and the multiple-output extensions in arXiv v2.** This is semantic mathematics on indexed families
+of infinite subsets of `ℕ`. Theorem 3.15 now includes both achievability and
+the deterministic optimality upper bound. Remarks 3.16--3.17, both clauses
+of Remark 3.7, and the exact Section 3.1 KM recap are proved as well.
+Theorem 2.3 proves the finite Ranking guarantee and Lemma 4.5 gives the
+corresponding block reward. Theorem 2.5 supplies low-crossing partitions. The expected and multi-order
+density definitions and the deterministic multi-order upper bound are also
+formalized. Theorem 2.4 constructs a hard triangular matching instance.
+Lemma 4.12 and Theorem 4.4 give one hard oblivious presentation per randomized
+strategy. All five block generators are pathwise valid. Theorems 5.2 and 5.3
+prove the simultaneous deterministic lower bounds. Theorems 4.2–4.3 prove single-order randomized
+achievability for both block-width schedules. Theorem 5.9 gives the same
+optimal ratio simultaneously under all orders. Remark 4.14 proves the sharp randomized rate for every positive batch capacity. No executable algorithm or complexity
+guarantee is claimed.
 
 ## Active interface
 
@@ -31,7 +38,8 @@ The development follows arXiv:2608.01320v2 throughout. Canonical theorem
 names use Theorem 3.15 and Appendix B's Lemma B.2/Theorem B.3 numbering.
 The predecessor-pairing infrastructure lives in `Abstract/Pairing.lean` and
 `Patient/Pairing.lean`; `Patient/Fact313.lean` exposes both clauses of Fact 3.13.
-The overview states only Theorems 3.15 and B.3 as explicit theorem wrappers.
+The overview exposes the two clauses of Theorem 3.15, the randomized
+upper bound (Theorem 4.4), and Appendix B’s partial-enumeration bound.
 Supporting results and the full generation/density variants remain in their
 canonical proof modules; the paper umbrella imports the complete development.
 
@@ -46,34 +54,61 @@ this review; historical audit scopes remain `needs-review`. See the
 
 ## Public claim coverage
 
-The two main theorems are under `GenLimit.DenseGeneration.Results`;
+The public theorem wrappers are under `GenLimit.DenseGeneration.Results`;
 supporting results are listed by their canonical declarations. `Full` refers
 to the stated semantic claim. It does not imply an executable implementation
 or a human audit beyond the two statements recorded above.
 
 | Paper item | Lean declaration / file | Coverage | Qualification |
 |---|---|---|---|
+| Definition 2.1 | `PatientMachine.patientScope_generation_and_lowerDensity` | Full | Its generation conclusion packages eventual target membership, freshness through the current observation and novelty relative to all preceding outputs. |
 | Definition 2.2 | `PatientScope.relativeLowerDensity`, `Abstract/TargetDensity.lean` | Full | Core ordered lower density in increasing target order; proved equal to the ambient-prefix liminf for target subsets, including sparse targets. |
 | Definitions 3.1, 3.2, 3.5, 3.6 | `Consistent`, `RecursiveCritical`, `IsFocus`, `PatientMachine.State.scope` | Full | Indexed family and zero-based language indices; positive scope on runs. |
 | Remark 3.3 | `GenLimit.recursiveCritical_subset_of_le`, `GenLimit.lost_recursiveCritical_suffix`, `GenLimit.new_recursiveCritical_above_survivor` | Full | Includes disappearing suffix and newly critical indices above all survivors; proved for any later time. |
 | Lemma 3.4 | `GenLimit.target_eventually_recursiveCritical` | Full | Every exactly presented target is eventually critical. |
-| Remark 3.7 | `GenLimit.fixed_scope_one_step` | Partial | Full recursive-criticality fixed-scope stability clause; no standalone witness for the KM contrast is added. |
+| Remark 3.7 | `GenLimit.fixed_scope_one_step`, `GenLimit.CriticalityContrast.remark_3_7` | Full | Recursive fixed-scope stability and an explicit cofinite-family witness for KM instability. The witness is in `Bridges/Paper01ToPaper39.lean`. |
 | Definition 3.10 | `PatientMachine.SwitchRound`, `Patient/Pairing.lean` | Full | The arriving value is outside the preceding focus. |
 | Patient-scope/backtracking pseudocode, pp. 13--14 | `PatientMachine.run`, `PatientMachine.output` | Full | Semantic/classical machine; total fallback off the paper's on-model inputs. |
 | Lemma 3.12 | `GenLimit.PatientMachine.patient_validity`, `GenLimit.PatientMachine.patientScope_generation_and_lowerDensity` | Full | Validity and novelty for the same run; the latter also includes density. |
 | Fact 3.13 | `GenLimit.PatientMachine.fact_3_13`, `Patient/Fact313.lean` | Full | Both preceding-focus membership and strict previous-output comparison, at a fresh adversary occurrence in a positive round. Strictness strengthens the printed weak inequality. |
 | Lemma 3.14 | `GenLimit.PatientMachine.lemma_3_14` | Full | Operational settled switch losses bounded by `Nat.log2` of target-prefix count; finite initial exceptions excluded. |
 | Theorem 3.15: achievability | `GenLimit.DenseGeneration.Results.theorem_3_15`, `GenLimit.PatientMachine.patientScope_generation_and_lowerDensity` | Full | At least `1/2` for arbitrary targets and presentations. |
-| Theorem 3.15: optimality / Section 2 upper bound | No declaration | Open | The separate adversarial upper bound is not formalized; the full theorem card is partial. |
-| Remark 3.16 | No declaration | Open | The `q`-output machine and `q/(q+1)` bound are not formalized. |
-| Remark 3.17 | No declaration | Open | Infinitely-often accuracy of the focus is not proved. |
+| Theorem 3.15: optimality / Section 2 upper bound | `GenLimit.DenseGeneration.Results.theorem_3_15_optimality`, `Optimality.deterministic_upper_bound` | Full | Arbitrary deterministic functions of both finite histories and the current observation; the adaptive hard presentation of `ℕ` is bijective. No generator validity assumption is needed. |
+| Remark 3.16 | `GenLimit.PatientMachine.Batch.remark_3_16`, `Batch.validity`, `Patient/BatchDensity.lean` | Full | All positive `q`; the `q` smallest fresh focus elements each round, both novelty requirements, and density `q/(q+1)` on arbitrary infinite targets. |
+| Remark 3.17 | `GenLimit.PatientMachine.remark_3_17`, `PatientMachine.accurate_times_infinite` | Full | Every tail contains an accurate focus. Equality is equality of languages, allowing repeated indices. |
 | Example B.1 | `GenLimit.PartialEnumeration.Counterexample.example_B_1`, `Partial/ExampleB1.lean` | Full | Exact increasing enumeration, odd outputs, failure of eventual validity, and zero target-relative density. |
 | Lemma B.2 | `GenLimit.PartialEnumeration.lemma_B_2_generation` | Full | Infinite enumerated subset need not be a member of the original or transformed family. |
+| Partial-enumeration sharpness (Section 3.2, citing KW) | `PartialOptimality.partial_upper_bound` | Full | For every real `α ∈ [0,1]`, the two potential targets are an infinite set of density `α` and the full universe. On one and the same injective stream, eventual validity for the smaller target forces density at most `α/2` for the full target. |
 | Theorem B.3 | `GenLimit.DenseGeneration.Results.theorem_B_3`, `GenLimit.PartialEnumeration.theorem_B_3_lowerDensity`, `GenLimit.PartialEnumeration.theorem_B_3_with_generation` | Full | Bound `α/2` and an intrinsic parameter-free form, using the same transformed run. |
-| Theorems 4.2, 4.3, 4.4 | No declaration | Open | Randomized generator, expectations, oblivious adversary, and bounds are not formalized. |
-| Theorems 5.2, 5.3, 5.9 | No declaration | Open | Simultaneous multi-order algorithms and bounds are not formalized. |
-| Auxiliary Theorems 2.3--2.5; Appendices A, C--E | No declaration | Open | Online matching, low-crossing partitions, and randomized/multi-order proof infrastructure are outside this update. |
-| KM recap Fact 3.8, Example 3.9, Fact 3.11 | No v2-specific declaration | Open | The v2 recursive-criticality recap algorithm and its zero-density example are not separately formalized; the P01 machine is a different interface. |
+| Theorem 2.5 and Appendix A | `MultiOrder.theorem_2_5`, `MultiOrder/Partition.lean` | Full | One balanced partition of any nonempty finite set with injective coordinate ranks. All orders and cuts obey the stated real-power bound, including non-power-of-two numbers of groups. |
+| Definition 4.1 | `Randomized.lowerDensity`, `Randomized.expectedCount_eq_integral`, `Randomized.lowerDensity_const` | Full | Fixed input, one shared seed, measurable ownership events, expectation of finite-prefix counts before the liminf. Recovers Definition 2.2 on deterministic runs. |
+| Theorems 4.2 and 4.3 | `Results.theorem_4_2`, `Results.theorem_4_3` | Full | One measurable finite-history strategy works against every oblivious presentation. The fixed-width theorem retains its finite coefficient. The variable-width strategy attains 1−1/e. |
+| Theorem 2.3 and Algorithm 1 | `Matching.theorem_2_3`, `Matching/Ranking.lean`, `Randomized.tendsto_rankingRatio` | Full | The uniform average over permutations of all offline vertices is at least `f(m)` times the size of each feasible offline matching. Rectangular graphs and empty sides are covered. The proof sums finite priority-level credits and averages over column relabelings. |
+| Lemma 4.5 | `Randomized.lemma_4_5`, `Randomized.blockMove_eq_some_iff` | Full | Each block move selects its first still-unannounced string. The expectation counts distinct generator-first strings for every fixed adversary permutation. |
+| Definitions 4.6, 4.7, 4.9 | `Blocks.reserved`, `Blocks.available`, `Blocks.Complete` | Full | A block stores its priority groups. Availability excludes both announcement histories and every earlier reservation. Completeness means containment of all block elements in the designated prefix. |
+| Lemmas 4.8 and C.1 | `Randomized.lemma_4_8`, `Randomized.lemma_C_1` | Full | Fixed and variable single-order blocks use the actual first eligible elements of the focus. Every permutation realization eventually outputs only target elements, with both novelty properties in every round. |
+| Lemmas 5.4, D.1 and E.1 | `MultiOrder.lemma_5_4`, `lemma_D_1`, `lemma_E_1` | Full | The three rules pool order heads, pad in the first order and use the balanced partition of Theorem 2.5. Grouped creation permits an arbitrary priority in each group. All three have pathwise validity. |
+| Lemmas 4.10 and C.4 | `Randomized.lemma_4_10`, `Randomized.lemma_C_4` | Full | On each pre-creation history, the actual run dominates the finite Ranking game. A fresh product-measure coordinate has the uniform law independently of the history. The restricted-integral inequality includes null histories. |
+| Theorem 2.3 / 4.3 constants | `GenLimit.DenseGeneration.Randomized.tendsto_rankingRatio`, `Randomized.tendsto_fixedBlockRatio` | Infrastructure only | Bounds in `[0,1]` and convergence of the explicit finite constants to `1 - 1/exp(1)`. No matching or generation guarantee is inferred from these analytic lemmas. |
+| Definitions 5.1 and 5.8 | `MultiOrder.lowerDensity`, `MultiOrder.expectedLowerDensity`, `MultiOrder.expectedLowerDensity_const` | Full | Nonempty finite family of enumeration orders, arbitrary infinite target, minimum after taking a separate liminf in each order. |
+| Upper bound following Definition 5.1 | `MultiOrder.deterministic_upper_bound` | Full | For every deterministic history-based generator and every fixed nonempty family of orders, one bijective presentation of the full universe has multi-order lower density at most one half. |
+| Definition 5.5 | `MultiOrder.CompleteHead`, `finiteHead_padded` | Full | Completeness means containment of the finite ordered head in the target prefix. In each coordinate this head equals the chosen prefix of the eligible focus. |
+| Lemmas 5.6 and D.4 | `MultiOrder.lemma_5_6`, `MultiOrder.lemma_D_4` | Full | For each created target block with a complete head, the proof gives the stated prefix reward including the optional trigger. It derives the actual partner response from chronology, reservations and freshness. |
+| Lemmas 4.11, 5.7, C.2, D.2, E.2 | `Randomized.Incomplete`, `MultiOrder.Incomplete` | Full | Distinct exponential waiting counters bound the number of contributing incomplete heads. The finite target cut includes the optional creation trigger. |
+| Lemmas C.3, D.3, E.3 | `Randomized.Foci`, `MultiOrder.Foci` | Full | At most twice the integer logarithm of the target prefix size plus one distinct foci occur after settling. |
+| Lemmas C.5, D.5, E.5 | `Randomized.SmallBlocks`, `MultiOrder.SmallBlocks` | Full | The original width-class sums and grouped rank bound control the total small-block mass. |
+| Theorems 5.2 and 5.3 | `Results.theorem_5_2`, `Results.theorem_5_3` | Full | A single causal generator gives every order the stated lower density on all repetition-free target presentations. Variable widths attain one half with the same algorithm at all accuracies. |
+| Lemma E.4 | `MultiOrder.lemma_E_4` | Full | The conditional group rewards and crossing bound give the explicit finite factor on each complete head. |
+| Theorem 5.9 | `Results.theorem_5_9` | Full | One measurable strategy on a common seed has pathwise validity and expected lower density at least 1−1/e under every supplied order. |
+| Theorem 2.4 | `Matching.Triangular.theorem_2_4`, `tendsto_competitive_cap` | Full | Strict triangular rows on a single column permutation. The expected online reward divided by the exact offline optimum is asymptotically at most 1−1/e. |
+| Lemma 4.12 | `Randomized.lemma_4_12`, `normalized_block_cap_tendsto` | Full | One block order bounds all continuations of the fixed input prefix. Earlier expected wins in this block appear explicitly in the finite bound. |
+| Theorem 4.4 and Remark 4.13 | `Results.theorem_4_4`, `Randomized.Oblivious.stream_bijective` | Full | A single bijection of the full target works for the probability law of any measurable strategy on finite histories, giving expected lower density at most 1−1/e. |
+| Remark 4.14 | `Results.remark_4_14`, `Randomized.Batch.loss_isBigO` | Full | For each positive batch capacity, one shared-seed strategy attains the sharp expected lower density. Every competing strategy has a fixed hard bijection. |
+| Appendices C–E | See supporting rows above | Full | The operational algorithms, pathwise losses and conditional rewards prove the variable-width limits. |
+| KM recap Fact 3.8 | `GenLimit.DenseGeneration.Recap.fact_3_8`, `Recap/Machine.lean` | Full | The exact recursive-criticality recap, scope equal to round number, and novelty relative to both parties. |
+| Example 3.9 | `GenLimit.DenseGeneration.Recap.Example39.output_eq_pow`, `Example39.lowerDensity_eq_zero` | Full | The specified increasing presentation, exact focus and power-of-two outputs, and zero target-relative density. |
+| Observation following Fact 3.11 | `Recap.Schedule.zero_density_of_schedule` | Full | Every predetermined monotone unbounded schedule admits a bijective presentation on which all outputs belong to the powers of two and have zero density. Between sparse special rounds the presentation enumerates powers of two. |
+| Fact 3.11 | `GenLimit.DenseGeneration.Recap.fact_3_11` | Full | Both previous-focus membership and previous-output comparison, strengthened to strict inequality at a first occurrence. |
 
 The earlier-manuscript Fact 3.12 has the same two local conclusions for the
 recursive patient-scope machine. The existing `GenLimit.PatientMachine.fact_3_13`
@@ -90,8 +125,9 @@ partial enumeration in *Language Generation and Identification From Partial
 Enumeration* (STOC 2026): if the enumerated subset has relative lower density
 `α` in the target, density `α / 2` is achievable and optimal. #39 Dense Generation
 gives a simpler patient-scope construction for the achievability guarantee;
-the Kleinberg--Wei algorithm and the optimality upper bound are not formalized
-here.
+the matching partial-enumeration upper bound is proved here by transporting
+the sparse greedy adversary to the ranks inside an infinite set of prescribed
+density. The Kleinberg--Wei algorithm itself has a different construction.
 
 Audit record: Peng Zhang's completed human reviews, pending scope, historical
 paths, and exact source hashes are recorded only in the
@@ -258,9 +294,7 @@ filtering and reindexing step is itself classical and noncomputable.
 The existing umbrella remains imported by `GenLimit.lean`; the current
 facade, both READMEs, `CITATION.bib`, and `registry/papers/P39.json` are pinned
 to v2. Earlier-manuscript and v1 registry claims remain separately addressable.
-The v2 inventory is custom: 21 selected claims, with the weaker randomized
-and multi-order recap theorems and other auxiliary results explicitly excluded
-from standalone cards. Exclusion from that inventory does not imply coverage.
+The v2 inventory selects 59 claims, all with full Lean proofs. It includes the randomized batch extension in Remark 4.14.
 
 Shared mathematics remains in Core and Support. `Core.NaturalDensity` adds
 the increasing target ordering and its proved ambient-prefix correspondence,
@@ -320,3 +354,258 @@ Verification of the Core-density refactor (7 November 2026):
 - This refactor adds definition reuse without adding paper claims. The source
   edition, citation, README coverage, and curated claim metadata are unchanged;
   existing human-audit snapshots remain historical baselines.
+
+
+## Deterministic completion checkpoint (18 November 2026)
+
+This checkpoint expands the active task to all remaining mathematics of the
+pinned v2, while keeping the currently unfinished parts explicit. The source
+edition, citation and historical human-audit baselines are unchanged.
+
+- `Optimality/Adaptive.lean` defines a causal joint adversary/generator run.
+  Ordinary rounds announce the least unused natural; catch-up rounds
+  `2^(k+1)` announce the least natural not yet presented. The resulting
+  adversary is injective and surjective, including when generator outputs
+  repeat. `Optimality/Main.lean` proves the finite credit bound and the
+  target-relative `1/2` upper bound. This is a universal obstruction to a
+  better guarantee: the single hard target is already an admissible infinite
+  language. Deterministic family access is fixed before the history function.
+- `Patient/Accuracy.lean` proves Remark 3.17 for the existing machine, by
+  choosing the least focus index attained in a tail and showing that
+  falsification would force a still smaller focus. It proves equality of
+  languages, without assuming distinct language indices.
+- `Patient/Batch.lean` selects `q` least available elements in the same
+  patient-scope focus each round. The focus transitions do not inspect the
+  output history. The batch history contains the single-output history;
+  `Patient/BatchDensity.lean` reuses the original switch-loss certificate,
+  proves injective q-fold predecessor charging, and derives `q/(q+1)`.
+  This proves the operational guarantee, not merely a conditional counting
+  certificate. Batch novelty holds both across rounds and within a round.
+- `Recap/Machine.lean` implements Section 3.1 with P39 recursive criticality.
+  `Recap/Example39.lean` uses the source's positive integer values embedded
+  literally in `ℕ` (as Example B.1 does), with zero-based language indices.
+  Its actual outputs are `2^(t+1)` and have zero relative density.
+- The explicit KM instability witness belongs to the existing P01-to-P39
+  bridge; the P39 umbrella still does not depend on P01. Shared announcement
+  ownership and finite pairing are reused from `Support.TurnTaking`.
+  The P30 sparse adversary has a related proof pattern, but its concrete
+  theorem is specialized to its GCG run and timely density, so it is not
+  cited as a universal generator theorem.
+
+At the deterministic checkpoint, remaining work included finite online matching and its lower/upper competitive bounds
+(Theorems 2.3--2.4), the low-crossing partition construction (Theorem 2.5 and
+Appendix A), all randomized statements and algorithms (Theorems 4.2--4.4,
+Lemmas 4.5, 4.8, 4.10--4.12, Appendix C), and all simultaneous multi-order
+statements and algorithms (Theorems 5.2--5.3 and 5.9, Lemmas 5.4 and 5.6--5.7,
+Appendices D--E). The public coverage table above records subsequent proofs.
+
+Verification of the deterministic checkpoint:
+
+- Targeted builds passed for `Patient.Accuracy`, `Patient.Batch`,
+  `Patient.BatchDensity`, `Recap.Machine`, `Recap.Example39`,
+  `Optimality.Adaptive`, `Optimality.Main`, `Results.Overview`, the P39
+  umbrella, and `Bridges.Paper01ToPaper39`. Final targeted builds have no
+  warnings or failures.
+- The repository-wide incremental `lake build` passed (3,888 jobs for the
+  deterministic checkpoint; 3,902 jobs after adding the randomized constants). Warnings
+  were the seven existing P17/P31 linter messages; no P39 warning was added.
+- Registry validation passed for 30 papers, 433 claims and 595 linked Lean
+  declarations. The generated Lean registry audit passed its declaration,
+  defining-module and axiom-allowlist checks. The v2 P39 inventory is 24 claims,
+  20 full and four open. The declaration index was regenerated and validated
+  with 11,363 declarations and 595 claim-linked declarations.
+- The source scan found no `sorry`, `admit` or paper-local `axiom` declarations.
+  Whitespace checks passed. The source PDF and bibliographic edition are
+  unchanged. The public entry point keeps the historical achievability and
+  Appendix B statements unchanged; the added optimality wrapper and all new
+  supporting results have no human-audit credit.
+
+The mathematical constants for the next randomized stage are in
+`Randomized/Constants.lean`: bounds in `[0,1]` and the limiting formulas in
+Theorems 2.3 and 4.3 pass their targeted build without warnings. A proved
+limiting formula is not a proof of the matching algorithm or the randomized
+generation theorem. The unnumbered claim after Example 3.9, about zero-density
+counterexamples for every monotone unbounded scope schedule, was open at
+that checkpoint. The current schedule theorem covers this observation.
+
+
+## Matching, partitions and expected density
+
+The supplied v2 uses generator-first ownership in all variants. A single
+measurable seed drives a causal play against the fixed input in Definition
+4.1. `Randomized.lowerDensity_of_good_fraction` proves the bounded-convergence
+step even when the time after which a run settles varies with the seed.
+Definitions 5.1 and 5.8 evaluate the same play in every coordinate and then
+take the finite minimum. The deterministic multi-order upper bound transports
+the actual hard play to the first chosen order, preserving the generator's
+dependence on both histories.
+
+For Theorem 2.3 the proof deletes one offline vertex, compares the two
+greedy runs, and sums the resulting expected credits over an arbitrary
+benchmark matching. The final expectation is over uniform permutations.
+For Theorem 2.5 the partition is represented by a mathlib `Finpartition`.
+The axis for a split is indexed by the remaining depth. This cyclic ordering
+may begin on a different coordinate from the source's first split and
+satisfies the same simultaneous crossing bounds. The proof includes
+non-power-of-two group counts and the exact constant four.
+
+The two block reductions have different arrival conventions. The strict
+future rows of the warm-up give `(m-1) f(m)`. The extra opening move at
+creation gives `m f(m+1)`. The latter is a finite experiment for a fixed
+block and order. Coupling it to all the adaptively created blocks with
+independent fresh permutations was subsequently proved in `Randomized.HistoryLaw` and `Randomized.SingleCredit`.
+
+For the matching upper bound, each deletion removes a column with maximal
+expected remaining unmatched mass. A logarithmic potential bounds the online
+reward, and the rows admit a matching of exactly `m−1` edges. Lemma 4.12
+carries this estimate through a fixed generator history with one common seed.
+For Theorem 4.4, the next block after a prefix of size `s` has size `(s+1)^2`.
+As in the source's doubly exponential construction, the earlier prefix
+contributes a vanishing fraction at block endpoints. The resulting bijection
+depends on the generator's law and is fixed across all its executions.
+
+At the earlier matching checkpoint (18 November 2026) the matching, block, density and
+partition modules and the P39 umbrella passed targeted builds without
+warnings. The full incremental `lake build` passed 3,912 jobs and replayed
+four existing P17 and three existing P31 warnings. Registry validation
+covered 30 papers, 439 claims and 607 linked declarations. All 607 generated
+and 722 curated Lean audit checks passed. Direct axiom checks of the new
+unregistered block, ordered-upper-bound and limiting lemmas yielded only
+`propext`, `Classical.choice` and `Quot.sound`. The regenerated index contains
+11,449 declarations, including the 607 linked ones. The P39 source scan and
+whitespace check passed. The new results have kernel verification only.
+
+## Hard presentations and the operational block algorithms
+
+The hard-presentation proof, the counterexample for arbitrary predetermined
+scope growth, and partial-enumeration sharpness are kernel-checked. The
+partial-enumeration construction fixes an infinite set of each prescribed
+real density before choosing a hard presentation for the generator. On that
+presentation the smaller target and the full universe give identical inputs.
+
+The five block machines share their focus transition and the rule for replying
+inside a previously created group. The exponential wait counts creations.
+Arbitrarily late creations follow from output injectivity and the finiteness
+of the set of previously reserved strings. Once every new focus lies in the
+target, any later out-of-target output must come from finitely many earlier
+reservations. This proves all five validity lemmas pathwise. For Appendix E
+the partition group containing the first-order minimum is numbered first.
+Every group has its own priority permutation. For the paired rules the
+complete-head estimate is now proved on the operational play, with the
+creation-time trigger and the actual output at the partner's arrival.
+
+The P39 umbrella and its affected modules passed targeted verification on 18
+November 2026. The full incremental build passed 3,927 jobs. It replayed four
+P17 and three P31 warnings. The P39 targets produced no warnings. Both Lean
+audits passed, with 623 registry-linked declarations and 722 curated checks.
+Eight additional axiom checks of the block machine, the upper bound and their
+supporting theorems used only the standard allowlist. The declaration index
+contains 11,621 declarations, including the 623 claim-linked declarations.
+Registry validation covered 30 papers and 451 claims. The proof-placeholder,
+paper-local axiom and whitespace checks passed. The historical human-review
+records cover their original statements.
+
+
+## Deterministic simultaneous-order density and pathwise losses
+
+The paired and grouped proofs work on the first `n` target elements in each
+order, so the target can be sparse. An incomplete head followed by another
+contributing incomplete head forces a return to an earlier focus. The fresh
+point in the later block bounds the number of earlier disjoint heads and
+therefore the exponential wait at the charged departure. For distinct foci
+a second class of charges counts upward changes. Small blocks reserve the
+first available element in a coordinate attaining the minimum focus rank.
+Each focus, coordinate and rank can occur together at most once.
+
+The fixed-width estimate of Theorem 5.3 adds the actual complete-head
+credits. For Theorem 5.2 the total incomplete mass is at most logarithmically
+many blocks of order square-root prefix size. Small blocks have logarithmic
+total mass for each fixed accuracy. Dividing both contributions by the prefix
+size gives zero in the limit. Both public theorems choose a single
+finite-history generator before quantifying over the target and its play.
+
+
+## Single-order randomized achievability
+
+The product probability space supplies a row of uniform permutations per
+creation. At a fixed time, the event that the book equals a prescribed
+history with r blocks is measurable using just the first r rows. The
+new permutation remains uniform on that event. Within a complete group
+the actual run owns each point the stand-alone Ranking game wins by its
+corresponding arrival deadline. This gives both conditional reward lemmas.
+
+For a fixed input prefix all its target elements are covered by their last
+arrival. The proof sums over finitely many times and possible books up to
+this deterministic bound. A different settling time is allowed on every
+seed. The good mass is bounded by the prefix size, so dominated convergence
+passes the pathwise normalized loss estimates through the expectation.
+
+
+## Simultaneous randomized achievability
+
+Theorem 5.9 fixes one grouped generator and one product law before the
+target or presentation is chosen. The probability calculation can discard
+the opening move of the distinguished group. Every completely included
+group already earns its ordinary finite Ranking credit. A crossed group
+occupies at most `g−1` prefix points, so the same crossing allowance pays for
+the optional trigger even with that opening credit discarded. This proves
+the exact factor in Lemma E.4. At rank `m`, the ratio of group size to head
+size tends to zero. The total incomplete mass grows at most as
+`O(n^(2/3) log n)` on each realization. Restricted integrals and dominated
+convergence then yield expected densities in each of the original orders.
+
+At the all-numbered-results checkpoint on 18 November 2026, the P39 umbrella
+and the full repository build both passed. The full build completed 4,040 jobs
+and replayed four existing P17 warnings and three existing P31 warnings.
+All 58 registered v2 items had proofs. Registry validation covered 467 claims
+across 30 papers and 642 linked declarations. Both the generated and curated
+Lean audits passed. The declaration index contained 11,859 entries.
+
+## Multiple announcements per round (Remark 4.14)
+
+For positive capacity `q`, all slots see the same finite observation history
+and use one shared seed. The finite Ranking proof charges each slot its
+online credit plus a `1/q` share of its offline partner's credit. The
+finite price recursion and the limit over priority levels yield the
+per-slot factor `1 - exp(-1/q)`. For the upper bound, rescaling surviving
+mass by `q` allows each round's total hit probability to be at most `q`.
+A cutoff at the ceiling of `m exp(-1/q)` gives the limiting ratio
+`q (1 - exp(-1/q))`. The fixed hard presentation is a bijection of the
+naturals. These arguments are kernel-checked in `Matching.BatchRanking`
+and `Randomized.BatchUpper`.
+
+The generator uses the variable-width reservation and focus history of the
+single-output algorithm. A separate batch history records every announced
+point. At a visit it scans the relevant permutation, skipping all observations
+through the current round and all earlier outputs, including earlier slots of
+this batch. Remark 4.14 leaves the exhausted-list case implicit. The Lean
+implementation continues with the opening block when one exists, then takes
+fresh unreserved elements of the current focus to fill the batch.
+
+On a fixed stream the local game has `q` successive slots after each block
+arrival. Every local winner has been announced by the actual run by the
+corresponding slot. On each pre-creation history the new permutation is
+uniform. A complete block of width `m` earns at least
+`(m−1) q (1−exp(−1/q))` expected wins, and its augmented mass is at most
+`m+1`. Thus its width-dependent rate tends to the desired ratio. The
+Appendix C estimates discard a vanishing fraction of incomplete and small
+blocks, including on sparse targets. Each seed gives distinct outputs and
+eventual target membership. The numerical bound
+`0 ≤ 1 − q(1−exp(−1/q)) ≤ 1/(q+1)` also gives the stated big-O estimate.
+
+## Final v2 verification, 18 November 2026
+
+The P39 targeted umbrella build passed with 3,364 jobs and zero warnings.
+Its import closure includes all 118 modules in the paper directory. The
+final repository-wide incremental build passed with 4,051 jobs. It replayed
+four existing P17 warnings and three existing P31 warnings.
+
+All 59 v2 claim cards have full coverage. The repository-wide registry
+validated 468 claims across 30 papers. Lean checked all 643 linked
+declarations and all 722 curated dependency probes. The regenerated index
+contains 11,971 declarations. The P39 source scan found no proof
+placeholders or paper-local axioms. Direct checks of Theorem 5.9,
+Remark 4.14 and its big-O estimate reported only `propext`,
+`Classical.choice` and `Quot.sound`. The human-audit fingerprint checker
+confirmed the v2 Level 1 baseline for Theorems 3.15 and B.3. Four older
+P39 audit scopes retain their previously recorded review flags.

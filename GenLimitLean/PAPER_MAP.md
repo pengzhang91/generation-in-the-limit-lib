@@ -38,6 +38,7 @@ GenLimit.Paper29_MistakeBoundedLanguageGeneration
 GenLimit.Paper30_TimeSensitiveLanguageGeneration
 GenLimit.Paper31_BoundedMemory
 GenLimit.Paper32_InfinitelyManyHallucinations
+GenLimit.Paper38_HallucinationRates
 GenLimit.Paper39_DenseGeneration
 
 GenLimit.Bridges  (explicit cross-paper results)
@@ -220,3 +221,9 @@ Numbered paper directories under [`AuditRecords/`](AuditRecords/) preserve
 checksum-verified ChatGPT Pro statement-faithfulness evidence. Named human
 correspondence is recorded in the nested
 [human-audit ledger](AuditRecords/Human/README.md).
+
+## #38 Hallucination Rates
+
+[Detailed map](PaperMaps/Paper38_HallucinationRates.md): definitions, Lemma 2.5,
+and full Theorems 1.1–1.7 of arXiv:2607.23361v1, with explicit alternative
+witnesses, all rate/breadth endpoints, and arbitrary fixed-order transport.
