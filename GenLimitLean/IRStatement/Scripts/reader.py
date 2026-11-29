@@ -190,10 +190,15 @@ def lean_text(s):
 
 # ---------- lexicon and grammar ----------
 
+# The library's own constants; the others come from Mathlib or Lean.
+OWN = "GenLimit."
+
+
 def labels(keys):
     """Give each constant its label; when two constants of one paper share a label, prefix
-    namespace components until the labels differ. A key c#h (c with a hidden proof argument h)
-    has the label of c."""
+    namespace components until the labels differ. If only one of them comes from outside the
+    library, it keeps the short label and only the library's constants are prefixed. A key c#h
+    (c with a hidden proof argument h) has the label of c."""
     from selector import label_constant
     base = plain_labels(sorted({label_constant(k)[0] for k in keys}))
     return {k: base[label_constant(k)[0]] for k in keys}
@@ -213,7 +218,10 @@ def plain_labels(consts):
         if not clashes:
             return {c: make(c) for c in consts}
         for cs in clashes:
-            for c in cs:
+            outside = [c for c in cs if not c.startswith(OWN)]
+            own = [c for c in cs if c.startswith(OWN)]
+            grow = own if len(outside) == 1 and all(depth[c] < len(c.split(".")) for c in own) else cs
+            for c in grow:
                 depth[c] += 1
 
 
@@ -300,8 +308,11 @@ def compile_grammar(work, name, sels, names):
                                         f'par ("¬" ++ {applied})')):
                 if f_ is None:
                     continue
-                eng = [gf_string("*" + words + "*") if w == "{label}" else f"operand x{w[1:-1]}" if w.startswith("{")
-                       else gf_string(w) for w in f_.split()]
+                ws = f_.split()
+                # A slot next to the frame's label brackets a label alone (“*A* (*B*) for X”); see `beside`.
+                eng = [gf_string("*" + words + "*") if w == "{label}"
+                       else f"{'beside' if '{label}' in ws[max(i - 1, 0):i + 2] else 'operand'} x{w[1:-1]}"
+                       if w.startswith("{") else gf_string(w) for i, w in enumerate(ws)]
                 abstract.append(f"fun {t_} : {' -> '.join(['Term'] * len(xs))} -> Prop ;")
                 english.append(f"lin {t_} {' '.join(xs)} = {how} ({' ++ '.join(eng)}) ;")
                 formal.append(f"lin {t_} {' '.join(xs)} = {lean_} ;")
@@ -371,8 +382,9 @@ def page(key, entries, bodies, names, missing, base):
                      "\n".join(f"- `{e.name}`: {why}" for e, why in missing))
     from selector import label_constant
     used = sorted({(names[c], label_constant(c)[0]) for c in names if any(f"*{names[c]}*" in b for b in bodies)})
-    from selector import FRAMES, frame_arity
-    framed = [(label, FRAMES[c]) for label, c in used if c in FRAMES]
+    from selector import FRAMES, OF_FRAME, frame_arity
+    framed = [(label, FRAMES[c]) for label, c in used if c in FRAMES and FRAMES[c] != OF_FRAME]
+    phrased = [label for label, c in used if FRAMES.get(c) == OF_FRAME]
     if framed:
         label, frame = min(framed, key=lambda f: frame_arity(f[1]))
         slots = "XYZWV"[:frame_arity(frame)]
@@ -380,6 +392,8 @@ def page(key, entries, bodies, names, missing, base):
                             for w in frame.split())
         framed = (f" Some labels read as a short sentence instead: “{sentence}” stands for *{label}*({', '.join(slots)}). "
                   "Frames.tsv lists these sentences, and the glossary states each definition in the same form.")
+    if phrased:
+        framed = (framed or "") + f" Some functions read as a noun phrase: “the *{phrased[0]}* of X” stands for *{phrased[0]}*(X)."
     if used:
         parts.append("## Labels\n\nEach label in italics stands for one Lean constant. It is made from the "
                      "constant's name by a fixed rule; a label with one argument reads “X is *label*”, "
@@ -659,6 +673,8 @@ def main():
                 count, failures = roundtrip(r["g"], folder, r["gname"], sizes=sample)
                 total += count
                 recovered += count - len(failures)
+                for tree, parses in failures[:3]:  # say which tree came back wrong, and as what
+                    print(f"P{key} {r['entry'].name}: random tree {tree} parsed as {parses}", flush=True)
             ok &= recovered == total
             if key == FIRST and not args.page:
                 [r22] = [r for r in readings if r["entry"].name.endswith(".theorem_2_2")]

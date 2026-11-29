@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2605.30324v1">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean">Lean source</a><a href="../RULES.md">Rules</a><a href="../RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2605.30324v1">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -69,8 +69,8 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.theorem_1_1"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Countable">countable</em>. Assume that 𝒳 is <em title="Infinite">infinite</em>. Let 𝓛 be a set of subsets of 𝒳.</p>
-<p>Suppose that 𝓛 is <em title="Set.Countable">set countable</em>. Suppose that K is <em title="Set.Infinite">set infinite</em> for every K ∈ 𝓛.</p>
+    <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.theorem_1_1"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Countable">countable</em> and infinite. Let 𝓛 be a set of subsets of 𝒳.</p>
+<p>Suppose that 𝓛 is <em title="Set.Countable">set countable</em>. Suppose that K is <em title="Set.Infinite">infinite</em> for every K ∈ 𝓛.</p>
 <p>Then there is a function 𝒢 from 𝒳 to <em title="GenLimit.BoundedMemory.InfiniteOutput">infinite output</em>(𝒳), depending only on 𝒳 and 𝓛, with the following property.</p>
 <p>Let K ∈ 𝓛. Let x be a sequence of elements of 𝒳.</p>
 <p>Suppose that the set of values of x is exactly K. Suppose that x is <a class="label" href="#def-GenLimit-BoundedMemory-FinitelyRepeating" title="GenLimit.BoundedMemory.FinitelyRepeating"><em>finitely repeating</em></a>.</p>
@@ -87,7 +87,7 @@
     ∃ G : α → InfiniteOutput α, ∀ K ∈ H, ∀ s : ℕ → α,
       Generic.Presents s K → FinitelyRepeating s →
         ∃ T, ∀ t ≥ T, (G (s t)).val ⊆ K</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L16">Overview.lean, line 16</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L16">Overview.lean, line 16</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , ∀ ( «𝓛» : ( Set ( Set «𝒳» ) ) ) , ∀ ( _ : ( Set.Countable «𝓛» ) ) , ∀ ( _ : ( ∀ K ∈ «𝓛» , ( Set.Infinite K ) ) ) , depends_only% [ «𝒳» , «𝓛» ] ( ∃ «𝒢» : ( «𝒳» → ( GenLimit.BoundedMemory.InfiniteOutput «𝒳» ) ) , ∀ K ∈ «𝓛» , ∀ ( x : ( ℕ → «𝒳» ) ) , ∀ ( _ : ( Set.range x = K ) ) , ∀ ( _ : ( GenLimit.BoundedMemory.FinitelyRepeating x ) ) , depends_only% [ «𝒳» , «𝓛» , «𝒢» , K , x ] ( ∃ T : ℕ , ∀ ( t : ℕ ) , ∀ ( _ : ( t ≥ T ) ) , ( binrel% HasSubset.Subset ( ↑ ( «𝒢» ( x t ) ) ) K ) ) )</code></pre></div>
   </details>
@@ -101,8 +101,8 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.theorem_3_1"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Countable">countable</em>. Assume that 𝒳 is <em title="Infinite">infinite</em>. Let 𝓛 be a set of subsets of 𝒳.</p>
-<p>All of the following hold:</p><ul><li>𝓛 is <a class="label" href="#def-GenLimit-BoundedMemory-ArbitraryMemoryless" title="GenLimit.BoundedMemory.ArbitraryMemoryless"><em>arbitrary memoryless</em></a> if and only if 𝓛 is <a class="label" href="#def-GenLimit-BoundedMemory-FullMemoryAfterOne" title="GenLimit.BoundedMemory.FullMemoryAfterOne"><em>full memory after one</em></a>.</li><li>The following are equivalent:<ul><li>𝓛 is <a class="label" href="#def-GenLimit-BoundedMemory-FullMemoryAfterOne" title="GenLimit.BoundedMemory.FullMemoryAfterOne"><em>full memory after one</em></a>.</li><li>Let x ∈ <em title="Set.sUnion">s union</em>(𝓛). Then <a class="label" href="#def-GenLimit-BoundedMemory-singletonCore" title="GenLimit.BoundedMemory.singletonCore"><em>singleton core</em></a>(𝓛, x) is <em title="Set.Infinite">set infinite</em>.</li></ul></li></ul></div>
+    <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.theorem_3_1"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Countable">countable</em> and infinite. Let 𝓛 be a set of subsets of 𝒳.</p>
+<p>All of the following hold:</p><ul><li>𝓛 is <a class="label" href="#def-GenLimit-BoundedMemory-ArbitraryMemoryless" title="GenLimit.BoundedMemory.ArbitraryMemoryless"><em>arbitrary memoryless</em></a> if and only if 𝓛 is <a class="label" href="#def-GenLimit-BoundedMemory-FullMemoryAfterOne" title="GenLimit.BoundedMemory.FullMemoryAfterOne"><em>full memory after one</em></a>.</li><li>The following are equivalent:<ul><li>𝓛 is <a class="label" href="#def-GenLimit-BoundedMemory-FullMemoryAfterOne" title="GenLimit.BoundedMemory.FullMemoryAfterOne"><em>full memory after one</em></a>.</li><li>Let x ∈ <em title="Set.sUnion">s union</em>(𝓛). Then <a class="label" href="#def-GenLimit-BoundedMemory-singletonCore" title="GenLimit.BoundedMemory.singletonCore"><em>singleton core</em></a>(𝓛, x) is <em title="Set.Infinite">infinite</em>.</li></ul></li></ul></div>
     
   </section>
   <details class="form lean" aria-label="Lean statement">
@@ -111,7 +111,7 @@
     (H : Set (Set α)) :
     (ArbitraryMemoryless H ↔ FullMemoryAfterOne H) ∧
     (FullMemoryAfterOne H ↔ InfiniteSingletonCores H)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L23">Overview.lean, line 23</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L23">Overview.lean, line 23</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , ∀ ( «𝓛» : ( Set ( Set «𝒳» ) ) ) , ( ( ( GenLimit.BoundedMemory.ArbitraryMemoryless «𝓛» ) ↔ ( GenLimit.BoundedMemory.FullMemoryAfterOne «𝓛» ) ) ) ∧ ( ( ( GenLimit.BoundedMemory.FullMemoryAfterOne «𝓛» ) ) ↔ ( ∀ x ∈ ( Set.sUnion «𝓛» ) , ( Set.Infinite ( GenLimit.BoundedMemory.singletonCore «𝓛» x ) ) ) )</code></pre></div>
   </details>
@@ -126,7 +126,7 @@
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
     <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.theorem_3_2"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Countable">countable</em>.</p>
-<p>All of the following hold:</p><ul><li><em title="GenLimit.BoundedMemory.indexLanguages">index languages</em>(i) is <em title="Set.Infinite">set infinite</em> for every i ∈ {0, …, 1}.</li><li>Let K ⊆ 𝒳. Suppose that K is <em title="Set.Infinite">set infinite</em>. Let 𝒢 be a <a class="label" href="#def-GenLimit-BoundedMemory-MemorylessElementGenerator" title="GenLimit.BoundedMemory.MemorylessElementGenerator"><em>memoryless element generator</em></a> over 𝒳. Then it is not the case that 𝒢 <a class="label" href="#def-GenLimit-BoundedMemory-IsFinitelyRepeatingElementGeneratorOn" title="GenLimit.BoundedMemory.IsFinitelyRepeatingElementGeneratorOn"><em>is finitely repeating element generator on</em></a> K.</li><li>For every <a class="label" href="#def-GenLimit-BoundedMemory-MemorylessIndexGenerator" title="GenLimit.BoundedMemory.MemorylessIndexGenerator"><em>memoryless index generator</em></a> 𝒢 over ℕ and {0, …, 1}, it is not the case that 𝒢 <a class="label" href="#def-GenLimit-BoundedMemory-IsFinitelyRepeatingIndexGenerator" title="GenLimit.BoundedMemory.IsFinitelyRepeatingIndexGenerator"><em>is finitely repeating index generator</em></a> for <em title="GenLimit.BoundedMemory.indexLanguages">index languages</em>.</li></ul></div>
+<p>All of the following hold:</p><ul><li><em title="GenLimit.BoundedMemory.indexLanguages">index languages</em>(i) is <em title="Set.Infinite">infinite</em> for every i ∈ {0, …, 1}.</li><li>Let K ⊆ 𝒳. Suppose that K is <em title="Set.Infinite">infinite</em>. Let 𝒢 be a <a class="label" href="#def-GenLimit-BoundedMemory-MemorylessElementGenerator" title="GenLimit.BoundedMemory.MemorylessElementGenerator"><em>memoryless element generator</em></a> over 𝒳. Then it is not the case that 𝒢 <a class="label" href="#def-GenLimit-BoundedMemory-IsFinitelyRepeatingElementGeneratorOn" title="GenLimit.BoundedMemory.IsFinitelyRepeatingElementGeneratorOn"><em>is finitely repeating element generator on</em></a> K.</li><li>For every <a class="label" href="#def-GenLimit-BoundedMemory-MemorylessIndexGenerator" title="GenLimit.BoundedMemory.MemorylessIndexGenerator"><em>memoryless index generator</em></a> 𝒢 over ℕ and {0, …, 1}, it is not the case that 𝒢 <a class="label" href="#def-GenLimit-BoundedMemory-IsFinitelyRepeatingIndexGenerator" title="GenLimit.BoundedMemory.IsFinitelyRepeatingIndexGenerator"><em>is finitely repeating index generator</em></a> for <em title="GenLimit.BoundedMemory.indexLanguages">index languages</em>.</li></ul></div>
     
   </section>
   <details class="form lean" aria-label="Lean statement">
@@ -138,7 +138,7 @@
         ¬IsFinitelyRepeatingElementGeneratorOn G K) ∧
     (∀ G : MemorylessIndexGenerator ℕ (Fin 2),
       ¬IsFinitelyRepeatingIndexGenerator G indexLanguages)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L29">Overview.lean, line 29</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L29">Overview.lean, line 29</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ( ( ∀ i : ( Fin ( 1 + 1 ) ) , ( Set.Infinite ( GenLimit.BoundedMemory.indexLanguages i ) ) ) ) ∧ ( ( ∀ ( K : ( Set «𝒳» ) ) , ∀ ( _ : ( Set.Infinite K ) ) , ∀ ( «𝒢» : ( GenLimit.BoundedMemory.MemorylessElementGenerator «𝒳» ) ) , ( ¬ ( ( GenLimit.BoundedMemory.IsFinitelyRepeatingElementGeneratorOn «𝒢» K ) ) ) ) ∧ ( ( ∀ «𝒢» : ( GenLimit.BoundedMemory.MemorylessIndexGenerator ℕ ( Fin ( 1 + 1 ) ) ) , ( ¬ ( ( GenLimit.BoundedMemory.IsFinitelyRepeatingIndexGenerator «𝒢» GenLimit.BoundedMemory.indexLanguages ) ) ) ) ) )</code></pre></div>
   </details>
@@ -162,7 +162,7 @@
     <div class="source"><code class="name">GenLimit.BoundedMemory.Results.theorem_4_1</code><pre><code>theorem theorem_4_1 (e : α ≃ ℕ) (k : ℕ) (hk : 1 ≤ k) :
     sSup {σ : ℝ | σ ∈ Icc 0 1 ∧ RankedUniverse.Memoryless e k σ} =
       1 / (Nat.choose (k - 1) ((k - 1) / 2) : ℝ)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L39">Overview.lean, line 39</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L39">Overview.lean, line 39</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( e : ( «𝒳» ≃ ℕ ) ) , ( ∀ ( k : ℕ ) , 1 ≤ k → ( ( SupSet.sSup { σ : ℝ | ( ( σ ∈ ( Set.Icc 0 1 ) ) ∧ ( GenLimit.BoundedMemory.RankedUniverse.Memoryless e k σ ) ) } ) = ( 1 / ( ↑ ( Nat.choose ( k - 1 ) ( ( k - 1 ) / 2 ) ) ) ) ) )</code></pre></div>
   </details>
@@ -179,7 +179,7 @@
     <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.theorem_4_2"><p>Let 𝒳 be a type. Let e be a bijection from elements of 𝒳 to ℕ. Let k ≥ 3.</p>
 <p>There are a <em title="GenLimit.BoundedMemory.RankedUniverse.Family">family</em> 𝓛 over 𝒳 and k and i ∈ {0, …, k − 1}, depending only on 𝒳, e and k, with the following property.</p>
 <p>Let 𝒢 be a <a class="label" href="#def-GenLimit-BoundedMemory-MemorylessSetGenerator" title="GenLimit.BoundedMemory.MemorylessSetGenerator"><em>memoryless set generator</em></a> over 𝒳.</p>
-<p>Suppose that 𝒢 <a class="label" href="#def-GenLimit-BoundedMemory-IsFinitelyRepeatingMemorylessGenerator" title="GenLimit.BoundedMemory.IsFinitelyRepeatingMemorylessGenerator"><em>is finitely repeating memoryless generator</em></a> for <em title="Set.range">range</em>(<em title="GenLimit.BoundedMemory.RankedUniverse.Family.lang">lang</em>(𝓛)).</p>
+<p>Suppose that 𝒢 <a class="label" href="#def-GenLimit-BoundedMemory-IsFinitelyRepeatingMemorylessGenerator" title="GenLimit.BoundedMemory.IsFinitelyRepeatingMemorylessGenerator"><em>is finitely repeating memoryless generator</em></a> for the <em title="Set.range">range</em> of <em title="GenLimit.BoundedMemory.RankedUniverse.Family.lang">lang</em>(𝓛).</p>
 <p>Let x be a sequence of elements of 𝒳.</p>
 <p>Suppose that the set of values of x is exactly <em title="GenLimit.BoundedMemory.RankedUniverse.Family.lang">lang</em>(𝓛, i). Suppose that x is <a class="label" href="#def-GenLimit-BoundedMemory-FinitelyRepeating" title="GenLimit.BoundedMemory.FinitelyRepeating"><em>finitely repeating</em></a>.</p>
 <p>Then there is T ∈ ℕ, depending only on 𝒳, e, k, 𝓛, i, 𝒢 and x, with the following property.</p>
@@ -196,7 +196,7 @@
       ∀ s, Generic.Presents s (L.lang i) → FinitelyRepeating s →
         ∃ T, ∀ t ≥ T, (OrderedLanguage.canonical ((L.map e).lang i) ((L.map e).infinite i)).lowerDensity
           (e &#x27;&#x27; G (s t)) = 0</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L44">Overview.lean, line 44</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L44">Overview.lean, line 44</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( e : ( «𝒳» ≃ ℕ ) ) , ∀ ( k : ℕ ) , ∀ ( _ : 3 ≤ k ) , depends_only% [ «𝒳» , e , k ] ( ∃ «𝓛» : ( GenLimit.BoundedMemory.RankedUniverse.Family «𝒳» k ) , ∃ i : ( Fin k ) , ∀ ( «𝒢» : ( GenLimit.BoundedMemory.MemorylessSetGenerator «𝒳» ) ) , ∀ ( _ : ( GenLimit.BoundedMemory.IsFinitelyRepeatingMemorylessGenerator «𝒢» ( Set.range ( GenLimit.BoundedMemory.RankedUniverse.Family.lang «𝓛» ) ) ) ) , ∀ ( x : ( ℕ → «𝒳» ) ) , ∀ ( _ : ( Set.range x = ( GenLimit.BoundedMemory.RankedUniverse.Family.lang «𝓛» i ) ) ) , ∀ ( _ : ( GenLimit.BoundedMemory.FinitelyRepeating x ) ) , depends_only% [ «𝒳» , e , k , «𝓛» , i , «𝒢» , x ] ( ∃ T : ℕ , ∀ ( t : ℕ ) , ∀ ( _ : ( t ≥ T ) ) , ( ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( GenLimit.KleinbergWei.OrderedLanguage.canonical ( GenLimit.BoundedMemory.RankedUniverse.Family.lang ( GenLimit.BoundedMemory.RankedUniverse.Family.map e «𝓛» ) i ) ( GenLimit.BoundedMemory.RankedUniverse.Family.infinite ( GenLimit.BoundedMemory.RankedUniverse.Family.map e «𝓛» ) i ) ) ( Set.image ( DFunLike.coe e ) ( «𝒢» ( x t ) ) ) ) = 0 ) ) )</code></pre></div>
   </details>
@@ -221,7 +221,7 @@
     <div class="source"><code class="name">GenLimit.BoundedMemory.Results.theorem_4_10</code><pre><code>theorem theorem_4_10 (e : α ≃ ℕ) (k W : ℕ) (hk : 1 ≤ k) (hW : 0 &lt; W) :
     sSup {σ : ℝ | σ ∈ Icc 0 1 ∧ RankedUniverse.Windows e k W σ} =
       1 / (Nat.choose (k - 1) ((k - 1) / 2) : ℝ)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L52">Overview.lean, line 52</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L52">Overview.lean, line 52</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( e : ( «𝒳» ≃ ℕ ) ) , ∀ ( k W : ℕ ) , ∀ ( _ : ( 1 ≤ k ) ) , ∀ ( _ : ( 0 &lt; W ) ) , ( ( SupSet.sSup { σ : ℝ | ( ( σ ∈ ( Set.Icc 0 1 ) ) ∧ ( GenLimit.BoundedMemory.RankedUniverse.Windows e k W σ ) ) } ) = ( 1 / ( ↑ ( Nat.choose ( k - 1 ) ( ( k - 1 ) / 2 ) ) ) ) )</code></pre></div>
   </details>
@@ -245,7 +245,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_4_15</code></summary>
     <div class="source"><code class="name">GenLimit.BoundedMemory.Results.theorem_4_15</code><pre><code>theorem theorem_4_15 (e : α ≃ ℕ) (k b : ℕ) (hk : 1 ≤ k) : adaptiveBufferLowerValue k b ≤
     sSup {σ : ℝ | σ ∈ Icc 0 1 ∧ RankedUniverse.Buffers e k b σ}</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L57">Overview.lean, line 57</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L57">Overview.lean, line 57</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( e : ( «𝒳» ≃ ℕ ) ) , ∀ ( k b : ℕ ) , ∀ ( _ : ( 1 ≤ k ) ) , ( ( GenLimit.BoundedMemory.adaptiveBufferLowerValue k b ) ≤ ( SupSet.sSup { σ : ℝ | ( ( σ ∈ ( Set.Icc 0 1 ) ) ∧ ( GenLimit.BoundedMemory.RankedUniverse.Buffers e k b σ ) ) } ) )</code></pre></div>
   </details>
@@ -259,7 +259,7 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.proposition_5_1"><p>All of the following hold:</p><ul><li><em title="GenLimit.BoundedMemory.exactObstructionLanguages">exact obstruction languages</em>(i) is <em title="Set.Infinite">set infinite</em> for every i ∈ {0, …, 2}.</li><li><em title="GenLimit.BoundedMemory.exactObstructionLanguages">exact obstruction languages</em> is <em title="Function.Injective">injective</em>.</li><li><em title="GenLimit.BoundedMemory.exactObstructionLanguages">exact obstruction languages</em> is not <a class="label" href="#def-GenLimit-BoundedMemory-IncrementallyExactlyIdentifiableOnFinitelyRepeating" title="GenLimit.BoundedMemory.IncrementallyExactlyIdentifiableOnFinitelyRepeating"><em>incrementally exactly identifiable on finitely repeating</em></a>.</li></ul></div>
+    <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.proposition_5_1"><p>All of the following hold:</p><ul><li><em title="GenLimit.BoundedMemory.exactObstructionLanguages">exact obstruction languages</em>(i) is <em title="Set.Infinite">infinite</em> for every i ∈ {0, …, 2}.</li><li><em title="GenLimit.BoundedMemory.exactObstructionLanguages">exact obstruction languages</em> is <em title="Function.Injective">injective</em>.</li><li><em title="GenLimit.BoundedMemory.exactObstructionLanguages">exact obstruction languages</em> is not <a class="label" href="#def-GenLimit-BoundedMemory-IncrementallyExactlyIdentifiableOnFinitelyRepeating" title="GenLimit.BoundedMemory.IncrementallyExactlyIdentifiableOnFinitelyRepeating"><em>incrementally exactly identifiable on finitely repeating</em></a>.</li></ul></div>
     
   </section>
   <details class="form lean" aria-label="Lean statement">
@@ -269,7 +269,7 @@
     Function.Injective exactObstructionLanguages ∧
     ¬IncrementallyExactlyIdentifiableOnFinitelyRepeating
       exactObstructionLanguages</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L61">Overview.lean, line 61</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L61">Overview.lean, line 61</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ( ∀ i : ( Fin ( 2 + 1 ) ) , ( Set.Infinite ( GenLimit.BoundedMemory.exactObstructionLanguages i ) ) ) ) ∧ ( ( ( Function.Injective GenLimit.BoundedMemory.exactObstructionLanguages ) ) ∧ ( ( ¬ ( GenLimit.BoundedMemory.IncrementallyExactlyIdentifiableOnFinitelyRepeating GenLimit.BoundedMemory.exactObstructionLanguages ) ) ) )</code></pre></div>
   </details>
@@ -291,7 +291,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_5_2</code></summary>
     <div class="source"><code class="name">GenLimit.BoundedMemory.Results.theorem_5_2</code><pre><code>theorem theorem_5_2 {α : Type*} {N : ℕ} (raw : Fin (N+1) → Set α) :
     IncrementallyApproximatelyIdentifiable raw</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L68">Overview.lean, line 68</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L68">Overview.lean, line 68</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( N : ℕ ) , ∀ ( «𝓛» : ( ( Fin ( N + 1 ) ) → ( Set «𝒳» ) ) ) , ( GenLimit.BoundedMemory.IncrementallyApproximatelyIdentifiable «𝓛» )</code></pre></div>
   </details>
@@ -305,7 +305,7 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.theorem_A_1"><p>There is a function 𝓛 from {0, …, 2} to subsets of ℕ with the following properties:</p><ul><li>𝓛 is injective.</li><li>𝓛(i) is <em title="Set.Infinite">set infinite</em> for every i ∈ {0, …, 2}.</li><li>𝓛 is not <a class="label" href="#def-GenLimit-BoundedMemory-IncrementallyExactlyIdentifiableOnFinitelyRepeating" title="GenLimit.BoundedMemory.IncrementallyExactlyIdentifiableOnFinitelyRepeating"><em>incrementally exactly identifiable on finitely repeating</em></a>.</li></ul></div>
+    <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.theorem_A_1"><p>There is a function 𝓛 from {0, …, 2} to subsets of ℕ with the following properties:</p><ul><li>𝓛 is injective.</li><li>𝓛(i) is <em title="Set.Infinite">infinite</em> for every i ∈ {0, …, 2}.</li><li>𝓛 is not <a class="label" href="#def-GenLimit-BoundedMemory-IncrementallyExactlyIdentifiableOnFinitelyRepeating" title="GenLimit.BoundedMemory.IncrementallyExactlyIdentifiableOnFinitelyRepeating"><em>incrementally exactly identifiable on finitely repeating</em></a>.</li></ul></div>
     
   </section>
   <details class="form lean" aria-label="Lean statement">
@@ -315,7 +315,7 @@
       Function.Injective langs ∧
         (∀ i, (langs i).Infinite) ∧
           ¬IncrementallyExactlyIdentifiableOnFinitelyRepeating langs</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L72">Overview.lean, line 72</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L72">Overview.lean, line 72</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝓛» : ( ( Fin ( 2 + 1 ) ) → ( Set ℕ ) ) , ( ( Function.Injective «𝓛» ) ) ∧ ( ( ( ∀ i : ( Fin ( 2 + 1 ) ) , ( Set.Infinite ( «𝓛» i ) ) ) ) ∧ ( ( ¬ ( GenLimit.BoundedMemory.IncrementallyExactlyIdentifiableOnFinitelyRepeating «𝓛» ) ) ) ) )</code></pre></div>
   </details>
@@ -330,7 +330,7 @@
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
     <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.proposition_A_2"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Countable">countable</em>. Let T ⊆ 𝒳.</p>
-<p>Suppose that T is <em title="Set.Infinite">set infinite</em>.</p>
+<p>Suppose that T is <em title="Set.Infinite">infinite</em>.</p>
 <p>Let a, b and c be elements of 𝒳.</p>
 <p>Suppose that a ≠ b. Suppose that a ≠ c. Suppose that b ≠ c. Suppose that a ∉ T. Suppose that b ∉ T. Suppose that c ∉ T.</p>
 <p>Then <em title="GenLimit.BoundedMemory.appendixTriangleLanguages">appendix triangle languages</em>(T, a, b, c) is not <a class="label" href="#def-GenLimit-BoundedMemory-IncrementallyIndexGenerableOnFinitelyRepeating" title="GenLimit.BoundedMemory.IncrementallyIndexGenerableOnFinitelyRepeating"><em>incrementally index generable on finitely repeating</em></a>.</p></div>
@@ -345,7 +345,7 @@
     (haT : a ∉ T) (hbT : b ∉ T) (hcT : c ∉ T) :
     ¬IncrementallyIndexGenerableOnFinitelyRepeating
       (appendixTriangleLanguages T a b c)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L79">Overview.lean, line 79</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L79">Overview.lean, line 79</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ ( T : ( Set «𝒳» ) ) , ∀ ( _ : ( Set.Infinite T ) ) , ∀ ( a b c : «𝒳» ) , ∀ ( _ : ( a ≠ b ) ) , ∀ ( _ : ( a ≠ c ) ) , ∀ ( _ : ( b ≠ c ) ) , ∀ ( _ : ( a ∉ T ) ) , ∀ ( _ : ( b ∉ T ) ) , ∀ ( _ : ( c ∉ T ) ) , ( ¬ ( GenLimit.BoundedMemory.IncrementallyIndexGenerableOnFinitelyRepeating ( GenLimit.BoundedMemory.appendixTriangleLanguages T a b c ) ) )</code></pre></div>
   </details>
@@ -359,8 +359,8 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.theorem_A_4"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Countable">countable</em>. Assume that 𝒳 is <em title="Infinite">infinite</em>. Let N ∈ ℕ. Let 𝓛 be a function from {0, …, (N + 1) − 1} to subsets of 𝒳.</p>
-<p>Suppose that 𝓛(i) is <em title="Set.Infinite">set infinite</em> for every i ∈ {0, …, (N + 1) − 1}.</p>
+    <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.theorem_A_4"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Countable">countable</em> and infinite. Let N ∈ ℕ. Let 𝓛 be a function from {0, …, (N + 1) − 1} to subsets of 𝒳.</p>
+<p>Suppose that 𝓛(i) is <em title="Set.Infinite">infinite</em> for every i ∈ {0, …, (N + 1) − 1}.</p>
 <p>Let M be a function from words over 𝒳 to {0, …, (N + 1) − 1}.</p>
 <p>Suppose that for every target ∈ {0, …, (N + 1) − 1}, for every sequence x of elements of 𝒳, if the set of values of x is exactly 𝓛(target), then there is T ∈ ℕ such that for every t ≥ T, <a class="label" href="#def-GenLimit-BoundedMemory-AlmostContained" title="GenLimit.BoundedMemory.AlmostContained"><em>almost contained</em></a>(𝓛(M(<em title="GenLimit.BoundedMemory.elementHistoryPrefix">element history prefix</em>(x, t))), 𝓛(target)).</p>
 <p>Then 𝓛 is <a class="label" href="#def-GenLimit-BoundedMemory-IncrementallyElementGenerable" title="GenLimit.BoundedMemory.IncrementallyElementGenerable"><em>incrementally element generable</em></a>.</p></div>
@@ -372,7 +372,7 @@
     (langs : Fin (N+1) → Set α) (hi : ∀ i, (langs i).Infinite)
     (M : List α → Fin (N+1)) (hM : EventuallyAlmostContainedHypotheses langs M) :
     IncrementallyElementGenerable langs</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L88">Overview.lean, line 88</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L88">Overview.lean, line 88</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , ∀ ( N : ℕ ) , ∀ ( «𝓛» : ( ( Fin ( N + 1 ) ) → ( Set «𝒳» ) ) ) , ∀ ( _ : ( ∀ i : ( Fin ( N + 1 ) ) , ( Set.Infinite ( «𝓛» i ) ) ) ) , ∀ ( M : ( ( List «𝒳» ) → ( Fin ( N + 1 ) ) ) ) , ∀ ( _ : ( ∀ target : ( Fin ( N + 1 ) ) , ( ∀ x : ( ℕ → «𝒳» ) , ( ( Set.range x = ( «𝓛» target ) ) → ( ∃ T : ℕ , ( ∀ ( t : ℕ ) , T ≤ t → ( GenLimit.BoundedMemory.AlmostContained ( «𝓛» ( M ( GenLimit.BoundedMemory.elementHistoryPrefix x t ) ) ) ( «𝓛» target ) ) ) ) ) ) ) ) , ( GenLimit.BoundedMemory.IncrementallyElementGenerable «𝓛» )</code></pre></div>
   </details>
@@ -386,8 +386,8 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.theorem_A_5"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Countable">countable</em>. Assume that 𝒳 is <em title="Infinite">infinite</em>. Let N ∈ ℕ. Let 𝓛 be a function from {0, …, (N + 1) − 1} to subsets of 𝒳.</p>
-<p>Suppose that 𝓛(i) is <em title="Set.Infinite">set infinite</em> for every i ∈ {0, …, (N + 1) − 1}.</p>
+    <div class="reading" data-declaration="GenLimit.BoundedMemory.Results.theorem_A_5"><p>Let 𝒳 be a type. Assume that 𝒳 is <em title="Countable">countable</em> and infinite. Let N ∈ ℕ. Let 𝓛 be a function from {0, …, (N + 1) − 1} to subsets of 𝒳.</p>
+<p>Suppose that 𝓛(i) is <em title="Set.Infinite">infinite</em> for every i ∈ {0, …, (N + 1) − 1}.</p>
 <p>Then 𝓛 is <a class="label" href="#def-GenLimit-BoundedMemory-IncrementallyElementGenerable" title="GenLimit.BoundedMemory.IncrementallyElementGenerable"><em>incrementally element generable</em></a>.</p></div>
     
   </section>
@@ -396,7 +396,7 @@
     <div class="source"><code class="name">GenLimit.BoundedMemory.Results.theorem_A_5</code><pre><code>theorem theorem_A_5 [Countable α] [Infinite α] {N : ℕ}
     (langs : Fin (N+1) → Set α) (hi : ∀ i, (langs i).Infinite) :
     IncrementallyElementGenerable langs</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L94">Overview.lean, line 94</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean#L94">Overview.lean, line 94</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , ∀ ( N : ℕ ) , ∀ ( «𝓛» : ( ( Fin ( N + 1 ) ) → ( Set «𝒳» ) ) ) , ∀ ( _ : ( ∀ i : ( Fin ( N + 1 ) ) , ( Set.Infinite ( «𝓛» i ) ) ) ) , ( GenLimit.BoundedMemory.IncrementallyElementGenerable «𝓛» )</code></pre></div>
   </details>
@@ -416,20 +416,20 @@
             <h3><em>almost contained</em> <code>GenLimit.BoundedMemory.AlmostContained</code></h3>
             <div class="reading"><p>Let α be a type. Let A and B be subsets of α.</p>
 <p>By definition, <em title="GenLimit.BoundedMemory.AlmostContained">almost contained</em>(A, B) if and only if A ∖ B is <em title="Set.Finite">finite</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/IncrementalIdentification.lean#L33">Lean definition, line 33</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/IncrementalIdentification.lean#L33">Lean definition, line 33</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-ArbitraryMemoryless">
             <h3><em>arbitrary memoryless</em> <code>GenLimit.BoundedMemory.ArbitraryMemoryless</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a set of subsets of α.</p>
 <p>By definition, H is <em title="GenLimit.BoundedMemory.ArbitraryMemoryless">arbitrary memoryless</em> if and only if the following holds.</p>
 <p>There is a function G from α to <em title="GenLimit.BoundedMemory.InfiniteOutput">infinite output</em>(α) such that <em title="GenLimit.BoundedMemory.IsArbitraryPresentationMemorylessGenerator">is arbitrary presentation memoryless generator</em>((x ∈ α ↦ ↑G(x)), H).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/SourceGeneration.lean#L55">Lean definition, line 55</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/SourceGeneration.lean#L55">Lean definition, line 55</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-FinitelyRepeating">
             <h3><em>finitely repeating</em> <code>GenLimit.BoundedMemory.FinitelyRepeating</code></h3>
             <div class="reading"><p>Let α be a sort. Let stream be a sequence of elements of α.</p>
 <p>By definition, stream is <em title="GenLimit.BoundedMemory.FinitelyRepeating">finitely repeating</em> if and only if the following holds.</p>
 <p>Let x be an element of α.</p>
 <p>Then {t ∈ ℕ : stream(t) = x} is <em title="Set.Finite">finite</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Definitions.lean#L46">Lean definition, line 46</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Definitions.lean#L46">Lean definition, line 46</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-FullMemoryAfterOne">
             <h3><em>full memory after one</em> <code>GenLimit.BoundedMemory.FullMemoryAfterOne</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a set of subsets of α.</p>
@@ -438,7 +438,7 @@
 <p>Let K ∈ H. Let x be an element of α. Let xs be a word over α.</p>
 <p>Suppose that x ∈ K. Suppose that y ∈ K for every y ∈ xs.</p>
 <p>Then ↑G(<em title="List.cons">cons</em>(x, xs)) ⊆ K.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/SourceGeneration.lean#L49">Lean definition, line 49</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/SourceGeneration.lean#L49">Lean definition, line 49</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-IncrementallyApproximatelyIdentifiable">
             <h3><em>incrementally approximately identifiable</em> <code>GenLimit.BoundedMemory.IncrementallyApproximatelyIdentifiable</code></h3>
             <div class="reading"><p>Let α be a type. Let N ∈ ℕ. Let langs be a function from {0, …, (N + 1) − 1} to subsets of α.</p>
@@ -447,7 +447,7 @@
 <p>Let target ∈ {0, …, (N + 1) − 1}. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α.</p>
 <p>Suppose that <em title="GenLimit.Generic.Presents">presents</em>(x, langs(target)).</p>
 <p>Then <em title="GenLimit.BoundedMemory.ApproximatelyIdentifiesRun">approximately identifies run</em>(langs, learner, initial, target, x).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/IncrementalIdentification.lean#L417">Lean definition, line 417</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/IncrementalIdentification.lean#L417">Lean definition, line 417</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-IncrementallyElementGenerable">
             <h3><em>incrementally element generable</em> <code>GenLimit.BoundedMemory.IncrementallyElementGenerable</code></h3>
             <div class="reading"><p>Let N ∈ ℕ. Let α be a type. Let langs be a function from {0, …, (N + 1) − 1} to subsets of α.</p>
@@ -456,7 +456,7 @@
 <p>Let target ∈ {0, …, (N + 1) − 1}. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α.</p>
 <p>Suppose that <em title="GenLimit.Generic.Presents">presents</em>(x, langs(target)).</p>
 <p>Then <em title="GenLimit.BoundedMemory.IncrementalElementGeneratesRun">incremental element generates run</em>(langs(target), G, initial, x).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/IncrementalElementCoding.lean#L375">Lean definition, line 375</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/IncrementalElementCoding.lean#L375">Lean definition, line 375</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-IncrementallyExactlyIdentifiableOnFinitelyRepeating">
             <h3><em>incrementally exactly identifiable on finitely repeating</em> <code>GenLimit.BoundedMemory.IncrementallyExactlyIdentifiableOnFinitelyRepeating</code></h3>
             <div class="reading"><p>Let α and ι be types. Let langs be a function from ι to subsets of α.</p>
@@ -465,7 +465,7 @@
 <p>Let target be an element of ι. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α.</p>
 <p>Suppose that <em title="GenLimit.Generic.Presents">presents</em>(x, langs(target)). Suppose that x is <a class="label" href="#def-GenLimit-BoundedMemory-FinitelyRepeating" title="GenLimit.BoundedMemory.FinitelyRepeating"><em>finitely repeating</em></a>.</p>
 <p>Then <em title="GenLimit.BoundedMemory.ExactlyIdentifiesRun">exactly identifies run</em>(learner, initial, target, x).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/ExactIdentificationObstruction.lean#L109">Lean definition, line 109</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/ExactIdentificationObstruction.lean#L109">Lean definition, line 109</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-IncrementallyIndexGenerableOnFinitelyRepeating">
             <h3><em>incrementally index generable on finitely repeating</em> <code>GenLimit.BoundedMemory.IncrementallyIndexGenerableOnFinitelyRepeating</code></h3>
             <div class="reading"><p>Let α and ι be types. Let langs be a function from ι to subsets of α.</p>
@@ -474,7 +474,7 @@
 <p>Let target be an element of ι. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α.</p>
 <p>Suppose that <em title="GenLimit.Generic.Presents">presents</em>(x, langs(target)). Suppose that x is <a class="label" href="#def-GenLimit-BoundedMemory-FinitelyRepeating" title="GenLimit.BoundedMemory.FinitelyRepeating"><em>finitely repeating</em></a>.</p>
 <p>Then <em title="GenLimit.BoundedMemory.IncrementalIndexGeneratesRun">incremental index generates run</em>(langs, generator, initial, target, x).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/IncrementalIndexObstruction.lean#L34">Lean definition, line 34</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/IncrementalIndexObstruction.lean#L34">Lean definition, line 34</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-IsFinitelyRepeatingElementGeneratorOn">
             <h3><em>is finitely repeating element generator on</em> <code>GenLimit.BoundedMemory.IsFinitelyRepeatingElementGeneratorOn</code></h3>
             <div class="reading"><p>Let α be a type. Let G be a <a class="label" href="#def-GenLimit-BoundedMemory-MemorylessElementGenerator" title="GenLimit.BoundedMemory.MemorylessElementGenerator"><em>memoryless element generator</em></a> over α. Let K ⊆ α.</p>
@@ -482,7 +482,7 @@
 <p>Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α.</p>
 <p>Suppose that <em title="GenLimit.Generic.Presents">presents</em>(x, K). Suppose that x is <a class="label" href="#def-GenLimit-BoundedMemory-FinitelyRepeating" title="GenLimit.BoundedMemory.FinitelyRepeating"><em>finitely repeating</em></a>.</p>
 <p>Then there is T ∈ ℕ, depending only on α, G, K and x, with the following property. For every t ≥ T, <em title="GenLimit.BoundedMemory.ElementCorrectAt">element correct at</em>(G, K, x, t).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/OutputSeparations.lean#L183">Lean definition, line 183</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/OutputSeparations.lean#L183">Lean definition, line 183</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-IsFinitelyRepeatingIndexGenerator">
             <h3><em>is finitely repeating index generator</em> <code>GenLimit.BoundedMemory.IsFinitelyRepeatingIndexGenerator</code></h3>
             <div class="reading"><p>Let α and ι be types. Let G be a <a class="label" href="#def-GenLimit-BoundedMemory-MemorylessIndexGenerator" title="GenLimit.BoundedMemory.MemorylessIndexGenerator"><em>memoryless index generator</em></a> over α and ι. Let langs be a function from ι to subsets of α.</p>
@@ -490,7 +490,7 @@
 <p>Let target be an element of ι. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α.</p>
 <p>Suppose that <em title="GenLimit.Generic.Presents">presents</em>(x, langs(target)). Suppose that x is <a class="label" href="#def-GenLimit-BoundedMemory-FinitelyRepeating" title="GenLimit.BoundedMemory.FinitelyRepeating"><em>finitely repeating</em></a>.</p>
 <p>Then there is T ∈ ℕ, depending only on α, ι, G, langs, target and x, with the following property. For every t ≥ T, langs(G(x(t))) ⊆ langs(target).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/OutputSeparations.lean#L426">Lean definition, line 426</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/OutputSeparations.lean#L426">Lean definition, line 426</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-IsFinitelyRepeatingMemorylessGenerator">
             <h3><em>is finitely repeating memoryless generator</em> <code>GenLimit.BoundedMemory.IsFinitelyRepeatingMemorylessGenerator</code></h3>
             <div class="reading"><p>Let α be a type. Let G be a <a class="label" href="#def-GenLimit-BoundedMemory-MemorylessSetGenerator" title="GenLimit.BoundedMemory.MemorylessSetGenerator"><em>memoryless set generator</em></a> over α. Let H be a set of subsets of α.</p>
@@ -498,41 +498,41 @@
 <p>Let K ∈ H. Let x be a sequence of elements of α.</p>
 <p>Suppose that <em title="GenLimit.Generic.Presents">presents</em>(x, K). Suppose that x is <a class="label" href="#def-GenLimit-BoundedMemory-FinitelyRepeating" title="GenLimit.BoundedMemory.FinitelyRepeating"><em>finitely repeating</em></a>.</p>
 <p>Then there is T ∈ ℕ, depending only on α, G, H, K and x, with the following property. For every t ≥ T, <em title="GenLimit.BoundedMemory.ValidSetOutput">valid set output</em>(G, K, x(t)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Definitions.lean#L50">Lean definition, line 50</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Definitions.lean#L50">Lean definition, line 50</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-OrderedLanguage-lowerDensity">
             <h3><em>lower density</em> <code>GenLimit.KleinbergWei.OrderedLanguage.lowerDensity</code></h3>
             <div class="reading"><p>Let K be an <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered language</em>. Let A be a <em title="GenLimit.Language">language</em>.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.OrderedLanguage.lowerDensity">lower density</em>(K, A) = <em title="Filter.liminf">liminf</em>(<em title="GenLimit.KleinbergWei.OrderedLanguage.prefixRatio">prefix ratio</em>(K, A), <em title="Filter.atTop">at top</em>).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Core/OrderedDensity.lean#L236">Lean definition, line 236</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Core/OrderedDensity.lean#L236">Lean definition, line 236</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-RankedUniverse-Memoryless">
             <h3><em>memoryless</em> <code>GenLimit.BoundedMemory.RankedUniverse.Memoryless</code></h3>
             <div class="reading"><p>Let α be a type. Let e be a bijection from elements of α to ℕ. Let k ∈ ℕ. Let σ ∈ ℝ.</p>
-<p>By definition, <em title="GenLimit.BoundedMemory.RankedUniverse.Memoryless">memoryless</em>(e, k, σ) if and only if <em title="GenLimit.BoundedMemory.RankedUniverse.Uniform">uniform</em>(e, <em title="GenLimit.BoundedMemory.RankedUniverse.setRule">set rule</em>(e), (L ↦ the property G ↦ (G(x) is <em title="Set.Infinite">set infinite</em> for every x ∈ ℕ) and G <a class="label" href="#def-GenLimit-BoundedMemory-IsFinitelyRepeatingMemorylessGenerator" title="GenLimit.BoundedMemory.IsFinitelyRepeatingMemorylessGenerator"><em>is finitely repeating memoryless generator</em></a> for <em title="Set.range">range</em>(<em title="GenLimit.BoundedMemory.RankedUniverse.Family.lang">lang</em>(L)) and for every i ∈ {0, …, k − 1}, for every <em title="GenLimit.Generic.Stream">stream</em> s over ℕ, if <em title="GenLimit.Generic.Presents">presents</em>(s, <em title="GenLimit.BoundedMemory.RankedUniverse.Family.lang">lang</em>(L, i)), then if s is <a class="label" href="#def-GenLimit-BoundedMemory-FinitelyRepeating" title="GenLimit.BoundedMemory.FinitelyRepeating"><em>finitely repeating</em></a>, then σ ≤ <em title="GenLimit.BoundedMemory.memorylessRunUpperDensity">memoryless run upper density</em>(<em title="GenLimit.KleinbergWei.OrderedLanguage.canonical">canonical</em>(<em title="GenLimit.BoundedMemory.RankedUniverse.Family.lang">lang</em>(L, i), <em title="GenLimit.BoundedMemory.RankedUniverse.Family.infinite">family infinite</em>(L, i)), G, s))).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/RankedUniverse.lean#L146">Lean definition, line 146</a></p>
+<p>By definition, <em title="GenLimit.BoundedMemory.RankedUniverse.Memoryless">memoryless</em>(e, k, σ) if and only if <em title="GenLimit.BoundedMemory.RankedUniverse.Uniform">uniform</em>(e, <em title="GenLimit.BoundedMemory.RankedUniverse.setRule">set rule</em>(e), (L ↦ the property G ↦ (G(x) is <em title="Set.Infinite">infinite</em> for every x ∈ ℕ) and G <a class="label" href="#def-GenLimit-BoundedMemory-IsFinitelyRepeatingMemorylessGenerator" title="GenLimit.BoundedMemory.IsFinitelyRepeatingMemorylessGenerator"><em>is finitely repeating memoryless generator</em></a> for the <em title="Set.range">range</em> of <em title="GenLimit.BoundedMemory.RankedUniverse.Family.lang">lang</em>(L) and for every i ∈ {0, …, k − 1}, for every <em title="GenLimit.Generic.Stream">stream</em> s over ℕ, if <em title="GenLimit.Generic.Presents">presents</em>(s, <em title="GenLimit.BoundedMemory.RankedUniverse.Family.lang">lang</em>(L, i)), then if s is <a class="label" href="#def-GenLimit-BoundedMemory-FinitelyRepeating" title="GenLimit.BoundedMemory.FinitelyRepeating"><em>finitely repeating</em></a>, then σ ≤ <em title="GenLimit.BoundedMemory.memorylessRunUpperDensity">memoryless run upper density</em>(<em title="GenLimit.KleinbergWei.OrderedLanguage.canonical">canonical</em>(<em title="GenLimit.BoundedMemory.RankedUniverse.Family.lang">lang</em>(L, i), <em title="GenLimit.BoundedMemory.RankedUniverse.Family.infinite">family infinite</em>(L, i)), G, s))).</p></div>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/RankedUniverse.lean#L146">Lean definition, line 146</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-MemorylessElementGenerator">
             <h3><em>memoryless element generator</em> <code>GenLimit.BoundedMemory.MemorylessElementGenerator</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.BoundedMemory.MemorylessElementGenerator">memoryless element generator</em> over α is a function from α to α.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/OutputSeparations.lean#L173">Lean definition, line 173</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/OutputSeparations.lean#L173">Lean definition, line 173</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-MemorylessIndexGenerator">
             <h3><em>memoryless index generator</em> <code>GenLimit.BoundedMemory.MemorylessIndexGenerator</code></h3>
             <div class="reading"><p>Let α and ι be types.</p>
 <p>By definition, a <em title="GenLimit.BoundedMemory.MemorylessIndexGenerator">memoryless index generator</em> over α and ι is a function from α to ι.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/OutputSeparations.lean#L424">Lean definition, line 424</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/OutputSeparations.lean#L424">Lean definition, line 424</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-MemorylessSetGenerator">
             <h3><em>memoryless set generator</em> <code>GenLimit.BoundedMemory.MemorylessSetGenerator</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.BoundedMemory.MemorylessSetGenerator">memoryless set generator</em> over α is a function from α to subsets of α.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Definitions.lean#L19">Lean definition, line 19</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Definitions.lean#L19">Lean definition, line 19</a></p>
           </div><div class="definition" id="def-GenLimit-BoundedMemory-singletonCore">
             <h3><em>singleton core</em> <code>GenLimit.BoundedMemory.singletonCore</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a set of subsets of α. Let x be an element of α.</p>
 <p>By definition, <em title="GenLimit.BoundedMemory.singletonCore">singleton core</em>(H, x) = (the set of elements y of α such that for every K ∈ H, if x ∈ K, then y ∈ K).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/4c08b37a9358ac75ce4fbb1a448e53801790d4fe/GenLimitLean/GenLimit/Paper31_BoundedMemory/Definitions.lean#L66">Lean definition, line 66</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/05a88be5868ba471573f10cc13838db010afd55c/GenLimitLean/GenLimit/Paper31_BoundedMemory/Definitions.lean#L66">Lean definition, line 66</a></p>
           </div>
         </details>
         <footer>
-          Built from <a href="../Readings/P31.md">the checked readings</a> (SHA-256 <code>9f16113fab0e…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 1287 of 1287 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2605.30324v1">the PDF</a> (SHA-256 <code>6c446edfa4f8…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2605.30324v1">the source</a> (SHA-256 <code>7141f8349ea8…</code>). 
+          Built from <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/Readings/P31.md">the checked readings</a> (SHA-256 <code>84fd48df1554…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 1285 of 1285 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2605.30324v1">the PDF</a> (SHA-256 <code>6c446edfa4f8…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2605.30324v1">the source</a> (SHA-256 <code>7141f8349ea8…</code>). 
         </footer>
       </main>
     </div>

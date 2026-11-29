@@ -71,6 +71,7 @@ SLOTS = {
     "Pred": [("SPred", '"R"', '"R subject"')],
     "FamTy": [("SFT", '"F"', '"F"')],
     "Ref": [("SR", '"r"', '"r"')],
+    "ClassAdj": [("SCA1", '"adj₁"', '"C₁"'), ("SCA2", '"adj₂"', '"C₂"'), ("SCA3", '"adj₃"', '"C₃"')],
 }
 VARIANTS = {
     "Outline": ("SOl", '{s = "All" ++ "of" ++ "the" ++ "following" ++ "hold" ++ "GLUE" ++ ":" ++ "INMARK" ++ "I₁" ++ "NEXTMARK" ++ "I₂" ++ "OUTMARK" ; '
@@ -98,7 +99,7 @@ def signatures():
 
 def tiers():
     with (BASE / "Tables" / "RuleTiers.tsv").open() as source:
-        rows = {r["rule"]: r for r in csv.DictReader(source, delimiter="\t")}
+        rows = {r["rule"]: r for r in csv.DictReader(source, delimiter="\t", quoting=csv.QUOTE_NONE)}
     for r in rows.values():  # an empty last column may be missing from the line
         r["reviewed by"] = r.get("reviewed by") or ""
     return rows
@@ -135,6 +136,8 @@ def patterns(name, args, result=None):
     out = [(note, f"({name} {' '.join(v)})" if v else name) for note, v in trees]
     if result == "Ty":  # a type has no sentence of its own; show it in "Let v be …"
         out = [(note, f"(LetTy SV5 {t} SO)") for note, t in out]
+    if result == "ClassAdj":  # a class adjective is shown in "Assume that v is … and adj₂."
+        out = [(note, f"(AssumeIsTwo SV5 {t} SCA2 SO)") for note, t in out]
     return out
 
 

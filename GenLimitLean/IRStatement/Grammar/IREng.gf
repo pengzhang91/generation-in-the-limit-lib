@@ -9,8 +9,9 @@ concrete IREng of IR = {
     -- no trailing quantifier, since "P does not hold for every x" could deny the quantifier.
     PKind = Atom | Denied | Conj | Disj | Cond | Quant | Post ;
     Count = One | Many ;
-    -- Simple: names, applications, L_i, {…}; Infix: a ∖ b, a + b; Described: noun phrases.
-    TPrec = Simple | Infix | Described ;
+    -- Simple: names, applications, L_i, {…}; Named: a label alone, *label*; Infix: a ∖ b, a + b;
+    -- Phrase: “the *label* of x”, a noun phrase that ends in a simple term; Described: other noun phrases.
+    TPrec = Simple | Named | Infix | Phrase | Described ;
     -- A type with a symbol (ℕ, α) is bound as "x ∈ ℕ" or "S ⊆ α"; other types in words.
     Sym = HasSym | NoSym ;
     -- A label that begins with a verb (has, is, can, …) takes no copula: "H has …", not "H is has …".
@@ -18,7 +19,7 @@ concrete IREng of IR = {
     -- What a type constructor needs to know about its argument to choose its wording.
     TyKind = KNat | KVar | KFun | KOther ;
   lincat
-    Doc, Var, Ref, FamTy, Pred, Concl, Numeral, Args, Items = Str ;
+    Doc, Var, Ref, FamTy, Pred, Concl, Numeral, Args, Items, ClassAdj = Str ;
     Lbl = {s, pl, art : Str ; v : Verbal} ;
     Binds = {s : Str ; n : Count} ;
     Term = {s : Str ; p : TPrec} ;
@@ -87,13 +88,17 @@ concrete IREng of IR = {
     described : Str -> {s : Str ; p : TPrec} = \s -> {s = s ; p = Described} ;
     infix : Str -> {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} = \op,a,b ->
       {s = tight a ++ op ++ tight b ; p = Infix} ;
-    -- Operands of a relation bracket a noun phrase; operands of an operator bracket anything compound.
+    -- Operands of a relation bracket a noun phrase that may run on (Described); operands of an operator
+    -- bracket anything compound.
     operand : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Described => paren t.s ; _ => t.s } ;
-    tight : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Simple => t.s ; _ => paren t.s } ;
+    tight : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Simple | Named => t.s ; _ => paren t.s } ;
+    -- An argument of a sentence frame next to the frame's own label: a label alone is bracketed too,
+    -- so that two frames cannot both read “*A* *B* for X”.
+    beside : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Described | Named => paren t.s ; _ => t.s } ;
     relation : Str -> {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} -> {s, c : Str ; k : PKind} = \op,a,b ->
       atom (operand a ++ op ++ operand b) ;
     -- "Let x be <noun phrase>" but "Let x = <formula>".
-    be : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Described => "be" ++ t.s ; _ => "=" ++ t.s } ;
+    be : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Phrase | Described => "be" ++ t.s ; _ => "=" ++ t.s } ;
     -- "Let z ∈ ℕ" or "Let x be a sequence of natural numbers".
     being : Str -> {sg, pl, compl, sym, bind, art : Str ; has : Sym ; kind : TyKind} -> Str = \x,t ->
       case t.has of { HasSym => x ++ t.bind ; NoSym => x ++ "be" ++ t.art ++ t.sg ++ t.compl } ;
@@ -127,7 +132,16 @@ concrete IREng of IR = {
     LetInWith x a p d = sentence KLet ("Let" ++ x ++ "∈" ++ operand a ++ "with" ++ p.s) d ;
     LetGe x lo d = sentence KLet ("Let" ++ x ++ "≥" ++ operand lo) d ;
     AssumeDecEq a d = sentence KLet ("Assume that equality on" ++ a ++ "is decidable") d ;
+    AssumeInfinite a d = sentence KLet ("Assume that" ++ a ++ "is infinite") d ;
     AssumeClass a l d = sentence KLet ("Assume that" ++ a ++ "is" ++ l.s) d ;
+    -- Adjacent instance arguments of one class with one argument each: [c a] [c b] in this order.
+    AssumeClassTwo a b l d = sentence KLet ("Assume that" ++ a ++ "and" ++ b ++ "are" ++ l.s) d ;
+    AssumeClassThree a b c l d = sentence KLet ("Assume that" ++ a ++ comma ++ b ++ "and" ++ c ++ "are" ++ l.s) d ;
+    -- Adjacent instance arguments of different classes on the same argument: [x a] [y a] in this order.
+    AssumeIsTwo a x y d = sentence KLet ("Assume that" ++ a ++ "is" ++ x ++ "and" ++ y) d ;
+    AssumeIsThree a x y z d = sentence KLet ("Assume that" ++ a ++ "is" ++ x ++ comma ++ y ++ "and" ++ z) d ;
+    ClassLbl l = l.s ;
+    ClassInfinite = "infinite" ;
     LetFamily f t d = sentence KLet ("Let" ++ f.s ++ "be an indexed family of languages" ++
         sub f.lang "0" ++ comma ++ sub f.lang "1" ++ comma ++ sub f.lang "2" ++ comma ++ "…" ++ t ++ stop ++
         "Each" ++ sub f.lang "i" ++ "is infinite" ++ stop ++ f.s ++ "has a membership oracle") d ;
@@ -245,8 +259,12 @@ concrete IREng of IR = {
     V x = simple x ;
     FamT f = simple f.s ;
     NumT n = simple n ;
-    LblT l = simple l.s ;
+    LblT l = {s = l.s ; p = Named} ;
     LblApp l xs = simple (glue l.s (paren xs)) ;
+    -- A function of one argument with the frame “the {label} of {1}” in Frames.tsv.
+    LblOf l x = {s = "the" ++ l.s ++ "of" ++ tight x ; p = Phrase} ;
+    -- Finset.range n. Fin n, a type, is written without the 1: {0, …, n − 1}.
+    FinsetRange k = simple (braces ("0" ++ comma ++ "1" ++ comma ++ "…" ++ comma ++ tight k ++ "−" ++ "1")) ;
     Call f xs = simple (glue f (paren xs)) ;
     Lang f i = simple (sub f.lang i) ;
     LangFamily f = simple (paren (sub f.lang "i")) ;
@@ -300,10 +318,13 @@ concrete IREng of IR = {
     Gt = relation ">" ;
     CardAtLeast s n = atom (glue (glue "|" (operand s)) "|" ++ "≥" ++ operand n) ;
     LengthAtLeast c n = atom (operand c ++ "has length at least" ++ operand n) ;
+    HasLength c n = atom (operand c ++ "has length" ++ operand n) ;
     IsPrefix p w = atom (operand p ++ "is a prefix of" ++ operand w) ;
     ValuesExactly f a = worded "the set of values of" "The set of values of" (f ++ "is exactly" ++ operand a) Atom ;
     ValuesIn f a = worded "every value of" "Every value of" (f ++ "lies in" ++ operand a) Atom ;
     Injective f = atom (f ++ "is injective") ;
+    -- The class Infinite as a claim. "X is infinite" would clash with ThenInfinite.
+    InfiniteType x = atom (operand x ++ "is an infinite type") ;
     Confirms f x i = worded "the oracle confirms" "The oracle confirms" (operand x ++ "∈" ++ sub f.lang i) Atom ;
     Holds x a = atom (operand x ++ "is" ++ a) ;
     IsLbl x l = case l.v of { Copular => atom (operand x ++ "is" ++ l.s) ; Verb => atom (operand x ++ l.s) } ;

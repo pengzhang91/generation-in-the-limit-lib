@@ -5,7 +5,7 @@
 -- A label stands for its Lean constant; implicit arguments are left to elaboration.
 concrete IRLean of IR = {
   lincat
-    Doc, Outline, Concl, Items, Prop, Term, Ty, TyArgs, FamTy, Var, Fam, Lbl, Numeral, Ref, Pred = Str ;
+    Doc, Outline, Concl, Items, Prop, Term, Ty, TyArgs, FamTy, Var, Fam, Lbl, Numeral, Ref, Pred, ClassAdj = Str ;
     Names = {c, sp : Str} ;
     -- s: arguments of an application; c: the same, separated by commas, for a list literal.
     Args = {s, c : Str} ;
@@ -26,7 +26,14 @@ concrete IRLean of IR = {
     -- "Let t ≥ T" binds a natural number.
     LetGe x lo d = "∀ (" ++ x ++ ": ℕ ) ," ++ hyp (lo ++ "≤" ++ x) d ;
     AssumeDecEq a d = "∀ [ DecidableEq" ++ a ++ "] ," ++ d ;
+    AssumeInfinite a d = "∀ [ Infinite" ++ a ++ "] ," ++ d ;
     AssumeClass a l d = "∀ [" ++ l ++ a ++ "] ," ++ d ;
+    AssumeClassTwo a b l d = "∀ [" ++ l ++ a ++ "] , ∀ [" ++ l ++ b ++ "] ," ++ d ;
+    AssumeClassThree a b c l d = "∀ [" ++ l ++ a ++ "] , ∀ [" ++ l ++ b ++ "] , ∀ [" ++ l ++ c ++ "] ," ++ d ;
+    AssumeIsTwo a x y d = "∀ [" ++ x ++ a ++ "] , ∀ [" ++ y ++ a ++ "] ," ++ d ;
+    AssumeIsThree a x y z d = "∀ [" ++ x ++ a ++ "] , ∀ [" ++ y ++ a ++ "] , ∀ [" ++ z ++ a ++ "] ," ++ d ;
+    ClassLbl l = l ;
+    ClassInfinite = "Infinite" ;
     LetFamily f t d = "∀ (" ++ f ++ ":" ++ t ++ ") ," ++ d ;
     DefineFam f v d = "let" ++ f ++ ":=" ++ v ++ ";" ++ d ;
     AssumeClassOver l ts d = "∀ [" ++ l ++ ts ++ "] ," ++ d ;
@@ -104,6 +111,8 @@ concrete IRLean of IR = {
     NumT n = n ;
     LblT l = l ;
     LblApp l xs = par (l ++ xs.s) ;
+    LblOf l x = par (l ++ x) ;
+    FinsetRange k = par ("Finset.range" ++ k) ;
     Call f xs = par (f ++ xs.s) ;
     Lang f i = par (field f ".language" ++ i) ;
     LangFamily f = par (field f ".language") ;
@@ -150,10 +159,12 @@ concrete IRLean of IR = {
     Gt = op ">" ;
     CardAtLeast s n = par (n ++ "≤ Finset.card" ++ s) ;
     LengthAtLeast c n = par (n ++ "≤ List.length" ++ c) ;
+    HasLength c n = par ("List.length" ++ c ++ "=" ++ n) ;
     IsPrefix p w = par ("List.IsPrefix" ++ p ++ w) ;
     ValuesExactly f a = par ("Set.range" ++ f ++ "=" ++ a) ;
     ValuesIn f a = par ("Set.range" ++ f ++ "⊆" ++ a) ;
     Injective f = par ("Function.Injective" ++ f) ;
+    InfiniteType x = par ("Infinite" ++ x) ;
     Confirms f x i = par (field f ".query" ++ i ++ x ++ "= true") ;
     Holds x a = par (a ++ x) ;
     IsLbl x l = par (l ++ x) ;
