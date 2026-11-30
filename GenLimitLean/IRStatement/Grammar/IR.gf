@@ -70,7 +70,7 @@ abstract IR = {
     TLblAppPlus : Lbl -> Var -> Numeral -> Ty ;
     TMember : Term -> Ty ;
     TFin : Term -> Ty ;
-    TFinUpTo : Numeral -> Ty ;
+    TFinUpTo : Term -> Ty ;
     TFamily, TLangFamily : Fam -> Ty ;
     TEquiv, TFun, TProd, TSum, TEmbed : Ty -> Ty -> Ty ;
     TLbl : Lbl -> Ty ;

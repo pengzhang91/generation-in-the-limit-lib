@@ -911,8 +911,10 @@ class Selector:
                 return node("TMember", self.term(body[2][0], []))
         if n[0] == "const" and n[1] == "Fin" and len(n[2]) == 1:
             k = core(n[2][0])
-            if k[0] == "nat" and k[1] >= 1:
-                return node("TFinUpTo", self.numeral(k[1] - 1))
+            if k[0] == "nat" and k[1] >= 1:  # Fin 3 reads {0, …, 2}
+                return node("TFinUpTo", node("NumT", self.numeral(k[1] - 1)))
+            if is_const(k, "HAdd.hAdd") and core(k[2][1])[0] == "nat" and core(k[2][1])[1] == 1:  # Fin (m + 1): {0, …, m}
+                return node("TFinUpTo", self.term(k[2][0], []))
             return node("TFin", self.term(k, []))
         if n[0] == "const" and n[1] in LANGUAGE and len(n[2]) == 1 and var_name(n[2][0]) in self.fams:
             return node("TLangFamily", self.fam(var_name(n[2][0])))

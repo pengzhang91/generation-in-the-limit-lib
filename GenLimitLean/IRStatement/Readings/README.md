@@ -38,5 +38,5 @@ Controlled-English readings of the theorem, lemma and alias declarations in each
 | [P30](P30.md) | A Theory of Time-Sensitive Language Generation: Sparse Hallucination Beats Mode Collapse | 4 / 4 |
 | [P31](P31.md) | On Language Generation in the Limit with Bounded Memory | 13 / 13 |
 | [P32](P32.md) | Generating in the Limit with Infinitely Many Hallucinations | 11 / 11 |
-| [P39](P39.md) | Dense Language Generation Made Simple: Deterministic, Randomized, and Multi-Order Algorithms | 2 / 2 |
-| **Total** | | **320 / 321** |
+| [P39](P39.md) | Dense Language Generation Made Simple: Deterministic, Randomized, and Multi-Order Algorithms | 10 / 10 |
+| **Total** | | **328 / 329** |

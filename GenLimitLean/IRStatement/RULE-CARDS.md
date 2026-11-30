@@ -32,7 +32,7 @@ Built from: the readings of P00–P39 (`reader.py --all`); the glossary definiti
 | P20 | 10 | 66 | 2 | 12 | 12 | 20 | 7 | 14 | 1 | 0 | 66 |
 | P21 | 19 | 66 | 1 | 15 | 10 | 13 | 7 | 18 | 3 | 0 | 66 |
 | P22 | 6 | 41 | 0 | 9 | 8 | 4 | 9 | 10 | 1 | 0 | 41 |
-| P23 | 13 | 73 | 2 | 15 | 14 | 20 | 7 | 15 | 2 | 0 | 73 |
+| P23 | 13 | 73 | 3 | 15 | 14 | 20 | 7 | 15 | 2 | 0 | 73 |
 | P24 | 6 | 60 | 0 | 14 | 9 | 15 | 8 | 13 | 1 | 0 | 60 |
 | P25 | 6 | 65 | 0 | 13 | 8 | 19 | 7 | 16 | 2 | 0 | 65 |
 | P26 | 4 | 52 | 0 | 13 | 11 | 10 | 7 | 9 | 2 | 0 | 52 |
@@ -40,11 +40,11 @@ Built from: the readings of P00–P39 (`reader.py --all`); the glossary definiti
 | P28 | 15 | 61 | 2 | 12 | 6 | 13 | 10 | 19 | 1 | 0 | 61 |
 | P29 | 4 | 48 | 1 | 10 | 8 | 15 | 4 | 10 | 1 | 0 | 48 |
 | P30 | 4 | 49 | 0 | 12 | 5 | 11 | 6 | 13 | 2 | 0 | 49 |
-| P31 | 13 | 73 | 2 | 15 | 11 | 17 | 10 | 17 | 3 | 0 | 73 |
+| P31 | 13 | 72 | 1 | 15 | 11 | 16 | 10 | 17 | 3 | 0 | 72 |
 | P32 | 11 | 42 | 0 | 12 | 3 | 11 | 6 | 8 | 2 | 0 | 42 |
-| P39 | 2 | 24 | 0 | 7 | 3 | 6 | 3 | 2 | 1 | 2 | 24 |
-| Glossary | 536 | 127 | 4 | 16 | 21 | 38 | 12 | 32 | 4 | 4 | 127 |
-| All | 856 | 164 |  | 17 | 24 | 43 | 16 | 46 | 8 | 10 | 164 |
+| P39 | 10 | 55 | 0 | 15 | 7 | 14 | 7 | 8 | 2 | 2 | 55 |
+| Glossary | 554 | 129 | 4 | 17 | 22 | 38 | 12 | 32 | 4 | 4 | 129 |
+| All | 882 | 164 |  | 17 | 24 | 43 | 16 | 46 | 8 | 10 | 164 |
 
 “Texts” counts the checked readings of a paper; the glossary row counts the checked definitions of all glossary pages. “New rules” counts the rules a row uses that no earlier row used. The grammar has 169 rules; 5 are used by no checked text (`TLblApp`, `TFamily`, `LengthAtLeast`, `LblProp`, `VarProp`). A text uses between 3 and 48 rules (median 18).
 
@@ -54,7 +54,7 @@ Glue with no mathematical content.
 
 | Rule | English | Lean | Texts | Check | Signed |
 |---|---|---|---:|---|---|
-| `Reading` | … | `…` | 856 (35 papers) | The whole reading is one outline. | PZ 2026-11-29 |
+| `Reading` | … | `…` | 882 (35 papers) | The whole reading is one outline. | PZ 2026-11-29 |
 | `OneBind` | a T x | `∃ x : T ,` | 57 (20 papers) | One chosen object. | PZ 2026-11-29 |
 | ↳ if T is ℕ | x ∈ ℕ | `∃ x : ℕ ,` |  |  |  |
 | ↳ e.g. P17 glossary *terminates* | There are q ∈ ℕ and y ∈ ℕ with the following property. ¶ … | `( ∃ q : ℕ , ∃ y : ℕ , … )` |  |  |  |
@@ -63,50 +63,50 @@ Glue with no mathematical content.
 | ↳ if T is ℕ | x ∈ ℕ and b ∈ B | `∃ x : ℕ , ∃ b : B ,` |  |  |  |
 | ↳ e.g. P17 glossary *terminates* | There are q ∈ ℕ and y ∈ ℕ with the following property. ¶ … | `( ∃ q : ℕ , ∃ y : ℕ , … )` |  |  |  |
 | ↳ e.g. P24 glossary *intersecting infinite difference pair* | There are i ∈ ℕ and j ∈ ℕ with the following property. ¶ … | `( ∃ i : ℕ , ∃ j : ℕ , … )` |  |  |  |
-| `Finally` | P. | `P` | 347 (35 papers) | The last claim of a conclusion. | PZ 2026-11-29 |
+| `Finally` | P. | `P` | 355 (35 papers) | The last claim of a conclusion. | PZ 2026-11-29 |
 | ↳ if P is not atomic | for every y, P. | `P` |  |  |  |
 | ↳ e.g. P03 Proposition 3.10 | Then K is *computable*. | `( Computable K )` |  |  |  |
 | ↳ e.g. P00A Corollary 2 | Then F is *effective inferrable*. | `( GenLimit.Angluin.EffectiveInferrable F )` |  |  |  |
-| `OneItem` | … | `…` | 205 (30 papers) | A list with one item. | PZ 2026-11-29 |
+| `OneItem` | … | `…` | 209 (31 papers) | A list with one item. | PZ 2026-11-29 |
 | ↳ e.g. P22 glossary *is recursive UUS family* | All of the following hold: [– *query*(oracle) is *computable₂*. – family(i) is *infinite* for every i ∈ ℕ. ] | `( ( Computable₂ ( GenLimit.MembershipOracle.query oracle ) ) ) ∧ ( ( ∀ i : ℕ , ( Set.Infinite ( family i ) ) ) )` |  |  |  |
 | ↳ e.g. P00 glossary *is superfinite* | All of the following hold: [– 𝒞 *contains all finite languages*. – There is L ∈ 𝒞 such that L is *infinite*. ] | `( ( GenLimit.Gold.Text.ContainsAllFiniteLanguages «𝒞» ) ) ∧ ( ( ∃ L ∈ «𝒞» , ( Set.Infinite L ) ) )` |  |  |  |
-| `MoreItems` | … – I₁ – I₂ | `( … ) ∧ ( (I₁) ∧ (I₂) )` | 205 (30 papers) | Items of a bullet list, joined by ∧. | PZ 2026-11-29 |
+| `MoreItems` | … – I₁ – I₂ | `( … ) ∧ ( (I₁) ∧ (I₂) )` | 209 (31 papers) | Items of a bullet list, joined by ∧. | PZ 2026-11-29 |
 | ↳ e.g. P22 glossary *is recursive UUS family* | All of the following hold: [– *query*(oracle) is *computable₂*. – family(i) is *infinite* for every i ∈ ℕ. ] | `( ( Computable₂ ( GenLimit.MembershipOracle.query oracle ) ) ) ∧ ( ( ∀ i : ℕ , ( Set.Infinite ( family i ) ) ) )` |  |  |  |
 | ↳ e.g. P00 glossary *is superfinite* | All of the following hold: [– 𝒞 *contains all finite languages*. – There is L ∈ 𝒞 such that L is *infinite*. ] | `( ( GenLimit.Gold.Text.ContainsAllFiniteLanguages «𝒞» ) ) ∧ ( ( ∃ L ∈ «𝒞» , ( Set.Infinite L ) ) )` |  |  |  |
-| `OneTy` | T | `T` | 559 (33 papers) | One type argument. | PZ 2026-11-29 |
+| `OneTy` | T | `T` | 572 (34 papers) | One type argument. | PZ 2026-11-29 |
 | ↳ if T is ℕ | ℕ | `ℕ` |  |  |  |
 | ↳ e.g. P03 glossary *exponential generates* | Let p be a *PMF* over ℕ. … | `∀ ( p : ( PMF ℕ ) ) , …` |  |  |  |
 | ↳ e.g. P00A glossary *conservative* | Let s be a *stream* over ℕ. … | `∀ ( s : ( GenLimit.Generic.Stream ℕ ) ) , …` |  |  |  |
-| `MoreTy` | T and A | `T A` | 105 (22 papers) | Type arguments, listed in Lean's order. | PZ 2026-11-29 |
+| `MoreTy` | T and A | `T A` | 109 (23 papers) | Type arguments, listed in Lean's order. | PZ 2026-11-29 |
 | ↳ if T is ℕ | ℕ and A | `ℕ A` |  |  |  |
 | ↳ e.g. P21 Corollary 4.3 | Assume that *normed space*(ℝ, 𝒳). … | `∀ [ NormedSpace ℝ «𝒳» ] , …` |  |  |  |
 | ↳ e.g. P03 glossary *deterministic identifier* | Let A be a *learner* over ℕ and ℕ. … | `∀ ( A : ( GenLimit.Learner ℕ ℕ ) ) , …` |  |  |  |
-| `RVar` | x | `x` | 269 (31 papers) | A variable listed by name. | PZ 2026-11-29 |
+| `RVar` | x | `x` | 277 (32 papers) | A variable listed by name. | PZ 2026-11-29 |
 | ↳ e.g. P00 glossary *denotation* | Let N and O be types. … | `∀ ( N O : Type _ ) , …` |  |  |  |
 | ↳ e.g. P02 Theorem 5.1 | Let 𝒳 and 𝒴 be types. … | `∀ ( «𝒳» «𝒴» : Type _ ) , …` |  |  |  |
-| `RFam` | O | `O` | 5 (2 papers) | A family listed by name. | PZ 2026-11-29 |
+| `RFam` | O | `O` | 10 (3 papers) | A family listed by name. | PZ 2026-11-29 |
 | ↳ e.g. P01 Theorem 2.2 | There is t_C ∈ ℕ, depending only on O and C, with the following property. ¶ … | `depends_only% [ O , C ] ( ∃ t_C : ℕ , … )` |  |  |  |
 | ↳ e.g. P17 Corollary 6.20 | There is a *generator* 𝔾 over ℕ, depending only on 𝓛, with the following property. ¶ … | `depends_only% [ «𝓛» ] ( ∃ «𝔾» : ( GenLimit.Generic.Generator ℕ ) , … )` |  |  |  |
-| `OneName` | r | `r` | 271 (31 papers) | A list with one name. | PZ 2026-11-29 |
+| `OneName` | r | `r` | 279 (32 papers) | A list with one name. | PZ 2026-11-29 |
 | ↳ e.g. P00 glossary *denotation* | Let N and O be types. … | `∀ ( N O : Type _ ) , …` |  |  |  |
 | ↳ e.g. P02 Theorem 5.1 | Let 𝒳 and 𝒴 be types. … | `∀ ( «𝒳» «𝒴» : Type _ ) , …` |  |  |  |
-| `MoreNames` | r and N | `r , N` | 263 (31 papers) | Lists read “x and y”, “x, y and z”. | PZ 2026-11-29 |
+| `MoreNames` | r and N | `r , N` | 271 (32 papers) | Lists read “x and y”, “x, y and z”. | PZ 2026-11-29 |
 | ↳ e.g. P00 glossary *denotation* | Let N and O be types. … | `∀ ( N O : Type _ ) , …` |  |  |  |
 | ↳ e.g. P02 Theorem 5.1 | Let 𝒳 and 𝒴 be types. … | `∀ ( «𝒳» «𝒴» : Type _ ) , …` |  |  |  |
-| `V` | x | `x` | 786 (35 papers) | A variable used as a term. | PZ 2026-11-29 |
+| `V` | x | `x` | 807 (35 papers) | A variable used as a term. | PZ 2026-11-29 |
 | ↳ e.g. P00 Corollary 10.1 corrected | Let L ∈ C. … | `∀ L ∈ C , …` |  |  |  |
 | ↳ e.g. P02 Proposition 2.1 | 𝒳 is *countable*. | `( Countable «𝒳» )` |  |  |  |
-| `FamT` | O | `O` | 26 (4 papers) | An oracle family used as a term. | PZ 2026-11-29 |
+| `FamT` | O | `O` | 31 (4 papers) | An oracle family used as a term. | PZ 2026-11-29 |
 | ↳ e.g. P05 Theorem 3.8 | Let K = *generation oracle*(O). … | `let K := ( GenLimit.HallucinationModeCollapse.generationOracle O ) ; …` |  |  |  |
 | ↳ e.g. P03 Theorem 3.3 | Then O is *certified breadth positive branch*. | `( GenLimit.HallucinationModeCollapse.CertifiedBreadthPositiveBranch O )` |  |  |  |
-| `NumT` | k | `k` | 227 (30 papers) | A numeral. | PZ 2026-11-29 |
+| `NumT` | k | `k` | 232 (30 papers) | A numeral. | PZ 2026-11-29 |
 | ↳ e.g. P03 Theorem 3.2 | 0 < c. | `( 0 < c )` |  |  |  |
 | ↳ e.g. P16 Theorem 5.1 | Let n ≥ 4. … | `∀ ( n : ℕ ) , ∀ ( _ : 4 ≤ n ) , …` |  |  |  |
-| `OneArg` | X | `X` | 678 (35 papers) | One argument. | PZ 2026-11-29 |
+| `OneArg` | X | `X` | 700 (35 papers) | One argument. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) | `X` |  |  |  |
 | ↳ e.g. P11 Theorem 21 msm merge order core | Sound(final). | `( Sound final )` |  |  |  |
 | ↳ e.g. P00 glossary *collapsing uncertainty* | Let x ∈ allowable(target). … | `∀ x ∈ ( allowable target ) , …` |  |  |  |
-| `MoreArgs` | X, X₁, …, Xₖ | `X X₁ … Xₖ` | 578 (34 papers) | Arguments, comma-separated in Lean's order. | PZ 2026-11-29 |
+| `MoreArgs` | X, X₁, …, Xₖ | `X X₁ … Xₖ` | 596 (34 papers) | Arguments, comma-separated in Lean's order. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X), X₁, …, Xₖ | `X X₁ … Xₖ` |  |  |  |
 | ↳ e.g. P00 glossary *limit translation* | dst(b, L). | `( dst b L )` |  |  |  |
 | ↳ e.g. P17 Theorem 7.11 | *s subset*(Q, N). | `( HasSSubset.SSubset Q N )` |  |  |  |
@@ -117,10 +117,10 @@ Types of bound variables.
 
 | Rule | English | Lean | Texts | Check | Signed |
 |---|---|---|---:|---|---|
-| `TNat` | Let v ∈ ℕ. … | `∀ ( v : ℕ ) , …` | 528 (35 papers) | “natural number”, ℕ. | PZ 2026-11-29 |
+| `TNat` | Let v ∈ ℕ. … | `∀ ( v : ℕ ) , …` | 549 (35 papers) | “natural number”, ℕ. | PZ 2026-11-29 |
 | ↳ e.g. P00 Positive text enumeration limit | Let z ∈ ℕ. … | `∀ ( z : ℕ ) , …` |  |  |  |
 | ↳ e.g. P00A glossary *condition two* | Let i ∈ ℕ. … | `∀ ( i : ℕ ) , …` |  |  |  |
-| `TReal` | Let v ∈ ℝ. … | `∀ ( v : ℝ ) , …` | 136 (20 papers) | ℝ. | PZ 2026-11-29 |
+| `TReal` | Let v ∈ ℝ. … | `∀ ( v : ℝ ) , …` | 137 (20 papers) | ℝ. | PZ 2026-11-29 |
 | ↳ e.g. P02 glossary *PAC learnable* | Let ε ∈ ℝ. … | `∀ ( ε : ℝ ) , …` |  |  |  |
 | ↳ e.g. P07 Theorem 2.5 | Let c ∈ ℝ. … | `∀ ( c : ℝ ) , …` |  |  |  |
 | `TInt` | Let v ∈ ℤ. … | `∀ ( v : ℤ ) , …` | 17 (7 papers) | ℤ. | PZ 2026-11-29 |
@@ -132,7 +132,7 @@ Types of bound variables.
 | `TProp` | Let v be a proposition. … | `∀ ( v : Prop ) , …` | 8 (5 papers) | Prop. | PZ 2026-11-29 |
 | ↳ e.g. P11 glossary *learns by criterion* | Let correct be a function from Rep to Prop. … | `∀ ( correct : ( Rep → Prop ) ) , …` |  |  |  |
 | ↳ e.g. P28 glossary *clean families* | Let P be a function from *language family*(ℕ) to Prop. … | `∀ ( P : ( ( GenLimit.Generic.LanguageFamily ℕ ) → Prop ) ) , …` |  |  |  |
-| `TType` | Let v be a type. … | `∀ ( v : Type _ ) , …` | 459 (32 papers) | “a type” is Type u for some universe u. | PZ 2026-11-29 |
+| `TType` | Let v be a type. … | `∀ ( v : Type _ ) , …` | 468 (33 papers) | “a type” is Type u for some universe u. | PZ 2026-11-29 |
 | ↳ e.g. P00 Corollary I.2 | Let I be a type. … | `∀ ( I : Type _ ) , …` |  |  |  |
 | ↳ e.g. P00A Semantic characterization | Let α be a type. … | `∀ ( α : Type _ ) , …` |  |  |  |
 | `TType0` | Let v be a type in the lowest universe. … | `∀ ( v : Type ) , …` | 16 (4 papers) | “a type in the lowest universe” is Type 0. | PZ 2026-11-29 |
@@ -141,7 +141,7 @@ Types of bound variables.
 | `TSort` | Let v be a sort. … | `∀ ( v : Sort _ ) , …` | 10 (3 papers) | “a sort” is Sort u: a type or a universe of propositions. | PZ 2026-11-29 |
 | ↳ e.g. P11 Corollary 18 | Let R be a sort. … | `∀ ( R : Sort _ ) , …` |  |  |  |
 | ↳ e.g. P17 glossary *guarantees set based upper density under omissions on* | Let ι be a sort. … | `∀ ( ι : Sort _ ) , …` |  |  |  |
-| `TSeq` | Let v be a sequence of Ts. … | `∀ ( v : ( ℕ → T ) ) , …` | 287 (33 papers) | A sequence is a function on ℕ; its symbol is T^ℕ. | PZ 2026-11-29 |
+| `TSeq` | Let v be a sequence of Ts. … | `∀ ( v : ( ℕ → T ) ) , …` | 300 (33 papers) | A sequence is a function on ℕ; its symbol is T^ℕ. | PZ 2026-11-29 |
 | ↳ if T is ℕ | Let v be a sequence of natural numbers. … | `∀ ( v : ( ℕ → ℕ ) ) , …` |  |  |  |
 | ↳ e.g. P03 glossary *always halts* | Let tape be a sequence of Booleans. … | `∀ ( tape : ( ℕ → Bool ) ) , …` |  |  |  |
 | ↳ e.g. P00 Positive text enumeration limit | Let x be a sequence of natural numbers. … | `∀ ( x : ( ℕ → ℕ ) ) , …` |  |  |  |
@@ -153,7 +153,7 @@ Types of bound variables.
 | ↳ if T is ℕ | Let v ⊆ ℕ. … | `∀ ( v : ( Set ℕ ) ) , …` |  |  |  |
 | ↳ e.g. P05 glossary *is enumerated weak tell tale* | Let T ⊆ ℕ. … | `∀ ( T : ( Set ℕ ) ) , …` |  |  |  |
 | ↳ e.g. P17 glossary *bounded displacement* | Let L ⊆ ℕ. … | `∀ ( L : ( Set ℕ ) ) , …` |  |  |  |
-| `TList` | Let v be a list of Ts. … | `∀ ( v : ( List T ) ) , …` | 132 (21 papers) | List T; over a type variable A it is a word: “a word over A”. | PZ 2026-11-29 |
+| `TList` | Let v be a list of Ts. … | `∀ ( v : ( List T ) ) , …` | 133 (22 papers) | List T; over a type variable A it is a word: “a word over A”. | PZ 2026-11-29 |
 | ↳ if T is ℕ | Let v be a list of natural numbers. … | `∀ ( v : ( List ℕ ) ) , …` |  |  |  |
 | ↳ e.g. P11 Tagged Machine run From | Let w be a word over Tape. … | `∀ ( w : ( List Tape ) ) , …` |  |  |  |
 | ↳ e.g. P00 glossary *identification by enumeration* | Let history be a word over Info. … | `∀ ( history : ( List Info ) ) , …` |  |  |  |
@@ -161,7 +161,7 @@ Types of bound variables.
 | ↳ if T is ℕ | Let v be an optional element of ℕ. … | `∀ ( v : ( Option ℕ ) ) , …` |  |  |  |
 | ↳ e.g. P11 Corollary 13 parametrized TMClass core | Let f be a function from Input to (Option Output). … | `∀ ( f : ( Input → ( Option Output ) ) ) , …` |  |  |  |
 | ↳ e.g. P05 Theorem 3.15 | Let emit be a sequence of sequences of optional elements of ℕ. … | `∀ ( emit : ( ℕ → ( ℕ → ( Option ℕ ) ) ) ) , …` |  |  |  |
-| `TVar` | Let v be an element of x. … | `∀ ( v : x ) , …` | 498 (34 papers) | A bound type variable α; an element of it is described in words: “an element x of α”. | PZ 2026-11-29 |
+| `TVar` | Let v be an element of x. … | `∀ ( v : x ) , …` | 507 (35 papers) | A bound type variable α; an element of it is described in words: “an element x of α”. | PZ 2026-11-29 |
 | ↳ e.g. P02 glossary *PUUS* | Let y be an element of ι. … | `∀ ( y : ι ) , …` |  |  |  |
 | ↳ e.g. P11 Corollary 18 | Let a be an element of Σ. … | `∀ ( a : «Σ» ) , …` |  |  |  |
 | `TVarApp` | Let v be an element of x(X₁, …, Xₖ). … | `∀ ( v : ( x X₁ … Xₖ ) ) , …` | 2 (2 papers) | “an element of L(i)”: the type given by applying a variable L to arguments. | PZ 2026-11-29 |
@@ -173,18 +173,20 @@ Types of bound variables.
 | ↳ if X is a noun phrase | Let v be a member of (the X). … | `∀ ( v : ( ↥ X ) ) , …` |  |  |  |
 | ↳ e.g. P07 Claim 6.1 | Let L' be a member of 𝒳. … | `∀ ( L' : ( ↥ «𝒳» ) ) , …` |  |  |  |
 | ↳ e.g. P21 Example 4.9 | There is a *generic language class* ℋ over ↥*hilbert 2* with the following property. ¶ … | `( ∃ «ℋ» : ( GenLimit.Generic.LanguageClass ( ↥ GenLimit.MetricSpaces.HilbertAxisReservoir.Hilbert2 ) ) , … )` |  |  |  |
-| `TFin` | Let v ∈ {0, …, X − 1}. … | `∀ ( v : ( Fin X ) ) , …` | 48 (15 papers) | {0, …, k − 1} is Fin k, the natural numbers below k. | PZ 2026-11-29 |
+| `TFin` | Let v ∈ {0, …, X − 1}. … | `∀ ( v : ( Fin X ) ) , …` | 41 (15 papers) | {0, …, k − 1} is Fin k, the natural numbers below k. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | Let v ∈ {0, …, (the X) − 1}. … | `∀ ( v : ( Fin X ) ) , …` |  |  |  |
 | ↳ e.g. P17 Theorem 7.7 corrected | Let i ∈ {0, …, k − 1}. … | `∀ ( i : ( Fin k ) ) , …` |  |  |  |
 | ↳ e.g. P24 glossary *public scores* | Let i ∈ {0, …, f − 1}. … | `∀ ( i : ( Fin f ) ) , …` |  |  |  |
-| `TFinUpTo` | Let v ∈ {0, …, k}. … | `∀ ( v : ( Fin ( k + 1 ) ) ) , …` | 3 (1 papers) | {0, …, m} with a numeral m is Fin (m + 1). | PZ 2026-11-29 |
-| ↳ e.g. P31 Proposition 5.1 | *exact obstruction languages*(i) is *infinite* for every i ∈ {0, …, 2}. | `( ∀ i : ( Fin ( 2 + 1 ) ) , ( Set.Infinite ( GenLimit.BoundedMemory.exactObstructionLanguages i ) ) )` |  |  |  |
+| `TFinUpTo` | Let v ∈ {0, …, X}. … | `∀ ( v : ( Fin ( X + 1 ) ) ) , …` | 14 (5 papers) | {0, …, m} is Fin (m + 1), the natural numbers up to m. Lean writes Fin (m + 1) or, for a numeral, Fin 3; a compound m is bracketed. | PZ 2026-11-29 |
+| ↳ if X is a noun phrase | Let v ∈ {0, …, (the X)}. … | `∀ ( v : ( Fin ( X + 1 ) ) ) , …` |  |  |  |
+| ↳ e.g. P31 glossary *incrementally approximately identifiable* | Let target ∈ {0, …, N}. … | `∀ ( target : ( Fin ( N + 1 ) ) ) , …` |  |  |  |
+| ↳ e.g. P02 glossary *has finite VC dimension* | Let xs be a function from {0, …, d} to α. … | `∀ ( xs : ( ( Fin ( d + 1 ) ) → α ) ) , …` |  |  |  |
 | `TEquiv` | Let v be a bijection from Ts to Us. … | `∀ ( v : ( T ≃ U ) ) , …` | 22 (6 papers) | A bijection is an Equiv, which carries its inverse. | PZ 2026-11-29 |
 | ↳ if T is ℕ | Let v be a bijection from natural numbers to Us. … | `∀ ( v : ( ℕ ≃ U ) ) , …` |  |  |  |
 | ↳ if U is ℕ | Let v be a bijection from Ts to ℕ. … | `∀ ( v : ( T ≃ ℕ ) ) , …` |  |  |  |
 | ↳ e.g. P22 glossary *carried witness protection generator* | Let e be a bijection from elements of α to ℕ. … | `∀ ( e : ( α ≃ ℕ ) ) , …` |  |  |  |
 | ↳ e.g. P23 Corollary 4.7 | Let e be a bijection from natural numbers to ℕ. … | `∀ ( e : ( ℕ ≃ ℕ ) ) , …` |  |  |  |
-| `TFun` | Let v be a function from T to U. … | `∀ ( v : ( T → U ) ) , …` | 178 (23 papers) | A function type A → B: “a function from A to B”. A domain or codomain that is a list, set or finite set is named in words (“lists of natural numbers”), and a product as A × B. | PZ 2026-11-29 |
+| `TFun` | Let v be a function from T to U. … | `∀ ( v : ( T → U ) ) , …` | 186 (24 papers) | A function type A → B: “a function from A to B”. A domain or codomain that is a list, set or finite set is named in words (“lists of natural numbers”), and a product as A × B. | PZ 2026-11-29 |
 | ↳ if T is ℕ | Let v be a function from ℕ to U. … | `∀ ( v : ( ℕ → U ) ) , …` |  |  |  |
 | ↳ if U is ℕ | Let v be a function from T to ℕ. … | `∀ ( v : ( T → ℕ ) ) , …` |  |  |  |
 | ↳ e.g. P05 glossary *achieves scaled approximate breadth rate* | Let R be a function from ℝ to ℝ. … | `∀ ( R : ( ℝ → ℝ ) ) , …` |  |  |  |
@@ -214,12 +216,12 @@ Symbols and short predicates with a direct Lean counterpart.
 | `FinsetRange` | {0, 1, …, X − 1} | `( Finset.range X )` | 3 (1 papers) | {0, 1, …, n − 1} is Finset.range n, the finite set of the natural numbers below n. The type Fin n is written {0, …, n − 1}, without the 1. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | {0, 1, …, (the X) − 1} | `( Finset.range X )` |  |  |  |
 | ↳ e.g. P29 Theorem 4.1 | Suppose that *sum*({0, 1, …, n − 1}, (i ↦ w_0(i))) ≤ W for every n ∈ ℕ. ¶ … | `∀ ( _ : ( ∀ n : ℕ , ( ( Finset.sum ( Finset.range n ) ( fun i => ( w_0 i ) ) ) ≤ W ) ) ) , …` |  |  |  |
-| `Call` | x(X₁, …, Xₖ) | `( x X₁ … Xₖ )` | 317 (31 papers) | f(X₁, …, Xₖ) applies a variable to arguments. | PZ 2026-11-29 |
+| `Call` | x(X₁, …, Xₖ) | `( x X₁ … Xₖ )` | 323 (32 papers) | f(X₁, …, Xₖ) applies a variable to arguments. | PZ 2026-11-29 |
 | ↳ e.g. P05 glossary *is enumerated weak tell tale* | T ⊆ F(i). | `( binrel% HasSubset.Subset T ( F i ) )` |  |  |  |
 | ↳ e.g. P20 Theorem 2.5 | 𝒞(i) is *infinite*. | `( Set.Infinite ( «𝒞» i ) )` |  |  |  |
-| `Lang` | L_x | `( O.language x )` | 17 (4 papers) | L_i is the i-th language of the family introduced with letter L. | PZ 2026-11-29 |
+| `Lang` | L_x | `( O.language x )` | 22 (4 papers) | L_i is the i-th language of the family introduced with letter L. | PZ 2026-11-29 |
 | ↳ e.g. P05 Corollary 8.11 | U ⊆ L_i. | `( binrel% HasSubset.Subset U ( O.language i ) )` |  |  |  |
-| ↳ e.g. P39 Theorem B.3 | Suppose that K' ⊆ L_z. ¶ … | `∀ ( _ : ( binrel% HasSubset.Subset K' ( «𝓛».language z ) ) ) , …` |  |  |  |
+| ↳ e.g. P01 Theorem 2.1 | Suppose that the set of values of x is exactly L_z. ¶ … | `∀ ( _ : ( Set.range x = ( C.language z ) ) ) , …` |  |  |  |
 | `Diff` | X ∖ Y | `( X \ Y )` | 27 (12 papers) | ∖ as set difference; a finite set on the right is coerced. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) ∖ Y | `( X \ Y )` |  |  |  |
 | ↳ if Y is a noun phrase | X ∖ (the Y) | `( X \ Y )` |  |  |  |
@@ -235,22 +237,22 @@ Symbols and short predicates with a direct Lean counterpart.
 | ↳ if Y is a noun phrase | X ∩ (the Y) | `( X ∩ Y )` |  |  |  |
 | ↳ e.g. P24 glossary *intersecting private pair* | a ∈ C(i) ∩ C(j). | `( a ∈ ( ( C i ) ∩ ( C j ) ) )` |  |  |  |
 | ↳ e.g. P20 Theorem 3.5 | Suppose that 𝒞(i) ∩ 𝒞(j) is *finite*. ¶ … | `∀ ( _ : ( Set.Finite ( ( «𝒞» i ) ∩ ( «𝒞» j ) ) ) ) , …` |  |  |  |
-| `Add` | X + Y | `( X + Y )` | 68 (19 papers) | +. | PZ 2026-11-29 |
+| `Add` | X + Y | `( X + Y )` | 65 (19 papers) | +. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) + Y | `( X + Y )` |  |  |  |
 | ↳ if Y is a noun phrase | X + (the Y) | `( X + Y )` |  |  |  |
 | ↳ e.g. P14 glossary *nontrivial for* | *card*(S) = k + 1. | `( ( Finset.card S ) = ( k + 1 ) )` |  |  |  |
-| ↳ e.g. P31 glossary *incrementally approximately identifiable* | Let target ∈ {0, …, (N + 1) − 1}. … | `∀ ( target : ( Fin ( N + 1 ) ) ) , …` |  |  |  |
-| `Minus` | X − Y | `( X - Y )` | 22 (9 papers) | − is truncated subtraction on ℕ. | PZ 2026-11-29 |
+| ↳ e.g. P13 Theorem 8 | Let t⋆ = (i ↦ m⋆(i) + 1). … | `let «t⋆» := ( fun i => ( ( «m⋆» i ) + 1 ) ) ; …` |  |  |  |
+| `Minus` | X − Y | `( X - Y )` | 26 (10 papers) | − is truncated subtraction on ℕ. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) − Y | `( X - Y )` |  |  |  |
 | ↳ if Y is a noun phrase | X − (the Y) | `( X - Y )` |  |  |  |
+| ↳ e.g. P39 Remark 4.14 | 1 − (1 / (↑q + 1)) ≤ R. | `( ( 1 - ( 1 / ( ( ↑ q ) + 1 ) ) ) ≤ R )` |  |  |  |
 | ↳ e.g. P25 Theorem 1.2 | Let u = *to nat*(↑m − d). … | `let u := ( Int.toNat ( ( ↑ m ) - d ) ) ; …` |  |  |  |
-| ↳ e.g. P17 Theorem 6.1 | 1 − c ≤ *set based upper density*(N, orders(z), x). | `( ( 1 - c ) ≤ ( GenLimit.InfiniteContamination.setBasedUpperDensity N ( orders z ) x ) )` |  |  |  |
-| `Mul` | X · Y | `( X * Y )` | 54 (17 papers) | · is multiplication. | PZ 2026-11-29 |
+| `Mul` | X · Y | `( X * Y )` | 57 (18 papers) | · is multiplication. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) · Y | `( X * Y )` |  |  |  |
 | ↳ if Y is a noun phrase | X · (the Y) | `( X * Y )` |  |  |  |
 | ↳ e.g. P02 glossary *online learnable* | Then k · R(t) ≤ t. | `( ( k * ( R t ) ) ≤ t )` |  |  |  |
 | ↳ e.g. P24 Theorem 4.4 | Let E = *exp*((−↑n · m_W) / 8). … | `let E := ( Real.exp ( ( ( - ( ↑ n ) ) * m_W ) / 8 ) ) ; …` |  |  |  |
-| `Div` | X / Y | `( X / Y )` | 54 (15 papers) | / is Lean's division of the type at hand. | PZ 2026-11-29 |
+| `Div` | X / Y | `( X / Y )` | 63 (15 papers) | / is Lean's division of the type at hand. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) / Y | `( X / Y )` |  |  |  |
 | ↳ if Y is a noun phrase | X / (the Y) | `( X / Y )` |  |  |  |
 | ↳ e.g. P07 Theorem 2.5 | Suppose that c < 1 / 2. ¶ … | `∀ ( _ : ( c < ( 1 / 2 ) ) ) , …` |  |  |  |
@@ -260,19 +262,19 @@ Symbols and short predicates with a direct Lean counterpart.
 | ↳ if Y is a noun phrase | X ^ (the Y) | `( X ^ Y )` |  |  |  |
 | ↳ e.g. P16 Theorem 4.1 | *finset card*(ℱ) = 2 ^ ℓ. | `( ( Finset.card «ℱ» ) = ( 2 ^ «ℓ» ) )` |  |  |  |
 | ↳ e.g. P24 Theorem 3.4 | Let E = *exp*(−↑n / (8 · (↑f ^ 2))). … | `let E := ( Real.exp ( ( - ( ↑ n ) ) / ( 8 * ( ( ↑ f ) ^ 2 ) ) ) ) ; …` |  |  |  |
-| `Neg` | −X | `( - X )` | 29 (7 papers) | Negation. | PZ 2026-11-29 |
+| `Neg` | −X | `( - X )` | 30 (8 papers) | Negation. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | −(the X) | `( - X )` |  |  |  |
 | ↳ e.g. P25 Theorem 1.2 | Let d ∈ ℤ with −1 ≤ d. … | `∀ ( d : ℤ ) , ∀ ( _ : ( ( - 1 ) ≤ d ) ) , …` |  |  |  |
 | ↳ e.g. P24 Theorem 4.4 | Let E = *exp*((−↑n · m_W) / 8). … | `let E := ( Real.exp ( ( ( - ( ↑ n ) ) * m_W ) / 8 ) ) ; …` |  |  |  |
-| `Cast` | ↑X | `( ↑ X )` | 55 (14 papers) | ↑X is the cast of X to the type required by its context. | PZ 2026-11-29 |
+| `Cast` | ↑X | `( ↑ X )` | 59 (15 papers) | ↑X is the cast of X to the type required by its context. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | ↑(the X) | `( ↑ X )` |  |  |  |
 | ↳ e.g. P25 Theorem 1.2 | Let u = *to nat*(↑m − d). … | `let u := ( Int.toNat ( ( ↑ m ) - d ) ) ; …` |  |  |  |
 | ↳ e.g. P17 Theorem B.3 | Suppose that 1 / ↑k ≤ c. ¶ … | `∀ ( _ : ( ( 1 / ( ↑ k ) ) ≤ c ) ) , …` |  |  |  |
-| `Lam` | (x ↦ X) | `( fun x => X )` | 101 (27 papers) | (x ↦ X) is a function; the type of x is the one its context requires. | PZ 2026-11-29 |
+| `Lam` | (x ↦ X) | `( fun x => X )` | 109 (28 papers) | (x ↦ X) is a function; the type of x is the one its context requires. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (x ↦ the X) | `( fun x => X )` |  |  |  |
 | ↳ e.g. P13 Theorem 8 | Let t⋆ = (i ↦ m⋆(i) + 1). … | `let «t⋆» := ( fun i => ( ( «m⋆» i ) + 1 ) ) ; …` |  |  |  |
 | ↳ e.g. P05 Corollary 6.1 | (n ↦ ℒ(j(n))) is *injective*. | `( Function.Injective ( fun n => ( «ℒ» ( j n ) ) ) )` |  |  |  |
-| `LamTy` | (x ∈ T ↦ X) | `( fun ( x : T ) => X )` | 13 (6 papers) | (x ∈ T ↦ Y) is the function fun (x : T) => Y; used when Y does not mention x, so the type cannot be inferred. | PZ 2026-11-29 |
+| `LamTy` | (x ∈ T ↦ X) | `( fun ( x : T ) => X )` | 14 (7 papers) | (x ∈ T ↦ Y) is the function fun (x : T) => Y; used when Y does not mention x, so the type cannot be inferred. | PZ 2026-11-29 |
 | ↳ if T is ℕ | (x ∈ ℕ ↦ X) | `( fun ( x : ℕ ) => X )` |  |  |  |
 | ↳ if X is a noun phrase | (x ∈ T ↦ the X) | `( fun ( x : T ) => X )` |  |  |  |
 | ↳ e.g. P32 Theorem E.1 | Suppose that G is *bounded by* (x ∈ ℕ ↦ c). ¶ … | `∀ ( _ : ( GenLimit.InfinitelyManyHallucinations.Exhaustion.BoundedBy ( fun ( x : ℕ ) => c ) G ) ) , …` |  |  |  |
@@ -281,7 +283,7 @@ Symbols and short predicates with a direct Lean counterpart.
 | ↳ if P is not atomic | the property x ↦ for every y, P | `( fun x => P )` |  |  |  |
 | ↳ e.g. P18 Corollary 6.1 | (the property p ↦ *snd*(p) ∈ 𝓛_H(*fst*(p))) is *computable pred*. | `( ComputablePred ( fun p => ( ( Prod.snd p ) ∈ ( «𝓛_H» ( Prod.fst p ) ) ) ) )` |  |  |  |
 | ↳ e.g. P28 Theorem 5.13 | Let TG = *clean families*((the property F ↦ the *range* of F is *generatable in limit*)). … | `let TG := ( GenLimit.ContrastiveGeneration.cleanFamilies ( fun F => ( GenLimit.Generic.GeneratableInLimit ( Set.range F ) ) ) ) ; …` |  |  |  |
-| `SetOfTy` | the set of Ts x such that P | `{ x : T \| P }` | 67 (21 papers) | {x ∈ T : P} is the set of x in the type T with P. | PZ 2026-11-29 |
+| `SetOfTy` | the set of Ts x such that P | `{ x : T \| P }` | 68 (22 papers) | {x ∈ T : P} is the set of x in the type T with P. | PZ 2026-11-29 |
 | ↳ if T is ℕ | {x ∈ ℕ : P} | `{ x : ℕ \| P }` |  |  |  |
 | ↳ if P is not atomic | the set of Ts x such that for every y, P | `{ x : T \| P }` |  |  |  |
 | ↳ e.g. P31 glossary *finitely repeating* | Then {t ∈ ℕ : stream(t) = x} is *finite*. | `( Set.Finite { t : ℕ \| ( ( stream t ) = x ) } )` |  |  |  |
@@ -312,7 +314,7 @@ Symbols and short predicates with a direct Lean counterpart.
 | ↳ if X is a noun phrase | the set (the X) | `( Finset.toSet X )` |  |  |  |
 | ↳ e.g. P16 Theorem 4.1 | *m generatable*((the set ℱ), 2 ^ (n ^ *finset card*(ℱ))) does not hold. | `( ¬ ( GenLimit.ComplexityBarriers.MGeneratable ( Finset.toSet «ℱ» ) ( 2 ^ ( n ^ ( Finset.card «ℱ» ) ) ) ) )` |  |  |  |
 | ↳ e.g. P11 Theorem 17 mass lower bound core | Suppose that *is characteristic set*(𝓛, L, N, N, *univ*, *true*, (the set coreTrue)). ¶ … | `∀ ( _ : ( GenLimit.LearningAlgorithmsLimit.IsCharacteristicSet «𝓛» L N N Set.univ Bool.true ( Finset.toSet coreTrue ) ) ) , …` |  |  |  |
-| `Mem` | X ∈ Y | `( X ∈ Y )` | 79 (25 papers) | ∈ as membership. | PZ 2026-11-29 |
+| `Mem` | X ∈ Y | `( X ∈ Y )` | 80 (26 papers) | ∈ as membership. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) ∈ Y | `( X ∈ Y )` |  |  |  |
 | ↳ if Y is a noun phrase | X ∈ (the Y) | `( X ∈ Y )` |  |  |  |
 | ↳ e.g. P00 glossary *generator* | x ∈ L. | `( x ∈ L )` |  |  |  |
@@ -350,22 +352,22 @@ Symbols and short predicates with a direct Lean counterpart.
 | ↳ if Y is a noun phrase | X is a prefix of (the Y) | `( List.IsPrefix X Y )` |  |  |  |
 | ↳ e.g. P01 Theorem 7.1 | For every t ≥ t⋆, p(t) is a prefix of w(t) and w(t) ∈ L_z ∖ {x(n) : n < t}. | `( ∀ ( t : ℕ ) , «t⋆» ≤ t → ( ( List.IsPrefix ( p t ) ( w t ) ) ∧ ( ( w t ) ∈ ( ( C.language z ) \ ( IRStatement.FirstTerms.firstTerms x t ) ) ) ) )` |  |  |  |
 | ↳ e.g. P16 glossary *profile language* | By definition, *profile language*(P) = (the set of words w over α such that *front*(P) is a prefix of w and *is suffix*(*back*(P), w) and *test*(*cmp*(c), *occurrences*(*word*(c), w), *bound*(c)) for every c ∈ *rules*(P)). | `( ( GenLimit.ComplexityBarriers.LTT.Profile.language P ) = { w : ( List α ) \| ( ( List.IsPrefix ( GenLimit.ComplexityBarriers.LTT.Profile.front P ) w ) ∧ ( ( List.IsSuffix ( GenLimit.ComplexityBarriers.LTT.Profile.back P ) w ) ∧ ( ∀ c ∈ ( GenLimit.ComplexityBarriers.LTT.Profile.rules P ) , ( GenLimit.ComplexityBarriers.LTT.Comparison.test ( GenLimit.ComplexityBarriers.LTT.Constraint.cmp c ) ( GenLimit.ComplexityBarriers.LTT.occurrences ( GenLimit.ComplexityBarriers.LTT.Constraint.word c ) w ) ( GenLimit.ComplexityBarriers.LTT.Constraint.bound c ) ) ) ) ) } )` |  |  |  |
-| `Eq` | X = Y | `( X = Y )` | 165 (30 papers) | = | PZ 2026-11-29 |
+| `Eq` | X = Y | `( X = Y )` | 166 (30 papers) | = | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) = Y | `( X = Y )` |  |  |  |
 | ↳ if Y is a noun phrase | X = (the Y) | `( X = Y )` |  |  |  |
 | ↳ e.g. P05 glossary *has closure dimension* | d = 0. | `( d = 0 )` |  |  |  |
 | ↳ e.g. P00 glossary *two recursive translation* | Then b = c. | `( b = c )` |  |  |  |
-| `Ne` | X ≠ Y | `( X ≠ Y )` | 35 (19 papers) | ≠ | PZ 2026-11-29 |
+| `Ne` | X ≠ Y | `( X ≠ Y )` | 37 (20 papers) | ≠ | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) ≠ Y | `( X ≠ Y )` |  |  |  |
 | ↳ if Y is a noun phrase | X ≠ (the Y) | `( X ≠ Y )` |  |  |  |
 | ↳ e.g. P00A glossary *conservative* | Suppose that g ≠ j. ¶ … | `∀ ( _ : ( g ≠ j ) ) , …` |  |  |  |
 | ↳ e.g. P09 glossary *is countable partition* | Suppose that i ≠ j. ¶ … | `∀ ( _ : ( i ≠ j ) ) , …` |  |  |  |
-| `Le` | X ≤ Y | `( X ≤ Y )` | 151 (23 papers) | ≤ | PZ 2026-11-29 |
+| `Le` | X ≤ Y | `( X ≤ Y )` | 160 (23 papers) | ≤ | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) ≤ Y | `( X ≤ Y )` |  |  |  |
 | ↳ if Y is a noun phrase | X ≤ (the Y) | `( X ≤ Y )` |  |  |  |
 | ↳ e.g. P07 glossary *is truth index* | 0 ≤ τ. | `( 0 ≤ τ )` |  |  |  |
 | ↳ e.g. P16 glossary *DFA at most* | q ≤ s. | `( q ≤ s )` |  |  |  |
-| `Lt` | X < Y | `( X < Y )` | 100 (26 papers) | < | PZ 2026-11-29 |
+| `Lt` | X < Y | `( X < Y )` | 103 (27 papers) | < | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) < Y | `( X < Y )` |  |  |  |
 | ↳ if Y is a noun phrase | X < (the Y) | `( X < Y )` |  |  |  |
 | ↳ e.g. P03 Theorem 3.2 | 0 < c. | `( 0 < c )` |  |  |  |
@@ -380,7 +382,7 @@ Symbols and short predicates with a direct Lean counterpart.
 | ↳ if Y is a noun phrase | X > (the Y) | `( X > Y )` |  |  |  |
 | ↳ e.g. P14 glossary *exponential* | c > 0. | `( c > 0 )` |  |  |  |
 | ↳ e.g. P20 Corollary 3.3 | C > 0. | `( C > 0 )` |  |  |  |
-| `ValuesExactly` | the set of values of x is exactly X | `( Set.range x = X )` | 58 (12 papers) | “the set of values of f is exactly X” is range f = X: every value lies in X and every element of X occurs. | PZ 2026-11-29 |
+| `ValuesExactly` | the set of values of x is exactly X | `( Set.range x = X )` | 63 (12 papers) | “the set of values of f is exactly X” is range f = X: every value lies in X and every element of X occurs. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | the set of values of x is exactly (the X) | `( Set.range x = X )` |  |  |  |
 | ↳ e.g. P23 Corollary 5.4 corrected | The set of values of s is exactly K. | `( Set.range s = K )` |  |  |  |
 | ↳ e.g. P30 Theorem 4 | The set of values of E is exactly K. | `( Set.range E = K )` |  |  |  |
@@ -388,7 +390,7 @@ Symbols and short predicates with a direct Lean counterpart.
 | ↳ if X is a noun phrase | every value of x lies in (the X) | `( Set.range x ⊆ X )` |  |  |  |
 | ↳ e.g. P25 Theorem 1.3 corrected | Suppose that every value of xs lies in K. ¶ … | `∀ ( _ : ( Set.range xs ⊆ K ) ) , …` |  |  |  |
 | ↳ e.g. P01 Theorem 2.2 | Then u is injective and every value of u lies in L_z ∖ S. | `( ( Function.Injective u ) ∧ ( Set.range u ⊆ ( ( O.language z ) \ S ) ) )` |  |  |  |
-| `Injective` | x is injective | `( Function.Injective x )` | 39 (9 papers) | Injective. | PZ 2026-11-29 |
+| `Injective` | x is injective | `( Function.Injective x )` | 45 (10 papers) | Injective. | PZ 2026-11-29 |
 | ↳ e.g. P17 Theorem B.3 | 𝓛 is injective. | `( Function.Injective «𝓛» )` |  |  |  |
 | ↳ e.g. P23 Corollary 5.4 corrected | s is injective. | `( Function.Injective s )` |  |  |  |
 | `VarHolds` | x(X₁, …, Xₖ) | `( x X₁ … Xₖ )` | 15 (5 papers) | P(X₁, …, Xₖ) applies a predicate variable. | PZ 2026-11-29 |
@@ -397,7 +399,7 @@ Symbols and short predicates with a direct Lean counterpart.
 | `VarFails` | x(X₁, …, Xₖ) does not hold | `( ¬ ( x X₁ … Xₖ ) )` | 1 (1 papers) | Its negation: “P(X₁, …, Xₖ) does not hold”; no quantifier follows it. | PZ 2026-11-29 |
 | ↳ e.g. P11 Theorem 21 msm merge order core | Suppose that for every element config of Config, if Sound(config), then if Complete(config) does not hold, then there is good ∈ candidates(config) such that intended(config, good) and 2 ≤ score(config, good). ¶ … | `∀ ( _ : ( ∀ config : Config , ( ( Sound config ) → ( ( ¬ ( Complete config ) ) → ( ∃ good ∈ ( candidates config ) , ( ( intended config good ) ∧ ( 2 ≤ ( score config good ) ) ) ) ) ) ) ) , …` |  |  |  |
 | `VarProp` | x | `x` | 0 (0 papers) | A propositional variable used as a claim. | — |
-| `And` | P and Q | `( P ∧ Q )` | 189 (33 papers) | “and” is ∧; a compound left conjunct is bracketed. | PZ 2026-11-29 |
+| `And` | P and Q | `( P ∧ Q )` | 194 (34 papers) | “and” is ∧; a compound left conjunct is bracketed. | PZ 2026-11-29 |
 | ↳ if P is not atomic | (for every y, P) and Q | `( P ∧ Q )` |  |  |  |
 | ↳ if Q is not atomic | P and for every y, Q | `( P ∧ Q )` |  |  |  |
 | ↳ e.g. P15 Theorem 1.9 | 𝒳 is *countable* and 𝒳 is *TD space*. | `( ( Set.Countable «𝒳» ) ∧ ( GenLimit.KleinbergWei.PartialEnumeration.FullTopology.TDSpace «𝒳» ) )` |  |  |  |
@@ -409,7 +411,7 @@ How the label of a Lean constant is used. A label is made from the constant's na
 
 | Rule | English | Lean | Texts | Check | Signed |
 |---|---|---|---:|---|---|
-| `AssumeClass` | Assume that x is *label*. … | `∀ [ c x ] , …` | 69 (21 papers) | An instance argument for a class constant: “Assume that α is *label*”. | PZ 2026-11-29 |
+| `AssumeClass` | Assume that x is *label*. … | `∀ [ c x ] , …` | 75 (22 papers) | An instance argument for a class constant: “Assume that α is *label*”. | PZ 2026-11-29 |
 | ↳ e.g. P00 Section 8 named informants | Assume that N is *nonempty*. … | `∀ [ Nonempty N ] , …` |  |  |  |
 | ↳ e.g. P02 Theorem 5.1 | Assume that 𝒳 is *nonempty*. … | `∀ [ Nonempty «𝒳» ] , …` |  |  |  |
 | `AssumeClassTwo` | Assume that x and y are *label*. … | `∀ [ c x ] , ∀ [ c y ] , …` | 8 (3 papers) | “Assume that α and β are *label*.” is the two instance arguments [c α] [c β], in this order: the same as “Assume that α is *label*. Assume that β is *label*.” | PZ 2026-11-29 |
@@ -417,34 +419,34 @@ How the label of a Lean constant is used. A label is made from the constant's na
 | ↳ e.g. P02 Theorem 5.1 | Assume that 𝒳 and 𝒴 are *countable*. … | `∀ [ Countable «𝒳» ] , ∀ [ Countable «𝒴» ] , …` |  |  |  |
 | `AssumeClassThree` | Assume that x, y and t are *label*. … | `∀ [ c x ] , ∀ [ c y ] , ∀ [ c t ] , …` | 1 (1 papers) | “Assume that α, β and γ are *label*.” is the three instance arguments [c α] [c β] [c γ], in this order. | PZ 2026-11-29 |
 | ↳ e.g. P00 Theorem 10.1 translation | Assume that I, A and B are *primcodable*. … | `∀ [ Primcodable I ] , ∀ [ Primcodable A ] , ∀ [ Primcodable B ] , …` |  |  |  |
-| `AssumeIsTwo` | Assume that x is adj₁ and adj₂. … | `∀ [ C₁ x ] , ∀ [ C₂ x ] , …` | 34 (11 papers) | “Assume that α is X and Y.” is the two instance arguments [X α] [Y α], in this order: the same as “Assume that α is X. Assume that α is Y.” X and Y are labels or “infinite”. | PZ 2026-11-29 |
+| `AssumeIsTwo` | Assume that x is adj₁ and adj₂. … | `∀ [ C₁ x ] , ∀ [ C₂ x ] , …` | 35 (12 papers) | “Assume that α is X and Y.” is the two instance arguments [X α] [Y α], in this order: the same as “Assume that α is X. Assume that α is Y.” X and Y are labels or “infinite”. | PZ 2026-11-29 |
 | ↳ e.g. P04 Theorem 1 | Assume that α is infinite and *countable*. … | `∀ [ Infinite α ] , ∀ [ Countable α ] , …` |  |  |  |
 | ↳ e.g. P06 Theorem 3.1 | Assume that 𝒳 is *countable* and infinite. … | `∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , …` |  |  |  |
 | `AssumeIsThree` | Assume that x is adj₁, adj₂ and adj₃. … | `∀ [ C₁ x ] , ∀ [ C₂ x ] , ∀ [ C₃ x ] , …` | 2 (2 papers) | “Assume that α is X, Y and Z.” is the three instance arguments [X α] [Y α] [Z α], in this order. | PZ 2026-11-29 |
 | ↳ e.g. P28 Theorem 4.7 | Assume that α is *nonempty*, *countable* and infinite. … | `∀ [ Nonempty α ] , ∀ [ Countable α ] , ∀ [ Infinite α ] , …` |  |  |  |
 | ↳ e.g. P14 Theorem 10 | Assume that α is *measurable space*, *countable* and *measurable singleton class*. … | `∀ [ MeasurableSpace α ] , ∀ [ Countable α ] , ∀ [ MeasurableSingletonClass α ] , …` |  |  |  |
-| `ClassLbl` | Assume that v is *label* and adj₂. … | `∀ [ c v ] , ∀ [ C₂ v ] , …` | 36 (13 papers) | A class constant c in “Assume that α is X and Y.”: its label, standing for c. | PZ 2026-11-29 |
+| `ClassLbl` | Assume that v is *label* and adj₂. … | `∀ [ c v ] , ∀ [ C₂ v ] , …` | 37 (14 papers) | A class constant c in “Assume that α is X and Y.”: its label, standing for c. | PZ 2026-11-29 |
 | ↳ e.g. P04 Theorem 1 | Assume that α is infinite and *countable*. … | `∀ [ Infinite α ] , ∀ [ Countable α ] , …` |  |  |  |
 | ↳ e.g. P06 Theorem 3.1 | Assume that 𝒳 is *countable* and infinite. … | `∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , …` |  |  |  |
 | `AssumeClassOver` | Assume that *label*(A). … | `∀ [ c A ] , …` | 1 (1 papers) | “Assume that *label*(A, B).” is an instance argument [c A B] of a class with several arguments. | PZ 2026-11-29 |
 | ↳ e.g. P21 Corollary 4.3 | Assume that *normed space*(ℝ, 𝒳). … | `∀ [ NormedSpace ℝ «𝒳» ] , …` |  |  |  |
-| `TLbl` | Let v be a *label*. … | `∀ ( v : c ) , …` | 268 (22 papers) | A type constant: “a *label*”. | PZ 2026-11-29 |
+| `TLbl` | Let v be a *label*. … | `∀ ( v : c ) , …` | 279 (22 papers) | A type constant: “a *label*”. | PZ 2026-11-29 |
 | ↳ e.g. P00 glossary *anti domain generator* | Let e be a *code*. … | `∀ ( e : Nat.Partrec.Code ) , …` |  |  |  |
 | ↳ e.g. P03 Theorem 3.2 | Let G be a *statistical generator*. … | `∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , …` |  |  |  |
-| `TLblOver` | Let v be a *label* over A. … | `∀ ( v : ( c A ) ) , …` | 559 (33 papers) | A type constant with type arguments: “a *label* over A and B”. | PZ 2026-11-29 |
+| `TLblOver` | Let v be a *label* over A. … | `∀ ( v : ( c A ) ) , …` | 572 (34 papers) | A type constant with type arguments: “a *label* over A and B”. | PZ 2026-11-29 |
 | ↳ e.g. P03 glossary *exponential generates* | Let p be a *PMF* over ℕ. … | `∀ ( p : ( PMF ℕ ) ) , …` |  |  |  |
 | ↳ e.g. P00A glossary *conservative* | Let s be a *stream* over ℕ. … | `∀ ( s : ( GenLimit.Generic.Stream ℕ ) ) , …` |  |  |  |
-| `LblT` | *label* | `c` | 168 (26 papers) | A constant with no explicit argument: “*label*”. | PZ 2026-11-29 |
+| `LblT` | *label* | `c` | 177 (27 papers) | A constant with no explicit argument: “*label*”. | PZ 2026-11-29 |
 | ↳ e.g. P00 Section 8 finite superfinite boundary | *finite languages* is *semantically identifiable*. | `( GenLimit.Gold.Text.SemanticallyIdentifiable GenLimit.Gold.Text.finiteLanguages )` |  |  |  |
 | ↳ e.g. P10 Theorem 3.3 witness uus | Let L ∈ *finite negative infinite positive class*. … | `∀ L ∈ GenLimit.UnionClosedness.finiteNegativeInfinitePositiveClass , …` |  |  |  |
-| `LblApp` | *label*(X₁, …, Xₖ) | `( c X₁ … Xₖ )` | 474 (31 papers) | A function constant: “*label*(X₁, …, Xₖ)”, arguments in Lean's order. | PZ 2026-11-29 |
+| `LblApp` | *label*(X₁, …, Xₖ) | `( c X₁ … Xₖ )` | 494 (31 papers) | A function constant: “*label*(X₁, …, Xₖ)”, arguments in Lean's order. | PZ 2026-11-29 |
 | ↳ e.g. P05 glossary *identification oracle* | Let Q = *snd*(U). … | `let Q := ( Prod.snd U ) ; …` |  |  |  |
 | ↳ e.g. P11 Corollary 13 parametrized TMClass core | Let S = *semantics*(enumeration). … | `let S := ( GenLimit.LearningAlgorithmsLimit.BoundedEnumeration.semantics enumeration ) ; …` |  |  |  |
 | `LblOf` | the *label* of X | `( c X )` | 112 (21 papers) | A function constant of one argument whose row in Frames.tsv is “the {label} of {1}”: “the *label* of X”. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | the *label* of (the X) | `( c X )` |  |  |  |
 | ↳ e.g. P28 Theorem 4.7 | Let g ∈ the *range* of F. … | `∀ g ∈ ( Set.range F ) , …` |  |  |  |
 | ↳ e.g. P17 Theorem 7.11 | Let Q be the *carrier* of K. … | `let Q := ( GenLimit.KleinbergWei.OrderedLanguage.carrier K ) ; …` |  |  |  |
-| `IsLbl` | X is *label* | `( c X )` | 405 (33 papers) | A predicate constant with one argument: “X is *label*”, or “X *label*” when the label begins with a verb (has, is, can, …). | PZ 2026-11-29 |
+| `IsLbl` | X is *label* | `( c X )` | 407 (33 papers) | A predicate constant with one argument: “X is *label*”, or “X *label*” when the label begins with a verb (has, is, can, …). | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) is *label* | `( c X )` |  |  |  |
 | ↳ e.g. P02 Proposition 2.1 | 𝒳 is *countable*. | `( Countable «𝒳» )` |  |  |  |
 | ↳ e.g. P00A glossary *condition four* | inclusion is *computable₂*. | `( Computable₂ inclusion )` |  |  |  |
@@ -452,7 +454,7 @@ How the label of a Lean constant is used. A label is made from the constant's na
 | ↳ if X is a noun phrase | (the X) is not *label* | `( ¬ ( c X ) )` |  |  |  |
 | ↳ e.g. P27 Theorem 3.10 | K is not *generatable in limit*. | `( ¬ ( GenLimit.Generic.GeneratableInLimit K ) )` |  |  |  |
 | ↳ e.g. P04 Theorem 3 | 𝒞 is not *exhaustively generatable*. | `( ¬ ( GenLimit.CharikarPabbaraju.ExhaustivelyGeneratable «𝒞» ) )` |  |  |  |
-| `LblHolds` | *label*(X₁, …, Xₖ) | `( c X₁ … Xₖ )` | 247 (33 papers) | A predicate constant with several arguments: “*label*(X₁, …, Xₖ)”. | PZ 2026-11-29 |
+| `LblHolds` | *label*(X₁, …, Xₖ) | `( c X₁ … Xₖ )` | 255 (34 papers) | A predicate constant with several arguments: “*label*(X₁, …, Xₖ)”. | PZ 2026-11-29 |
 | ↳ e.g. P17 Theorem 7.11 | *s subset*(Q, N). | `( HasSSubset.SSubset Q N )` |  |  |  |
 | ↳ e.g. P28 Theorem 4.3 | *s subset*(h, g). | `( HasSSubset.SSubset h g )` |  |  |  |
 | `LblFails` | *label*(X₁, …, Xₖ) does not hold | `( ¬ ( c X₁ … Xₖ ) )` | 15 (12 papers) | Its negation: “*label*(X₁, …, Xₖ) does not hold”; no quantifier follows it. | PZ 2026-11-29 |
@@ -466,15 +468,15 @@ Sentences that bind, assume, define and conclude. Their scope convention: what a
 
 | Rule | English | Lean | Texts | Check | Signed |
 |---|---|---|---:|---|---|
-| `LetTy` | Let x be a T. … | `∀ ( x : T ) , …` | 758 (35 papers) | “Let x ∈ ℕ.” / “Let x be a T.” binds x for the rest of the text. | PZ 2026-11-29 |
+| `LetTy` | Let x be a T. … | `∀ ( x : T ) , …` | 779 (35 papers) | “Let x ∈ ℕ.” / “Let x be a T.” binds x for the rest of the text. | PZ 2026-11-29 |
 | ↳ if T is ℕ | Let x ∈ ℕ. … | `∀ ( x : ℕ ) , …` |  |  |  |
 | ↳ e.g. P00 Positive text enumeration limit | Let z ∈ ℕ. … | `∀ ( z : ℕ ) , …` |  |  |  |
 | ↳ e.g. P00A glossary *condition two* | Let i ∈ ℕ. … | `∀ ( i : ℕ ) , …` |  |  |  |
-| `LetMany` | Let N be Ts. … | `∀ ( N : T ) , …` | 183 (24 papers) | “Let x, y and z be Ts.” binds several variables of one type. For “Let A and B be types.” Lean gives each binder its own universe. | PZ 2026-11-29 |
+| `LetMany` | Let N be Ts. … | `∀ ( N : T ) , …` | 186 (25 papers) | “Let x, y and z be Ts.” binds several variables of one type. For “Let A and B be types.” Lean gives each binder its own universe. | PZ 2026-11-29 |
 | ↳ if T is ℕ | Let N be natural numbers. … | `∀ ( N : ℕ ) , …` |  |  |  |
 | ↳ e.g. P00 glossary *denotation* | Let N and O be types. … | `∀ ( N O : Type _ ) , …` |  |  |  |
 | ↳ e.g. P02 Theorem 5.1 | Let 𝒳 and 𝒴 be types. … | `∀ ( «𝒳» «𝒴» : Type _ ) , …` |  |  |  |
-| `LetTyWith` | Let x be a T with P. … | `∀ ( x : T ) , ∀ ( _ : P ) , …` | 26 (14 papers) | “Let x be a T with P.” binds x and assumes P for the rest of the text. | PZ 2026-11-29 |
+| `LetTyWith` | Let x be a T with P. … | `∀ ( x : T ) , ∀ ( _ : P ) , …` | 27 (15 papers) | “Let x be a T with P.” binds x and assumes P for the rest of the text. | PZ 2026-11-29 |
 | ↳ if T is ℕ | Let x ∈ ℕ with P. … | `∀ ( x : ℕ ) , ∀ ( _ : P ) , …` |  |  |  |
 | ↳ if P is not atomic | Let x be a T with for every y, P. … | `∀ ( x : T ) , ∀ ( _ : P ) , …` |  |  |  |
 | ↳ e.g. P07 glossary *element valid* | Let i ∈ ℕ with i ≤ t. … | `∀ ( i : ℕ ) , ∀ ( _ : ( i ≤ t ) ) , …` |  |  |  |
@@ -504,7 +506,7 @@ Sentences that bind, assume, define and conclude. Their scope convention: what a
 | `DefineFam` | Let O = X, with languages L_0, L_1, L_2, …. … | `let O := X ; …` | 1 (1 papers) | “Let F = …, with languages M_0, M_1, M_2, ….” names a family of languages given by a formula; M_i is its i-th language. A local definition, not an assumption. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | Let O be the X, with languages L_0, L_1, L_2, …. … | `let O := X ; …` |  |  |  |
 | ↳ e.g. P17 Theorem 6.18 | Let F = *finite expansion oracle family*(𝓛), with languages M_0, M_1, M_2, …. … | `let F := ( GenLimit.InfiniteContamination.finiteExpansionOracleFamily «𝓛» ) ; …` |  |  |  |
-| `Define` | Let x = X. … | `let x := X ; …` | 86 (21 papers) | “Let x be …” or “Let x = …” is a local definition, not an assumption. | PZ 2026-11-29 |
+| `Define` | Let x = X. … | `let x := X ; …` | 90 (22 papers) | “Let x be …” or “Let x = …” is a local definition, not an assumption. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | Let x be the X. … | `let x := X ; …` |  |  |  |
 | ↳ e.g. P32 Theorem 4.8 counterexample | Let A = *input*. … | `let A := GenLimit.InfinitelyManyHallucinations.Pods.Counterexample.input ; …` |  |  |  |
 | ↳ e.g. P17 Theorem 7.11 | Let Q be the *carrier* of K. … | `let Q := ( GenLimit.KleinbergWei.OrderedLanguage.carrier K ) ; …` |  |  |  |
@@ -530,18 +532,18 @@ Sentences that bind, assume, define and conclude. Their scope convention: what a
 | ↳ if P is not atomic | For every y, P; call this fact x. ¶ … | `( ∃ ( x : P ) , … )` |  |  |  |
 | ↳ e.g. P07 Claim 6.11 counterexample | 𝒳(i) is *infinite* for every i ∈ ℕ; call this fact hi. ¶ … | `( ∃ ( hi : ( ∀ i : ℕ , ( Set.Infinite ( «𝒳» i ) ) ) ) , … )` |  |  |  |
 | ↳ e.g. P17 Corollary 4.5 | (*bounded membership program*) *terminates* with G; call this fact h. ¶ … | `( ∃ ( h : ( GenLimit.Support.OracleSearchProgram.Terminates GenLimit.InfiniteContamination.boundedMembershipProgram G ) ) , … )` |  |  |  |
-| `Then` | Then C. | `C` | 347 (35 papers) | “Then …” states the conclusion. | PZ 2026-11-29 |
+| `Then` | Then C. | `C` | 355 (35 papers) | “Then …” states the conclusion. | PZ 2026-11-29 |
 | ↳ e.g. P03 Proposition 3.10 | Then K is *computable*. | `( Computable K )` |  |  |  |
 | ↳ e.g. P00A Corollary 2 | Then F is *effective inferrable*. | `( GenLimit.Angluin.EffectiveInferrable F )` |  |  |  |
-| `Claim` | P. | `P` | 351 (34 papers) | A claim stated on its own, with nothing assumed in this text before it. | PZ 2026-11-29 |
+| `Claim` | P. | `P` | 355 (35 papers) | A claim stated on its own, with nothing assumed in this text before it. | PZ 2026-11-29 |
 | ↳ if P is not atomic | For every y, P. | `P` |  |  |  |
 | ↳ e.g. P17 Theorem B.3 | 𝓛 is injective. | `( Function.Injective «𝓛» )` |  |  |  |
 | ↳ e.g. P23 Corollary 5.4 corrected | s is injective. | `( Function.Injective s )` |  |  |  |
-| `Also` | P. Also, C. | `( P ) ∧ ( C )` | 16 (5 papers) | “P. Also, Q.” is P ∧ Q. | PZ 2026-11-29 |
+| `Also` | P. Also, C. | `( P ) ∧ ( C )` | 17 (6 papers) | “P. Also, Q.” is P ∧ Q. | PZ 2026-11-29 |
 | ↳ if P is not atomic | for every y, P. Also, C. | `( P ) ∧ ( C )` |  |  |  |
 | ↳ e.g. P28 Theorem 5.13 | Then *s subset*(CI, CG). Also, *s subset*(CG, TG). Also, *s subset*(CI, TI). Also, *s subset*(TI, TG). | `( ( HasSSubset.SSubset CI CG ) ) ∧ ( ( ( HasSSubset.SSubset CG TG ) ) ∧ ( ( ( HasSSubset.SSubset CI TI ) ) ∧ ( ( HasSSubset.SSubset TI TG ) ) ) )` |  |  |  |
 | ↳ e.g. P32 Theorem 4.3 | Then G is *bounded by* f. Also, *lower recall*(target, the *limit* of G) = 1. Also, *lower membership precision*(T, G) = 1. | `( ( GenLimit.InfinitelyManyHallucinations.Exhaustion.BoundedBy f G ) ) ∧ ( ( ( ( GenLimit.InfinitelyManyHallucinations.lowerRecall target ( GenLimit.InfinitelyManyHallucinations.Exhaustion.limit G ) ) = 1 ) ) ∧ ( ( ( GenLimit.InfinitelyManyHallucinations.lowerMembershipPrecision T G ) = 1 ) ) )` |  |  |  |
-| `AllHold` | All of the following hold: [– I₁ – I₂ ] | `(I₁) ∧ (I₂)` | 205 (30 papers) | “All of the following hold:” then a bullet per claim; the claims are joined by ∧. | PZ 2026-11-29 |
+| `AllHold` | All of the following hold: [– I₁ – I₂ ] | `(I₁) ∧ (I₂)` | 209 (31 papers) | “All of the following hold:” then a bullet per claim; the claims are joined by ∧. | PZ 2026-11-29 |
 | ↳ e.g. P22 glossary *is recursive UUS family* | All of the following hold: [– *query*(oracle) is *computable₂*. – family(i) is *infinite* for every i ∈ ℕ. ] | `( ( Computable₂ ( GenLimit.MembershipOracle.query oracle ) ) ) ∧ ( ( ∀ i : ℕ , ( Set.Infinite ( family i ) ) ) )` |  |  |  |
 | ↳ e.g. P00 glossary *is superfinite* | All of the following hold: [– 𝒞 *contains all finite languages*. – There is L ∈ 𝒞 such that L is *infinite*. ] | `( ( GenLimit.Gold.Text.ContainsAllFiniteLanguages «𝒞» ) ) ∧ ( ( ∃ L ∈ «𝒞» , ( Set.Infinite L ) ) )` |  |  |  |
 | `Equivalent` | The following are equivalent: [– … – … ] | `( … ) ↔ ( … )` | 31 (17 papers) | “The following are equivalent:” then two bullets: the first ↔ the second. | PZ 2026-11-29 |
@@ -555,16 +557,16 @@ Sentences that bind, assume, define and conclude. Their scope convention: what a
 | ↳ if Q is not atomic | By definition, P if and only if (for every y, Q). | `( P ) ↔ ( Q )` |  |  |  |
 | ↳ e.g. P02 glossary *UUS* | By definition, H is *UUS* if and only if H is *generic UUS*. | `( ( GenLimit.LiRamanTewari.UUS H ) ) ↔ ( ( GenLimit.Generic.UUS H ) )` |  |  |  |
 | ↳ e.g. P03 glossary *identifiable in limit* | By definition, C is *identifiable in limit* if and only if C is *semantically inferrable*. | `( ( GenLimit.HallucinationModeCollapse.IdentifiableInLimit C ) ) ↔ ( ( GenLimit.Angluin.SemanticallyInferrable C ) )` |  |  |  |
-| `ByDefinitionThen` | By definition, P if and only if the following holds. ¶ … | `( P ) ↔ ( … )` | 277 (32 papers) | “By definition, P if and only if the following holds.” followed by the rest of the text is P ↔ (the rest). | PZ 2026-11-29 |
+| `ByDefinitionThen` | By definition, P if and only if the following holds. ¶ … | `( P ) ↔ ( … )` | 279 (33 papers) | “By definition, P if and only if the following holds.” followed by the rest of the text is P ↔ (the rest). | PZ 2026-11-29 |
 | ↳ if P is not atomic | By definition, (for every y, P) if and only if the following holds. ¶ … | `( P ) ↔ ( … )` |  |  |  |
 | ↳ e.g. P02 glossary *PUUS* | By definition, H is *PUUS* if and only if the following holds. ¶ … | `( ( GenLimit.LiRamanTewari.PUUS H ) ) ↔ ( … )` |  |  |  |
 | ↳ e.g. P00A glossary *condition five* | By definition, F is *condition five* if and only if the following holds. ¶ … | `( ( GenLimit.Angluin.ConditionFive F ) ) ↔ ( … )` |  |  |  |
-| `DefinedAs` | By definition, X = Y. | `( X = Y )` | 161 (27 papers) | “By definition, X = Y.” is X = Y; in the glossary, proved by rfl. | PZ 2026-11-29 |
+| `DefinedAs` | By definition, X = Y. | `( X = Y )` | 173 (27 papers) | “By definition, X = Y.” is X = Y; in the glossary, proved by rfl. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | By definition, (the X) = Y. | `( X = Y )` |  |  |  |
 | ↳ if Y is a noun phrase | By definition, X = (the Y). | `( X = Y )` |  |  |  |
 | ↳ e.g. P32 glossary *input* | By definition, *input* = *blocks*(1, *word*). | `( GenLimit.InfinitelyManyHallucinations.Pods.Counterexample.input = ( GenLimit.InfinitelyManyHallucinations.BatchedRace.blocks 1 GenLimit.InfinitelyManyHallucinations.Pods.Counterexample.word ) )` |  |  |  |
 | ↳ e.g. P05 glossary *enumerated set* | By definition, *enumerated set* = *support enumerated set*. | `( GenLimit.Angluin.enumeratedSet = GenLimit.Support.enumeratedSet )` |  |  |  |
-| `DefinedType` | By definition, a T is a U. | `( T = U )` | 55 (27 papers) | “By definition, a T is a U.” is the equation T = U of types; in the glossary, proved by rfl. | PZ 2026-11-29 |
+| `DefinedType` | By definition, a T is a U. | `( T = U )` | 59 (27 papers) | “By definition, a T is a U.” is the equation T = U of types; in the glossary, proved by rfl. | PZ 2026-11-29 |
 | ↳ if T is ℕ | By definition, a natural number is a U. | `( ℕ = U )` |  |  |  |
 | ↳ if U is ℕ | By definition, a T is a natural number. | `( T = ℕ )` |  |  |  |
 | ↳ e.g. P15 glossary *language* | By definition, a *language* is a subset of ℕ. | `( GenLimit.Language = ( Set ℕ ) )` |  |  |  |
@@ -589,7 +591,7 @@ Sentences that bind, assume, define and conclude. Their scope convention: what a
 | ↳ if Q is not atomic | P if and only if (for every y, Q) | `( P ↔ Q )` |  |  |  |
 | ↳ e.g. P31 Theorem 3.1 | 𝓛 is *arbitrary memoryless* if and only if 𝓛 is *full memory after one*. | `( ( GenLimit.BoundedMemory.ArbitraryMemoryless «𝓛» ) ↔ ( GenLimit.BoundedMemory.FullMemoryAfterOne «𝓛» ) )` |  |  |  |
 | ↳ e.g. P27 Corollary 3.8 | 𝓛 is *eventually correct query generatable* if and only if 𝓛 *has countable inner cover*. | `( ( GenLimit.FeedbackQueries.EventuallyCorrectQueryGeneratable «𝓛» ) ↔ ( GenLimit.FeedbackQueries.HasCountableInnerCover «𝓛» ) )` |  |  |  |
-| `Imp` | if P, then Q | `( P → Q )` | 36 (19 papers) | “if P, then Q”. | PZ 2026-11-29 |
+| `Imp` | if P, then Q | `( P → Q )` | 37 (20 papers) | “if P, then Q”. | PZ 2026-11-29 |
 | ↳ if P is not atomic | if (for every y, P), then Q | `( P → Q )` |  |  |  |
 | ↳ if Q is not atomic | if P, then for every y, Q | `( P → Q )` |  |  |  |
 | ↳ e.g. P25 Theorem C.5 | Suppose that for all natural numbers i and j, if i ≠ j, then 𝓛(i) ∩ 𝓛(j) is *finite*. ¶ … | `∀ ( _ : ( ∀ ( i j : ℕ ) , ( ( i ≠ j ) → ( Set.Finite ( ( «𝓛» i ) ∩ ( «𝓛» j ) ) ) ) ) ) , …` |  |  |  |
@@ -608,7 +610,7 @@ Sentences that bind, assume, define and conclude. Their scope convention: what a
 | ↳ if P is not atomic | for every x ≥ X, for every y, P | `( ∀ ( x : ℕ ) , X ≤ x → P )` |  |  |  |
 | ↳ e.g. P00 glossary *stabilizes to* | For every t ≥ T, guess(t) = name. | `( ∀ ( t : ℕ ) , T ≤ t → ( ( guess t ) = name ) )` |  |  |  |
 | ↳ e.g. P29 glossary *last mistake before* | For every t ≥ last, trace(t) = *false*. | `( ∀ ( t : ℕ ) , last ≤ t → ( ( trace t ) = Bool.false ) )` |  |  |  |
-| `ForallOne` | P for every T x | `( ∀ x : T , P )` | 148 (31 papers) | “P for every x ∈ ℕ” covers only the atomic claim P. | PZ 2026-11-29 |
+| `ForallOne` | P for every T x | `( ∀ x : T , P )` | 152 (32 papers) | “P for every x ∈ ℕ” covers only the atomic claim P. | PZ 2026-11-29 |
 | ↳ if T is ℕ | P for every x ∈ ℕ | `( ∀ x : ℕ , P )` |  |  |  |
 | ↳ if P is not atomic | for every T x, for every y, P | `( ∀ x : T , P )` |  |  |  |
 | ↳ e.g. P07 Index set counterexample | 𝒳(i) is *infinite* for every i ∈ ℕ. | `( ∀ i : ℕ , ( Set.Infinite ( «𝒳» i ) ) )` |  |  |  |
@@ -618,7 +620,7 @@ Sentences that bind, assume, define and conclude. Their scope convention: what a
 | ↳ if P is not atomic | for all Ts N, for every y, P | `( ∀ ( N : T ) , P )` |  |  |  |
 | ↳ e.g. P21 Theorem 4.1 | Suppose that for all elements x and y of 𝒳, ρ(x, y) = ρ(y, x). ¶ … | `∀ ( _ : ( ∀ ( x y : «𝒳» ) , ( ( ρ x y ) = ( ρ y x ) ) ) ) , …` |  |  |  |
 | ↳ e.g. P18 Theorem 6.3 | Suppose that for all natural numbers i and j, 𝓛_K(i) ∖ 𝓛_H(j) is *infinite*. ¶ … | `∀ ( _ : ( ∀ ( i j : ℕ ) , ( Set.Infinite ( ( «𝓛_K» i ) \ ( «𝓛_H» j ) ) ) ) ) , …` |  |  |  |
-| `ExistsSuch` | there is a T x such that P | `( ∃ x : T , P )` | 190 (33 papers) | “there is … such that P”. | PZ 2026-11-29 |
+| `ExistsSuch` | there is a T x such that P | `( ∃ x : T , P )` | 193 (34 papers) | “there is … such that P”. | PZ 2026-11-29 |
 | ↳ if T is ℕ | there is x ∈ ℕ such that P | `( ∃ x : ℕ , P )` |  |  |  |
 | ↳ if P is not atomic | there is a T x such that for every y, P | `( ∃ x : T , P )` |  |  |  |
 | ↳ e.g. P20 Theorem 2.2 | There is k ∈ ℕ such that k is *optimal* in 𝒞 for 𝒟. | `( ∃ k : ℕ , ( GenLimit.AgnosticLanguage.Optimal «𝒞» «𝒟» k ) )` |  |  |  |
@@ -637,11 +639,11 @@ Sentences that bind, assume, define and conclude. Their scope convention: what a
 | ↳ if X is a noun phrase | there is x ≥ (the X) such that P | `( ∃ ( x : ℕ ) , x ≥ X ∧ P )` |  |  |  |
 | ↳ if P is not atomic | there is x ≥ X such that for every y, P | `( ∃ ( x : ℕ ) , x ≥ X ∧ P )` |  |  |  |
 | ↳ e.g. P07 Theorem 2.1 | Then there is r ≥ t such that 𝒳(𝒜(*text prefix*(E, r))) = 𝒳(z). | `( ∃ ( r : ℕ ) , r ≥ t ∧ ( ( «𝒳» ( «𝒜» ( GenLimit.textPrefix E r ) ) ) = ( «𝒳» z ) ) )` |  |  |  |
-| `ForallBelow` | P for every x < X | `( ∀ ( x : ℕ ) , x < X → P )` | 9 (8 papers) | “P for every i < n” (atomic P) or “for every i < n, P” is ∀ i : ℕ, i < n → P. | PZ 2026-11-29 |
+| `ForallBelow` | P for every x < X | `( ∀ ( x : ℕ ) , x < X → P )` | 10 (9 papers) | “P for every i < n” (atomic P) or “for every i < n, P” is ∀ i : ℕ, i < n → P. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | P for every x < (the X) | `( ∀ ( x : ℕ ) , x < X → P )` |  |  |  |
 | ↳ if P is not atomic | for every x < X, for every y, P | `( ∀ ( x : ℕ ) , x < X → P )` |  |  |  |
 | ↳ e.g. P07 glossary *element valid* | g(i) ≠ g(t) for every i < t. | `( ∀ ( i : ℕ ) , i < t → ( ( g i ) ≠ ( g t ) ) )` |  |  |  |
-| ↳ e.g. P23 glossary *cube valid* | *cube play*(A, s, i) ≠ M for every i < t. | `( ∀ ( i : ℕ ) , i < t → ( ( GenLimit.KleinbergWei.Banach.cubePlay A s i ) ≠ M ) )` |  |  |  |
+| ↳ e.g. P39 glossary *valid run* | out(s) ≠ out(t) for every s < t. | `( ∀ ( s : ℕ ) , s < t → ( ( out s ) ≠ ( out t ) ) )` |  |  |  |
 | `ExistsBelow` | there is x < X such that P | `( ∃ ( x : ℕ ) , x < X ∧ P )` | 6 (5 papers) | “there is i < n such that P” is ∃ i : ℕ, i < n ∧ P. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | there is x < (the X) such that P | `( ∃ ( x : ℕ ) , x < X ∧ P )` |  |  |  |
 | ↳ if P is not atomic | there is x < X such that for every y, P | `( ∃ ( x : ℕ ) , x < X ∧ P )` |  |  |  |
@@ -651,10 +653,10 @@ Sentences that bind, assume, define and conclude. Their scope convention: what a
 | ↳ if P is not atomic | for infinitely many x ∈ ℕ, for every y, P | `( ∃ᶠ ( x : ℕ ) in Filter.atTop , P )` |  |  |  |
 | ↳ e.g. P20 Theorem 2.3 | R(n) / 8 ≤ *id err*(𝒞, 𝒜, 𝒟, n) for infinitely many n ∈ ℕ. | `( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( R n ) / 8 ) ≤ ( GenLimit.AgnosticLanguage.idErr «𝒞» «𝒜» «𝒟» n ) ) )` |  |  |  |
 | ↳ e.g. P14 Theorem 3 | the *support* of p = 𝒞(i) and 1 / (↑k + 2) < *error*(𝒞, 𝒜, p, 𝒞(i), t) for infinitely many t ∈ ℕ. | `( ( ( PMF.support p ) = ( «𝒞» i ) ) ∧ ( ∃ᶠ ( t : ℕ ) in Filter.atTop , ( ( 1 / ( ( ↑ k ) + 2 ) ) < ( GenLimit.ListIdentification.Statistical.error «𝒞» «𝒜» p ( «𝒞» i ) t ) ) ) )` |  |  |  |
-| `Eventually` | for all sufficiently large x ∈ ℕ, P | `( ∀ᶠ ( x : ℕ ) in Filter.atTop , P )` | 11 (4 papers) | “for all sufficiently large n ∈ ℕ” is ∀ᶠ n in atTop. | PZ 2026-11-29 |
+| `Eventually` | for all sufficiently large x ∈ ℕ, P | `( ∀ᶠ ( x : ℕ ) in Filter.atTop , P )` | 12 (5 papers) | “for all sufficiently large n ∈ ℕ” is ∀ᶠ n in atTop. | PZ 2026-11-29 |
 | ↳ if P is not atomic | for all sufficiently large x ∈ ℕ, for every y, P | `( ∀ᶠ ( x : ℕ ) in Filter.atTop , P )` |  |  |  |
+| ↳ e.g. P39 glossary *valid run* | For all sufficiently large t ∈ ℕ, out(t) ∈ K. | `( ∀ᶠ ( t : ℕ ) in Filter.atTop , ( ( out t ) ∈ K ) )` |  |  |  |
 | ↳ e.g. P07 glossary *valid index on injective* | Then for all sufficiently large t ∈ ℕ, C(A({s(n) : n < t})) ⊆ C(z). | `( ∀ᶠ ( t : ℕ ) in Filter.atTop , ( binrel% HasSubset.Subset ( C ( A ( IRStatement.FirstTerms.firstTerms s t ) ) ) ( C z ) ) )` |  |  |  |
-| ↳ e.g. P24 Theorem 4.7 | Then for all sufficiently large n ∈ ℕ, (1 / 2) · *exp*(−c · ↑n) ≤ *gen err*(𝒜, 𝒟, n). | `( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( 1 / 2 ) * ( Real.exp ( ( - c ) * ( ↑ n ) ) ) ) ≤ ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟» n ) ) )` |  |  |  |
 
 ## Hidden
 
@@ -662,11 +664,11 @@ Rules whose Lean side contains something the English does not show: an unnamed p
 
 | Rule | English | Lean | Texts | Check | Signed |
 |---|---|---|---:|---|---|
-| `Suppose` | Suppose that P. ¶ … | `∀ ( _ : P ) , …` | 354 (35 papers) | “Suppose that P.” assumes P for the rest of the text. The proof of P has no name; a later term may use it through `by assumption`. | PZ 2026-11-29 |
+| `Suppose` | Suppose that P. ¶ … | `∀ ( _ : P ) , …` | 360 (35 papers) | “Suppose that P.” assumes P for the rest of the text. The proof of P has no name; a later term may use it through `by assumption`. | PZ 2026-11-29 |
 | ↳ if P is not atomic | Suppose that for every y, P. ¶ … | `∀ ( _ : P ) , …` |  |  |  |
 | ↳ e.g. P07 glossary *valid element on injective* | Suppose that s is injective. ¶ … | `∀ ( _ : ( Function.Injective s ) ) , …` |  |  |  |
 | ↳ e.g. P17 Theorem 6.1 | Suppose that x is injective. ¶ … | `∀ ( _ : ( Function.Injective x ) ) , …` |  |  |  |
-| `ThereIs` | There is a T x, depending only on N, with the following property. ¶ … | `depends_only% [ N ] ( ∃ x : T , … )` | 100 (25 papers) | “There is x ∈ ℕ, depending only on …, with the following property.” The rest of the text is the property. The dependency list is checked at elaboration (depends_only%), not by the kernel. | PZ 2026-11-29 |
+| `ThereIs` | There is a T x, depending only on N, with the following property. ¶ … | `depends_only% [ N ] ( ∃ x : T , … )` | 105 (26 papers) | “There is x ∈ ℕ, depending only on …, with the following property.” The rest of the text is the property. The dependency list is checked at elaboration (depends_only%), not by the kernel. | PZ 2026-11-29 |
 | ↳ if T is ℕ | There is x ∈ ℕ, depending only on N, with the following property. ¶ … | `depends_only% [ N ] ( ∃ x : ℕ , … )` |  |  |  |
 | ↳ if the rest is a list | There is a T x, depending only on N, with the following properties: [– I₁ – I₂ ] | `depends_only% [ N ] ( ∃ x : T , (I₁) ∧ (I₂) )` |  |  |  |
 | ↳ e.g. P02 glossary *has finite VC dimension* | There is d ∈ ℕ, depending only on α and H, with the following property. ¶ … | `depends_only% [ α , H ] ( ∃ d : ℕ , … )` |  |  |  |
@@ -694,13 +696,13 @@ Vocabulary of this paper: families with oracles, the generators, robustness.
 
 | Rule | English | Lean | Texts | Check | Signed |
 |---|---|---|---:|---|---|
-| `LetFamily` | Let O be an indexed family of languages L_0, L_1, L_2, … F. Each L_i is infinite. O has a membership oracle. … | `∀ ( O : F ) , …` | 33 (5 papers) | “An indexed family of languages L_0, L_1, … Each L_i is infinite. O has a membership oracle.” is GenLimit.OracleFamily or IndexedOracleFamily: languages, infinitude, a Boolean query and its correctness. | PZ 2026-11-29 |
+| `LetFamily` | Let O be an indexed family of languages L_0, L_1, L_2, … F. Each L_i is infinite. O has a membership oracle. … | `∀ ( O : F ) , …` | 40 (5 papers) | “An indexed family of languages L_0, L_1, … Each L_i is infinite. O has a membership oracle.” is GenLimit.OracleFamily or IndexedOracleFamily: languages, infinitude, a Boolean query and its correctness. | PZ 2026-11-29 |
 | ↳ e.g. P01 Theorem 2.1 | Let C be an indexed family of languages L_0, L_1, L_2, … ⊆ ℕ. Each L_i is infinite. C has a membership oracle. … | `∀ ( C : GenLimit.OracleFamily ) , …` |  |  |  |
 | ↳ e.g. P17 Corollary 4.5 | Let 𝓛 be an indexed family of languages L_0, L_1, L_2, … ⊆ ℕ. Each L_i is infinite. 𝓛 has a membership oracle. … | `∀ ( «𝓛» : GenLimit.OracleFamily ) , …` |  |  |  |
 | `TFamily` | Let v be an element of O. … | `∀ ( v : O ) , …` | 0 (0 papers) | An oracle family O as the argument of a type constructor. | — |
 | `TLangFamily` | Let v be an element of (L_i). … | `∀ ( v : ( O.language ) ) , …` | 3 (1 papers) | (L_i), the languages of O, as the argument of a type constructor. | PZ 2026-11-29 |
 | ↳ e.g. P05 Corollary 7.2 | Let S be a *subset oracle* over (L_i). … | `∀ ( S : ( GenLimit.SubsetOracle ( O.language ) ) ) , …` |  |  |  |
-| `NatLanguages` | ⊆ ℕ | `GenLimit.OracleFamily` | 32 (5 papers) | “⊆ ℕ” selects GenLimit.OracleFamily. | PZ 2026-11-29 |
+| `NatLanguages` | ⊆ ℕ | `GenLimit.OracleFamily` | 39 (5 papers) | “⊆ ℕ” selects GenLimit.OracleFamily. | PZ 2026-11-29 |
 | ↳ e.g. P01 Theorem 2.1 | Let C be an indexed family of languages L_0, L_1, L_2, … ⊆ ℕ. Each L_i is infinite. C has a membership oracle. … | `∀ ( C : GenLimit.OracleFamily ) , …` |  |  |  |
 | ↳ e.g. P17 Corollary 4.5 | Let 𝓛 be an indexed family of languages L_0, L_1, L_2, … ⊆ ℕ. Each L_i is infinite. 𝓛 has a membership oracle. … | `∀ ( «𝓛» : GenLimit.OracleFamily ) , …` |  |  |  |
 | `LanguagesOver` | of Ts | `( GenLimit.KM.Transport.IndexedOracleFamily T )` | 1 (1 papers) | “of words over A” selects IndexedOracleFamily (List A). | PZ 2026-11-29 |

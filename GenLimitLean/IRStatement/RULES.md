@@ -27,10 +27,10 @@ The two full runs, `reader.py --all` and `glossary.py`, also save which rules th
 
 ## Current results
 
-- 321 declarations in the `Results/Overview.lean` files of 35 papers (P00–P39). 320 have a checked reading; Lean rejects the reading of P21 `example_4_11`, which its page lists without one.
-- 536 glossary definitions are checked the same way. A label that unfolding removes from a page leaves its glossary too.
-- Every random tree comes back as the only parse of its own English (34,606 trees for the readings, 26,747 for the glossary).
-- 164 of the 169 rules are used. 319 of the 320 statements on the web pages have a quotation checked against the paper; the other is a Lean-only helper.
+- 329 declarations in the `Results/Overview.lean` files of 35 papers (P00–P39). 328 have a checked reading; Lean rejects the reading of P21 `example_4_11`, which its page lists without one. P38 is not read yet (`NOT_YET` in [reader.py](Scripts/reader.py)).
+- 554 glossary definitions are checked the same way. A label that unfolding removes from a page leaves its glossary too.
+- Every random tree comes back as the only parse of its own English (35,403 trees for the readings, 27,520 for the glossary).
+- 164 of the 169 rules are used. 327 of the 328 statements on the web pages have a quotation checked against the paper; the other is a Lean-only helper.
 
 ## What is checked for every reading
 
@@ -50,7 +50,7 @@ The two full runs, `reader.py --all` and `glossary.py`, also save which rules th
 
 | Part | Review |
 | --- | --- |
-| The GF rules, shown as generated cards in [RULE-CARDS.md](RULE-CARDS.md), each with up to two real examples from the checked readings | **Yes, once per rule.** 164 of the 169 rules are used by the 856 checked texts: the 320 readings of P00–P39 and 536 glossary definitions. They are grouped into seven tiers by how much care they need. Sign a rule in [RuleTiers.tsv](Tables/RuleTiers.tsv). |
+| The GF rules, shown as generated cards in [RULE-CARDS.md](RULE-CARDS.md), each with up to two real examples from the checked readings | **Yes, once per rule.** 164 of the 169 rules are used by the 882 checked texts: the 328 readings of P00–P39 and 554 glossary definitions. They are grouped into seven tiers by how much care they need. Sign a rule in [RuleTiers.tsv](Tables/RuleTiers.tsv). |
 | The sentence frames and noun phrases in [Frames.tsv](Tables/Frames.tsv) | **Yes, once per row.** Read the label's glossary entry, which states the definition in the same sentence (see "Sentence frames" below). |
 | The label algorithm (`label_words`, `labels`, `plural` and `VERBS`) | **Yes, once.** It makes the label of every constant mechanically, so the 775 constants with a label on the reading pages need no review of their own. |
 | The three formal devices in [Vocabulary.lean](Vocabulary.lean) | **Yes, once.** |
@@ -167,7 +167,7 @@ These conventions are part of the structure rules. Their cards say what to check
 - "All of the following hold:" is followed by a bullet for each conjunct. "The following are equivalent:", "At least one of the following holds:" and "Exactly one of the following holds:" are followed by two bullets.
 - "for every x ∈ S" after an atomic claim covers only that claim. Before a claim, it covers all of it.
 - "Let t ≥ T." and "for every t ≥ T" bind a natural number t, and so do "for every i < n" and "there is i < n such that".
-- Notation: (x, y) is a pair, [x, y] a list, () the element of the one-point type, {0, …, k − 1} is Fin k, {0, 1, …, n − 1} is the finite set `Finset.range n`, ⟨x⟩ is x as an element of a subtype, "a member of S" is an element of the set S as a type (↥S), "the set F" is a finite set F as a set, and (x ∈ T ↦ Y) is a function whose argument Y does not use (or uses only under a coercion), so its type is shown.
+- Notation: (x, y) is a pair, [x, y] a list, () the element of the one-point type, {0, …, k − 1} is Fin k, {0, …, m} is Fin (m + 1), {0, 1, …, n − 1} is the finite set `Finset.range n`, ⟨x⟩ is x as an element of a subtype, "a member of S" is an element of the set S as a type (↥S), "the set F" is a finite set F as a set, and (x ∈ T ↦ Y) is a function whose argument Y does not use (or uses only under a coercion), so its type is shown.
 - "Let F = …, with languages M_0, M_1, M_2, …." names a family of languages given by a formula; M_i is its i-th language.
 - Brackets mark compound operands and compound left conjuncts, and "and" and "or" never mix without brackets.
 - Introductions share a paragraph. Each choice and each run of assumptions starts a new one.

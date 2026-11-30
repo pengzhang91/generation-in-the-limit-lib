@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2605.11302v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2605.11302v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -84,7 +84,7 @@
       ∀ᵐ ω ∂μ, ∀ᶠ t in atTop, A.run s ω t ∈ sparseFamily z) :
     ∃ s : Generic.Stream ℕ, Generic.Presents s (sparseFamily 0) ∧
       ∀ᵐ ω ∂μ, lowerTimelyDensity (A.run s ω) id D = 0</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/Results/Overview.lean#L20">Overview.lean, line 20</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/Results/Overview.lean#L20">Overview.lean, line 20</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( Ω : Type _ ) , ∀ [ MeasurableSpace Ω ] , ∀ ( μ : ( MeasureTheory.Measure Ω ) ) , ∀ [ MeasureTheory.IsProbabilityMeasure μ ] , ∀ ( «𝒜» : ( GenLimit.TimeSensitive.RandomizedGenerator Ω ) ) , ∀ ( D : ( ℕ → ℕ ) ) , ∀ ( _ : ( ∀ z : ℕ , ( ∀ E : ( ℕ → ℕ ) , ( ( Set.range E = ( GenLimit.TimeSensitive.sparseFamily z ) ) → ( Filter.Eventually ( fun ω =&gt; ( ∀ᶠ ( t : ℕ ) in Filter.atTop , ( ( GenLimit.TimeSensitive.RandomizedGenerator.run «𝒜» E ω t ) ∈ ( GenLimit.TimeSensitive.sparseFamily z ) ) ) ) ( MeasureTheory.ae μ ) ) ) ) ) ) , ( ∃ E : ( ℕ → ℕ ) , ( ( Set.range E = ( GenLimit.TimeSensitive.sparseFamily 0 ) ) ∧ ( Filter.Eventually ( fun ω =&gt; ( ( Filter.liminf ( GenLimit.TimeSensitive.timelyDensity ( GenLimit.TimeSensitive.RandomizedGenerator.run «𝒜» E ω ) id D ) Filter.atTop ) = 0 ) ) ( MeasureTheory.ae μ ) ) ) )</code></pre></div>
   </details>
@@ -114,7 +114,7 @@
       Tendsto (A.expectedRate μ s (sparseFamily z)) atTop (𝓝 0)) :
     ∃ s : Generic.Stream ℕ, Generic.Presents s (sparseFamily 0) ∧
       ∀ᵐ ω ∂μ, lowerTimelyDensity (A.run s ω) id D = 0</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/Results/Overview.lean#L30">Overview.lean, line 30</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/Results/Overview.lean#L30">Overview.lean, line 30</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( Ω : Type _ ) , ∀ [ MeasurableSpace Ω ] , ∀ ( μ : ( MeasureTheory.Measure Ω ) ) , ∀ [ MeasureTheory.IsProbabilityMeasure μ ] , ∀ ( «𝒜» : ( GenLimit.TimeSensitive.RandomizedGenerator Ω ) ) , ∀ ( D : ( ℕ → ℕ ) ) , ∀ ( _ : ( ∃ c : ℕ , ( ∀ᶠ ( j : ℕ ) in Filter.atTop , ( ( D j ) ≤ ( c * ( j + 1 ) ) ) ) ) ) , ∀ ( _ : ( ∀ z : ℕ , ( ∀ E : ( ℕ → ℕ ) , ( ( Set.range E = ( GenLimit.TimeSensitive.sparseFamily z ) ) → ( Filter.Tendsto ( GenLimit.TimeSensitive.RandomizedGenerator.expectedRate «𝒜» μ E ( GenLimit.TimeSensitive.sparseFamily z ) ) Filter.atTop ( nhds 0 ) ) ) ) ) ) , ( ∃ E : ( ℕ → ℕ ) , ( ( Set.range E = ( GenLimit.TimeSensitive.sparseFamily 0 ) ) ∧ ( Filter.Eventually ( fun ω =&gt; ( ( Filter.liminf ( GenLimit.TimeSensitive.timelyDensity ( GenLimit.TimeSensitive.RandomizedGenerator.run «𝒜» E ω ) id D ) Filter.atTop ) = 0 ) ) ( MeasureTheory.ae μ ) ) ) )</code></pre></div>
   </details>
@@ -148,7 +148,7 @@
     {H : ℕ → ℝ} (vanishes : Tendsto H atTop (𝓝 0)) :
     ¬∀ᶠ t in atTop, ∀ (z : ℕ) (s : Generic.Stream ℕ), Generic.Presents s (sharedRoot z) →
       A.expectedRate μ s (sharedRoot z) t ≤ H t</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/Results/Overview.lean#L41">Overview.lean, line 41</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/Results/Overview.lean#L41">Overview.lean, line 41</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( Ω : Type _ ) , ∀ [ MeasurableSpace Ω ] , ∀ ( μ : ( MeasureTheory.Measure Ω ) ) , ∀ [ MeasureTheory.IsProbabilityMeasure μ ] , ∀ ( «𝒜» : ( GenLimit.TimeSensitive.RandomizedGenerator Ω ) ) , ∀ ( H : ( ℕ → ℝ ) ) , ∀ ( _ : ( Filter.Tendsto H Filter.atTop ( nhds 0 ) ) ) , ( ¬ ( ( ∀ᶠ ( t : ℕ ) in Filter.atTop , ( ∀ z : ℕ , ( ∀ E : ( ℕ → ℕ ) , ( ( Set.range E = ( GenLimit.TimeSensitive.sharedRoot z ) ) → ( ( GenLimit.TimeSensitive.RandomizedGenerator.expectedRate «𝒜» μ E ( GenLimit.TimeSensitive.sharedRoot z ) t ) ≤ ( H t ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -184,7 +184,7 @@
         totalizedGCGOutput F stream t ∈ F.language z) ∧
       upperTimelyDensity (totalizedGCGOutput F stream)
         (F.order z).enumeration id = (1 / 2 : ℝ)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/Results/Overview.lean#L53">Overview.lean, line 53</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/Results/Overview.lean#L53">Overview.lean, line 53</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝓛» : GenLimit.TimeSensitive.CanonicallyOrderedFamily ) , ∀ ( z : ℕ ) , let R := ( GenLimit.KleinbergWei.OrderedLanguage.enumeration ( GenLimit.TimeSensitive.CanonicallyOrderedFamily.order «𝓛» z ) ) ; let K := ( GenLimit.TimeSensitive.CanonicallyOrderedFamily.language «𝓛» z ) ; ∀ ( _ : ( ∀ ( i : ℕ ) , i &lt; z → ( ( GenLimit.TimeSensitive.CanonicallyOrderedFamily.language «𝓛» i ) ≠ K ) ) ) , ( ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = K ) ) , ( depends_only% [ «𝓛» , z , E ] ( ∃ T : ℕ , ( ∀ ( t : ℕ ) , T ≤ t → ( ( GenLimit.TimeSensitive.totalizedGCGOutput «𝓛» E t ) ∈ K ) ) ) ) ∧ ( ( ( 1 / 2 ) ≤ ( Filter.limsup ( GenLimit.TimeSensitive.timelyDensity ( GenLimit.TimeSensitive.totalizedGCGOutput «𝓛» E ) R id ) Filter.atTop ) ) ) ) ∧ ( ( ∃ E : ( ℕ → ℕ ) , ( ( Set.range E = K ) ) ∧ ( ( depends_only% [ «𝓛» , z , E ] ( ∃ T : ℕ , ( ∀ ( t : ℕ ) , T ≤ t → ( ( GenLimit.TimeSensitive.totalizedGCGOutput «𝓛» E t ) ∈ K ) ) ) ) ∧ ( ( ( Filter.limsup ( GenLimit.TimeSensitive.timelyDensity ( GenLimit.TimeSensitive.totalizedGCGOutput «𝓛» E ) R id ) Filter.atTop ) = ( 1 / 2 ) ) ) ) ) )</code></pre></div>
   </details>
@@ -204,22 +204,22 @@
             <h3><em>expected rate</em> <code>GenLimit.TimeSensitive.RandomizedGenerator.expectedRate</code></h3>
             <div class="reading"><p>Let Ω be a type. Assume that Ω is <em title="MeasurableSpace">measurable space</em>. Let A be a <em title="GenLimit.TimeSensitive.RandomizedGenerator">randomized generator</em> over Ω. Let μ be a <em title="MeasureTheory.Measure">measure</em> over Ω. Let s be a sequence of natural numbers. Let K ⊆ ℕ. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.TimeSensitive.RandomizedGenerator.expectedRate">expected rate</em>(A, μ, s, K, t) = <em title="MeasureTheory.integral">integral</em>(μ, (ω ↦ <em title="GenLimit.TimeSensitive.RandomizedGenerator.loss">loss</em>(A, s, K, t, ω))).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/RandomizedRuns.lean#L75">Lean definition, line 75</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/RandomizedRuns.lean#L75">Lean definition, line 75</a></p>
           </div><div class="definition" id="def-GenLimit-TimeSensitive-RandomizedGenerator-run">
             <h3><em>run</em> <code>GenLimit.TimeSensitive.RandomizedGenerator.run</code></h3>
             <div class="reading"><p>Let Ω be a type. Assume that Ω is <em title="MeasurableSpace">measurable space</em>. Let A be a <em title="GenLimit.TimeSensitive.RandomizedGenerator">randomized generator</em> over Ω. Let s be a sequence of natural numbers. Let ω be an element of Ω. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.TimeSensitive.RandomizedGenerator.run">run</em>(A, s, ω, t) = <em title="GenLimit.TimeSensitive.RandomizedGenerator.choose">choose</em>(A, t, (i ↦ s(<em title="Fin.val">val</em>(i))), ω).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/RandomizedRuns.lean#L27">Lean definition, line 27</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/RandomizedRuns.lean#L27">Lean definition, line 27</a></p>
           </div><div class="definition" id="def-GenLimit-TimeSensitive-sharedRoot">
             <h3><em>shared root</em> <code>GenLimit.TimeSensitive.sharedRoot</code></h3>
             <div class="reading"><p>Let z ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.TimeSensitive.sharedRoot">shared root</em>(z) = <em title="Insert.insert">insert</em>(0, the <em title="Set.range">range</em> of (j ↦ <em title="Nat.pair">pair</em>(z, j) + 1)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/UniformHallucination.lean#L15">Lean definition, line 15</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/UniformHallucination.lean#L15">Lean definition, line 15</a></p>
           </div><div class="definition" id="def-GenLimit-TimeSensitive-totalizedGCGOutput">
             <h3><em>totalized GCG output</em> <code>GenLimit.TimeSensitive.totalizedGCGOutput</code></h3>
             <div class="reading"><p>Let F be a <em title="GenLimit.TimeSensitive.CanonicallyOrderedFamily">canonically ordered family</em>. Let x be a sequence of natural numbers. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.TimeSensitive.totalizedGCGOutput">totalized GCG output</em>(F, x, t) = <em title="GenLimit.TimeSensitive.totalizedRoundOutput">totalized round output</em>(F, x, t, <em title="GenLimit.TimeSensitive.totalizedGCGRun">totalized GCG run</em>(F, x, t)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/TotalizedGCGMachine.lean#L70">Lean definition, line 70</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/TotalizedGCGMachine.lean#L70">Lean definition, line 70</a></p>
           </div>
         </details>
         <footer>

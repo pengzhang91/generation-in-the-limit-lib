@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2601.23258v4">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2601.23258v4">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -82,7 +82,7 @@
         2 * f n * Real.exp (-(n:ℝ) / (2 * (f n)^2)) ∧
       idErr C (deterministic (algorithmOne C f)) p n ≤
         2 * f n * Real.exp (-(n:ℝ) / (2 * (f n)^2))</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L18">Overview.lean, line 18</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L18">Overview.lean, line 18</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( U : Type _ ) , ∀ [ Countable U ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( f : ( ℕ → ℕ ) ) , let «𝒜» := ( GenLimit.AgnosticLanguage.algorithmOne «𝒞» f ) ; ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , ∀ ( «𝒟» : ( PMF U ) ) , ∀ ( _ : ( ∃ i : ℕ , ( GenLimit.AgnosticLanguage.Optimal «𝒞» «𝒟» i ) ) ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( GenLimit.DiscreteIID.probability ( GenLimit.DiscreteIID.samples «𝒟» n ) { S : ( List U ) | ( ¬ ( GenLimit.AgnosticLanguage.Optimal «𝒞» «𝒟» ( «𝒜» S ) ) ) } ) ≤ ( ( 2 * ( ↑ ( f n ) ) ) * ( Real.exp ( ( - ( ↑ n ) ) / ( 2 * ( ( ↑ ( f n ) ) ^ 2 ) ) ) ) ) ) ∧ ( ( GenLimit.AgnosticLanguage.idErr «𝒞» ( GenLimit.AgnosticLanguage.deterministic «𝒜» ) «𝒟» n ) ≤ ( ( 2 * ( ↑ ( f n ) ) ) * ( Real.exp ( ( - ( ↑ n ) ) / ( 2 * ( ( ↑ ( f n ) ) ^ 2 ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -111,7 +111,7 @@
     (A : Identifier α) :
     ∃ p : PMF α, (∃ k, Optimal C p k) ∧
       ∃ᶠ n : ℕ in atTop, Real.exp (-5 * (n:ℝ)) ≤ idErr C A p n</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L28">Overview.lean, line 28</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L28">Overview.lean, line 28</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( U : Type _ ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( i j : ℕ ) , ∀ ( _ : ( ( «𝒞» i ) ≠ ( «𝒞» j ) ) ) , ∀ ( x y : U ) , ∀ ( _ : ( ∀ k : ℕ , ( ( x ∈ ( «𝒞» k ) ) ↔ ( ( «𝒞» k ) = ( «𝒞» i ) ) ) ) ) , ∀ ( _ : ( ∀ k : ℕ , ( ( y ∈ ( «𝒞» k ) ) ↔ ( ( «𝒞» k ) = ( «𝒞» j ) ) ) ) ) , ∀ ( «𝒜» : ( ( List U ) → ( PMF ℕ ) ) ) , ( ∃ «𝒟» : ( PMF U ) , ( ( ∃ k : ℕ , ( GenLimit.AgnosticLanguage.Optimal «𝒞» «𝒟» k ) ) ) ∧ ( ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 5 ) * ( ↑ n ) ) ) ≤ ( GenLimit.AgnosticLanguage.idErr «𝒞» «𝒜» «𝒟» n ) ) ) ) )</code></pre></div>
   </details>
@@ -135,7 +135,7 @@
       ∀ (A : Identifier Slow.Word) (R : ℕ → ℝ), Tendsto R atTop (𝓝 0) →
         ∃ p : PMF Slow.Word, (¬∃ i, Optimal C p i) ∧
           ∃ᶠ n : ℕ in atTop, R n / 8 ≤ idErr C A p n</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L36">Overview.lean, line 36</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L36">Overview.lean, line 36</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝒞» : ( ℕ → ( GenLimit.Generic.Language ( ℕ × ( Option Bool ) ) ) ) , ( ( ∀ i : ℕ , ( Set.Infinite ( «𝒞» i ) ) ) ) ∧ ( ∀ ( «𝒜» : ( ( List ( ℕ × ( Option Bool ) ) ) → ( PMF ℕ ) ) ) , ∀ ( R : ( ℕ → ℝ ) ) , ∀ ( _ : ( Filter.Tendsto R Filter.atTop ( nhds 0 ) ) ) , ( ∃ «𝒟» : ( PMF ( ℕ × ( Option Bool ) ) ) , ( ( ¬ ( ∃ i : ℕ , ( GenLimit.AgnosticLanguage.Optimal «𝒞» «𝒟» i ) ) ) ) ∧ ( ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( R n ) / 8 ) ≤ ( GenLimit.AgnosticLanguage.idErr «𝒞» «𝒜» «𝒟» n ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -162,7 +162,7 @@
     (hf : Tendsto f atTop atTop) (p : PMF α) (htell : HasSupportedTellTale C p) :
     ∃ c &gt; (0:ℝ), ∃ d &gt; (0:ℝ), ∀ᶠ n : ℕ in atTop,
       idP C (deterministic (algorithmTwo C f)) p n ≤ c * f n * Real.exp (-d*n / (f n)^2)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L44">Overview.lean, line 44</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L44">Overview.lean, line 44</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( U : Type _ ) , ∀ [ Countable U ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( f : ( ℕ → ℕ ) ) , ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , ∀ ( «𝒟» : ( PMF U ) ) , ∀ ( _ : ( GenLimit.AgnosticLanguage.HasSupportedTellTale «𝒞» «𝒟» ) ) , ( ∃ c : ℝ , ( ( c &gt; 0 ) ) ∧ ( ( ∃ C : ℝ , ( ( C &gt; 0 ) ∧ ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( GenLimit.AgnosticLanguage.idP «𝒞» ( GenLimit.AgnosticLanguage.deterministic ( GenLimit.AgnosticLanguage.algorithmTwo «𝒞» f ) ) «𝒟» n ) ≤ ( ( c * ( ↑ ( f n ) ) ) * ( Real.exp ( ( ( - C ) * ( ↑ n ) ) / ( ( ↑ ( f n ) ) ^ 2 ) ) ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -187,7 +187,7 @@
       ∀ A : GenLimit.Learner (Bool × ℕ) ℕ, ∃ p : PMF (Bool × ℕ),
         (∃ i, Optimal C p i) ∧ ¬ HasSupportedTellTale C p ∧
         liminf (fun n ↦ probability (samples p n) {xs | MinimalOptimal C p (A xs)}) atTop ≤ 1/2</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L52">Overview.lean, line 52</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L52">Overview.lean, line 52</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝒞» : ( ℕ → ( GenLimit.Generic.Language ( Bool × ℕ ) ) ) , ( ∀ ( i : ℕ ) , ( ( Set.Infinite ( «𝒞» i ) ) ) ∧ ( ( ∃ T : ( Finset ( Bool × ℕ ) ) , ( GenLimit.Generic.IsFiniteTellTale ( Set.range «𝒞» ) ( «𝒞» i ) T ) ) ) ) ∧ ( ∀ ( «𝒜» : ( ( List ( Bool × ℕ ) ) → ℕ ) ) , ( ∃ «𝒟» : ( PMF ( Bool × ℕ ) ) , ( ( ∃ i : ℕ , ( GenLimit.AgnosticLanguage.Optimal «𝒞» «𝒟» i ) ) ) ∧ ( ( ( ¬ ( ( GenLimit.AgnosticLanguage.HasSupportedTellTale «𝒞» «𝒟» ) ) ) ) ∧ ( ( ( Filter.liminf ( fun n =&gt; ( GenLimit.DiscreteIID.probability ( GenLimit.DiscreteIID.samples «𝒟» n ) { S : ( List ( Bool × ℕ ) ) | ( GenLimit.AgnosticLanguage.MinimalOptimal «𝒞» «𝒟» ( «𝒜» S ) ) } ) ) Filter.atTop ) ≤ ( 1 / 2 ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -211,7 +211,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_3_1</code></summary>
     <div class="source"><code class="name">GenLimit.AgnosticLanguage.Results.theorem_3_1</code><p class="doc"><span>Docstring.</span> Any randomized generator fails with probability at least 1−ε infinitely often for one infinite-support distribution.</p><pre><code>theorem theorem_3_1 (ε : ℝ) (hε : 0 &lt; ε) (G : StatisticalGenerator ℕ) :
     ∃ p : PMF ℕ, p.support.Infinite ∧ ∃ᶠ n : ℕ in atTop, 1-ε ≤ genErr G p n</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L72">Overview.lean, line 72</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L72">Overview.lean, line 72</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( ε : ℝ ) , ∀ ( _ : ( 0 &lt; ε ) ) , ∀ ( «𝒜» : ( ( List ℕ ) → ( PMF ℕ ) ) ) , ( ∃ «𝒟» : ( PMF ℕ ) , ( ( Set.Infinite ( PMF.support «𝒟» ) ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( 1 - ε ) ≤ ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟» n ) ) ) ) )</code></pre></div>
   </details>
@@ -238,7 +238,7 @@
     (p : PMF α) (hidx : FiniteWitnessIndex u C p) (hsub : ∃ i, C i ⊆ p.support) :
     ∃ c &gt; (0:ℝ), ∃ d &gt; (0:ℝ), ∀ n : ℕ,
       genErr (deterministic (algorithmThree u C hC)) p n ≤ c * Real.exp (-d*n)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L78">Overview.lean, line 78</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L78">Overview.lean, line 78</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( U : Type _ ) , ∀ ( u : ( ℕ ≃ U ) ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒞» i ) ) ) ) , ∀ ( «𝒟» : ( PMF U ) ) , ∀ ( _ : ( GenLimit.AgnosticLanguage.FiniteWitnessIndex u «𝒞» «𝒟» ) ) , ∀ ( _ : ( ∃ i : ℕ , ( binrel% HasSubset.Subset ( «𝒞» i ) ( PMF.support «𝒟» ) ) ) ) , ( ∃ c : ℝ , ( ( c &gt; 0 ) ) ∧ ( ( ∃ C : ℝ , ( ( C &gt; 0 ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.AgnosticLanguage.deterministic ( GenLimit.AgnosticLanguage.algorithmThree (hC := by assumption) u «𝒞» ) ) «𝒟» n ) ≤ ( c * ( Real.exp ( ( - C ) * ( ↑ n ) ) ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -265,7 +265,7 @@
     (hfin : (Set.range C).Finite) (p : PMF α) (hsub : ∃ i, C i ⊆ p.support) :
     ∃ c &gt; (0:ℝ), ∃ d &gt; (0:ℝ), ∀ n : ℕ,
       genErr (deterministic (algorithmThree u C hC)) p n ≤ c * Real.exp (-d*n)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L85">Overview.lean, line 85</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L85">Overview.lean, line 85</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( U : Type _ ) , ∀ ( u : ( ℕ ≃ U ) ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒞» i ) ) ) ) , ∀ ( _ : ( Set.Finite ( Set.range «𝒞» ) ) ) , ∀ ( «𝒟» : ( PMF U ) ) , ∀ ( _ : ( ∃ i : ℕ , ( binrel% HasSubset.Subset ( «𝒞» i ) ( PMF.support «𝒟» ) ) ) ) , ( ∃ c : ℝ , ( ( c &gt; 0 ) ) ∧ ( ( ∃ C : ℝ , ( ( C &gt; 0 ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.AgnosticLanguage.deterministic ( GenLimit.AgnosticLanguage.algorithmThree (hC := by assumption) u «𝒞» ) ) «𝒟» n ) ≤ ( c * ( Real.exp ( ( - C ) * ( ↑ n ) ) ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -288,7 +288,7 @@
     ∃ C : Generic.LanguageFamily ℕ, (∀ i, (C i).Infinite) ∧
       ∀ A : GenLimit.Learner ℕ ℕ, ∃ p : PMF ℕ, (∃ i, C i ⊆ p.support) ∧
         ¬ FiniteWitnessIndex (Equiv.refl ℕ) C p ∧ 1/2 ≤ limsup (genErr (deterministic A) p) atTop</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L93">Overview.lean, line 93</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L93">Overview.lean, line 93</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝒞» : ( ℕ → ( GenLimit.Generic.Language ℕ ) ) , ( ( ∀ i : ℕ , ( Set.Infinite ( «𝒞» i ) ) ) ) ∧ ( ∀ ( «𝒜» : ( ( List ℕ ) → ℕ ) ) , ( ∃ «𝒟» : ( PMF ℕ ) , ( ( ∃ i : ℕ , ( binrel% HasSubset.Subset ( «𝒞» i ) ( PMF.support «𝒟» ) ) ) ) ∧ ( ( ( ¬ ( GenLimit.AgnosticLanguage.FiniteWitnessIndex ( Equiv.refl Nat ) «𝒞» «𝒟» ) ) ) ∧ ( ( ( 1 / 2 ) ≤ ( Filter.limsup ( GenLimit.AgnosticLanguage.genErr ( GenLimit.AgnosticLanguage.deterministic «𝒜» ) «𝒟» ) Filter.atTop ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -316,7 +316,7 @@
     (hfin : (C i ∩ C j).Finite) (x : α) (hout : x ∉ C i ∪ C j) (G : StatisticalGenerator α) :
     ∃ p : PMF α, (∃ k, C k ⊆ p.support) ∧ ∃ᶠ n : ℕ in atTop,
       Real.exp (-2*(n:ℝ))/4 ≤ genErr G p n</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L101">Overview.lean, line 101</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Results/Overview.lean#L101">Overview.lean, line 101</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( U : Type _ ) , ∀ [ Countable U ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( i j : ℕ ) , ∀ ( _ : ( Set.Finite ( ( «𝒞» i ) ∩ ( «𝒞» j ) ) ) ) , ∀ ( x : U ) , ∀ ( _ : ( x ∉ ( ( «𝒞» i ) ∪ ( «𝒞» j ) ) ) ) , ∀ ( «𝒜» : ( ( List U ) → ( PMF U ) ) ) , ( ∃ «𝒟» : ( PMF U ) , ( ( ∃ k : ℕ , ( binrel% HasSubset.Subset ( «𝒞» k ) ( PMF.support «𝒟» ) ) ) ) ∧ ( ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( Real.exp ( ( - 2 ) * ( ↑ n ) ) ) / 4 ) ≤ ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟» n ) ) ) ) )</code></pre></div>
   </details>
@@ -336,7 +336,7 @@
             <h3><em>deterministic</em> <code>GenLimit.AgnosticLanguage.deterministic</code></h3>
             <div class="reading"><p>Let α and β be types. Let A be a function from words over α to β. Let xs be a word over α.</p>
 <p>By definition, <em title="GenLimit.AgnosticLanguage.deterministic">deterministic</em>(A, xs) = <em title="PMF.pure">pure</em>(A(xs)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L30">Lean definition, line 30</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L30">Lean definition, line 30</a></p>
           </div><div class="definition" id="def-GenLimit-AgnosticLanguage-FiniteWitnessIndex">
             <h3><em>finite witness index</em> <code>GenLimit.AgnosticLanguage.FiniteWitnessIndex</code></h3>
             <div class="reading"><p>Let α be a type. Let u be a bijection from natural numbers to elements of α. Let C be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let p be a <em title="PMF">PMF</em> over α.</p>
@@ -345,50 +345,50 @@
 <p>Let i ∈ ℕ.</p>
 <p>Suppose that <em title="GenLimit.AgnosticLanguage.orderedWord">ordered word</em>(u, C(i), r) ∈ the <em title="PMF.support">support</em> of p for every r &lt; M.</p>
 <p>Then C(i) ⊆ the <em title="PMF.support">support</em> of p.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/GenerationUpper.lean#L25">Lean definition, line 25</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/GenerationUpper.lean#L25">Lean definition, line 25</a></p>
           </div><div class="definition" id="def-GenLimit-AgnosticLanguage-genErr">
             <h3><em>gen err</em> <code>GenLimit.AgnosticLanguage.genErr</code></h3>
             <div class="reading"><p>Let α be a type. Let A be a <em title="GenLimit.AgnosticLanguage.StatisticalGenerator">statistical generator</em> over α. Let p be a <em title="PMF">PMF</em> over α. Let n ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.AgnosticLanguage.genErr">gen err</em>(A, p, n) = <a class="label" href="#def-GenLimit-DiscreteIID-probability" title="GenLimit.DiscreteIID.probability"><em>probability</em></a>(<em title="PMF.bind">bind</em>(<em title="GenLimit.DiscreteIID.samples">samples</em>(p, n), (xs ↦ <em title="PMF.map">map</em>(<em title="Prod.mk">mk</em>(xs), A(xs)))), (the set of pairs z in (List α) × α such that <em title="Prod.snd">snd</em>(z) ∉ the <em title="PMF.support">support</em> of p or <em title="Prod.snd">snd</em>(z) ∈ <em title="Prod.fst">fst</em>(z))).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L39">Lean definition, line 39</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L39">Lean definition, line 39</a></p>
           </div><div class="definition" id="def-GenLimit-AgnosticLanguage-HasSupportedTellTale">
             <h3><em>has supported tell tale</em> <code>GenLimit.AgnosticLanguage.HasSupportedTellTale</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let p be a <em title="PMF">PMF</em> over α.</p>
 <p>By definition, C <em title="GenLimit.AgnosticLanguage.HasSupportedTellTale">has supported tell tale</em> for p if and only if the following holds.</p>
 <p>There is j ∈ ℕ with the following properties:</p><ul><li>j is <a class="label" href="#def-GenLimit-AgnosticLanguage-Optimal" title="GenLimit.AgnosticLanguage.Optimal"><em>optimal</em></a> in C for p.</li><li>There is a finite set T of elements of α such that T <a class="label" href="#def-GenLimit-Generic-IsFiniteTellTale" title="GenLimit.Generic.IsFiniteTellTale"><em>is finite tell tale</em></a> for C(j) relative to the <em title="Set.range">range</em> of C and T ⊆ the <em title="PMF.support">support</em> of p.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L27">Lean definition, line 27</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L27">Lean definition, line 27</a></p>
           </div><div class="definition" id="def-GenLimit-AgnosticLanguage-idErr">
             <h3><em>id err</em> <code>GenLimit.AgnosticLanguage.idErr</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let A be an <em title="GenLimit.AgnosticLanguage.Identifier">identifier</em> over α. Let p be a <em title="PMF">PMF</em> over α. Let n ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.AgnosticLanguage.idErr">id err</em>(C, A, p, n) = <em title="tsum">tsum</em>((j ↦ <em title="ENNReal.toReal">to real</em>(<em title="DFunLike.coe">coe</em>(<em title="PMF.bind">bind</em>(<em title="GenLimit.DiscreteIID.samples">samples</em>(p, n), A), j)) · (<em title="GenLimit.AgnosticLanguage.risk">risk</em>(p, C(j)) − <em title="GenLimit.AgnosticLanguage.optimalRisk">optimal risk</em>(C, p))), <em title="SummationFilter.unconditional">unconditional</em>(<em title="Nat">nat</em>)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L32">Lean definition, line 32</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L32">Lean definition, line 32</a></p>
           </div><div class="definition" id="def-GenLimit-AgnosticLanguage-idP">
             <h3><em>id p</em> <code>GenLimit.AgnosticLanguage.idP</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let A be an <em title="GenLimit.AgnosticLanguage.Identifier">identifier</em> over α. Let p be a <em title="PMF">PMF</em> over α. Let n ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.AgnosticLanguage.idP">id p</em>(C, A, p, n) = <a class="label" href="#def-GenLimit-DiscreteIID-probability" title="GenLimit.DiscreteIID.probability"><em>probability</em></a>(<em title="PMF.bind">bind</em>(<em title="GenLimit.DiscreteIID.samples">samples</em>(p, n), A), {j ∈ ℕ : j is not <a class="label" href="#def-GenLimit-AgnosticLanguage-MinimalOptimal" title="GenLimit.AgnosticLanguage.MinimalOptimal"><em>minimal optimal</em></a> in C for p}).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L36">Lean definition, line 36</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L36">Lean definition, line 36</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-IsFiniteTellTale">
             <h3><em>is finite tell tale</em> <code>GenLimit.Generic.IsFiniteTellTale</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α. Let L be a <em title="GenLimit.Generic.Language">language</em> over α. Let T be a finite set of elements of α.</p>
 <p>By definition, T <em title="GenLimit.Generic.IsFiniteTellTale">is finite tell tale</em> for L relative to H if and only if the following holds.</p>
 <p>All of the following hold:</p><ul><li>T ⊆ L.</li><li>Let K ∈ H with T ⊆ K. Suppose that K ⊆ L. Then K = L.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Support/FiniteTellTale.lean#L14">Lean definition, line 14</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Support/FiniteTellTale.lean#L14">Lean definition, line 14</a></p>
           </div><div class="definition" id="def-GenLimit-AgnosticLanguage-MinimalOptimal">
             <h3><em>minimal optimal</em> <code>GenLimit.AgnosticLanguage.MinimalOptimal</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let p be a <em title="PMF">PMF</em> over α. Let j ∈ ℕ.</p>
 <p>By definition, j is <em title="GenLimit.AgnosticLanguage.MinimalOptimal">minimal optimal</em> in C for p if and only if the following holds.</p>
 <p>All of the following hold:</p><ul><li>j is <a class="label" href="#def-GenLimit-AgnosticLanguage-Optimal" title="GenLimit.AgnosticLanguage.Optimal"><em>optimal</em></a> in C for p.</li><li>Let k ∈ ℕ. Suppose that k is <a class="label" href="#def-GenLimit-AgnosticLanguage-Optimal" title="GenLimit.AgnosticLanguage.Optimal"><em>optimal</em></a> in C for p. Then <em title="HasSSubset.SSubset">s subset</em>(C(k), C(j)) does not hold.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L24">Lean definition, line 24</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L24">Lean definition, line 24</a></p>
           </div><div class="definition" id="def-GenLimit-AgnosticLanguage-Optimal">
             <h3><em>optimal</em> <code>GenLimit.AgnosticLanguage.Optimal</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α. Let p be a <em title="PMF">PMF</em> over α. Let j ∈ ℕ.</p>
 <p>By definition, j is <em title="GenLimit.AgnosticLanguage.Optimal">optimal</em> in C for p if and only if <em title="GenLimit.AgnosticLanguage.risk">risk</em>(p, C(j)) = <em title="GenLimit.AgnosticLanguage.optimalRisk">optimal risk</em>(C, p).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L23">Lean definition, line 23</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper20_AgnosticLanguageIdentificationAndGeneration/Model.lean#L23">Lean definition, line 23</a></p>
           </div><div class="definition" id="def-GenLimit-DiscreteIID-probability">
             <h3><em>probability</em> <code>GenLimit.DiscreteIID.probability</code></h3>
             <div class="reading"><p>Let α be a type. Let p be a <em title="PMF">PMF</em> over α. Let E ⊆ α.</p>
 <p>By definition, <em title="GenLimit.DiscreteIID.probability">probability</em>(p, E) = <em title="ENNReal.toReal">to real</em>(<em title="DFunLike.coe">coe</em>(<em title="PMF.toOuterMeasure">to outer measure</em>(p), E)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Support/DiscreteIID.lean#L24">Lean definition, line 24</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Support/DiscreteIID.lean#L24">Lean definition, line 24</a></p>
           </div>
         </details>
         <footer>

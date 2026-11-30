@@ -2,41 +2,41 @@
 
 Written by `glossary.py` from the saved glossary pages; do not edit.
 
-- P00: 39/41 library labels have a checked definition; 2 without; 1947/1947 random trees recovered
-- P00A: 13/16 library labels have a checked definition; 3 without; 650/650 random trees recovered
+- P00: 39/41 library labels have a checked definition; 2 without; 1929/1929 random trees recovered
+- P00A: 13/16 library labels have a checked definition; 3 without; 646/646 random trees recovered
 - P01: 0/0 library labels have a checked definition; 0 without; 0/0 random trees recovered
-- P02: 19/20 library labels have a checked definition; 1 without; 950/950 random trees recovered
-- P03: 32/44 library labels have a checked definition; 12 without; 1594/1594 random trees recovered
-- P04: 6/7 library labels have a checked definition; 1 without; 299/299 random trees recovered
-- P05: 36/46 library labels have a checked definition; 10 without; 1792/1792 random trees recovered
-- P06: 8/8 library labels have a checked definition; 0 without; 400/400 random trees recovered
-- P07: 21/26 library labels have a checked definition; 5 without; 1049/1049 random trees recovered
+- P02: 19/20 library labels have a checked definition; 1 without; 946/946 random trees recovered
+- P03: 32/44 library labels have a checked definition; 12 without; 1591/1591 random trees recovered
+- P04: 6/7 library labels have a checked definition; 1 without; 298/298 random trees recovered
+- P05: 36/46 library labels have a checked definition; 10 without; 1785/1785 random trees recovered
+- P06: 8/8 library labels have a checked definition; 0 without; 397/397 random trees recovered
+- P07: 21/26 library labels have a checked definition; 5 without; 1045/1045 random trees recovered
 - P08: 5/5 library labels have a checked definition; 0 without; 250/250 random trees recovered
-- P09: 8/8 library labels have a checked definition; 0 without; 400/400 random trees recovered
-- P10: 10/10 library labels have a checked definition; 0 without; 500/500 random trees recovered
-- P11: 29/66 library labels have a checked definition; 37 without; 1450/1450 random trees recovered
-- P12: 19/19 library labels have a checked definition; 0 without; 947/947 random trees recovered
-- P13: 11/18 library labels have a checked definition; 7 without; 548/548 random trees recovered
-- P14: 9/9 library labels have a checked definition; 0 without; 449/449 random trees recovered
-- P15: 13/19 library labels have a checked definition; 6 without; 649/649 random trees recovered
-- P16: 9/12 library labels have a checked definition; 3 without; 448/448 random trees recovered
-- P17: 32/48 library labels have a checked definition; 16 without; 1597/1597 random trees recovered
+- P09: 8/8 library labels have a checked definition; 0 without; 396/396 random trees recovered
+- P10: 10/10 library labels have a checked definition; 0 without; 497/497 random trees recovered
+- P11: 29/66 library labels have a checked definition; 37 without; 1443/1443 random trees recovered
+- P12: 19/19 library labels have a checked definition; 0 without; 945/945 random trees recovered
+- P13: 11/18 library labels have a checked definition; 7 without; 545/545 random trees recovered
+- P14: 9/9 library labels have a checked definition; 0 without; 448/448 random trees recovered
+- P15: 13/19 library labels have a checked definition; 6 without; 647/647 random trees recovered
+- P16: 9/12 library labels have a checked definition; 3 without; 446/446 random trees recovered
+- P17: 32/48 library labels have a checked definition; 16 without; 1589/1589 random trees recovered
 - P18: 16/21 library labels have a checked definition; 5 without; 797/797 random trees recovered
 - P19: 6/6 library labels have a checked definition; 0 without; 298/298 random trees recovered
 - P20: 10/14 library labels have a checked definition; 4 without; 498/498 random trees recovered
-- P21: 21/26 library labels have a checked definition; 5 without; 1049/1049 random trees recovered
-- P22: 17/22 library labels have a checked definition; 5 without; 848/848 random trees recovered
-- P23: 15/29 library labels have a checked definition; 14 without; 749/749 random trees recovered
-- P24: 18/20 library labels have a checked definition; 2 without; 900/900 random trees recovered
-- P25: 4/13 library labels have a checked definition; 9 without; 199/199 random trees recovered
+- P21: 21/26 library labels have a checked definition; 5 without; 1042/1042 random trees recovered
+- P22: 17/22 library labels have a checked definition; 5 without; 843/843 random trees recovered
+- P23: 15/29 library labels have a checked definition; 14 without; 744/744 random trees recovered
+- P24: 18/20 library labels have a checked definition; 2 without; 896/896 random trees recovered
+- P25: 4/13 library labels have a checked definition; 9 without; 197/197 random trees recovered
 - P26: 17/30 library labels have a checked definition; 13 without; 847/847 random trees recovered
-- P27: 12/12 library labels have a checked definition; 0 without; 600/600 random trees recovered
-- P28: 26/28 library labels have a checked definition; 2 without; 1298/1298 random trees recovered
-- P29: 11/17 library labels have a checked definition; 6 without; 550/550 random trees recovered
+- P27: 12/12 library labels have a checked definition; 0 without; 598/598 random trees recovered
+- P28: 26/28 library labels have a checked definition; 2 without; 1296/1296 random trees recovered
+- P29: 11/17 library labels have a checked definition; 6 without; 542/542 random trees recovered
 - P30: 4/11 library labels have a checked definition; 7 without; 200/200 random trees recovered
-- P31: 17/30 library labels have a checked definition; 13 without; 849/849 random trees recovered
-- P32: 20/28 library labels have a checked definition; 8 without; 997/997 random trees recovered
-- P39: 3/5 library labels have a checked definition; 2 without; 149/149 random trees recovered
+- P31: 17/30 library labels have a checked definition; 13 without; 842/842 random trees recovered
+- P32: 20/28 library labels have a checked definition; 8 without; 995/995 random trees recovered
+- P39: 21/28 library labels have a checked definition; 7 without; 1042/1042 random trees recovered
 
 ## P00
 
@@ -728,7 +728,7 @@ SHA-256 of the checked page: `e7237929b36c807c88971be7ebd9d921ec0a896393e9fc1fd2
 
 ## P02
 
-SHA-256 of the checked page: `34631f60768add69ab554f9a8ba243324f4fd444c6906511921d4dce4402906c`
+SHA-256 of the checked page: `f0ca725f790bd51d5878e879830fd6b30f571cf35e266fffce5a5911bb1b1550`
 
 ### *eventually unbounded closure* · `GenLimit.LiRamanTewari.EventuallyUnboundedClosure`
 
@@ -6616,7 +6616,7 @@ Recovered proposition P′:
 
 ## P31
 
-SHA-256 of the checked page: `f148981fcf2af058adecc450e67a188ca0805f16af4d286d6b79ee59fc60ee5c`
+SHA-256 of the checked page: `5dd179f2125d5aee68518aa4add74de5a92fb8374eab17bea861fc071dd2fe0a`
 
 ### *almost contained* · `GenLimit.BoundedMemory.AlmostContained`
 
@@ -6841,7 +6841,7 @@ Recovered proposition P′:
 
 ## P32
 
-SHA-256 of the checked page: `6d6a63f24c0287d0ce9faa82216cd70ad37e718482d48f23d2934f2b06dda60f`
+SHA-256 of the checked page: `d24c878a0d443881105332a9590701bd29ebc451bd9291b365d86335dc183761`
 
 ### *algorithm 6* · `GenLimit.InfinitelyManyHallucinations.Pods.algorithm6`
 
@@ -7105,7 +7105,98 @@ Recovered proposition P′:
 
 ## P39
 
-SHA-256 of the checked page: `7fc6137fd29e5d8c6f6d2e443d32972158396f5633ca26346c3768bcf0209776`
+SHA-256 of the checked page: `c03ddc58c93d89cc61cca4ba7aff8c166a7ee2c5471b419d918f5fa179858baf`
+
+### *adversary* · `GenLimit.DenseGeneration.Optimality.adversary`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( g : GenLimit.DenseGeneration.Optimality.Generator ) , ∀ ( t : ℕ ) , ( ( GenLimit.DenseGeneration.Optimality.adversary g t ) = ( GenLimit.DenseGeneration.Optimality.announcement ( GenLimit.DenseGeneration.Optimality.run g t ) t ) )
+```
+
+### *batch strategy* · `GenLimit.DenseGeneration.Randomized.Batch.Strategy`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( q : ℕ ) , ∀ ( Ω : Type _ ) , ∀ [ MeasurableSpace Ω ] , ( ( GenLimit.DenseGeneration.Randomized.Batch.Strategy q Ω ) = ( ( Fin q ) → ( GenLimit.DenseGeneration.Randomized.Strategy Ω ) ) )
+```
+
+### *expected lower density* · `GenLimit.DenseGeneration.MultiOrder.expectedLowerDensity`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( ι : Type _ ) , ∀ [ Fintype ι ] , ∀ [ Nonempty ι ] , ∀ ( Ω : Type _ ) , ∀ [ MeasurableSpace Ω ] , ∀ ( orders : ( ι → ( Equiv.Perm ℕ ) ) ) , ∀ ( a : ( ℕ → ℕ ) ) , ∀ ( out : ( ℕ → ( Ω → ℕ ) ) ) , ∀ ( μ : ( MeasureTheory.Measure Ω ) ) , ∀ ( K : GenLimit.Language ) , ( ( GenLimit.DenseGeneration.MultiOrder.expectedLowerDensity orders a out μ K ) = ( Finset.inf' (H := by first | assumption | linarith | positivity | simp_all +zetaDelta) Finset.univ ( fun i => ( GenLimit.DenseGeneration.MultiOrder.expectedDensityIn ( orders i ) a out μ K ) ) ) )
+```
+
+### *fixed block ratio* · `GenLimit.DenseGeneration.Randomized.fixedBlockRatio`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( m : ℕ ) , ( ( GenLimit.DenseGeneration.Randomized.fixedBlockRatio m ) = ( ( 1 - ( 1 / ( ( ↑ m ) + 1 ) ) ) * ( GenLimit.DenseGeneration.Randomized.rankingRatio ( m + 1 ) ) ) )
+```
+
+### *generator first* · `GenLimit.GeneratorFirst`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( adversary generator : ( ℕ → ℕ ) ) , ( ( GenLimit.GeneratorFirst adversary generator ) = { x : ℕ | ( ∃ t : ℕ , ( ( ( generator t ) = x ) ∧ ( ∀ s : ℕ , ( ( s ≤ t ) → ( ( adversary s ) ≠ x ) ) ) ) ) } )
+```
+
+### *generic generator* · `GenLimit.Generic.Generator`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ( ( GenLimit.Generic.Generator α ) = ( GenLimit.Generic.FiniteHistoryOperator α α ) )
+```
+
+### *history output* · `GenLimit.Generic.historyOutput`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α β : Type _ ) , ∀ ( op : ( GenLimit.Generic.FiniteHistoryOperator α β ) ) , ∀ ( x : ( GenLimit.Generic.Stream α ) ) , ∀ ( t : ℕ ) , ( ( GenLimit.Generic.historyOutput op x t ) = ( op t ( fun i => ( x ( Fin.val i ) ) ) ) )
+```
 
 ### *language* · `GenLimit.Language`
 
@@ -7118,6 +7209,58 @@ Recovered proposition P′:
 
 ```lean
 ( GenLimit.Language = ( Set ℕ ) )
+```
+
+### *law* · `GenLimit.DenseGeneration.Randomized.PriorityLaw.law`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( ι : Type _ ) , ∀ ( size : ( ι → ℕ ) ) , ( ( GenLimit.DenseGeneration.Randomized.PriorityLaw.law size ) = ( MeasureTheory.Measure.infinitePi ( fun ( x : ℕ ) => ( GenLimit.DenseGeneration.Randomized.PriorityLaw.rowLaw size ) ) ) )
+```
+
+### *optimal ratio* · `GenLimit.DenseGeneration.Randomized.optimalRatio`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+( GenLimit.DenseGeneration.Randomized.optimalRatio = ( 1 - ( 1 / ( Real.exp 1 ) ) ) )
+```
+
+### *optimality generator* · `GenLimit.DenseGeneration.Optimality.Generator`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+( GenLimit.DenseGeneration.Optimality.Generator = ( ( List ℕ ) → ( ( List ℕ ) → ( ℕ → ℕ ) ) ) )
+```
+
+### *optimality output* · `GenLimit.DenseGeneration.Optimality.output`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( g : GenLimit.DenseGeneration.Optimality.Generator ) , ∀ ( t : ℕ ) , ( ( GenLimit.DenseGeneration.Optimality.output g t ) = ( g ( GenLimit.DenseGeneration.Optimality.History.observations ( GenLimit.DenseGeneration.Optimality.run g t ) ) ( GenLimit.DenseGeneration.Optimality.History.outputs ( GenLimit.DenseGeneration.Optimality.run g t ) ) ( GenLimit.DenseGeneration.Optimality.adversary g t ) ) )
 ```
 
 ### *partial patient lower density* · `GenLimit.PartialEnumeration.partialPatientLowerDensity`
@@ -7144,4 +7287,95 @@ Recovered proposition P′:
 
 ```lean
 ∀ ( O : GenLimit.OracleFamily ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( z : ℕ ) , ( ( GenLimit.PatientMachine.patientLowerDensity O x z ) = ( GenLimit.PatientScope.relativeLowerDensity ( ( GenLimit.GeneratorFirst x ( GenLimit.PatientMachine.output O x ) ) ∩ ( O.language z ) ) ( O.language z ) ( GenLimit.OracleFamily.infinite' O z ) ) )
+```
+
+### *presentation* · `GenLimit.DenseGeneration.Randomized.Batch.presentation`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( q : ℕ ) , ∀ ( a : ( ℕ → ℕ ) ) , ∀ ( s : ℕ ) , ( ( GenLimit.DenseGeneration.Randomized.Batch.presentation q a s ) = ( a ( s / q ) ) )
+```
+
+### *randomized lower density* · `GenLimit.DenseGeneration.Randomized.lowerDensity`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( Ω : Type _ ) , ∀ [ MeasurableSpace Ω ] , ∀ ( a : ( ℕ → ℕ ) ) , ∀ ( out : ( ℕ → ( Ω → ℕ ) ) ) , ∀ ( μ : ( MeasureTheory.Measure Ω ) ) , ∀ ( K : GenLimit.Language ) , ( ( GenLimit.DenseGeneration.Randomized.lowerDensity a out μ K ) = ( Filter.liminf ( fun n => ( ( GenLimit.DenseGeneration.Randomized.expectedCount a out μ ( GenLimit.PatientScope.prefixFinset K n ) ) / ( ↑ ( GenLimit.PatientScope.prefixCount K n ) ) ) ) Filter.atTop ) )
+```
+
+### *ratio* · `GenLimit.DenseGeneration.Matching.Batch.ratio`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( q : ℕ ) , ( ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) = ( ( ↑ q ) * ( 1 - ( Real.exp ( - ( 1 / ( ↑ q ) ) ) ) ) ) )
+```
+
+### *single order guarantee* · `GenLimit.DenseGeneration.Results.SingleOrderGuarantee`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( O : GenLimit.OracleFamily ) , ∀ ( γ : ℝ ) , ( ( GenLimit.DenseGeneration.Results.SingleOrderGuarantee O γ ) ) ↔ ( depends_only% [ O , γ ] ( ∃ G : ( GenLimit.DenseGeneration.Randomized.Strategy GenLimit.DenseGeneration.Randomized.SingleSeed ) , ∀ ( a : ( ℕ → ℕ ) ) , ∀ ( z : ℕ ) , ∀ ( _ : ( GenLimit.Presents a ( O.language z ) ) ) , ∀ ( _ : ( Function.Injective a ) ) , ( ( ∀ ω : GenLimit.DenseGeneration.Randomized.SingleSeed , ( GenLimit.DenseGeneration.MultiOrder.ValidRun ( fun t => ( GenLimit.DenseGeneration.Randomized.Strategy.output G a t ω ) ) a ( O.language z ) ) ) ) ∧ ( ( γ ≤ ( GenLimit.DenseGeneration.Randomized.lowerDensity a ( GenLimit.DenseGeneration.Randomized.Strategy.output G a ) ( GenLimit.DenseGeneration.Randomized.PriorityLaw.law id ) ( O.language z ) ) ) ) ) )
+```
+
+### *single seed* · `GenLimit.DenseGeneration.Randomized.SingleSeed`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+( GenLimit.DenseGeneration.Randomized.SingleSeed = ( GenLimit.DenseGeneration.Randomized.PriorityLaw.Seed id ) )
+```
+
+### *strategy output* · `GenLimit.DenseGeneration.Randomized.Strategy.output`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( Ω : Type _ ) , ∀ [ MeasurableSpace Ω ] , ∀ ( G : ( GenLimit.DenseGeneration.Randomized.Strategy Ω ) ) , ∀ ( a : ( ℕ → ℕ ) ) , ∀ ( t : ℕ ) , ( ( GenLimit.DenseGeneration.Randomized.Strategy.output G a t ) = ( GenLimit.Generic.historyOutput ( GenLimit.DenseGeneration.Randomized.Strategy.play G ) a ( t + 1 ) ) )
+```
+
+### *valid run* · `GenLimit.DenseGeneration.MultiOrder.ValidRun`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( out a : ( ℕ → ℕ ) ) , ∀ ( K : GenLimit.Language ) , ( ( GenLimit.DenseGeneration.MultiOrder.ValidRun out a K ) ) ↔ ( ( ( ∀ᶠ ( t : ℕ ) in Filter.atTop , ( ( out t ) ∈ K ) ) ) ∧ ( ∀ ( t : ℕ ) , ( ∀ ( s : ℕ ) , ∀ ( _ : ( s ≤ t ) ) , ( ( a s ) ≠ ( out t ) ) ) ∧ ( ( ∀ ( s : ℕ ) , s < t → ( ( out s ) ≠ ( out t ) ) ) ) ) )
 ```

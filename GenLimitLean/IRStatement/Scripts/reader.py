@@ -31,9 +31,12 @@ import throughout
 import unfolding
 
 FIRST = "01"
+# Papers with a Results/Overview.lean that are not read yet. Remove a paper here to start reading it.
+NOT_YET = ("38",)
 # The papers after P15 that have a Results/Overview.lean (runner.KEYS lists P00–P15).
 LATER = tuple(sorted(d.name[5:].split("_")[0] for d in (LEAN / "GenLimit").glob("Paper*_*")
-                     if (d / "Results" / "Overview.lean").is_file() and d.name[5:].split("_")[0] not in KEYS))
+                     if (d / "Results" / "Overview.lean").is_file()
+                     and d.name[5:].split("_")[0] not in KEYS + NOT_YET))
 READINGS = BASE / "Readings"
 EXPORTER = "IRStatement.Export"
 VOCABULARY = "IRStatement.Vocabulary"

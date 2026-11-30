@@ -296,6 +296,12 @@ def render(paper, quote):
 
 # ---------- checks ----------
 
+def begins(files, piece, page):
+    """Whether a prose piece starts on page n. It may run on to page n + 1: a page break can fall
+    inside the first sentence of a statement (P39 Theorem 4.3)."""
+    return 0 <= files.near(files.page_letters, page).find(piece) < len(files.page_letters[page - 1])
+
+
 def check_quote(files, quote, item=None):
     """Problems with one quotation; an empty list means it passed."""
     out, page = [], quote["page"]
@@ -323,7 +329,7 @@ def check_quote(files, quote, item=None):
             # A statement that is only a formula: the numbered item, printed nearby, places it.
             if not (item and ITEM.fullmatch(item) and files.source):
                 out.append("the quote has no prose to compare with the PDF")
-        elif not missing and prose(tex)[0] not in files.page_letters[page - 1]:
+        elif not missing and not begins(files, prose(tex)[0], page):
             out.append(f"the quote does not begin on page {page}")
         _, problems = pandoc(files.paper, tex)
         out += problems

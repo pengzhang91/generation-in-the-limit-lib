@@ -71,7 +71,7 @@ P39 Theorem 3.15 reads, in full:
 >
 > Then 1 / 2 ≤ *patient lower density*(𝓛, x, z).
 
-1. **Lean.** The declaration is `theorem_3_15` in `GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean`, line 27:
+1. **Lean.** The declaration is `theorem_3_15` in `GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean`, line 35:
    `(O : OracleFamily) (stream : ℕ → ℕ) {z : ℕ} (hP : Presents stream (O.language z)) : (1 / 2 : ℝ) ≤ PatientMachine.patientLowerDensity O stream z`.
 2. **Export.** `#ir_export` in [Export.lean](Export.lean) prints this type as JSON. `Presents` is one of the ten definitions in [Unfold.tsv](Tables/Unfold.tsv) that every paper shows by its body, so the export contains `Set.range stream = O.language z` instead.
 3. **Selection.** [selector.py](Scripts/selector.py) chooses the tree. [Unfolding.tsv](Tables/Unfolding.tsv) keeps *patient lower density* as a label: it is the lower density of the paper's patient-scope algorithm, and the row cites the paper. [Renaming.tsv](Tables/Renaming.tsv) renames `stream` to x (a row for every paper) and, for P39, `O` to the paper's 𝓛. The constant `patientLowerDensity` gets the label *patient lower density* from its name. It is a function, not a claim, so [Frames.tsv](Tables/Frames.tsv) has no sentence for it, and it reads *patient lower density*(𝓛, x, z).

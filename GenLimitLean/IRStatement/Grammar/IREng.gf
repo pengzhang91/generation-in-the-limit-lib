@@ -210,10 +210,11 @@ concrete IREng of IR = {
       worded_ty "element" "elements" ("of" ++ sym) sym "an" ;
     -- The elements of a set S as a type (↥S). “member”, not “element”, so it never reads as TVar.
     TMember a = worded_ty "member" "members" ("of" ++ operand a) (glue "↥" (tight a)) "a" ;
-    -- Fin k, the natural numbers below k; with a numeral, the largest one is shown.
+    -- Fin k, the natural numbers below k. For Fin (m + 1), and for Fin with a numeral, the largest
+    -- one is shown: {0, …, m}. A compound m is bracketed, so {0, …, (k − 1)} is not {0, …, k − 1}.
     TFin k = let sym : Str = braces ("0" ++ comma ++ "…" ++ comma ++ tight k ++ "−" ++ "1") in
       symbol_ty ("element" ++ "of" ++ sym) ("elements" ++ "of" ++ sym) sym "an" ;
-    TFinUpTo m = let sym : Str = braces ("0" ++ comma ++ "…" ++ comma ++ m) in
+    TFinUpTo m = let sym : Str = braces ("0" ++ comma ++ "…" ++ comma ++ tight m) in
       symbol_ty ("element" ++ "of" ++ sym) ("elements" ++ "of" ++ sym) sym "an" ;
     -- An oracle family, or its family of languages, as the argument of a type constructor.
     TFamily f = worded_ty "element" "elements" ("of" ++ f.s) f.s "an" ;

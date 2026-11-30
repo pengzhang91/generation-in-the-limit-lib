@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2605.10809v1">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2605.10809v1">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -98,7 +98,7 @@
           activeCount initialWeight language observed)
         target)
       (activation + budget)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Results/Overview.lean#L18">Overview.lean, line 18</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Results/Overview.lean#L18">Overview.lean, line 18</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Infinite «𝒳» ] , ∀ ( f : ( ℕ → ℕ ) ) , ∀ ( w_0 : ( ℕ → ℝ ) ) , ∀ ( L : ( ℕ → ( GenLimit.Generic.Language «𝒳» ) ) ) , ∀ ( x : ( GenLimit.Generic.Stream «𝒳» ) ) , ∀ ( _ : ( Monotone f ) ) , ∀ ( _ : ( ∀ i : ℕ , ( 0 ≤ ( w_0 i ) ) ) ) , ∀ ( _ : ( Function.Injective x ) ) , ∀ ( W : ℝ ) , ∀ ( _ : ( ∀ n : ℕ , ( ( Finset.sum ( Finset.range n ) ( fun i =&gt; ( w_0 i ) ) ) ≤ W ) ) ) , ∀ ( target activation budget : ℕ ) , ∀ ( _ : ( ( target &lt; ( f activation ) ) ∧ ( ∀ ( t : ℕ ) , t &lt; activation → ( ( f t ) ≤ target ) ) ) ) , ∀ ( _ : ( ∀ t : ℕ , ( ( x t ) ∈ ( L target ) ) ) ) , ∀ ( _ : ( 0 &lt; ( w_0 target ) ) ) , ∀ ( _ : ( GenLimit.MistakeBounded.DyadicUpperBudget W ( w_0 target ) budget ) ) , ( GenLimit.MistakeBounded.TotalMistakesAtMost ( GenLimit.MistakeBounded.countableTargetTrace L ( GenLimit.MistakeBounded.countableSemanticGenerated f w_0 L x ) target ) ( activation + budget ) )</code></pre></div>
   </details>
@@ -143,7 +143,7 @@
           (GenLimit.MistakeBounded.finiteSemanticGenerated language observed)
           target)
         (d + 1)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Results/Overview.lean#L48">Overview.lean, line 48</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Results/Overview.lean#L48">Overview.lean, line 48</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Infinite «𝒳» ] , ∀ ( N : ℕ ) , ∀ ( L : ( ( Fin N ) → ( GenLimit.Generic.Language «𝒳» ) ) ) , ∀ ( x : ( GenLimit.Generic.Stream «𝒳» ) ) , ∀ ( target : ( Fin N ) ) , ∀ ( _ : ( ∀ t : ℕ , ( ( x t ) ∈ ( L target ) ) ) ) , ∀ ( _ : ( Function.Injective x ) ) , ∀ ( d : ℕ ) , ∀ ( _ : ( GenLimit.MistakeBounded.FiniteClassClosureDimensionAtMost L d ) ) , ( ( GenLimit.MistakeBounded.TotalMistakesAtMost ( GenLimit.MistakeBounded.finiteTargetTrace L ( GenLimit.MistakeBounded.finiteSemanticGenerated L x ) target ) ( Min.min ( Nat.log 2 N ) ( d + 1 ) ) ) ∧ ( GenLimit.MistakeBounded.LastMistakeBefore ( GenLimit.MistakeBounded.finiteTargetTrace L ( GenLimit.MistakeBounded.finiteSemanticGenerated L x ) target ) ( d + 1 ) ) )</code></pre></div>
   </details>
@@ -180,7 +180,7 @@
         target)
       ((Nat.clog 2 (target + 1)).pred +
         GenLimit.MistakeBounded.polynomialPriorLogBudget target)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Results/Overview.lean#L77">Overview.lean, line 77</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Results/Overview.lean#L77">Overview.lean, line 77</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Infinite «𝒳» ] , ∀ ( L : ( ℕ → ( GenLimit.Generic.Language «𝒳» ) ) ) , ∀ ( x : ( GenLimit.Generic.Stream «𝒳» ) ) , ∀ ( _ : ( Function.Injective x ) ) , ∀ ( target : ℕ ) , ∀ ( _ : ( ∀ t : ℕ , ( ( x t ) ∈ ( L target ) ) ) ) , ( GenLimit.MistakeBounded.TotalMistakesAtMost ( GenLimit.MistakeBounded.countableTargetTrace L ( GenLimit.MistakeBounded.countableSemanticGenerated ( fun t =&gt; ( 2 ^ ( t + 1 ) ) ) ( fun ( i : ℕ ) =&gt; ( 1 / ( ( ↑ ( i + 1 ) ) ^ 2 ) ) ) L x ) target ) ( ( Nat.pred ( Nat.clog 2 ( target + 1 ) ) ) + ( GenLimit.MistakeBounded.polynomialPriorLogBudget target ) ) )</code></pre></div>
   </details>
@@ -208,7 +208,7 @@
             (C * paperTimeScale L i)) →
         ∀ i : ℕ, 1 ≤ i → (i : WithTop ℕ) ≤ worstCaseMistakes
           (fun s : PositiveRun (L i) =&gt; countableTargetTrace L (Generic.output G s.val) i)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Results/Overview.lean#L96">Overview.lean, line 96</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Results/Overview.lean#L96">Overview.lean, line 96</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Infinite «𝒳» ] , ( ¬ ( ∃ L : ( ℕ → ( GenLimit.Generic.Language «𝒳» ) ) , ( ( ∀ i : ℕ , ( Set.Infinite ( L i ) ) ) ∧ ( ∀ «𝒢» : ( GenLimit.Generic.Generator «𝒳» ) , ( ( ∀ t : ℕ , ( ∀ xs : ( ( Fin t ) → «𝒳» ) , ( ( «𝒢» t xs ) ∉ ( GenLimit.Generic.sequenceSample xs ) ) ) ) → ( ( ∃ C : ℕ , ( ∀ i : ℕ , ( ∀ s : ( GenLimit.MistakeBounded.PositiveRun ( L i ) ) , ( GenLimit.MistakeBounded.LastMistakeBefore ( GenLimit.MistakeBounded.countableTargetTrace L ( GenLimit.Generic.output «𝒢» ( ↑ s ) ) i ) ( C * ( Max.max ( i + 1 ) ( GenLimit.MistakeBounded.prefixComplexity L i ) ) ) ) ) ) ) → ( ∀ ( i : ℕ ) , 1 ≤ i → ( ( ↑ i ) ≤ ( GenLimit.MistakeBounded.worstCaseMistakes ( fun ( s : ( GenLimit.MistakeBounded.PositiveRun ( L i ) ) ) =&gt; ( GenLimit.MistakeBounded.countableTargetTrace L ( GenLimit.Generic.output «𝒢» ( ↑ s ) ) i ) ) ) ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -228,7 +228,7 @@
             <h3><em>countable semantic generated</em> <code>GenLimit.MistakeBounded.countableSemanticGenerated</code></h3>
             <div class="reading"><p>Let α be a type. Assume that α is infinite. Let activeCount be a sequence of natural numbers. Let initialWeight be a sequence of real numbers. Let language be a sequence of subsets of α. Let observed be a sequence of elements of α. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.MistakeBounded.countableSemanticGenerated">countable semantic generated</em>(activeCount, initialWeight, language, observed, t) = <em title="GenLimit.MistakeBounded.infiniteFreshWeightedMaximizer">infinite fresh weighted maximizer</em>({0, 1, …, activeCount(t) − 1}, <em title="GenLimit.MistakeBounded.countableSemanticWeight">countable semantic weight</em>(activeCount, initialWeight, language, observed, t), language, {observed(n) : n &lt; t}).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/CountableWeightedRun.lean#L75">Lean definition, line 75</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/CountableWeightedRun.lean#L75">Lean definition, line 75</a></p>
           </div><div class="definition" id="def-GenLimit-MistakeBounded-FiniteClassClosureDimensionAtMost">
             <h3><em>finite class closure dimension at most</em> <code>GenLimit.MistakeBounded.FiniteClassClosureDimensionAtMost</code></h3>
             <div class="reading"><p>Let α be a type. Let N ∈ ℕ. Let language be a function from {0, …, N − 1} to subsets of α. Let d ∈ ℕ.</p>
@@ -236,55 +236,55 @@
 <p>Let active be a finite set of elements of {0, …, N − 1}. Let F = <em title="GenLimit.MistakeBounded.finiteClassIntersection">finite class intersection</em>(language, active).</p>
 <p>Suppose that F is <em title="Set.Finite">finite</em>.</p>
 <p>Then <em title="Set.ncard">ncard</em>(F) ≤ d.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/FiniteWeightedAlgorithm.lean#L67">Lean definition, line 67</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/FiniteWeightedAlgorithm.lean#L67">Lean definition, line 67</a></p>
           </div><div class="definition" id="def-GenLimit-MistakeBounded-finiteSemanticGenerated">
             <h3><em>finite semantic generated</em> <code>GenLimit.MistakeBounded.finiteSemanticGenerated</code></h3>
             <div class="reading"><p>Let α be a type. Assume that α is infinite. Let N ∈ ℕ. Let language be a function from {0, …, N − 1} to subsets of α. Let observed be a sequence of elements of α. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.MistakeBounded.finiteSemanticGenerated">finite semantic generated</em>(language, observed, t) = <em title="GenLimit.MistakeBounded.infiniteFreshWeightedMaximizer">infinite fresh weighted maximizer</em>(<em title="Finset.univ">univ</em>, <em title="GenLimit.MistakeBounded.finiteSemanticWeight">finite semantic weight</em>(language, observed, t), language, {observed(n) : n &lt; t}).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/FiniteWeightedRun.lean#L40">Lean definition, line 40</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/FiniteWeightedRun.lean#L40">Lean definition, line 40</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-Generator">
             <h3><em>generator</em> <code>GenLimit.Generic.Generator</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.Generic.Generator">generator</em> over α is a <em title="GenLimit.Generic.FiniteHistoryOperator">finite history operator</em> over α and α.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L40">Lean definition, line 40</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L40">Lean definition, line 40</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-Language">
             <h3><em>language</em> <code>GenLimit.Generic.Language</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.Generic.Language">language</em> over α is a subset of α.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L20">Lean definition, line 20</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L20">Lean definition, line 20</a></p>
           </div><div class="definition" id="def-GenLimit-MistakeBounded-LastMistakeBefore">
             <h3><em>last mistake before</em> <code>GenLimit.MistakeBounded.LastMistakeBefore</code></h3>
             <div class="reading"><p>Let trace be a <em title="GenLimit.MistakeBounded.MistakeTrace">mistake trace</em>. Let last ∈ ℕ.</p>
 <p>By definition, trace has <em title="GenLimit.MistakeBounded.LastMistakeBefore">last mistake before</em> last if and only if the following holds.</p>
 <p>For every t ≥ last, trace(t) = <em title="Bool.false">false</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Definitions.lean#L45">Lean definition, line 45</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Definitions.lean#L45">Lean definition, line 45</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-output">
             <h3><em>output</em> <code>GenLimit.Generic.output</code></h3>
             <div class="reading"><p>Let α be a type. Let G be a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> over α. Let x be a <a class="label" href="#def-GenLimit-Generic-Stream" title="GenLimit.Generic.Stream"><em>stream</em></a> over α. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.Generic.output">output</em>(G, x, t) = G(t, (i ↦ x(<em title="Fin.val">val</em>(i)))).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L86">Lean definition, line 86</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L86">Lean definition, line 86</a></p>
           </div><div class="definition" id="def-GenLimit-MistakeBounded-prefixComplexity">
             <h3><em>prefix complexity</em> <code>GenLimit.MistakeBounded.prefixComplexity</code></h3>
             <div class="reading"><p>Let α be a type. Let L be a sequence of subsets of α. Let i ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.MistakeBounded.prefixComplexity">prefix complexity</em>(L, i) = <em title="Finset.sup">sup</em>(<em title="Finset.powerset">powerset</em>({0, 1, …, i − 1}), (J ↦ <em title="Set.ncard">ncard</em>(<em title="GenLimit.MistakeBounded.modifiedGreedyFiniteIntersection">modified greedy finite intersection</em>(L, i, J)))).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/TargetPriority.lean#L17">Lean definition, line 17</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/TargetPriority.lean#L17">Lean definition, line 17</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-Stream">
             <h3><em>stream</em> <code>GenLimit.Generic.Stream</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.Generic.Stream">stream</em> over α is a sequence of elements of α.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L30">Lean definition, line 30</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L30">Lean definition, line 30</a></p>
           </div><div class="definition" id="def-GenLimit-MistakeBounded-TotalMistakesAtMost">
             <h3><em>total mistakes at most</em> <code>GenLimit.MistakeBounded.TotalMistakesAtMost</code></h3>
             <div class="reading"><p>Let trace be a <em title="GenLimit.MistakeBounded.MistakeTrace">mistake trace</em>. Let bound ∈ ℕ.</p>
 <p>By definition, trace has <em title="GenLimit.MistakeBounded.TotalMistakesAtMost">total mistakes at most</em> bound if and only if the following holds.</p>
 <p>Let t ∈ ℕ.</p>
 <p>Then <em title="GenLimit.MistakeBounded.mistakeCount">mistake count</em>(trace, t) ≤ bound.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Definitions.lean#L41">Lean definition, line 41</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/Definitions.lean#L41">Lean definition, line 41</a></p>
           </div><div class="definition" id="def-GenLimit-MistakeBounded-worstCaseMistakes">
             <h3><em>worst case mistakes</em> <code>GenLimit.MistakeBounded.worstCaseMistakes</code></h3>
             <div class="reading"><p>Let Run be a type. Let trace be a function from Run to <em title="GenLimit.MistakeBounded.MistakeTrace">mistake trace</em>.</p>
 <p>By definition, <em title="GenLimit.MistakeBounded.worstCaseMistakes">worst case mistakes</em>(trace) = <em title="iSup">i sup</em>((run ∈ Run ↦ <em title="iSup">i sup</em>((t ∈ ℕ ↦ ↑<em title="GenLimit.MistakeBounded.mistakeCount">mistake count</em>(trace(run), t))))).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/fa9c304f1e05ea83f99db09f0220e206d9ee07ba/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/WorstCase.lean#L17">Lean definition, line 17</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper29_MistakeBoundedLanguageGeneration/WorstCase.lean#L17">Lean definition, line 17</a></p>
           </div>
         </details>
         <footer>

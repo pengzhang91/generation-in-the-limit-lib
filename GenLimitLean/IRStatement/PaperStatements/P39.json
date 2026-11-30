@@ -13,6 +13,10 @@
     {
       "tex": "\\renewcommand{\\nameref}[1]{patient-scope algorithm}",
       "why": "Pandoc skips \\nameref. The quotes use it only for \\nameref{box:ps_algo}, the box declared with nameref={patient-scope algorithm} in 3algorithm.tex, so this prints the same name as the PDF."
+    },
+    {
+      "tex": "\\newcommand{\\E}[2]{\\mathbb{E}\\left[#2\\right]}",
+      "why": "Pandoc cannot run the \\if\\relax\\detokenize test in the paper's \\E (macros.tex). The quotes use \\E only with an empty first argument, which the paper prints as \\Ex\\left[#2\\right] with \\Ex = \\mathbb{E}; this prints the same."
     }
   ],
   "refs": {},
@@ -43,6 +47,166 @@
         {
           "page": 12,
           "tex": "The lowest-indexed critical language is the lowest indexed consistent language, if such a language exists. Thereafter, critical languages are defined inductively in increasing index order. Having determined which languages $L_j$ with $j < i$ are critical, we declare $L_i$ to be \\emph{critical} if the following two conditions hold:\n    \\begin{itemize}\n        \\item $L_i$ is consistent;\n        \\item $L_i \\subseteq L_j$ for every critical language $L_j$ with $j < i$.\n    \\end{itemize}"
+        }
+      ]
+    },
+    "GenLimit.DenseGeneration.Results.theorem_3_15_optimality": {
+      "item": "Theorem 3.15",
+      "quotes": [
+        {
+          "page": 18,
+          "tex": "The \\nameref{box:ps_algo} achieves the optimal lower density of $1/2$."
+        }
+      ],
+      "terms": [
+        {
+          "page": 9,
+          "tex": "A $1/2$ upper bound for lower density is immediate, as the adversary can announce the minimum integer in $K$ that has not been announced by either party (with sufficiently sparse catch-up rounds to enumerate the missing integers)."
+        },
+        {
+          "page": 9,
+          "tex": "The lower density of an algorithm is defined by\n    \\[\n    \\liminf_{n \\to \\infty} \\frac{\\mu_n(D \\cap K)}{\\mu_n(K)}.\n    \\]"
+        },
+        {
+          "page": 9,
+          "tex": "Let $A$ be the set of positive integers first announced by the adversary ($A$ for ``attacker''), and let $D$ be the set of positive integers first announced by the algorithm ($D$ for ``defender''). For any set $S \\subseteq \\Z^+$ and any integer $n \\in \\Z^+$, define $\\mu_n(S) = \\bigl\\vert[n] \\cap S\\bigr\\vert$. Then $\\mu_n(A) + \\mu_n(D \\cap K) = \\mu_n(K)$."
+        }
+      ]
+    },
+    "GenLimit.DenseGeneration.Results.theorem_4_2": {
+      "item": "Theorem 4.2",
+      "quotes": [
+        {
+          "page": 20,
+          "tex": "There is a randomized algorithm that, against every non-adaptive adversary, achieves lower density $1 - 1/e \\approx 0.63$."
+        }
+      ],
+      "terms": [
+        {
+          "page": 20,
+          "tex": "The lower density of a randomized algorithm is\n\\[\n\\liminf_{n \\to \\infty}\\frac{\\E{}{\\mu_n(D \\cap K)}}{\\mu_n(K)}.\n\\]"
+        },
+        {
+          "page": 20,
+          "tex": "We therefore assume that the adversary is \\emph{oblivious}: it fixes in advance a deterministic announcement order for the true language $K$, which remains unknown to the algorithm."
+        }
+      ]
+    },
+    "GenLimit.DenseGeneration.Results.theorem_4_3": {
+      "item": "Theorem 4.3",
+      "quotes": [
+        {
+          "page": 20,
+          "tex": "For every positive integer $m$, there is a randomized algorithm that, against every non-adaptive adversary, achieves lower density\n\\[\n\\left(1 - \\frac1{m + 1}\\right) \\cdot f(m + 1),\n\\]\nwhere\n\\[\nf(m) = 1-\\left(1-\\frac1{m+1}\\right)^m.\n\\]\nThis lower density tends to $1 - 1/e$ as $m \\to \\infty$."
+        }
+      ],
+      "terms": [
+        {
+          "page": 20,
+          "tex": "The lower density of a randomized algorithm is\n\\[\n\\liminf_{n \\to \\infty}\\frac{\\E{}{\\mu_n(D \\cap K)}}{\\mu_n(K)}.\n\\]"
+        },
+        {
+          "page": 20,
+          "tex": "We therefore assume that the adversary is \\emph{oblivious}: it fixes in advance a deterministic announcement order for the true language $K$, which remains unknown to the algorithm."
+        }
+      ]
+    },
+    "GenLimit.DenseGeneration.Results.theorem_4_4": {
+      "item": "Theorem 4.4",
+      "quotes": [
+        {
+          "page": 21,
+          "tex": "No randomized algorithm can achieve lower density greater than $1 - 1/e$ against every non-adaptive adversary."
+        }
+      ],
+      "terms": [
+        {
+          "page": 20,
+          "tex": "The lower density of a randomized algorithm is\n\\[\n\\liminf_{n \\to \\infty}\\frac{\\E{}{\\mu_n(D \\cap K)}}{\\mu_n(K)}.\n\\]"
+        },
+        {
+          "page": 20,
+          "tex": "We therefore assume that the adversary is \\emph{oblivious}: it fixes in advance a deterministic announcement order for the true language $K$, which remains unknown to the algorithm."
+        }
+      ]
+    },
+    "GenLimit.DenseGeneration.Results.remark_4_14": {
+      "item": "Remark 4.14",
+      "quotes": [
+        {
+          "page": 29,
+          "tex": "If the algorithm is allowed to announce $q$ integers at each time step, the same randomized strategy achieves optimal lower density\n\\[\nq \\cdot \\left(1-\\exp(-1/q)\\right)=1-O(1/q).\n\\]\nAt each step, the algorithm outputs the first $q$ currently unannounced integers according to the relevant block's random permutation. The stated ratio follows from a differential-equation analysis analogous to that of the Ranking algorithm by \\cite{DBLP:conf/stoc/KarpVV90}."
+        }
+      ],
+      "terms": [
+        {
+          "page": 20,
+          "tex": "The lower density of a randomized algorithm is\n\\[\n\\liminf_{n \\to \\infty}\\frac{\\E{}{\\mu_n(D \\cap K)}}{\\mu_n(K)}.\n\\]"
+        },
+        {
+          "page": 20,
+          "tex": "We therefore assume that the adversary is \\emph{oblivious}: it fixes in advance a deterministic announcement order for the true language $K$, which remains unknown to the algorithm."
+        }
+      ]
+    },
+    "GenLimit.DenseGeneration.Results.theorem_5_2": {
+      "item": "Theorem 5.2",
+      "quotes": [
+        {
+          "page": 29,
+          "tex": "There is a deterministic algorithm that, against every adaptive adversary, achieves lower density $1/2$ under $k$ orders."
+        }
+      ],
+      "terms": [
+        {
+          "page": 29,
+          "tex": "Formally, let $\\sigma_1, \\ldots, \\sigma_k$ be permutations of $\\Z^+$; that is, each $\\sigma_i\\colon \\Z^+ \\to \\Z^+$ is a bijection. Let\n\\[\n\\mu_{i, n}(S) \\defeq \\bigl\\lvert[n]_i \\cap S\\bigr\\rvert,\n\\] the number of integers in $S$ that are among the first $n$ elements in the order $\\sigma_i$."
+        },
+        {
+          "page": 29,
+          "tex": "The lower density of an algorithm under $k$ orders $\\sigma_1, \\ldots, \\sigma_k$ is\n\\[\n\\min_{i \\in [k]}\\liminf_{n \\to \\infty}\\frac{\\mu_{i, n}(D \\cap K)}{\\mu_{i, n}(K)}.\n\\]"
+        }
+      ]
+    },
+    "GenLimit.DenseGeneration.Results.theorem_5_3": {
+      "item": "Theorem 5.3",
+      "quotes": [
+        {
+          "page": 29,
+          "tex": "For every positive integer $m$, there is an algorithm that, against every adaptive adversary, achieves lower density\n\\[\n\\frac12 h(m),\n\\]\nwhere\n\\[\nh(m) = 1 - \\frac{4\\cdot(km+1)^{1 - 1/k} + 1}{m}.\n\\]\nThis lower density tends to $1/2$ as $m \\to \\infty$."
+        }
+      ],
+      "terms": [
+        {
+          "page": 29,
+          "tex": "Formally, let $\\sigma_1, \\ldots, \\sigma_k$ be permutations of $\\Z^+$; that is, each $\\sigma_i\\colon \\Z^+ \\to \\Z^+$ is a bijection. Let\n\\[\n\\mu_{i, n}(S) \\defeq \\bigl\\lvert[n]_i \\cap S\\bigr\\rvert,\n\\] the number of integers in $S$ that are among the first $n$ elements in the order $\\sigma_i$."
+        },
+        {
+          "page": 29,
+          "tex": "The lower density of an algorithm under $k$ orders $\\sigma_1, \\ldots, \\sigma_k$ is\n\\[\n\\min_{i \\in [k]}\\liminf_{n \\to \\infty}\\frac{\\mu_{i, n}(D \\cap K)}{\\mu_{i, n}(K)}.\n\\]"
+        }
+      ]
+    },
+    "GenLimit.DenseGeneration.Results.theorem_5_9": {
+      "item": "Theorem 5.9",
+      "quotes": [
+        {
+          "page": 37,
+          "tex": "There is a randomized algorithm that, against every non-adaptive adversary, achieves lower density $1 - 1/e$ under $k$ orders."
+        }
+      ],
+      "terms": [
+        {
+          "page": 29,
+          "tex": "Formally, let $\\sigma_1, \\ldots, \\sigma_k$ be permutations of $\\Z^+$; that is, each $\\sigma_i\\colon \\Z^+ \\to \\Z^+$ is a bijection. Let\n\\[\n\\mu_{i, n}(S) \\defeq \\bigl\\lvert[n]_i \\cap S\\bigr\\rvert,\n\\] the number of integers in $S$ that are among the first $n$ elements in the order $\\sigma_i$."
+        },
+        {
+          "page": 37,
+          "tex": "The lower density of a randomized algorithm under $k$ orders $\\sigma_1, \\ldots, \\sigma_k$ is\n\\[\n\\min_{i \\in [k]}\\liminf_{n \\to \\infty}\\frac{\\E{}{\\mu_{i, n}(D \\cap K)}}{\\mu_{i, n}(K)}.\n\\]"
+        },
+        {
+          "page": 20,
+          "tex": "We therefore assume that the adversary is \\emph{oblivious}: it fixes in advance a deterministic announcement order for the true language $K$, which remains unknown to the algorithm."
         }
       ]
     },
