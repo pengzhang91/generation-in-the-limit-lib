@@ -2,41 +2,41 @@
 
 Written by `reader.py` from the saved pages; do not edit.
 
-- P00: 19/19 readings checked; 1883/1883 random trees recovered
-- P00A: 9/9 readings checked; 879/879 random trees recovered
-- P01: 3/3 readings checked; control A rejected by the kernel; 3183/3183 random trees recovered
-- P02: 12/12 readings checked; 1185/1185 random trees recovered
-- P03: 13/13 readings checked; 1288/1288 random trees recovered
-- P04: 5/5 readings checked; 497/497 random trees recovered
-- P05: 13/13 readings checked; 1286/1286 random trees recovered
-- P06: 4/4 readings checked; 397/397 random trees recovered
-- P07: 16/16 readings checked; 1594/1594 random trees recovered
+- P00: 19/19 readings checked; 1859/1859 random trees recovered
+- P00A: 9/9 readings checked; 870/870 random trees recovered
+- P01: 3/3 readings checked; control A rejected by the kernel; 3205/3205 random trees recovered
+- P02: 12/12 readings checked; 1180/1180 random trees recovered
+- P03: 13/13 readings checked; 1276/1276 random trees recovered
+- P04: 5/5 readings checked; 500/500 random trees recovered
+- P05: 13/13 readings checked; 1287/1287 random trees recovered
+- P06: 4/4 readings checked; 394/394 random trees recovered
+- P07: 16/16 readings checked; 1582/1582 random trees recovered
 - P08: 2/2 readings checked; 200/200 random trees recovered
-- P09: 3/3 readings checked; 299/299 random trees recovered
-- P10: 10/10 readings checked; 978/978 random trees recovered
-- P11: 23/23 readings checked; 2286/2286 random trees recovered
-- P12: 8/8 readings checked; 790/790 random trees recovered
-- P13: 7/7 readings checked; 698/698 random trees recovered
+- P09: 3/3 readings checked; 297/297 random trees recovered
+- P10: 10/10 readings checked; 971/971 random trees recovered
+- P11: 23/23 readings checked; 2265/2265 random trees recovered
+- P12: 8/8 readings checked; 774/774 random trees recovered
+- P13: 7/7 readings checked; 700/700 random trees recovered
 - P14: 5/5 readings checked; 495/495 random trees recovered
-- P15: 9/9 readings checked; 895/895 random trees recovered
-- P16: 4/4 readings checked; 395/395 random trees recovered
-- P17: 22/22 readings checked; 2189/2189 random trees recovered
-- P18: 7/7 readings checked; 691/691 random trees recovered
-- P19: 4/4 readings checked; 395/395 random trees recovered
-- P20: 10/10 readings checked; 989/989 random trees recovered
-- P21: 19/20 readings checked; 1 without a reading; 1889/1889 random trees recovered
-- P22: 6/6 readings checked; 590/590 random trees recovered
-- P23: 13/13 readings checked; 1294/1294 random trees recovered
+- P15: 9/9 readings checked; 890/890 random trees recovered
+- P16: 4/4 readings checked; 398/398 random trees recovered
+- P17: 22/22 readings checked; 2186/2186 random trees recovered
+- P18: 7/7 readings checked; 686/686 random trees recovered
+- P19: 4/4 readings checked; 400/400 random trees recovered
+- P20: 10/10 readings checked; 993/993 random trees recovered
+- P21: 19/20 readings checked; 1 without a reading; 1887/1887 random trees recovered
+- P22: 6/6 readings checked; 594/594 random trees recovered
+- P23: 13/13 readings checked; 1298/1298 random trees recovered
 - P24: 6/6 readings checked; 599/599 random trees recovered
-- P25: 6/6 readings checked; 597/597 random trees recovered
+- P25: 6/6 readings checked; 600/600 random trees recovered
 - P26: 4/4 readings checked; 396/396 random trees recovered
-- P27: 9/9 readings checked; 891/891 random trees recovered
-- P28: 15/15 readings checked; 1488/1488 random trees recovered
-- P29: 4/4 readings checked; 399/399 random trees recovered
-- P30: 4/4 readings checked; 394/394 random trees recovered
-- P31: 13/13 readings checked; 1288/1288 random trees recovered
-- P32: 11/11 readings checked; 1097/1097 random trees recovered
-- P39: 10/10 readings checked; 989/989 random trees recovered
+- P27: 9/9 readings checked; 889/889 random trees recovered
+- P28: 15/15 readings checked; 1483/1483 random trees recovered
+- P29: 4/4 readings checked; 396/396 random trees recovered
+- P30: 4/4 readings checked; 398/398 random trees recovered
+- P31: 13/13 readings checked; 1286/1286 random trees recovered
+- P32: 11/11 readings checked; 1095/1095 random trees recovered
+- P39: 10/10 readings checked; 980/980 random trees recovered
 
 ## P00
 
@@ -289,7 +289,7 @@ Recovered proposition P′:
 ∀ ( C : ( Set GenLimit.Language ) ) , ∀ ( _ : ( GenLimit.Gold.Text.IsSuperfinite C ) ) , ( ¬ ( ( ( GenLimit.Gold.Effective.Named GenLimit.Gold.Effective.Tester C ) ∧ ( GenLimit.Gold.Effective.Identifiable GenLimit.Gold.Effective.Tester GenLimit.Gold.Effective.primitiveRecursiveText C ) ) ) )
 ```
 
-Grammar regression for P00: 1883/1883 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P00: 1859/1859 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P00A
 
@@ -412,7 +412,7 @@ Recovered proposition P′:
 ∀ ( F : GenLimit.Angluin.EffectiveIndexedFamily ) , ∀ ( _ : ( GenLimit.Angluin.ConditionTwo ( GenLimit.Angluin.EffectiveIndexedFamily.language F ) ) ) , ∀ ( _ : ( GenLimit.Angluin.ConditionFour F ) ) , ( GenLimit.Angluin.EffectiveInferrable F )
 ```
 
-Grammar regression for P00A: 879/879 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P00A: 870/870 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P01
 
@@ -509,7 +509,7 @@ Recovered proposition P′:
 ∀ ( O : GenLimit.OracleFamily ) , ∀ ( C : ( Finset ℕ ) ) , ∀ ( S : ( Finset ℕ ) ) , depends_only% [ O , C ] ( ∃ t_C : ℕ , ∀ ( _ : ( t_C ≤ Finset.card S ) ) , let I := ( Finset.filter ( fun i => ( ∀ x ∈ S , ( O.query i x = true ) ) ) C ) ; let A := { x : ℕ | ( x ∉ S ) ∧ ( ( ∀ i ∈ I , ( O.query i x = true ) ) ) } ; ∀ z ∈ C , ∀ ( _ : ( binrel% HasSubset.Subset S ( O.language z ) ) ) , ∃ ( _ : Set.Infinite A ) , let u := IRStatement.increasingEnumeration A ( by assumption ) ; ( ( Function.Injective u ) ∧ ( Set.range u ⊆ ( ( O.language z ) \ S ) ) ) )
 ```
 
-Grammar regression for P01: 3183/3183 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P01: 3205/3205 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P02
 
@@ -676,7 +676,7 @@ Recovered proposition P′:
 ( ∃ «ℋ» : ( GenLimit.Generic.LanguageClass ( ℕ ⊕ ( ℕ × ℕ ) ) ) , ( ( Set.Countable «ℋ» ) ∧ ( ( GenLimit.LiRamanTewari.UUS «ℋ» ) ∧ ( ( GenLimit.LiRamanTewari.EventuallyUnboundedClosure «ℋ» ) ∧ ( ¬ ( GenLimit.LiRamanTewari.UniformlyGeneratable «ℋ» ) ) ) ) ) )
 ```
 
-Grammar regression for P02: 1185/1185 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P02: 1180/1180 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P03
 
@@ -855,7 +855,7 @@ Recovered proposition P′:
 ∀ ( «𝓛» : ( ℕ → ( GenLimit.Generic.Language ℕ ) ) ) , ∀ ( O : ( GenLimit.MembershipOracle «𝓛» ) ) , let L := ( GenLimit.HallucinationModeCollapse.labeledEnumerationLearner O ) ; ( ( GenLimit.HallucinationModeCollapse.ExponentialLabeledIdentifies «𝓛» ( GenLimit.HallucinationModeCollapse.deterministicLabeledIdentifier L ) ) ) ∧ ( ( ∀ ( _ : ( Computable₂ ( GenLimit.MembershipOracle.query O ) ) ) , ( Computable L ) ) ∧ ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.NontrivialCollection «𝓛» ) ) , ∀ ( A : ( ( List GenLimit.HallucinationModeCollapse.LabeledDatum ) → ( PMF ℕ ) ) ) , ( ∃ i : ℕ , ∃ «𝒫» : ( PMF GenLimit.HallucinationModeCollapse.LabeledDatum ) , ( ( GenLimit.HallucinationModeCollapse.ValidLabeledDistribution «𝓛» i «𝒫» ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 2 ) * ( ↑ n ) ) ) ≤ ( GenLimit.HallucinationModeCollapse.labeledIdentificationError «𝓛» A «𝒫» i n ) ) ) ) ) ) )
 ```
 
-Grammar regression for P03: 1288/1288 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P03: 1276/1276 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P04
 
@@ -926,7 +926,7 @@ Recovered proposition P′:
 ∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ ( «𝒞» : ( Set ( GenLimit.Generic.Language α ) ) ) , ∀ ( _ : ( ∀ L ∈ «𝒞» , ( Set.Infinite L ) ) ) , ( ( GenLimit.CharikarPabbaraju.UniformlyGeneratableWithFeedback «𝒞» ) ↔ ( GenLimit.CharikarPabbaraju.HasFiniteGFDimension «𝒞» ) )
 ```
 
-Grammar regression for P04: 497/497 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P04: 500/500 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P05
 
@@ -1101,7 +1101,7 @@ Recovered proposition P′:
 ∀ ( O : GenLimit.OracleFamily ) , ∀ ( _ : ( Set.Finite ( Set.range ( O.language ) ) ) ) , ( let A := ( GenLimit.HallucinationModeCollapse.finiteVersionSpaceLearner ( GenLimit.HallucinationModeCollapse.familyMembership O ) ) ; let «𝒢» := ( fun S => ( GenLimit.HallucinationModeCollapse.exactFreshSampler O [] ( A S ) ) ) ; ( ( GenLimit.BreadthCharacterizations.IsWholeTargetGenerator ( fun S => ( PMF.support ( «𝒢» S ) ) ) ( O.language ) ) ) ∧ ( ( ( GenLimit.BreadthCharacterizations.IsStableGenerator ( fun S => ( PMF.support ( «𝒢» S ) ) ) ( O.language ) ) ) ∧ ( ∀ ( _ : ( Computable₂ ( GenLimit.OracleFamily.query O ) ) ) , ( GenLimit.HallucinationModeCollapse.HasComputableSampler «𝒢» ) ) ) ) ∧ ( ( ∀ ( m : ℕ ) , ∀ ( _ : ( ∀ i : ℕ , ( ∃ ( j : ℕ ) , j < m ∧ ( ( O.language j ) = ( O.language i ) ) ) ) ) , ( ∃ d : ℕ , ( ( GenLimit.Generic.HasClosureDimension ( Set.range ( O.language ) ) d ) ) ∧ ( ∀ ( i : ℕ ) , ∀ ( S : ( List ℕ ) ) , ∀ ( _ : ( ∀ x ∈ S , ( x ∈ ( O.language i ) ) ) ) , ∀ ( _ : ( d < ( Finset.card ( List.toFinset S ) ) ) ) , ( ∃ U : ( Set ℕ ) , ( ( Set.Infinite U ) ) ∧ ( ( ( binrel% HasSubset.Subset U ( O.language i ) ) ) ∧ ( ( ∀ ys : ( List ℕ ) , ( ( PMF.support ( GenLimit.BreadthCharacterizations.frozenCoverageLaw ( GenLimit.BreadthCharacterizations.finiteVSI (covers := by assumption) O m ) d ( HAppend.hAppend S ys ) ) ) = U ) ) ) ) ) ) ) ) ∧ ( ( ( ¬ ( ∃ «𝒢» : ( ( List ℕ ) → ( Set ℕ ) ) , ( ( GenLimit.BreadthCharacterizations.IsStableGenerator «𝒢» ( O.language ) ) ∧ ( GenLimit.BreadthCharacterizations.IsExactBreadthGenerator «𝒢» ( O.language ) ) ) ) ) ) ∧ ( ( ¬ ( ∃ «𝒢» : ( ( List ℕ ) → ( Set ℕ ) ) , ( ( GenLimit.BreadthCharacterizations.IsStableGenerator «𝒢» ( O.language ) ) ∧ ( GenLimit.BreadthCharacterizations.IsInfiniteCoverageGenerator «𝒢» ( O.language ) ) ) ) ) ) ) )
 ```
 
-Grammar regression for P05: 1286/1286 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P05: 1287/1287 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P06
 
@@ -1159,7 +1159,7 @@ Recovered proposition P′:
 ∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( _ : ( GenLimit.Generic.UUS «ℋ» ) ) , ∀ ( _ : ( ∃ k : ℕ , ( ∃ classes : ( ( Fin k ) → ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ( ( «ℋ» = ( Set.iUnion ( fun i => ( classes i ) ) ) ) ∧ ( ∀ i : ( Fin k ) , ( GenLimit.NoisyExamples.UniformNoiseIndependentGeneratable ( classes i ) ) ) ) ) ) ) , ( GenLimit.NoisyExamples.NoisilyGeneratableInLimit «ℋ» )
 ```
 
-Grammar regression for P06: 397/397 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P06: 394/394 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P07
 
@@ -1376,7 +1376,7 @@ Recovered proposition P′:
 ( ∃ O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) , ∃ z : ℕ , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) ∧ ( ( ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range ( fun i => ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O i ) ) ) ) 2 ) ) ∧ ( ∀ ( «𝒜» : ( ( Finset ℕ ) → ℕ ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.ValidElementOnInjective ( fun i => ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O i ) ) ) «𝒜» ) ) , ( ∃ E : ( ℕ → ℕ ) , ( ( Function.Injective E ) ∧ ( ( Set.range E = ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ∧ ( ( ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity ( O z ) ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.output «𝒜» E ) ) ) = 0 ) ∧ ( ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.output «𝒜» E ) ) ) = 0 ) ) ) ) ) ) ) )
 ```
 
-Grammar regression for P07: 1594/1594 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P07: 1582/1582 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P08
 
@@ -1412,7 +1412,7 @@ Grammar regression for P08: 200/200 random trees of the readings' grammars (fixe
 
 ## P09
 
-SHA-256 of the checked page: `a277f8e548e7645c7e199f998747517be9cc58930500f9dccef71bbee7a986b5`
+SHA-256 of the checked page: `5901ff7324b09bfb110686029f17efd939b7604189bc34328cc153b78adf6f29`
 
 ### Theorem 3.3 · `GenLimit.RepresentativeGeneration.Published.theorem_3_3`
 
@@ -1453,7 +1453,7 @@ Recovered proposition P′:
 ∀ ( «𝒳» : Type _ ) , ∀ [ Nonempty «𝒳» ] , ∀ [ Countable «𝒳» ] , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( «𝒜» : ( ℕ → ( Set «𝒳» ) ) ) , ∀ ( _ : ( Set.Countable «ℋ» ) ) , ∀ ( _ : ( GenLimit.Generic.UUS «ℋ» ) ) , ∀ ( _ : ( ( Set.iUnion ( fun i => ( «𝒜» i ) ) ) = Set.univ ) ) , ∀ ( _ : ( ∀ L ∈ «ℋ» , ( Set.Finite ( GenLimit.RepresentativeGeneration.finiteExactProfilePoints L «𝒜» ) ) ) ) , ( GenLimit.RepresentativeGeneration.RepresentativelyGeneratableInLimit «ℋ» «𝒜» )
 ```
 
-Grammar regression for P09: 299/299 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P09: 297/297 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P10
 
@@ -1589,11 +1589,11 @@ Recovered proposition P′:
 ∀ L ∈ GenLimit.UnionClosedness.finiteNegativeInfinitePositiveClass , ( Set.Infinite L )
 ```
 
-Grammar regression for P10: 978/978 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P10: 971/971 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P11
 
-SHA-256 of the checked page: `bed2bdfeed90d19fe365154cff15598c7b394c577355e3e0dd955eff44772c16`
+SHA-256 of the checked page: `c7c7add966e59a46993bb296383a3d67441000c06062d8c48caa26d90fa8de62`
 
 ### Lemma 9 distinguishability · `GenLimit.LearningAlgorithmsLimit.Results.lemma_9_distinguishability`
 
@@ -1899,7 +1899,7 @@ Recovered proposition P′:
 ∀ ( X Y : Type _ ) , ∀ ( Γ : Type ) , ∀ [ Fintype Γ ] , ∀ [ Encodable Γ ] , ∀ [ DecidableEq Γ ] , ∀ ( io : ( GenLimit.LearningAlgorithmsLimit.TuringIO Γ X Y ) ) , ∀ ( f : ( X → Y ) ) , ∀ ( _ : ( ∃ P : ( GenLimit.LearningAlgorithmsLimit.TuringProgram Γ ) , ( GenLimit.LearningAlgorithmsLimit.TuringComputesOn io P f Set.univ ) ) ) , ( ∃ n : ℕ , ∃ T : ( GenLimit.LearningAlgorithmsLimit.TuringProgram ( Γ ⊕ ( ( Fin n ) × ( Γ × ( Fin n ) ) ) ) ) , ( ( GenLimit.LearningAlgorithmsLimit.TuringComputesOn ( GenLimit.LearningAlgorithmsLimit.TaggedTape.liftIO n io ) T f Set.univ ) ) ∧ ( ( ∀ I : ( Set X ) , ( GenLimit.LearningAlgorithmsLimit.MSM.Learning.LearnsWithSamples GenLimit.LearningAlgorithmsLimit.TaggedTape.endpoints ( GenLimit.LearningAlgorithmsLimit.TaggedTape.liftIO n io ) T f I ( ( 2 * ( Finset.card ( GenLimit.LearningAlgorithmsLimit.Policy.states T ) ) ) * ( Fintype.card Γ ) ) ) ) ) )
 ```
 
-Grammar regression for P11: 2286/2286 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P11: 2265/2265 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P12
 
@@ -2009,7 +2009,7 @@ Recovered proposition P′:
 ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language ℕ ) ) ) , ( GenLimit.NoiseLossFeedback.NonuniformlyIdentifiableWithFeedback «𝒞» )
 ```
 
-Grammar regression for P12: 790/790 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P12: 774/774 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P13
 
@@ -2113,7 +2113,7 @@ Recovered proposition P′:
 ∀ ( α : Type _ ) , ∀ [ DecidableEq α ] , ∀ ( k : ℕ ) , ∀ [ Nonempty α ] , ∀ ( «𝒞» : ( ℕ → ( Set α ) ) ) , ∀ ( groups : ( ( Fin k ) → ( Set α ) ) ) , let E := ( GenLimit.RepresentativeGeneration.extendFinitePartition groups ) ; ∀ ( _ : ( GenLimit.RepresentativeGeneration.IsFinitePartition groups ) ) , ∀ ( ε : ℝ ) , let R := ( GenLimit.ParetoGeneration.Representative.Realizable «𝒞» E ε ) ; let «m⋆» := ( GenLimit.ParetoGeneration.Representative.complexity «𝒞» E ε ) ; let «t⋆» := ( fun i => ( ( «m⋆» i ) + 1 ) ) ; ∀ ( _ : ( 0 < ε ) ) , ∀ ( _ : ( ∀ t : ℕ , ( Set.Finite { i : ℕ | ( ( ( «m⋆» i ) + 1 ) ≤ t ) } ) ) ) , ( ( «t⋆» ∈ R ) ∧ ( GenLimit.ParetoGeneration.ParetoOptimal R «t⋆» ) )
 ```
 
-Grammar regression for P13: 698/698 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P13: 700/700 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P14
 
@@ -2312,7 +2312,7 @@ Recovered proposition P′:
 ∀ ( O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) ) , let M := ( GenLimit.Bridge.Paper39ToPaper15.orderedClosure O ) ; ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) , ∀ ( z : ℕ ) , ∀ ( E : GenLimit.Language ) , ∀ ( s : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range s = E ) ) , ∀ ( _ : ( Set.Infinite E ) ) , ∀ ( _ : ( binrel% HasSubset.Subset E ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ) , ∀ ( α : ℝ ) , ∀ ( _ : ( α ≤ ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) E ) ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid s ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.generate M s ) ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ∧ ( ( α / 2 ) ≤ ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity ( O z ) ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.generate M s ) ) ) ) )
 ```
 
-Grammar regression for P15: 895/895 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P15: 890/890 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P16
 
@@ -2370,7 +2370,7 @@ Recovered proposition P′:
 ∀ ( n : ℕ ) , ( ( ∃ p_1 : GenLimit.ComplexityBarriers.Patterns.Pattern , ∃ p_2 : GenLimit.ComplexityBarriers.Patterns.Pattern , let K := ( GenLimit.ComplexityBarriers.Patterns.language p_1 ) ; let M := ( GenLimit.ComplexityBarriers.Patterns.language p_2 ) ; ( ( List.length p_1 = ( 44 * n ) ) ) ∧ ( ( ( List.length p_2 = 2 ) ) ∧ ( ( ( Set.Infinite K ) ) ∧ ( ( ( Set.Infinite M ) ) ∧ ( ( ( K ≠ M ) ) ∧ ( ( ¬ ( GenLimit.ComplexityBarriers.MGeneratable ( Insert.insert K ( Singleton.singleton M ) ) ( 2 ^ n ) ) ) ) ) ) ) ) ) ) ↔ ( ( 0 < n ) )
 ```
 
-Grammar regression for P16: 395/395 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P16: 398/398 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P17
 
@@ -2666,11 +2666,11 @@ Recovered proposition P′:
 ∀ ( k : ℕ ) , ∀ ( _ : ( 0 < k ) ) , ∀ ( «𝓛» : ( ( Fin k ) → ( Set ℕ ) ) ) , depends_only% [ k , «𝓛» ] ( ∃ «𝔾» : ( GenLimit.Generic.Generator ℕ ) , ∀ ( z : ( Fin k ) ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( _ : ( Function.Injective x ) ) , ∀ ( _ : ( ( Filter.limsup ( GenLimit.InfiniteContamination.empiricalNoiseRate x ( «𝓛» z ) ) Filter.atTop ) < ( 1 / ( ↑ k ) ) ) ) , ( GenLimit.InfiniteContamination.GeneratesElementInLimitOn «𝔾» ( «𝓛» z ) x ) )
 ```
 
-Grammar regression for P17: 2189/2189 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P17: 2186/2186 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P18
 
-SHA-256 of the checked page: `7e5bc93b1443b556805f6e1d61551371744fd0408b510ed62ac34bdbcaf0e814`
+SHA-256 of the checked page: `dd2df2db0b7857c945cfa20946b2cc13f92eff154860b371e3564400ef54494a`
 
 ### Theorem 3.1 · `GenLimit.SafeGeneration.Results.theorem_3_1`
 
@@ -2763,7 +2763,7 @@ Recovered proposition P′:
 ∀ ( «𝒳» : Type _ ) , ∀ ( «𝓛_K» «𝓛_H» : ( ℕ → ( GenLimit.Generic.Language «𝒳» ) ) ) , ∀ ( _ : ( ∀ ( i j : ℕ ) , ( Set.Infinite ( ( «𝓛_K» i ) \ ( «𝓛_H» j ) ) ) ) ) , ( GenLimit.SafeGeneration.SafelyGeneratesInfiniteDifferences ( GenLimit.SafeGeneration.infiniteDifferenceGenerator (hCross := by assumption) «𝓛_K» «𝓛_H» ) «𝓛_K» «𝓛_H» )
 ```
 
-Grammar regression for P18: 691/691 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P18: 686/686 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P19
 
@@ -2824,7 +2824,7 @@ Recovered proposition P′:
 ∀ ( U : Type _ ) , ∀ [ Countable U ] , ∀ [ Nonempty U ] , ∀ ( «𝒞» : ( Set ( GenLimit.Generic.Language U ) ) ) , ∀ ( _ : ( ∀ L ∈ «𝒞» , ( Set.Infinite L ) ) ) , ( ( ( ( GenLimit.QuantifyingNoise.HasFiniteDimensionExhaustionAt «𝒞» 1 ) ) ↔ ( ( ∀ ( i : ℕ ) , 1 ≤ i → ( GenLimit.QuantifyingNoise.NonuniformGeneratableAtNoiseLevel «𝒞» i ) ) ) ) ∧ ( ( ( GenLimit.QuantifyingNoise.HasFiniteDimensionExhaustionAt «𝒞» 1 ) ↔ ( GenLimit.QuantifyingNoise.NonuniformNoiseDependentGeneratable «𝒞» ) ) ) ) ∧ ( ( ∃ D : ( Set ( GenLimit.Generic.Language ( ℕ × ℕ ) ) ) , ( ( GenLimit.QuantifyingNoise.NonuniformGeneratableAtNoiseLevel D 0 ) ∧ ( ¬ ( GenLimit.QuantifyingNoise.NonuniformGeneratableAtNoiseLevel D 1 ) ) ) ) )
 ```
 
-Grammar regression for P19: 395/395 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P19: 400/400 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P20
 
@@ -2960,7 +2960,7 @@ Recovered proposition P′:
 ∀ ( U : Type _ ) , ∀ [ Countable U ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( i j : ℕ ) , ∀ ( _ : ( Set.Finite ( ( «𝒞» i ) ∩ ( «𝒞» j ) ) ) ) , ∀ ( x : U ) , ∀ ( _ : ( x ∉ ( ( «𝒞» i ) ∪ ( «𝒞» j ) ) ) ) , ∀ ( «𝒜» : ( ( List U ) → ( PMF U ) ) ) , ( ∃ «𝒟» : ( PMF U ) , ( ( ∃ k : ℕ , ( binrel% HasSubset.Subset ( «𝒞» k ) ( PMF.support «𝒟» ) ) ) ) ∧ ( ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( Real.exp ( ( - 2 ) * ( ↑ n ) ) ) / 4 ) ≤ ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟» n ) ) ) ) )
 ```
 
-Grammar regression for P20: 989/989 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P20: 993/993 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P21
 
@@ -3217,7 +3217,7 @@ Recovered proposition P′:
 ∀ ( r ε_a ε_g : ℝ ) , ∀ ( _ : ( 0 < r ) ) , ∀ ( _ : ( 0 < ε_a ) ) , ∀ ( _ : ( ε_a < ε_g ) ) , ∀ ( _ : ( ε_g ≤ r ) ) , ( ∃ «ℋ» : ( GenLimit.Generic.LanguageClass ( ↥ GenLimit.MetricSpaces.HilbertAxisReservoir.Hilbert2 ) ) , ( ( ( Set.ncard «ℋ» ) = 2 ) ∧ ( ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt Dist.dist r «ℋ» ) ∧ ( ¬ ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt Dist.dist ε_a ε_g «ℋ» ) ) ) ) )
 ```
 
-Grammar regression for P21: 1889/1889 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P21: 1887/1887 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P22
 
@@ -3301,11 +3301,11 @@ Recovered proposition P′:
 ( ∃ «ℋ» : ( GenLimit.Replay.HardHypothesis → ( Set ℤ ) ) , ( ( ( Fintype.card GenLimit.Replay.HardHypothesis ) = 4 ) ) ∧ ( ( ( ∀ i : GenLimit.Replay.HardHypothesis , ( Set.Infinite ( «ℋ» i ) ) ) ) ∧ ( ( ¬ ( GenLimit.Replay.ProperlyGeneratableInLimitWithReplay «ℋ» ) ) ) ) )
 ```
 
-Grammar regression for P22: 590/590 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P22: 594/594 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P23
 
-SHA-256 of the checked page: `a479dea488f6cd8da6c8c8d67f213a3e9836772b084efed540287c07c2780ec0`
+SHA-256 of the checked page: `6954dc14e327ff80a267233e6ce536a0fd8f9a728dea2a6745031792d9c4e1dc`
 
 ### Theorem 2.2 · `GenLimit.KleinbergWei.Banach.Results.theorem_2_2`
 
@@ -3478,7 +3478,7 @@ Recovered proposition P′:
 ∀ ( d : ℕ ) , ∀ ( _ : ( 0 < d ) ) , ∀ ( P : ( Set ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( ε α : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( _ : ( 0 < α ) ) , depends_only% [ d , P , ε , α ] ( ∃ χ : ( ( GenLimit.KleinbergWei.Banach.Lattice d ) → Bool ) , ∀ ( l u : ( GenLimit.KleinbergWei.Banach.Lattice d ) ) , let B := ( GenLimit.KleinbergWei.Banach.Rectangles.box P l u ) ; ∀ ( _ : ( Finset.Nonempty B ) ) , let m := ( Finset.card B ) ; let j := ( GenLimit.KleinbergWei.Banach.TierGeometry.tier (positive := by first | assumption | linarith | positivity | simp_all +zetaDelta) ( ( GenLimit.KleinbergWei.Banach.TierGeometry.baseline ε α d ) * ( ( ↑ ( GenLimit.KleinbergWei.Banach.TierGeometry.span l u ) ) ^ α ) ) m ) ; ( ( abs ( Finset.sum B ( fun v => ( GenLimit.KleinbergWei.Banach.RandomSigns.sign ( χ v ) ) ) ) ) ≤ ( GenLimit.KleinbergWei.Banach.TierWeights.threshold ε ( GenLimit.KleinbergWei.Banach.TierGeometry.scale d α ) m j ) ) )
 ```
 
-Grammar regression for P23: 1294/1294 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P23: 1298/1298 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P24
 
@@ -3648,7 +3648,7 @@ Recovered proposition P′:
 ∀ ( «𝓛» : ( ℕ → GenLimit.Language ) ) , ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ( ( GenLimit.Privacy.DifferentiallyPrivate ε 0 ( GenLimit.Privacy.ContinualRelease.law ( GenLimit.PrivateLimit.OnlineIdentification.identifier «𝓛» ε ) ) ) ) ∧ ( ∀ ( _ : ( ∀ ( i j : ℕ ) , ( ( i ≠ j ) → ( Set.Finite ( ( «𝓛» i ) ∩ ( «𝓛» j ) ) ) ) ) ) , ( GenLimit.PrivateLimit.IdentifiesOnline ( GenLimit.PrivateLimit.OnlineIdentification.identifier «𝓛» ε ) «𝓛» ) )
 ```
 
-Grammar regression for P25: 597/597 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P25: 600/600 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P26
 
@@ -3836,11 +3836,11 @@ Recovered proposition P′:
 ∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , ∀ ( «𝓛» : ( Set ( GenLimit.Generic.Language «𝒳» ) ) ) , ∀ ( _ : ( ∀ L ∈ «𝓛» , ( Set.Infinite L ) ) ) , ( ∀ ( _ : ( GenLimit.FeedbackQueries.HasFiniteInnerCover «𝓛» ) ) , ( GenLimit.Generic.GeneratableInLimit «𝓛» ) ) ∧ ( ( ∀ ( _ : ( GenLimit.Generic.GeneratableInLimit «𝓛» ) ) , ( GenLimit.FeedbackQueries.HasCountableInnerCover «𝓛» ) ) ∧ ( ( ( ∃ K : ( Set ( GenLimit.Generic.Language ( ℕ ⊕ ( ℕ × ℕ ) ) ) ) , ( ( ∀ L ∈ K , ( Set.Infinite L ) ) ) ∧ ( ( ( GenLimit.FeedbackQueries.HasCountableInnerCover K ) ) ∧ ( ( ¬ ( GenLimit.Generic.GeneratableInLimit K ) ) ) ) ) ) ∧ ( ( ( ∃ K : ( Set ( GenLimit.Generic.Language ℕ ) ) , ( ( ∀ L ∈ K , ( Set.Infinite L ) ) ) ∧ ( ( ( GenLimit.Generic.GeneratableInLimit K ) ) ∧ ( ( GenLimit.FeedbackQueries.HasCountableInnerCover K ) ) ) ) ) ∧ ( ( ∃ K : ( Set ( GenLimit.Generic.Language ( ℕ × ℕ ) ) ) , ( ( ∀ L ∈ K , ( Set.Infinite L ) ) ) ∧ ( ( ( GenLimit.Generic.GeneratableInLimit K ) ) ∧ ( ( ¬ ( GenLimit.FeedbackQueries.HasFiniteInnerCover K ) ) ) ) ) ) ) ) )
 ```
 
-Grammar regression for P27: 891/891 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P27: 889/889 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P28
 
-SHA-256 of the checked page: `6fbc0fd2798123d55d9fc374b31aad0e7f281afece7718297f700d48a176e881`
+SHA-256 of the checked page: `f9711c5a940eb58212a22e6b27f45311e0f1f43cea1520d907525cf37b6705bb`
 
 ### Infinite defect identification · `GenLimit.ContrastiveGeneration.Results.infinite_defect_identification`
 
@@ -4037,7 +4037,7 @@ Recovered proposition P′:
 ∀ ( k : ℕ ) , ∀ ( _ : 1 ≤ k ) , let «ℋ_k» := ( GenLimit.ContrastiveGeneration.robustBlockFamily k ) ; ( ( ( GenLimit.ContrastiveGeneration.KContrastivelyIdentifiable k GenLimit.ContrastiveGeneration.coSingletonFamily ) ∧ ( ¬ ( GenLimit.ContrastiveGeneration.KTextIdentifiable k GenLimit.ContrastiveGeneration.coSingletonFamily ) ) ) ) ∧ ( ( ( GenLimit.ContrastiveGeneration.KTextIdentifiable k «ℋ_k» ) ) ∧ ( ( ¬ ( GenLimit.ContrastiveGeneration.KContrastivelyIdentifiable k «ℋ_k» ) ) ) )
 ```
 
-Grammar regression for P28: 1488/1488 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P28: 1483/1483 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P29
 
@@ -4095,11 +4095,11 @@ Recovered proposition P′:
 ∀ ( «𝒳» : Type _ ) , ∀ [ Infinite «𝒳» ] , ( ¬ ( ∃ L : ( ℕ → ( GenLimit.Generic.Language «𝒳» ) ) , ( ( ∀ i : ℕ , ( Set.Infinite ( L i ) ) ) ∧ ( ∀ «𝒢» : ( GenLimit.Generic.Generator «𝒳» ) , ( ( ∀ t : ℕ , ( ∀ xs : ( ( Fin t ) → «𝒳» ) , ( ( «𝒢» t xs ) ∉ ( GenLimit.Generic.sequenceSample xs ) ) ) ) → ( ( ∃ C : ℕ , ( ∀ i : ℕ , ( ∀ s : ( GenLimit.MistakeBounded.PositiveRun ( L i ) ) , ( GenLimit.MistakeBounded.LastMistakeBefore ( GenLimit.MistakeBounded.countableTargetTrace L ( GenLimit.Generic.output «𝒢» ( ↑ s ) ) i ) ( C * ( Max.max ( i + 1 ) ( GenLimit.MistakeBounded.prefixComplexity L i ) ) ) ) ) ) ) → ( ∀ ( i : ℕ ) , 1 ≤ i → ( ( ↑ i ) ≤ ( GenLimit.MistakeBounded.worstCaseMistakes ( fun ( s : ( GenLimit.MistakeBounded.PositiveRun ( L i ) ) ) => ( GenLimit.MistakeBounded.countableTargetTrace L ( GenLimit.Generic.output «𝒢» ( ↑ s ) ) i ) ) ) ) ) ) ) ) ) ) )
 ```
 
-Grammar regression for P29: 399/399 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P29: 396/396 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P30
 
-SHA-256 of the checked page: `c997f780c14171111e534f54ca6d840ba65c1a6bd7eeadc951a84a28382a8fee`
+SHA-256 of the checked page: `7847f2b2224929ee491aad7c1a822bce019fbae95c2ebd7ad9f09a6d1a02eb8a`
 
 ### Theorem 1 · `GenLimit.TimeSensitive.Results.theorem_1`
 
@@ -4156,7 +4156,7 @@ Recovered proposition P′:
 ∀ ( «𝓛» : GenLimit.TimeSensitive.CanonicallyOrderedFamily ) , ∀ ( z : ℕ ) , let R := ( GenLimit.KleinbergWei.OrderedLanguage.enumeration ( GenLimit.TimeSensitive.CanonicallyOrderedFamily.order «𝓛» z ) ) ; let K := ( GenLimit.TimeSensitive.CanonicallyOrderedFamily.language «𝓛» z ) ; ∀ ( _ : ( ∀ ( i : ℕ ) , i < z → ( ( GenLimit.TimeSensitive.CanonicallyOrderedFamily.language «𝓛» i ) ≠ K ) ) ) , ( ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = K ) ) , ( depends_only% [ «𝓛» , z , E ] ( ∃ T : ℕ , ( ∀ ( t : ℕ ) , T ≤ t → ( ( GenLimit.TimeSensitive.totalizedGCGOutput «𝓛» E t ) ∈ K ) ) ) ) ∧ ( ( ( 1 / 2 ) ≤ ( Filter.limsup ( GenLimit.TimeSensitive.timelyDensity ( GenLimit.TimeSensitive.totalizedGCGOutput «𝓛» E ) R id ) Filter.atTop ) ) ) ) ∧ ( ( ∃ E : ( ℕ → ℕ ) , ( ( Set.range E = K ) ) ∧ ( ( depends_only% [ «𝓛» , z , E ] ( ∃ T : ℕ , ( ∀ ( t : ℕ ) , T ≤ t → ( ( GenLimit.TimeSensitive.totalizedGCGOutput «𝓛» E t ) ∈ K ) ) ) ) ∧ ( ( ( Filter.limsup ( GenLimit.TimeSensitive.timelyDensity ( GenLimit.TimeSensitive.totalizedGCGOutput «𝓛» E ) R id ) Filter.atTop ) = ( 1 / 2 ) ) ) ) ) )
 ```
 
-Grammar regression for P30: 394/394 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P30: 398/398 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P31
 
@@ -4331,11 +4331,11 @@ Recovered proposition P′:
 ∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , ∀ ( N : ℕ ) , ∀ ( «𝓛» : ( ( Fin ( N + 1 ) ) → ( Set «𝒳» ) ) ) , ∀ ( _ : ( ∀ i : ( Fin ( N + 1 ) ) , ( Set.Infinite ( «𝓛» i ) ) ) ) , ( GenLimit.BoundedMemory.IncrementallyElementGenerable «𝓛» )
 ```
 
-Grammar regression for P31: 1288/1288 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P31: 1286/1286 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P32
 
-SHA-256 of the checked page: `f465843b6dd36de0be0079c5ca98103f594aebbbe10549b936867837e4cbd470`
+SHA-256 of the checked page: `dd22ff51a32270a90de18c7a8f4c08a012feb093d26df0b128b6cd456189aa66`
 
 ### Theorem 2.1 · `GenLimit.InfinitelyManyHallucinations.Results.theorem_2_1`
 
@@ -4482,11 +4482,11 @@ Recovered proposition P′:
 ∀ ( «𝒯» : ( ℕ → GenLimit.Language ) ) , ∀ ( γ : ℝ ) , ∀ ( _ : ( γ < 1 ) ) , depends_only% [ «𝒯» , γ ] ( ∃ «𝒢» : GenLimit.InfinitelyManyHallucinations.BatchGenerator , ∀ ( A : GenLimit.InfinitelyManyHallucinations.Exhaustion ) , ∀ ( z : ℕ ) , ∀ ( K : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( _ : ( ( GenLimit.KleinbergWei.OrderedLanguage.carrier K ) = ( «𝒯» z ) ) ) , ∀ ( _ : ( GenLimit.InfinitelyManyHallucinations.Exhaustion.IsSingleStep A ) ) , ∀ ( _ : ( ( GenLimit.InfinitelyManyHallucinations.Exhaustion.limit A ) = ( «𝒯» z ) ) ) , let G := ( GenLimit.InfinitelyManyHallucinations.generatedExhaustion «𝒢» A ) ; ( ( GenLimit.InfinitelyManyHallucinations.Exhaustion.IsEnumeration G ) ) ∧ ( ( ( GenLimit.InfinitelyManyHallucinations.GammaNovel γ A G ) ) ∧ ( ( ( ( GenLimit.InfinitelyManyHallucinations.lowerRecall K ( GenLimit.InfinitelyManyHallucinations.Exhaustion.limit G ) ) = 1 ) ) ∧ ( ( ( ( GenLimit.InfinitelyManyHallucinations.lowerMembershipPrecision ( «𝒯» z ) G ) = 1 ) ) ∧ ( ( ( GenLimit.InfinitelyManyHallucinations.lowerTailPrecision ( «𝒯» z ) G ) = 1 ) ) ) ) ) )
 ```
 
-Grammar regression for P32: 1097/1097 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P32: 1095/1095 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P39
 
-SHA-256 of the checked page: `695cadfc248702cfed729d0a2d68a1d94977976d0a644fcbfd43b2cad54983b9`
+SHA-256 of the checked page: `862509e9be5d007ac2ea52edb9f7405a7f5d977cddeb046498c1b9b2988aae04`
 
 ### Theorem 3.15 · `GenLimit.DenseGeneration.Results.theorem_3_15`
 
@@ -4618,4 +4618,4 @@ Recovered proposition P′:
 ∀ ( «𝓛» : GenLimit.OracleFamily ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( K' : GenLimit.Language ) , ∀ ( z : ℕ ) , ∀ ( _ : ( Set.range x = K' ) ) , ∀ ( _ : ( Set.Infinite K' ) ) , ∀ ( _ : ( binrel% HasSubset.Subset K' ( «𝓛».language z ) ) ) , ∀ ( α : ℝ ) , ∀ ( _ : ( ( GenLimit.PatientScope.relativeLowerDensity K' ( «𝓛».language z ) ( GenLimit.OracleFamily.infinite' «𝓛» z ) ) = α ) ) , ( ( α / 2 ) ≤ ( GenLimit.PartialEnumeration.partialPatientLowerDensity «𝓛» x z ) )
 ```
 
-Grammar regression for P39: 989/989 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P39: 980/980 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.

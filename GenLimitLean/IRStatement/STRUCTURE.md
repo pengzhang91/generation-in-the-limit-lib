@@ -7,7 +7,7 @@ IRStatement reads each theorem's full type directly from Lean. A grammar in [GF]
 ```text
 IRStatement/
 ├── Grammar/
-│   ├── IR.gf              The grammar: 169 rules (abstract syntax)
+│   ├── IR.gf              The grammar: 170 rules (abstract syntax)
 │   ├── IREng.gf           English for each rule
 │   └── IRLean.gf          Lean for each rule
 ├── Check.lean             #check_statement: the kernel comparison (38 lines)

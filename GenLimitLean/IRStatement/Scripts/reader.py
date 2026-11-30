@@ -25,14 +25,14 @@ sys.dont_write_bytecode = True  # keep the folders free of caches
 BASE = Path(__file__).resolve().parents[1]  # the IRStatement folder
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from runner import Grammar, KEYS, LAKE, LEAN, inventory, run
-from selector import label_words, paper_names, select
+from selector import VERBS, label_words, paper_names, select
 import cards
 import throughout
 import unfolding
 
 FIRST = "01"
 # Papers with a Results/Overview.lean that are not read yet. Remove a paper here to start reading it.
-NOT_YET = ("38",)
+NOT_YET = ("38", "43")
 # The papers after P15 that have a Results/Overview.lean (runner.KEYS lists P00–P15).
 LATER = tuple(sorted(d.name[5:].split("_")[0] for d in (LEAN / "GenLimit").glob("Paper*_*")
                      if (d / "Results" / "Overview.lean").is_file()
@@ -228,8 +228,6 @@ def plain_labels(consts):
                 depth[c] += 1
 
 
-# A label beginning with one of these words is a verb phrase: "H has …", not "H is has …".
-VERBS = {'identifies', 'decides', 'have', 'learns', 'stabilizes', 'extends', 'presents', 'admits', 'belongs', 'achieves', 'has', 'lies', 'matches', 'can', 'holds', 'is', 'contains', 'solves', 'agrees', 'realizes', 'dominates', 'separates', 'satisfies', 'covers', 'are', 'generates'}
 
 
 def plural(words):
@@ -641,10 +639,12 @@ def main():
                 missing += [(r["entry"], "listed on the page without a checked reading")
                             for r in readings if r["entry"].name in listed]
                 readings = [r for r in readings if r["entry"].name not in listed]
+            trial = trial_log = None
             if args.write:
                 # A reading Lean rejects is listed as not yet readable, with the reason, and the page is
                 # published with the rest. The same rule holds for every paper.
-                trial = verify(work, key, readings, path, [])
+                trial_log = []
+                trial = verify(work, key, readings, path, trial_log)
                 rejected = {n for n, s in trial.items() if s["lean"] != "accepted"}
                 if rejected:
                     missing += [(r["entry"], f"no checked reading yet (Lean: {trial[r['entry'].name]['lean']}: "
@@ -654,8 +654,14 @@ def main():
                     readings = [r for r in readings if r["entry"].name not in rejected]
                     bodies = [display(render(r, "Eng")) for r in readings]
                     path.write_text(page(key, [r["entry"] for r in readings], bodies, names, missing, target.parent))
+                    trial = None  # the page was rewritten, so it is checked again below
             log.append(f"## P{key}\n\nSHA-256 of the checked page: `{hashlib.sha256(path.read_bytes()).hexdigest()}`\n")
-            status = verify(work, key, readings, path, log)
+            if trial is not None:
+                # Nothing was rejected: the trial checked these exact bytes, so its result and log stand.
+                status = trial
+                log.extend(trial_log)
+            else:
+                status = verify(work, key, readings, path, log)
             good = [n for n, s in status.items() if s["parses"] == 1 and s["same"] and s["canonical"]
                     and s["lean"] == "accepted"]
             for n, s in status.items():

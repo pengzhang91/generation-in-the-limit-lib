@@ -12,11 +12,15 @@ its page, checked against the downloaded paper like the quotes on the web pages.
 that rests on "this is the paper's term" must cite it.
 """
 import csv
+import hashlib
+import json
 from pathlib import Path
+import subprocess
 
 BASE = Path(__file__).resolve().parents[1]  # the IRStatement folder
 TABLE = BASE / "Tables" / "Unfolding.tsv"
 EVIDENCE = "evidence (TeX, verbatim from the paper)"
+PASSED = BASE / "local" / "cache" / "unfolding"   # fingerprints of passing checks, one file per paper
 
 
 def rows():
@@ -46,6 +50,30 @@ def check(key):
     paper = quotes.load(key)
     if not paper or paper.get("unavailable") or not (quotes.CACHE / f"P{key}" / "paper.pdf").exists():
         return None
+    saved, mark = PASSED / f"P{key}.txt", fingerprint(key, cited, paper)
+    if saved.exists() and saved.read_text() == mark:
+        return []
     files = quotes.Paper(key, paper, quotes.CACHE)
-    return [f"{r['constant']}: {p}" for r in cited
-            for p in quotes.check_quote(files, {"page": int(r["page"]), "tex": r[EVIDENCE]})]
+    problems = [f"{r['constant']}: {p}" for r in cited
+                for p in quotes.check_quote(files, {"page": int(r["page"]), "tex": r[EVIDENCE]})]
+    if not problems:
+        PASSED.mkdir(parents=True, exist_ok=True)
+        saved.write_text(mark)
+    return problems
+
+
+def fingerprint(key, cited, paper):
+    """Everything the check of one paper's citations depends on: the cited rows, the paper's entry
+    in PaperStatements, its PDF and source files, the pandoc and pypdf versions and the code of the
+    check. If any of them changes, the citations are checked again."""
+    import pypdf
+    import quotes
+    folder = quotes.CACHE / f"P{key}"
+    pandoc = subprocess.run(["pandoc", "--version"], capture_output=True, text=True).stdout.split("\n")[0]
+    h = hashlib.sha256()
+    for part in (json.dumps(cited, sort_keys=True), json.dumps(paper, sort_keys=True), pandoc, pypdf.__version__,
+                 Path(quotes.__file__).read_text(), Path(__file__).read_text()):
+        h.update(part.encode() + b"\0")
+    for f in [folder / "paper.pdf", *quotes.source_files(folder)]:
+        h.update(str(f.relative_to(folder)).encode() + b"\0" + f.read_bytes() + b"\0")
+    return h.hexdigest()

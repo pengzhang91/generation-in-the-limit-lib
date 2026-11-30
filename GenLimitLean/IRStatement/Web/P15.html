@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2511.05295v1">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2511.05295v1">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -95,7 +95,7 @@
     {z : ℕ} {s : ℕ → ℕ} (hp : Presents s (O z).carrier) :
     ElementValid s (OrderedFocus.generate O s) (O z).carrier ∧
       (1 / 2 : ℝ) ≤ (O z).lowerDensity (Set.range (OrderedFocus.generate O s))</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L25">Overview.lean, line 25</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L25">Overview.lean, line 25</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) , ∀ ( z : ℕ ) , ∀ ( s : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range s = ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid s ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.generate O s ) ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ∧ ( ( 1 / 2 ) ≤ ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.generate O s ) ) ) ) )</code></pre></div>
   </details>
@@ -124,7 +124,7 @@
     (hE : E.Infinite)
     (hEz : E ⊆ C z) :
     GeneratesFromPartialEnumeration C stream z</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L34">Overview.lean, line 34</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L34">Overview.lean, line 34</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( C : ( ℕ → GenLimit.Language ) ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( E : GenLimit.Language ) , ∀ ( z : ℕ ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( C i ) ) ) ) , ∀ ( _ : ( Set.range x = E ) ) , ∀ ( _ : ( Set.Infinite E ) ) , ∀ ( _ : ( binrel% HasSubset.Subset E ( C z ) ) ) , ( GenLimit.KleinbergWei.PartialEnumeration.GeneratesFromPartialEnumeration C x z )</code></pre></div>
   </details>
@@ -154,7 +154,7 @@
     (hs : E ⊆ (O z).carrier) {α : ℝ} (ha : α ≤ (O z).lowerDensity E) :
     ElementValid s (GenLimit.Bridge.Paper39ToPaper15.generate O s) (O z).carrier ∧
       α / 2 ≤ (O z).lowerDensity (Set.range (GenLimit.Bridge.Paper39ToPaper15.generate O s))</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L45">Overview.lean, line 45</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L45">Overview.lean, line 45</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) ) , let M := ( GenLimit.Bridge.Paper39ToPaper15.orderedClosure O ) ; ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) , ∀ ( z : ℕ ) , ∀ ( E : GenLimit.Language ) , ∀ ( s : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range s = E ) ) , ∀ ( _ : ( Set.Infinite E ) ) , ∀ ( _ : ( binrel% HasSubset.Subset E ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ) , ∀ ( α : ℝ ) , ∀ ( _ : ( α ≤ ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) E ) ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid s ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.generate M s ) ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ∧ ( ( α / 2 ) ≤ ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.generate M s ) ) ) ) )</code></pre></div>
   </details>
@@ -183,7 +183,7 @@
     (hE : E.Infinite)
     (hEz : E ⊆ C z) :
     SemiIndexGenerates C stream z</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L55">Overview.lean, line 55</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L55">Overview.lean, line 55</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( C : ( ℕ → GenLimit.Language ) ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( E : GenLimit.Language ) , ∀ ( z : ℕ ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( C i ) ) ) ) , ∀ ( _ : ( Set.range x = E ) ) , ∀ ( _ : ( Set.Infinite E ) ) , ∀ ( _ : ( binrel% HasSubset.Subset E ( C z ) ) ) , ( GenLimit.KleinbergWei.PartialEnumeration.SemiIndexGenerates C x z )</code></pre></div>
   </details>
@@ -214,7 +214,7 @@
     SemiIndexTraceGenerates C (algorithmOneIndices C stream) z ∧
       ∀ T, ∃ t, T ≤ t ∧
         E ⊆ intersectionOf C (algorithmOneIndices C stream t)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L68">Overview.lean, line 68</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L68">Overview.lean, line 68</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( C : ( ℕ → GenLimit.Language ) ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( E : GenLimit.Language ) , ∀ ( z : ℕ ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( C i ) ) ) ) , ∀ ( _ : ( Set.range x = E ) ) , ∀ ( _ : ( Set.Infinite E ) ) , ∀ ( _ : ( binrel% HasSubset.Subset E ( C z ) ) ) , ( ( GenLimit.KleinbergWei.PartialEnumeration.SemiIndexTraceGenerates C ( GenLimit.KleinbergWei.PartialEnumeration.algorithmOneIndices C x ) z ) ) ∧ ( ∀ ( T : ℕ ) , ( ∃ t : ℕ , ( ( T ≤ t ) ∧ ( binrel% HasSubset.Subset E ( GenLimit.KleinbergWei.PartialEnumeration.intersectionOf C ( GenLimit.KleinbergWei.PartialEnumeration.algorithmOneIndices C x t ) ) ) ) ) )</code></pre></div>
   </details>
@@ -240,7 +240,7 @@
     (hLanguagesNonempty : ∀ L, L ∈ X → L.Nonempty) :
     FullTopology.IdentifiableOnFullTexts X ↔
       X.Countable ∧ FullTopology.TDSpace X</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L83">Overview.lean, line 83</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L83">Overview.lean, line 83</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : ( Set GenLimit.Language ) ) , ∀ ( _ : ( ∀ L ∈ «𝒳» , ( Set.Nonempty L ) ) ) , ( ( GenLimit.KleinbergWei.PartialEnumeration.FullTopology.IdentifiableOnFullTexts «𝒳» ) ) ↔ ( ( ( Set.Countable «𝒳» ) ∧ ( GenLimit.KleinbergWei.PartialEnumeration.FullTopology.TDSpace «𝒳» ) ) )</code></pre></div>
   </details>
@@ -263,7 +263,7 @@
     ¬ (PartialIdentifiable PartialTopology.coSingleClass ↔
       ∀ L ∈ PartialTopology.coSingleClass, ∀ C : Language,
         C.Infinite → C ⊆ L → PartialTopology.QuotientTD PartialTopology.coSingleClass C)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L92">Overview.lean, line 92</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L92">Overview.lean, line 92</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ¬ ( ( ( GenLimit.KleinbergWei.PartialEnumeration.PartialIdentifiable GenLimit.KleinbergWei.PartialEnumeration.PartialTopology.coSingleClass ) ↔ ( ∀ L ∈ GenLimit.KleinbergWei.PartialEnumeration.PartialTopology.coSingleClass , ( ∀ C : GenLimit.Language , ( ( Set.Infinite C ) → ( ( binrel% HasSubset.Subset C L ) → ( GenLimit.KleinbergWei.PartialEnumeration.PartialTopology.QuotientTD GenLimit.KleinbergWei.PartialEnumeration.PartialTopology.coSingleClass C ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -285,7 +285,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_1_11</code></summary>
     <div class="source"><code class="name">GenLimit.KleinbergWei.PartialEnumeration.Results.theorem_1_11</code><p class="doc"><span>Docstring.</span> Theorem 1.11 / 4.13, invariance under finite deletion.</p><pre><code>theorem theorem_1_11 (X : Set Language) (W : Finset ℕ) :
     PartialIdentifiable X ↔ PartialIdentifiable (deleteWords W X)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L99">Overview.lean, line 99</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L99">Overview.lean, line 99</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : ( Set GenLimit.Language ) ) , ∀ ( W : ( Finset ℕ ) ) , ( ( GenLimit.KleinbergWei.PartialEnumeration.PartialIdentifiable «𝒳» ) ↔ ( GenLimit.KleinbergWei.PartialEnumeration.PartialIdentifiable ( GenLimit.KleinbergWei.PartialEnumeration.deleteWords W «𝒳» ) ) )</code></pre></div>
   </details>
@@ -316,7 +316,7 @@
     (ha : α ≤ (O z).lowerDensity E) :
     DensityMeasures.OrderedFocus.ElementValid s (Bridge.Paper39ToPaper15.generate O s) (O z).carrier ∧
       α / 2 ≤ (O z).upperDensity (Set.range (Bridge.Paper39ToPaper15.generate O s))</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L103">Overview.lean, line 103</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Results/Overview.lean#L103">Overview.lean, line 103</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) ) , let M := ( GenLimit.Bridge.Paper39ToPaper15.orderedClosure O ) ; ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) , ∀ ( z : ℕ ) , ∀ ( E : GenLimit.Language ) , ∀ ( s : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range s = E ) ) , ∀ ( _ : ( Set.Infinite E ) ) , ∀ ( _ : ( binrel% HasSubset.Subset E ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ) , ∀ ( α : ℝ ) , ∀ ( _ : ( α ≤ ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) E ) ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid s ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.generate M s ) ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ∧ ( ( α / 2 ) ≤ ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity ( O z ) ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.generate M s ) ) ) ) )</code></pre></div>
   </details>
@@ -334,8 +334,8 @@
           <p class="hint">Each definition is checked by Lean like the statements above (proved by Iff.rfl or rfl).</p>
           <div class="definition" id="def-GenLimit-KleinbergWei-PartialEnumeration-PartialTopology-coSingleClass">
             <h3><em>co single class</em> <code>GenLimit.KleinbergWei.PartialEnumeration.PartialTopology.coSingleClass</code></h3>
-            <div class="reading"><p>By definition, <em title="GenLimit.KleinbergWei.PartialEnumeration.PartialTopology.coSingleClass">co single class</em> = <em title="Insert.insert">insert</em>(<em title="Set.univ">univ</em>, the <em title="Set.range">range</em> of (a ↦ <em title="HasCompl.compl">compl</em>(<em title="Singleton.singleton">singleton</em>(a)))).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/PartialTopology.lean#L95">Lean definition, line 95</a></p>
+            <div class="reading"><p>By definition, <em title="GenLimit.KleinbergWei.PartialEnumeration.PartialTopology.coSingleClass">co single class</em> = <em title="Insert.insert">insert</em>(the universal set, the <em title="Set.range">range</em> of (a ↦ <em title="HasCompl.compl">compl</em>(<em title="Singleton.singleton">singleton</em>(a)))).</p></div>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/PartialTopology.lean#L95">Lean definition, line 95</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-OrderedFocus-Compatible">
             <h3><em>compatible</em> <code>GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible</code></h3>
             <div class="reading"><p>Let O be a sequence of <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered languages</em>.</p>
@@ -343,7 +343,7 @@
 <p>Let i, j, a, b, c and d be natural numbers.</p>
 <p>Suppose that <em title="GenLimit.KleinbergWei.OrderedLanguage.enumeration">enumeration</em>(O(i), a) = <em title="GenLimit.KleinbergWei.OrderedLanguage.enumeration">enumeration</em>(O(j), c). Suppose that <em title="GenLimit.KleinbergWei.OrderedLanguage.enumeration">enumeration</em>(O(i), b) = <em title="GenLimit.KleinbergWei.OrderedLanguage.enumeration">enumeration</em>(O(j), d). Suppose that a &lt; b.</p>
 <p>Then c &lt; d.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Bridges/Paper39ToPaper07.lean#L16">Lean definition, line 16</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Bridges/Paper39ToPaper07.lean#L16">Lean definition, line 16</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-DensityMeasures-OrderedFocus-ElementValid">
             <h3><em>element valid</em> <code>GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid</code></h3>
             <div class="reading"><p>Let s and g be sequences of natural numbers. Let K be a <a class="label" href="#def-GenLimit-Language" title="GenLimit.Language"><em>language</em></a>.</p>
@@ -352,65 +352,65 @@
 <p>Let t ∈ ℕ.</p>
 <p>Suppose that t ≥ T.</p>
 <p>All of the following hold:</p><ul><li>g(t) ∈ K.</li><li>Let i ∈ ℕ with i ≤ t. Then s(i) ≠ g(t).</li><li>g(i) ≠ g(t) for every i &lt; t.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Bridges/Paper39ToPaper07.lean#L162">Lean definition, line 162</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Bridges/Paper39ToPaper07.lean#L162">Lean definition, line 162</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-PartialEnumeration-GeneratesFromPartialEnumeration">
             <h3><em>generates from partial enumeration</em> <code>GenLimit.KleinbergWei.PartialEnumeration.GeneratesFromPartialEnumeration</code></h3>
             <div class="reading"><p>Let C be a <em title="GenLimit.LanguageFamily">language family</em>. Let x be a sequence of natural numbers. Let z ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.PartialEnumeration.GeneratesFromPartialEnumeration">generates from partial enumeration</em> x for target z of C if and only if <em title="GenLimit.FreshGeneratesInLimit">fresh generates in limit</em>(x, <em title="GenLimit.KleinbergWei.PartialEnumeration.freshOutput">fresh output</em>(C, x), C(z)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/FiniteScope.lean#L105">Lean definition, line 105</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/FiniteScope.lean#L105">Lean definition, line 105</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-PartialEnumeration-FullTopology-IdentifiableOnFullTexts">
             <h3><em>identifiable on full texts</em> <code>GenLimit.KleinbergWei.PartialEnumeration.FullTopology.IdentifiableOnFullTexts</code></h3>
             <div class="reading"><p>Let X be a set of <a class="label" href="#def-GenLimit-Language" title="GenLimit.Language"><em>languages</em></a>.</p>
 <p>By definition, X is <em title="GenLimit.KleinbergWei.PartialEnumeration.FullTopology.IdentifiableOnFullTexts">identifiable on full texts</em> if and only if X is <em title="GenLimit.Angluin.ExtensionallyIdentifiable">extensionally identifiable</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/FullTextIdentification.lean#L134">Lean definition, line 134</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/FullTextIdentification.lean#L134">Lean definition, line 134</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-PartialEnumeration-intersectionOf">
             <h3><em>intersection of</em> <code>GenLimit.KleinbergWei.PartialEnumeration.intersectionOf</code></h3>
             <div class="reading"><p>Let C be a <em title="GenLimit.LanguageFamily">language family</em>. Let I be a finite set of natural numbers.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.PartialEnumeration.intersectionOf">intersection of</em>(C, I) = {u ∈ ℕ : u ∈ C(i) for every i ∈ I}.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/SemiIndex.lean#L13">Lean definition, line 13</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/SemiIndex.lean#L13">Lean definition, line 13</a></p>
           </div><div class="definition" id="def-GenLimit-Language">
             <h3><em>language</em> <code>GenLimit.Language</code></h3>
             <div class="reading"><p>By definition, a <em title="GenLimit.Language">language</em> is a subset of ℕ.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/Basic.lean#L19">Lean definition, line 19</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Core/Basic.lean#L19">Lean definition, line 19</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-OrderedLanguage-lowerDensity">
             <h3><em>lower density</em> <code>GenLimit.KleinbergWei.OrderedLanguage.lowerDensity</code></h3>
             <div class="reading"><p>Let K be an <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered language</em>. Let A be a <a class="label" href="#def-GenLimit-Language" title="GenLimit.Language"><em>language</em></a>.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.OrderedLanguage.lowerDensity">lower density</em>(K, A) = <em title="Filter.liminf">liminf</em>(<em title="GenLimit.KleinbergWei.OrderedLanguage.prefixRatio">prefix ratio</em>(K, A), <em title="Filter.atTop">at top</em>).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/OrderedDensity.lean#L236">Lean definition, line 236</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Core/OrderedDensity.lean#L236">Lean definition, line 236</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-PartialEnumeration-PartialIdentifiable">
             <h3><em>partial identifiable</em> <code>GenLimit.KleinbergWei.PartialEnumeration.PartialIdentifiable</code></h3>
             <div class="reading"><p>Let X be a set of <a class="label" href="#def-GenLimit-Language" title="GenLimit.Language"><em>languages</em></a>.</p>
 <p>By definition, X is <em title="GenLimit.KleinbergWei.PartialEnumeration.PartialIdentifiable">partial identifiable</em> if and only if the following holds.</p>
 <p>There is a function A from lists of natural numbers to <a class="label" href="#def-GenLimit-Language" title="GenLimit.Language"><em>language</em></a> such that <em title="GenLimit.KleinbergWei.PartialEnumeration.IdentifiesPartial">identifies partial</em>(A, X).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Deletion.lean#L18">Lean definition, line 18</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/Deletion.lean#L18">Lean definition, line 18</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-PartialEnumeration-SemiIndexGenerates">
             <h3><em>semi index generates</em> <code>GenLimit.KleinbergWei.PartialEnumeration.SemiIndexGenerates</code></h3>
             <div class="reading"><p>Let C be a <em title="GenLimit.LanguageFamily">language family</em>. Let x be a sequence of natural numbers. Let z ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.PartialEnumeration.SemiIndexGenerates">semi index generates</em> from x for target z of C if and only if the following holds.</p>
 <p>All of the following hold:</p><ul><li><a class="label" href="#def-GenLimit-KleinbergWei-PartialEnumeration-intersectionOf" title="GenLimit.KleinbergWei.PartialEnumeration.intersectionOf"><em>intersection of</em></a>(C, <em title="GenLimit.KleinbergWei.PartialEnumeration.selectedIndices">selected indices</em>(C, x, t)) is <em title="Set.Infinite">infinite</em> for every t ∈ ℕ.</li><li>There is T ∈ ℕ, depending only on C, x and z, with the following property. For every t ≥ T, <a class="label" href="#def-GenLimit-KleinbergWei-PartialEnumeration-intersectionOf" title="GenLimit.KleinbergWei.PartialEnumeration.intersectionOf"><em>intersection of</em></a>(C, <em title="GenLimit.KleinbergWei.PartialEnumeration.selectedIndices">selected indices</em>(C, x, t)) ⊆ C(z).</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/SemiIndex.lean#L49">Lean definition, line 49</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/SemiIndex.lean#L49">Lean definition, line 49</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-PartialEnumeration-SemiIndexTraceGenerates">
             <h3><em>semi index trace generates</em> <code>GenLimit.KleinbergWei.PartialEnumeration.SemiIndexTraceGenerates</code></h3>
             <div class="reading"><p>Let C be a <em title="GenLimit.LanguageFamily">language family</em>. Let indices be a sequence of finite sets of natural numbers. Let z ∈ ℕ.</p>
 <p>By definition, indices <em title="GenLimit.KleinbergWei.PartialEnumeration.SemiIndexTraceGenerates">semi index trace generates</em> for target z of C if and only if the following holds.</p>
 <p>All of the following hold:</p><ul><li><a class="label" href="#def-GenLimit-KleinbergWei-PartialEnumeration-intersectionOf" title="GenLimit.KleinbergWei.PartialEnumeration.intersectionOf"><em>intersection of</em></a>(C, indices(t)) is <em title="Set.Infinite">infinite</em> for every t ∈ ℕ.</li><li>There is T ∈ ℕ, depending only on C, indices and z, with the following property. For every t ≥ T, <a class="label" href="#def-GenLimit-KleinbergWei-PartialEnumeration-intersectionOf" title="GenLimit.KleinbergWei.PartialEnumeration.intersectionOf"><em>intersection of</em></a>(C, indices(t)) ⊆ C(z).</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/ElementSemiIndex.lean#L45">Lean definition, line 45</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/ElementSemiIndex.lean#L45">Lean definition, line 45</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-PartialEnumeration-FullTopology-TDSpace">
             <h3><em>TD space</em> <code>GenLimit.KleinbergWei.PartialEnumeration.FullTopology.TDSpace</code></h3>
             <div class="reading"><p>Let X be a set of <a class="label" href="#def-GenLimit-Language" title="GenLimit.Language"><em>languages</em></a>.</p>
 <p>By definition, X is <em title="GenLimit.KleinbergWei.PartialEnumeration.FullTopology.TDSpace">TD space</em> if and only if the following holds.</p>
 <p>Let K be a <em title="GenLimit.KleinbergWei.PartialEnumeration.FullTopology.Point">point</em> over X.</p>
 <p>Then K is <em title="GenLimit.KleinbergWei.PartialEnumeration.FullTopology.TDPoint">TD point</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper15_PartialEnumeration/FullTopology.lean#L116">Lean definition, line 116</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper15_PartialEnumeration/FullTopology.lean#L116">Lean definition, line 116</a></p>
           </div><div class="definition" id="def-GenLimit-KleinbergWei-OrderedLanguage-upperDensity">
             <h3><em>upper density</em> <code>GenLimit.KleinbergWei.OrderedLanguage.upperDensity</code></h3>
             <div class="reading"><p>Let K be an <em title="GenLimit.KleinbergWei.OrderedLanguage">ordered language</em>. Let A be a <a class="label" href="#def-GenLimit-Language" title="GenLimit.Language"><em>language</em></a>.</p>
 <p>By definition, <em title="GenLimit.KleinbergWei.OrderedLanguage.upperDensity">upper density</em>(K, A) = <em title="Filter.limsup">limsup</em>(<em title="GenLimit.KleinbergWei.OrderedLanguage.prefixRatio">prefix ratio</em>(K, A), <em title="Filter.atTop">at top</em>).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/OrderedDensity.lean#L232">Lean definition, line 232</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Core/OrderedDensity.lean#L232">Lean definition, line 232</a></p>
           </div>
         </details>
         <footer>
-          Built from <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/Readings/P15.md">the checked readings</a> (SHA-256 <code>0376fb482c11…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 895 of 895 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2511.05295v1">the PDF</a> (SHA-256 <code>a33b59725302…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2511.05295v1">the source</a> (SHA-256 <code>4e609290de3f…</code>). 
+          Built from <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/Readings/P15.md">the checked readings</a> (SHA-256 <code>0376fb482c11…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 890 of 890 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2511.05295v1">the PDF</a> (SHA-256 <code>a33b59725302…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2511.05295v1">the source</a> (SHA-256 <code>4e609290de3f…</code>). 
         </footer>
       </main>
     </div>

@@ -140,6 +140,7 @@ concrete IRLean of IR = {
     Pair a b = "(" ++ a ++ "," ++ b ++ ")" ;
     UnitT = "()" ;
     ListNil = "[]" ;
+    Univ = "Set.univ" ;
     ListOf xs = "[" ++ xs.c ++ "]" ;
     -- The membership proof is left to Lean; by proof irrelevance any proof gives the same term.
     Elem a = "( ⟨" ++ a ++ ", by first | assumption | exact ⟨ _ , rfl ⟩ | simp ⟩ )" ;

@@ -18,35 +18,35 @@ Built from: the readings of P00–P39 (`reader.py --all`); the glossary definiti
 | P06 | 4 | 29 | 0 | 5 | 5 | 4 | 6 | 8 | 1 | 0 | 29 |
 | P07 | 16 | 61 | 7 | 13 | 8 | 15 | 6 | 16 | 3 | 0 | 61 |
 | P08 | 2 | 16 | 0 | 4 | 3 | 0 | 4 | 5 | 0 | 0 | 16 |
-| P09 | 3 | 36 | 0 | 9 | 6 | 5 | 6 | 9 | 1 | 0 | 36 |
+| P09 | 3 | 36 | 1 | 9 | 6 | 6 | 5 | 9 | 1 | 0 | 36 |
 | P10 | 10 | 24 | 2 | 8 | 2 | 2 | 4 | 8 | 0 | 0 | 24 |
-| P11 | 23 | 88 | 11 | 15 | 17 | 23 | 12 | 19 | 2 | 0 | 88 |
+| P11 | 23 | 89 | 11 | 15 | 17 | 24 | 12 | 19 | 2 | 0 | 89 |
 | P12 | 8 | 32 | 0 | 9 | 6 | 3 | 4 | 9 | 1 | 0 | 32 |
 | P13 | 7 | 52 | 2 | 14 | 8 | 9 | 5 | 15 | 1 | 0 | 52 |
 | P14 | 5 | 47 | 1 | 12 | 5 | 11 | 7 | 11 | 1 | 0 | 47 |
 | P15 | 9 | 39 | 0 | 8 | 5 | 6 | 6 | 13 | 1 | 0 | 39 |
 | P16 | 4 | 64 | 4 | 15 | 9 | 13 | 7 | 19 | 1 | 0 | 64 |
 | P17 | 22 | 76 | 2 | 16 | 9 | 18 | 8 | 21 | 2 | 2 | 76 |
-| P18 | 7 | 58 | 1 | 14 | 12 | 9 | 7 | 15 | 1 | 0 | 58 |
+| P18 | 7 | 59 | 1 | 14 | 12 | 10 | 7 | 15 | 1 | 0 | 59 |
 | P19 | 4 | 25 | 0 | 6 | 5 | 1 | 4 | 8 | 1 | 0 | 25 |
 | P20 | 10 | 66 | 2 | 12 | 12 | 20 | 7 | 14 | 1 | 0 | 66 |
 | P21 | 19 | 66 | 1 | 15 | 10 | 13 | 7 | 18 | 3 | 0 | 66 |
 | P22 | 6 | 41 | 0 | 9 | 8 | 4 | 9 | 10 | 1 | 0 | 41 |
-| P23 | 13 | 73 | 3 | 15 | 14 | 20 | 7 | 15 | 2 | 0 | 73 |
+| P23 | 13 | 74 | 3 | 15 | 14 | 21 | 7 | 15 | 2 | 0 | 74 |
 | P24 | 6 | 60 | 0 | 14 | 9 | 15 | 8 | 13 | 1 | 0 | 60 |
 | P25 | 6 | 65 | 0 | 13 | 8 | 19 | 7 | 16 | 2 | 0 | 65 |
 | P26 | 4 | 52 | 0 | 13 | 11 | 10 | 7 | 9 | 2 | 0 | 52 |
 | P27 | 9 | 34 | 0 | 7 | 7 | 3 | 6 | 10 | 1 | 0 | 34 |
-| P28 | 15 | 61 | 2 | 12 | 6 | 13 | 10 | 19 | 1 | 0 | 61 |
+| P28 | 15 | 62 | 2 | 12 | 6 | 14 | 10 | 19 | 1 | 0 | 62 |
 | P29 | 4 | 48 | 1 | 10 | 8 | 15 | 4 | 10 | 1 | 0 | 48 |
 | P30 | 4 | 49 | 0 | 12 | 5 | 11 | 6 | 13 | 2 | 0 | 49 |
 | P31 | 13 | 72 | 1 | 15 | 11 | 16 | 10 | 17 | 3 | 0 | 72 |
-| P32 | 11 | 42 | 0 | 12 | 3 | 11 | 6 | 8 | 2 | 0 | 42 |
-| P39 | 10 | 55 | 0 | 15 | 7 | 14 | 7 | 8 | 2 | 2 | 55 |
-| Glossary | 554 | 129 | 4 | 17 | 22 | 38 | 12 | 32 | 4 | 4 | 129 |
-| All | 882 | 164 |  | 17 | 24 | 43 | 16 | 46 | 8 | 10 | 164 |
+| P32 | 11 | 43 | 0 | 12 | 3 | 12 | 6 | 8 | 2 | 0 | 43 |
+| P39 | 10 | 56 | 0 | 15 | 7 | 15 | 7 | 8 | 2 | 2 | 56 |
+| Glossary | 554 | 130 | 4 | 17 | 22 | 39 | 12 | 32 | 4 | 4 | 130 |
+| All | 882 | 165 |  | 17 | 24 | 44 | 16 | 46 | 8 | 10 | 165 |
 
-“Texts” counts the checked readings of a paper; the glossary row counts the checked definitions of all glossary pages. “New rules” counts the rules a row uses that no earlier row used. The grammar has 169 rules; 5 are used by no checked text (`TLblApp`, `TFamily`, `LengthAtLeast`, `LblProp`, `VarProp`). A text uses between 3 and 48 rules (median 18).
+“Texts” counts the checked readings of a paper; the glossary row counts the checked definitions of all glossary pages. “New rules” counts the rules a row uses that no earlier row used. The grammar has 170 rules; 5 are used by no checked text (`TLblApp`, `TFamily`, `LengthAtLeast`, `LblProp`, `VarProp`). A text uses between 3 and 48 rules (median 18).
 
 ## Plumbing
 
@@ -278,7 +278,7 @@ Symbols and short predicates with a direct Lean counterpart.
 | ↳ if T is ℕ | (x ∈ ℕ ↦ X) | `( fun ( x : ℕ ) => X )` |  |  |  |
 | ↳ if X is a noun phrase | (x ∈ T ↦ the X) | `( fun ( x : T ) => X )` |  |  |  |
 | ↳ e.g. P32 Theorem E.1 | Suppose that G is *bounded by* (x ∈ ℕ ↦ c). ¶ … | `∀ ( _ : ( GenLimit.InfinitelyManyHallucinations.Exhaustion.BoundedBy ( fun ( x : ℕ ) => c ) G ) ) , …` |  |  |  |
-| ↳ e.g. P23 Theorem 4.5 | the *range* of (x ∈ ℕ ↦ *univ*) has *finite rank at most* 1. | `( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range ( fun ( x : ℕ ) => Set.univ ) ) 1 )` |  |  |  |
+| ↳ e.g. P11 Theorem 17 | Let clock = (x_5 ∈ *turing program*(Γ) ↦ (x_6 ∈ (List Σ) ↦ 0)). … | `let clock := ( fun ( x_5 : ( GenLimit.LearningAlgorithmsLimit.TuringProgram Γ ) ) => ( fun ( x_6 : ( List «Σ» ) ) => 0 ) ) ; …` |  |  |  |
 | `LamP` | the property x ↦ P | `( fun x => P )` | 16 (8 papers) | “the property x ↦ P” is a predicate; the type of x is the one its context requires. | PZ 2026-11-29 |
 | ↳ if P is not atomic | the property x ↦ for every y, P | `( fun x => P )` |  |  |  |
 | ↳ e.g. P18 Corollary 6.1 | (the property p ↦ *snd*(p) ∈ 𝓛_H(*fst*(p))) is *computable pred*. | `( ComputablePred ( fun p => ( ( Prod.snd p ) ∈ ( «𝓛_H» ( Prod.fst p ) ) ) ) )` |  |  |  |
@@ -307,13 +307,16 @@ Symbols and short predicates with a direct Lean counterpart.
 | `ListNil` | [] | `[]` | 5 (4 papers) | [] is the empty list. | PZ 2026-11-29 |
 | ↳ e.g. P11 glossary *solves* | Suppose that s(n) ≠ [] for every n ∈ ℕ. ¶ … | `∀ ( _ : ( ∀ n : ℕ , ( ( s n ) ≠ [] ) ) ) , …` |  |  |  |
 | ↳ e.g. P05 Corollary 8.11 | Let 𝒢 = (S ↦ *exact fresh sampler*(O, [], A(S))). … | `let «𝒢» := ( fun S => ( GenLimit.HallucinationModeCollapse.exactFreshSampler O [] ( A S ) ) ) ; …` |  |  |  |
+| `Univ` | the universal set | `Set.univ` | 19 (9 papers) | “the universal set” is Set.univ, the set of all elements of the type at hand; Lean infers the type from the context. | PZ 2026-11-29 |
+| ↳ e.g. P23 Corollary 4.3 | the universal set ∈ 𝒳. | `( Set.univ ∈ «𝒳» )` |  |  |  |
+| ↳ e.g. P32 Theorem 3.6 | the *limit* of A = the universal set. | `( ( GenLimit.InfinitelyManyHallucinations.Exhaustion.limit A ) = Set.univ )` |  |  |  |
 | `ListOf` | [X₁, …, Xₖ] | `[ X₁ , … , Xₖ ]` | 4 (4 papers) | [X₁, …, Xₖ] is the list of X₁, …, Xₖ in this order. | PZ 2026-11-29 |
 | ↳ e.g. P03 glossary *oracle MOP* | Then *truth table program run*(P, oracle, [x]) = 1 if and only if x ∈ the *support* of G(xs). | `( ( ( GenLimit.Support.TruthTableProgram.run P oracle [ x ] ) = 1 ) ↔ ( x ∈ ( PMF.support ( G xs ) ) ) )` |  |  |  |
 | ↳ e.g. P11 Theorem 21 tagged two step | Then *run from*(*to FST*(*tagged machine*(M)), *inl*(q), [*inl*(a), *inr*((q, a))]) = (*inl*(*fst*(*step*(M, q, a))), [*marker action*((q, a)), *lift action*(*snd*(*step*(M, q, a)))]). | `( ( GenLimit.LearningAlgorithmsLimit.Mealy.runFrom ( GenLimit.LearningAlgorithmsLimit.PolicyMachine.toFST ( GenLimit.LearningAlgorithmsLimit.taggedMachine M ) ) ( Sum.inl q ) [ ( Sum.inl a ) , ( Sum.inr ( q , a ) ) ] ) = ( ( Sum.inl ( Prod.fst ( GenLimit.LearningAlgorithmsLimit.PolicyMachine.step M q a ) ) ) , [ ( GenLimit.LearningAlgorithmsLimit.markerAction ( q , a ) ) , ( GenLimit.LearningAlgorithmsLimit.liftAction ( Prod.snd ( GenLimit.LearningAlgorithmsLimit.PolicyMachine.step M q a ) ) ) ] ) )` |  |  |  |
 | `FinsetSet` | the set X | `( Finset.toSet X )` | 9 (4 papers) | “the set F” is the finite set F as a set (Finset.toSet F, Lean's coercion). | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | the set (the X) | `( Finset.toSet X )` |  |  |  |
 | ↳ e.g. P16 Theorem 4.1 | *m generatable*((the set ℱ), 2 ^ (n ^ *finset card*(ℱ))) does not hold. | `( ¬ ( GenLimit.ComplexityBarriers.MGeneratable ( Finset.toSet «ℱ» ) ( 2 ^ ( n ^ ( Finset.card «ℱ» ) ) ) ) )` |  |  |  |
-| ↳ e.g. P11 Theorem 17 mass lower bound core | Suppose that *is characteristic set*(𝓛, L, N, N, *univ*, *true*, (the set coreTrue)). ¶ … | `∀ ( _ : ( GenLimit.LearningAlgorithmsLimit.IsCharacteristicSet «𝓛» L N N Set.univ Bool.true ( Finset.toSet coreTrue ) ) ) , …` |  |  |  |
+| ↳ e.g. P21 glossary *is nonuniform generator at* | Suppose that (the set {x(n) : n < t}) has *covering number at least* d at radius ε under ρ. ¶ … | `∀ ( _ : ( GenLimit.MetricSpaces.CoveringNumberAtLeast ρ ε ( Finset.toSet ( IRStatement.FirstTerms.firstTerms x t ) ) d ) ) , …` |  |  |  |
 | `Mem` | X ∈ Y | `( X ∈ Y )` | 80 (26 papers) | ∈ as membership. | PZ 2026-11-29 |
 | ↳ if X is a noun phrase | (the X) ∈ Y | `( X ∈ Y )` |  |  |  |
 | ↳ if Y is a noun phrase | X ∈ (the Y) | `( X ∈ Y )` |  |  |  |
@@ -411,7 +414,7 @@ How the label of a Lean constant is used. A label is made from the constant's na
 
 | Rule | English | Lean | Texts | Check | Signed |
 |---|---|---|---:|---|---|
-| `AssumeClass` | Assume that x is *label*. … | `∀ [ c x ] , …` | 75 (22 papers) | An instance argument for a class constant: “Assume that α is *label*”. | PZ 2026-11-29 |
+| `AssumeClass` | Assume that x is *label*. … | `∀ [ c x ] , …` | 75 (22 papers) | An instance argument for a class constant: “Assume that α is *label*”, or “Assume that α *label*” when the label begins with a verb (is, has, …), as for IsLbl. | PZ 2026-11-29 |
 | ↳ e.g. P00 Section 8 named informants | Assume that N is *nonempty*. … | `∀ [ Nonempty N ] , …` |  |  |  |
 | ↳ e.g. P02 Theorem 5.1 | Assume that 𝒳 is *nonempty*. … | `∀ [ Nonempty «𝒳» ] , …` |  |  |  |
 | `AssumeClassTwo` | Assume that x and y are *label*. … | `∀ [ c x ] , ∀ [ c y ] , …` | 8 (3 papers) | “Assume that α and β are *label*.” is the two instance arguments [c α] [c β], in this order: the same as “Assume that α is *label*. Assume that β is *label*.” | PZ 2026-11-29 |
@@ -436,7 +439,7 @@ How the label of a Lean constant is used. A label is made from the constant's na
 | `TLblOver` | Let v be a *label* over A. … | `∀ ( v : ( c A ) ) , …` | 572 (34 papers) | A type constant with type arguments: “a *label* over A and B”. | PZ 2026-11-29 |
 | ↳ e.g. P03 glossary *exponential generates* | Let p be a *PMF* over ℕ. … | `∀ ( p : ( PMF ℕ ) ) , …` |  |  |  |
 | ↳ e.g. P00A glossary *conservative* | Let s be a *stream* over ℕ. … | `∀ ( s : ( GenLimit.Generic.Stream ℕ ) ) , …` |  |  |  |
-| `LblT` | *label* | `c` | 177 (27 papers) | A constant with no explicit argument: “*label*”. | PZ 2026-11-29 |
+| `LblT` | *label* | `c` | 169 (26 papers) | A constant with no explicit argument: “*label*”. | PZ 2026-11-29 |
 | ↳ e.g. P00 Section 8 finite superfinite boundary | *finite languages* is *semantically identifiable*. | `( GenLimit.Gold.Text.SemanticallyIdentifiable GenLimit.Gold.Text.finiteLanguages )` |  |  |  |
 | ↳ e.g. P10 Theorem 3.3 witness uus | Let L ∈ *finite negative infinite positive class*. … | `∀ L ∈ GenLimit.UnionClosedness.finiteNegativeInfinitePositiveClass , …` |  |  |  |
 | `LblApp` | *label*(X₁, …, Xₖ) | `( c X₁ … Xₖ )` | 494 (31 papers) | A function constant: “*label*(X₁, …, Xₖ)”, arguments in Lean's order. | PZ 2026-11-29 |
@@ -551,7 +554,7 @@ Sentences that bind, assume, define and conclude. Their scope convention: what a
 | ↳ e.g. P06 Theorem 3.3 | The following are equivalent: [– ℋ is *uniform noise dependent generatable*. – Let n ∈ ℕ. Then ℋ has *finite noisy closure dimension at* noise level n. ] | `( ( GenLimit.NoisyExamples.UniformNoiseDependentGeneratable «ℋ» ) ) ↔ ( ∀ ( n : ℕ ) , ( GenLimit.NoisyExamples.FiniteNoisyClosureDimensionAt «ℋ» n ) )` |  |  |  |
 | `EitherOr` | At least one of the following holds: [– … – … ] | `( … ) ∨ ( … )` | 2 (2 papers) | “At least one of the following holds:” then two bullets: the first ∨ the second. | PZ 2026-11-29 |
 | ↳ e.g. P05 glossary *has closure dimension* | At least one of the following holds: [– d = 0. – There is a finite set S of elements of α such that *card*(S) = d and *is closure witness*(H, S). ] | `( ( d = 0 ) ) ∨ ( ( ∃ S : ( Finset α ) , ( ( ( Finset.card S ) = d ) ∧ ( GenLimit.Generic.IsClosureWitness H S ) ) ) )` |  |  |  |
-| ↳ e.g. P28 Theorem 4.3 | At least one of the following holds: [– h is *incomparable* with g and *disjoint*(h, g). – h is *incomparable* with g and h ∩ g is *set nonempty* and h ∪ g ≠ *univ*. ] | `( ( ( GenLimit.ContrastiveGeneration.Incomparable h g ) ∧ ( Disjoint h g ) ) ) ∨ ( ( ( GenLimit.ContrastiveGeneration.Incomparable h g ) ∧ ( ( Set.Nonempty ( h ∩ g ) ) ∧ ( ( h ∪ g ) ≠ Set.univ ) ) ) )` |  |  |  |
+| ↳ e.g. P28 Theorem 4.3 | At least one of the following holds: [– h is *incomparable* with g and *disjoint*(h, g). – h is *incomparable* with g and h ∩ g is *set nonempty* and h ∪ g ≠ the universal set. ] | `( ( ( GenLimit.ContrastiveGeneration.Incomparable h g ) ∧ ( Disjoint h g ) ) ) ∨ ( ( ( GenLimit.ContrastiveGeneration.Incomparable h g ) ∧ ( ( Set.Nonempty ( h ∩ g ) ) ∧ ( ( h ∪ g ) ≠ Set.univ ) ) ) )` |  |  |  |
 | `ByDefinition` | By definition, P if and only if Q. | `( P ) ↔ ( Q )` | 43 (18 papers) | “By definition, P if and only if Q.” is P ↔ Q. In the glossary, P is a label applied to its parameters; “by definition” holds because the statement is proved by Iff.rfl (Glossary.lean). | PZ 2026-11-29 |
 | ↳ if P is not atomic | By definition, (for every y, P) if and only if Q. | `( P ) ↔ ( Q )` |  |  |  |
 | ↳ if Q is not atomic | By definition, P if and only if (for every y, Q). | `( P ) ↔ ( Q )` |  |  |  |

@@ -87,6 +87,8 @@ GENERATORS = {
 ENUMERATIONS = {"GenLimit.KM.FiniteFamily.enumerateAccepted": "GenLimit.KM.FiniteFamily.acceptedSet"}
 COMPREHENSIONS = {"setOf": "ABCDEFH", "Finset.filter": "IJKMN"}
 SYMBOLIC = {"LE.le", "Membership.mem", "HasSubset.Subset"}
+# A label beginning with one of these words is a verb phrase: "H has …", not "H is has …".
+VERBS = {'identifies', 'decides', 'have', 'learns', 'stabilizes', 'extends', 'presents', 'admits', 'belongs', 'achieves', 'has', 'lies', 'matches', 'can', 'holds', 'is', 'contains', 'solves', 'agrees', 'realizes', 'dominates', 'separates', 'satisfies', 'covers', 'are', 'generates'}
 # Names that would collide with English words of the grammar or with formal binders.
 RESERVED = {"a", "an", "it", "i", "n", "c", "subject", "the", "is", "be", "if", "or", "and", "on", "at", "to", "of"}
 RELATIONS = {"Eq": "Eq", "Ne": "Ne", "LE.le": "Le", "LT.lt": "Lt", "GE.ge": "Ge", "GT.gt": "Gt"}
@@ -314,7 +316,7 @@ def introduces(n):
 # Constants that the selector shows by a construction of its own; only label applications are named.
 SPECIAL = (LANGUAGE | QUERY | SAMPLES | set(GENERATORS) | set(ENUMERATIONS) | set(COMPREHENSIONS) | SYMBOLIC
            | set(RELATIONS) | set(OPERATORS) | {"Nat.cast", "Neg.neg", "Finset.toSet", "Set.range", "Finset.card",
-              "List.length", "List.IsPrefix", "Function.Injective", "Set.Infinite", "Prod.mk", "Subtype.mk",
+              "List.length", "List.IsPrefix", "Set.univ", "Function.Injective", "Set.Infinite", "Prod.mk", "Subtype.mk",
               "Subtype.val", "List.cons", "List.nil", "Unit.unit", "PUnit.unit", "Filter.Frequently",
               "Filter.Eventually", "Filter.atTop", "Bool.true", "Bool.false", "Option.some", "Option.none",
               "List", "Set", "Finset", "Option", "Prod", "Sum", "Fin", "Multiset"})
@@ -652,6 +654,9 @@ class Selector:
                         return None
                     return e[1], e[2][0]
 
+                def verbal(k):  # the label begins with a verb, so it cannot follow "is" or "are"
+                    return k != "Infinite" and label_words(k).split()[0] in VERBS
+
                 # Each branch reads the rest of the outline first, as before: that order fixes which
                 # pending definitions come where.
                 if is_const(d, "DecidableEq"):
@@ -662,7 +667,7 @@ class Selector:
                     # Adjacent instance arguments of the same class, one argument each, share a sentence:
                     # "Assume that A and B are *label*." Their order stays Lean's.
                     group, last = [(x, a)], n
-                    while c != "Infinite" and len(group) < 3:
+                    while c != "Infinite" and not verbal(c) and len(group) < 3:
                         nxt = unary(core(last[6]))
                         if not nxt or nxt[0] != c:
                             break
@@ -677,10 +682,10 @@ class Selector:
                     # "Assume that A is X and Y." A binder that starts a pair of the kind above stays out, so
                     # "A is X. A and B are Y." keeps that pair.
                     group, last = [(x, c)], n
-                    while len(group) < 3:
+                    while not verbal(c) and len(group) < 3:
                         b = core(last[6])
                         nxt = unary(b)
-                        if not nxt or nxt[1] != a or nxt[0] in [k for _, k in group]:
+                        if not nxt or nxt[1] != a or nxt[0] in [k for _, k in group] or verbal(nxt[0]):
                             break
                         after = unary(core(b[6]))
                         if after and after[0] == nxt[0] and nxt[0] != "Infinite":
@@ -1140,6 +1145,8 @@ class Selector:
                 return "UnitT"
             if c == "List.nil" and not args:
                 return "ListNil"
+            if c == "Set.univ" and not args:
+                return "Univ"
             if c == "List.cons" and len(args) == 2:
                 items, rest = [], n
                 while is_const(rest, "List.cons") and len(core(rest)[2]) == 2:

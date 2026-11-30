@@ -111,7 +111,7 @@ abstract IR = {
     RunAt : Var -> Var -> Var -> Term ;
     RunPromptedAt : Var -> Var -> Var -> Var -> Term ;
     Pair : Term -> Term -> Term ;
-    UnitT, ListNil : Term ;
+    UnitT, ListNil, Univ : Term ;
     ListOf : Args -> Term ;
     Elem : Term -> Term ;
     FinsetSet : Term -> Term ;

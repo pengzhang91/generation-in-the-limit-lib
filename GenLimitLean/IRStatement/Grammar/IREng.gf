@@ -133,7 +133,9 @@ concrete IREng of IR = {
     LetGe x lo d = sentence KLet ("Let" ++ x ++ "≥" ++ operand lo) d ;
     AssumeDecEq a d = sentence KLet ("Assume that equality on" ++ a ++ "is decidable") d ;
     AssumeInfinite a d = sentence KLet ("Assume that" ++ a ++ "is infinite") d ;
-    AssumeClass a l d = sentence KLet ("Assume that" ++ a ++ "is" ++ l.s) d ;
+    AssumeClass a l d = case l.v of {
+      Copular => sentence KLet ("Assume that" ++ a ++ "is" ++ l.s) d ;
+      Verb => sentence KLet ("Assume that" ++ a ++ l.s) d } ;
     -- Adjacent instance arguments of one class with one argument each: [c a] [c b] in this order.
     AssumeClassTwo a b l d = sentence KLet ("Assume that" ++ a ++ "and" ++ b ++ "are" ++ l.s) d ;
     AssumeClassThree a b c l d = sentence KLet ("Assume that" ++ a ++ comma ++ b ++ "and" ++ c ++ "are" ++ l.s) d ;
@@ -299,6 +301,8 @@ concrete IREng of IR = {
     Pair a b = simple (paren (operand a ++ comma ++ operand b)) ;
     UnitT = simple ("(" ++ "GLUE" ++ ")") ;
     ListNil = simple ("[" ++ "GLUE" ++ "]") ;
+    -- A closed phrase: bracketed only next to a label in a frame, like a bare label.
+    Univ = {s = "the universal set" ; p = Named} ;
     ListOf xs = simple (glue (glue "[" xs) "]") ;
     -- An element of a subtype, such as C(z) as an element of the range of C.
     Elem a = simple (glue (glue "⟨" (operand a)) "⟩") ;

@@ -88,7 +88,7 @@ IsNotLbl	label	Its negation: “X is not *label*”, or “it is false that X *l
 LblHolds	label	A predicate constant with several arguments: “*label*(X₁, …, Xₖ)”.	PZ 2026-11-29
 LblFails	label	Its negation: “*label*(X₁, …, Xₖ) does not hold”; no quantifier follows it.	PZ 2026-11-29
 LblProp	label	A proposition constant: “*label* holds”.	
-AssumeClass	label	An instance argument for a class constant: “Assume that α is *label*”.	PZ 2026-11-29
+AssumeClass	label	An instance argument for a class constant: “Assume that α is *label*”, or “Assume that α *label*” when the label begins with a verb (is, has, …), as for IsLbl.	PZ 2026-11-29
 AssumeClassTwo	label	“Assume that α and β are *label*.” is the two instance arguments [c α] [c β], in this order: the same as “Assume that α is *label*. Assume that β is *label*.”	PZ 2026-11-29
 AssumeClassThree	label	“Assume that α, β and γ are *label*.” is the three instance arguments [c α] [c β] [c γ], in this order.	PZ 2026-11-29
 AssumeIsTwo	label	“Assume that α is X and Y.” is the two instance arguments [X α] [Y α], in this order: the same as “Assume that α is X. Assume that α is Y.” X and Y are labels or “infinite”.	PZ 2026-11-29
@@ -149,6 +149,7 @@ OneBind	plumbing	One chosen object.	PZ 2026-11-29
 MoreBinds	plumbing	Chosen objects, listed in Lean's order.	PZ 2026-11-29
 Pair	notation	(X, Y) is the ordered pair of X and Y.	PZ 2026-11-29
 UnitT	notation	() is the only element of the type with one element.	PZ 2026-11-29
+Univ	notation	“the universal set” is Set.univ, the set of all elements of the type at hand; Lean infers the type from the context.	PZ 2026-11-29
 ListNil	notation	[] is the empty list.	PZ 2026-11-29
 ListOf	notation	[X₁, …, Xₖ] is the list of X₁, …, Xₖ in this order.	PZ 2026-11-29
 Elem	hidden	⟨X⟩ is X as an element of a subtype, such as C(z) as an element of the range of C. The membership proof is left to Lean; by proof irrelevance any proof gives the same term.	PZ 2026-11-29

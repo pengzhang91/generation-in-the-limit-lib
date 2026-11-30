@@ -194,6 +194,7 @@ def one_paper(work, key, write, log):
                     **found[c]} for c, r in readings.items()]
         path = folder / f"P{key}.md"
         path.write_text(write_page(key, entries, names, missing))
+    trial, rejected = None, []
     if write:
         # A definition Lean rejects is listed with the reason, and the page is published with the rest.
         trial = verify(work, key, path, readings, modules)
@@ -206,7 +207,9 @@ def one_paper(work, key, write, log):
             entries = [e for e in entries if e["const"] not in rejected]
             path.write_text(write_page(key, entries, names, missing))
     log.append(f"## P{key}\n\nSHA-256 of the checked page: `{hashlib.sha256(path.read_bytes()).hexdigest()}`\n")
-    status = verify(work, key, path, readings, modules)
+    # With nothing rejected, the trial checked these exact bytes, so its result stands.
+    # A page rewritten without the rejected definitions is checked again.
+    status = trial if trial is not None and not rejected else verify(work, key, path, readings, modules)
     recovered = total = 0
     for c, r in readings.items():
         count, failures = roundtrip(r["g"], folder, r["gname"], sizes=SAMPLE)

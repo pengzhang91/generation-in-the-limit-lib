@@ -145,14 +145,32 @@ def prose(tex):
     return [p for p in (letters(piece) for piece in tex.split("\0")) if len(p) >= 12]
 
 
+SOURCE_SUFFIXES = {".tex", ".sty", ".def", ".macros", ".bbl"}   # the source files a quote is checked against
+
+
+def source_files(folder):
+    return sorted(f for f in (folder / "source").rglob("*") if f.suffix in SOURCE_SUFFIXES)
+
+
+def pdf_pages(pdf_bytes, folder):
+    """The text layer of each page, as pypdf extracts it. It is saved next to the PDF under the PDF's
+    SHA-256 and the pypdf version, so an unchanged PDF is not read again; a changed one is."""
+    import pypdf
+    saved = folder / f"pages-{sha(pdf_bytes)}-pypdf-{pypdf.__version__}.json"
+    if saved.exists():
+        return json.loads(saved.read_text())
+    pages = [p.extract_text() or "" for p in pypdf.PdfReader(io.BytesIO(pdf_bytes)).pages]
+    saved.write_text(json.dumps(pages, ensure_ascii=False))
+    return pages
+
+
 class Paper:
     """The downloaded files of one paper, with their normal forms."""
 
     def __init__(self, key, paper, cache=CACHE):
-        import pypdf
         self.key, self.paper, self.folder = key, paper, cache / f"P{key}"
         self.pdf_bytes = (self.folder / "paper.pdf").read_bytes()
-        pages = [p.extract_text() or "" for p in pypdf.PdfReader(io.BytesIO(self.pdf_bytes)).pages]
+        pages = pdf_pages(self.pdf_bytes, self.folder)
         self.fix_problems = []
         for fix in paper.get("ocr_fixes", []):
             n, wrong = fix["page"], fix["pdf"]
@@ -170,8 +188,7 @@ class Paper:
         self.page_items = [spaceless(plain(p)).lower() for p in pages]
         self.source = ""
         if paper.get("source"):
-            files = sorted(f for f in (self.folder / "source").rglob("*")
-                           if f.suffix in {".tex", ".sty", ".def", ".macros", ".bbl"})
+            files = source_files(self.folder)
             self.source = spaceless(uncomment("\n".join(f.read_text(errors="replace") for f in files)))
 
     def near(self, table, page, before=0):

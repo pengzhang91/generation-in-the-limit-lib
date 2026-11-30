@@ -1,5 +1,5 @@
 {
- "grammar_sha256": "6e7e8f87265408771a95292b73af4bccfcf6c532f67dc91180b89fbcda29b595",
+ "grammar_sha256": "ad3c3fa88674f46ac4ab97f845dc88efbcd24b679b7799925f1a3ba6c8637cb6",
  "texts": [
   {
    "paper": "00",
@@ -4581,7 +4581,6 @@
     "Lam",
     "LblApp",
     "LblHolds",
-    "LblT",
     "LetMany",
     "LetTy",
     "MoreArgs",
@@ -4600,6 +4599,7 @@
     "TType",
     "TVar",
     "Then",
+    "Univ",
     "V"
    ]
   },
@@ -6759,6 +6759,7 @@
     "MoreArgs",
     "OneArg",
     "Reading",
+    "Univ",
     "V"
    ]
   },
@@ -7883,6 +7884,7 @@
     "Reading",
     "TBool",
     "TReal",
+    "Univ",
     "V"
    ]
   },
@@ -11807,7 +11809,6 @@
     "Inter",
     "IsLbl",
     "LblHolds",
-    "LblT",
     "LetMany",
     "LetTy",
     "MoreArgs",
@@ -11820,6 +11821,7 @@
     "TType",
     "TVar",
     "Union",
+    "Univ",
     "V"
    ]
   },
@@ -13063,7 +13065,8 @@
     "LblT",
     "MoreArgs",
     "OneArg",
-    "Reading"
+    "Reading",
+    "Univ"
    ]
   },
   {
@@ -17328,13 +17331,13 @@
     "lean": "( Partrec ( fun h => ( select ( List.toFinset h ) ) ) )"
    },
    {
-    "size": 14,
+    "size": 13,
     "paper": "09",
     "part": "glossary",
     "heading": "glossary *is countable partition*",
     "name": "GenLimit.RepresentativeGeneration.IsCountablePartition",
-    "tree": "(Claim (Eq (LblApp l_544a22e0b345 (OneArg (Lam v_de7d1b721a1e (Call v_4ed379d418bb (OneArg (V v_de7d1b721a1e)))))) (LblT l_e073d949ecd1)))",
-    "eng": "*i union*((i ↦ groups(i))) = *univ*.",
+    "tree": "(Claim (Eq (LblApp l_544a22e0b345 (OneArg (Lam v_de7d1b721a1e (Call v_4ed379d418bb (OneArg (V v_de7d1b721a1e)))))) Univ))",
+    "eng": "*i union*((i ↦ groups(i))) = the universal set.",
     "lean": "( ( Set.iUnion ( fun i => ( groups i ) ) ) = Set.univ )"
    },
    {
@@ -17368,13 +17371,13 @@
     "lean": "( ( Monotone classes ) ∧ ( H = ( Set.iUnion ( fun n => ( classes n ) ) ) ) )"
    },
    {
-    "size": 21,
+    "size": 20,
     "paper": "15",
     "part": "glossary",
     "heading": "glossary *co single class*",
     "name": "GenLimit.KleinbergWei.PartialEnumeration.PartialTopology.coSingleClass",
-    "tree": "(DefinedAs (LblT l_46bc26ed17c4) (LblApp l_9298b26fb9c2 (MoreArgs (LblT l_e073d949ecd1) (OneArg (LblOf l_c8d50e34ef36 (Lam v_ca978112ca1b (LblApp l_834e6c4f1ce7 (OneArg (LblApp l_13e878f35ca6 (OneArg (V v_ca978112ca1b)))))))))))",
-    "eng": "By definition, *co single class* = *insert*(*univ*, the *range* of (a ↦ *compl*(*singleton*(a)))).",
+    "tree": "(DefinedAs (LblT l_46bc26ed17c4) (LblApp l_9298b26fb9c2 (MoreArgs Univ (OneArg (LblOf l_c8d50e34ef36 (Lam v_ca978112ca1b (LblApp l_834e6c4f1ce7 (OneArg (LblApp l_13e878f35ca6 (OneArg (V v_ca978112ca1b)))))))))))",
+    "eng": "By definition, *co single class* = *insert*(the universal set, the *range* of (a ↦ *compl*(*singleton*(a)))).",
     "lean": "( GenLimit.KleinbergWei.PartialEnumeration.PartialTopology.coSingleClass = ( Insert.insert Set.univ ( Set.range ( fun a => ( HasCompl.compl ( Singleton.singleton a ) ) ) ) ) )"
    }
   ],
@@ -18838,13 +18841,13 @@
     "lean": "( GenLimit.Replay.nonuniformHardClass = ( ( Singleton.singleton GenLimit.Replay.upperLanguage ) ∪ ( Set.range GenLimit.Replay.cutoffLanguage ) ) )"
    },
    {
-    "size": 17,
+    "size": 16,
     "paper": "28",
     "part": "glossary",
     "heading": "glossary *overlapping cover*",
     "name": "GenLimit.ContrastiveGeneration.OverlappingCover",
-    "tree": "(Claim (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Eq (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) (LblT l_e073d949ecd1))))",
-    "eng": "h ∩ g is *set nonempty* and h ∪ g = *univ*.",
+    "tree": "(Claim (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Eq (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) Univ)))",
+    "eng": "h ∩ g is *set nonempty* and h ∪ g = the universal set.",
     "lean": "( ( Set.Nonempty ( h ∩ g ) ) ∧ ( ( h ∪ g ) = Set.univ ) )"
    },
    {
@@ -19162,13 +19165,13 @@
     "lean": "( a ∈ ( ( C i ) ∩ ( C j ) ) )"
    },
    {
-    "size": 17,
+    "size": 16,
     "paper": "28",
     "part": "glossary",
     "heading": "glossary *overlapping cover*",
     "name": "GenLimit.ContrastiveGeneration.OverlappingCover",
-    "tree": "(Claim (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Eq (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) (LblT l_e073d949ecd1))))",
-    "eng": "h ∩ g is *set nonempty* and h ∪ g = *univ*.",
+    "tree": "(Claim (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Eq (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) Univ)))",
+    "eng": "h ∩ g is *set nonempty* and h ∪ g = the universal set.",
     "lean": "( ( Set.Nonempty ( h ∩ g ) ) ∧ ( ( h ∪ g ) = Set.univ ) )"
    },
    {
@@ -19210,6 +19213,58 @@
     "tree": "(DefinedAs (LblApp l_a07f1c9f2195 (MoreArgs (FamT f_c4694f2e93d5) (MoreArgs (V v_2d711642b726) (OneArg (V v_594e519ae499))))) (LblApp l_546b21d55745 (MoreArgs (Inter (LblApp l_af604b05b318 (MoreArgs (V v_2d711642b726) (OneArg (LblApp l_ce4f0643598a (MoreArgs (LblApp l_d1aec1bfabc8 (OneArg (FamT f_c4694f2e93d5))) (OneArg (V v_2d711642b726))))))) (Lang f_c4694f2e93d5 v_594e519ae499)) (MoreArgs (Lang f_c4694f2e93d5 v_594e519ae499) (OneArg (LblApp l_68b6663104dc (MoreArgs (FamT f_c4694f2e93d5) (OneArg (V v_594e519ae499)))))))))",
     "eng": "By definition, *partial patient lower density*(O, x, z) = *relative lower density*(*generator first*(x, *output*(*closure*(O), x)) ∩ L_z, L_z, *oracle family infinite*(O, z)).",
     "lean": "( ( GenLimit.PartialEnumeration.partialPatientLowerDensity O x z ) = ( GenLimit.PatientScope.relativeLowerDensity ( ( GenLimit.GeneratorFirst x ( GenLimit.PatientMachine.output ( GenLimit.PartialEnumeration.closure O ) x ) ) ∩ ( O.language z ) ) ( O.language z ) ( GenLimit.OracleFamily.infinite' O z ) ) )"
+   }
+  ],
+  "Univ": [
+   {
+    "size": 13,
+    "paper": "09",
+    "part": "glossary",
+    "heading": "glossary *is countable partition*",
+    "name": "GenLimit.RepresentativeGeneration.IsCountablePartition",
+    "tree": "(Claim (Eq (LblApp l_544a22e0b345 (OneArg (Lam v_de7d1b721a1e (Call v_4ed379d418bb (OneArg (V v_de7d1b721a1e)))))) Univ))",
+    "eng": "*i union*((i ↦ groups(i))) = the universal set.",
+    "lean": "( ( Set.iUnion ( fun i => ( groups i ) ) ) = Set.univ )"
+   },
+   {
+    "size": 13,
+    "paper": "32",
+    "part": "glossary",
+    "heading": "glossary *natural*",
+    "name": "GenLimit.KleinbergWei.PartialEnumeration.Sharpness.natural",
+    "tree": "(DefinedAs (LblT l_2a18b12c775e) (LblApp l_b86724c62e49 (MoreArgs Univ (MoreArgs (LblT l_a56145270ce6) (OneArg (LblT l_73b74d532445))))))",
+    "eng": "By definition, *natural* = *ordered language mk*(the universal set, *id*, *injective id*).",
+    "lean": "( GenLimit.KleinbergWei.PartialEnumeration.Sharpness.natural = ( GenLimit.KleinbergWei.OrderedLanguage.mk (range_enumeration := by first \\| assumption \\| linarith \\| positivity \\| simp_all +zetaDelta) Set.univ id Function.injective_id ) )"
+   },
+   {
+    "size": 16,
+    "paper": "28",
+    "part": "glossary",
+    "heading": "glossary *overlapping cover*",
+    "name": "GenLimit.ContrastiveGeneration.OverlappingCover",
+    "tree": "(Claim (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Eq (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) Univ)))",
+    "eng": "h ∩ g is *set nonempty* and h ∪ g = the universal set.",
+    "lean": "( ( Set.Nonempty ( h ∩ g ) ) ∧ ( ( h ∪ g ) = Set.univ ) )"
+   },
+   {
+    "size": 20,
+    "paper": "15",
+    "part": "glossary",
+    "heading": "glossary *co single class*",
+    "name": "GenLimit.KleinbergWei.PartialEnumeration.PartialTopology.coSingleClass",
+    "tree": "(DefinedAs (LblT l_46bc26ed17c4) (LblApp l_9298b26fb9c2 (MoreArgs Univ (OneArg (LblOf l_c8d50e34ef36 (Lam v_ca978112ca1b (LblApp l_834e6c4f1ce7 (OneArg (LblApp l_13e878f35ca6 (OneArg (V v_ca978112ca1b)))))))))))",
+    "eng": "By definition, *co single class* = *insert*(the universal set, the *range* of (a ↦ *compl*(*singleton*(a)))).",
+    "lean": "( GenLimit.KleinbergWei.PartialEnumeration.PartialTopology.coSingleClass = ( Insert.insert Set.univ ( Set.range ( fun a => ( HasCompl.compl ( Singleton.singleton a ) ) ) ) ) )"
+   },
+   {
+    "size": 28,
+    "paper": "17",
+    "part": "glossary",
+    "heading": "glossary *theorem six four family*",
+    "name": "GenLimit.InfiniteContamination.theoremSixFourFamily",
+    "tree": "(DefinedAs (LblApp l_7616d7c83cd9 (MoreArgs (V v_148de9c5a7a4) (OneArg (V v_3e23e8160039)))) (LblApp l_8f7225c96b88 (MoreArgs (LblApp l_d4035e75fdf8 (MoreArgs (V v_3e23e8160039) (OneArg (LblT l_df05c6025c86)))) (MoreArgs Univ (OneArg (LblApp l_573122827762 (OneArg (V v_148de9c5a7a4))))))))",
+    "eng": "By definition, *theorem six four family*(p, b) = *ite*(*eq*(b, *true*), the universal set, *floor increment language*(p)).",
+    "lean": "( ( GenLimit.InfiniteContamination.theoremSixFourFamily p b ) = ( ite ( Eq b Bool.true ) Set.univ ( GenLimit.InfiniteContamination.floorIncrementLanguage p ) ) )"
    }
   ],
   "TInt": [
@@ -19760,7 +19815,7 @@
     "heading": "glossary *geometric volume*",
     "name": "GenLimit.KleinbergWei.Banach.geometricVolume",
     "tree": "(DefinedAs (LblApp l_ae94e3e2e8cb (MoreArgs (V v_acac86c0e609) (OneArg (V v_0bfe935e70c3)))) (LblApp l_a61e6cd7632e (MoreArgs (LblT l_e211a5353f1e) (OneArg (Lam v_de7d1b721a1e (LblApp l_101a752f68e3 (OneArg (Minus (Call v_0bfe935e70c3 (OneArg (V v_de7d1b721a1e))) (Call v_acac86c0e609 (OneArg (V v_de7d1b721a1e)))))))))))",
-    "eng": "By definition, *geometric volume*(l, u) = *prod*(*finset univ*, (i ↦ *to nat*(u(i) − l(i)))).",
+    "eng": "By definition, *geometric volume*(l, u) = *prod*(*univ*, (i ↦ *to nat*(u(i) − l(i)))).",
     "lean": "( ( GenLimit.KleinbergWei.Banach.geometricVolume l u ) = ( Finset.prod Finset.univ ( fun i => ( Int.toNat ( ( u i ) - ( l i ) ) ) ) ) )"
    }
   ],

@@ -15,7 +15,7 @@ python3 GenLimitLean/IRStatement/Scripts/cards.py   # RULE-CARDS.md from the sav
 python3 GenLimitLean/IRStatement/Scripts/pairs.py   # minimal pairs → MINIMAL-PAIRS.md
 ```
 
-`web.py` builds a page only if a check log records a pass for the saved readings' exact bytes, and only if every quotation in [PaperStatements/](PaperStatements/) passes [quotes.py](Scripts/quotes.py): LaTeX quotations must occur in the arXiv source and their prose on the stated page of the PDF; plain-text quotations must occur on the stated page. A statement that is only a formula is placed by its number, printed within one page. `--fetch` downloads the arXiv and PMLR papers into `local/papers/`. P00, P00A, P26 and P27 are marked `supplied`: their PDFs are never downloaded and are copied by hand to `local/papers/Pxx/paper.pdf`. P00 and P00A are scans with no source: their quotations are transcribed from the scan, their words are checked against the scan's text layer (with listed OCR corrections), and their formulas are not checked; the page says so.
+`web.py` builds a page only if a check log records a pass for the saved readings' exact bytes, and only if every quotation in [PaperStatements/](PaperStatements/) passes [quotes.py](Scripts/quotes.py): LaTeX quotations must occur in the arXiv source and their prose on the stated page of the PDF; plain-text quotations must occur on the stated page. A statement that is only a formula is placed by its number, printed within one page. `--fetch` downloads the arXiv and PMLR papers into `local/papers/`. P00, P00A, P26 and P27 are marked `supplied`: their PDFs are never downloaded and are copied by hand to `local/papers/Pxx/paper.pdf`. P00 and P00A are scans with no source: their quotations are transcribed from the scan, their words are checked against the scan's text layer (with listed OCR corrections), and their formulas are not checked; the page says so. The text layer of each PDF is saved next to it under the PDF's SHA-256, and a passing check of the citations in [Unfolding.tsv](Tables/Unfolding.tsv) is saved in `local/cache/` under a fingerprint of the rows, the paper's files, the tool versions and the checking code; a change in any of them checks again. Deleting these files only makes the next run slower.
 
 The two full runs, `reader.py --all` and `glossary.py`, also save which rules their checked texts use (`RULE-USAGE.json` next to each log) and rewrite [RULE-CARDS.md](RULE-CARDS.md) from both, so the cards count every reading and every glossary definition.
 
@@ -27,10 +27,10 @@ The two full runs, `reader.py --all` and `glossary.py`, also save which rules th
 
 ## Current results
 
-- 329 declarations in the `Results/Overview.lean` files of 35 papers (P00–P39). 328 have a checked reading; Lean rejects the reading of P21 `example_4_11`, which its page lists without one. P38 is not read yet (`NOT_YET` in [reader.py](Scripts/reader.py)).
+- 329 declarations in the `Results/Overview.lean` files of 35 papers (P00–P39). 328 have a checked reading; Lean rejects the reading of P21 `example_4_11`, which its page lists without one. P38 and P43 are not read yet (`NOT_YET` in [reader.py](Scripts/reader.py)).
 - 554 glossary definitions are checked the same way. A label that unfolding removes from a page leaves its glossary too.
-- Every random tree comes back as the only parse of its own English (35,403 trees for the readings, 27,520 for the glossary).
-- 164 of the 169 rules are used. 327 of the 328 statements on the web pages have a quotation checked against the paper; the other is a Lean-only helper.
+- Every random tree comes back as the only parse of its own English (35,309 trees for the readings, 27,535 for the glossary).
+- 165 of the 170 rules are used. 327 of the 328 statements on the web pages have a quotation checked against the paper; the other is a Lean-only helper.
 
 ## What is checked for every reading
 
@@ -50,7 +50,7 @@ The two full runs, `reader.py --all` and `glossary.py`, also save which rules th
 
 | Part | Review |
 | --- | --- |
-| The GF rules, shown as generated cards in [RULE-CARDS.md](RULE-CARDS.md), each with up to two real examples from the checked readings | **Yes, once per rule.** 164 of the 169 rules are used by the 882 checked texts: the 328 readings of P00–P39 and 554 glossary definitions. They are grouped into seven tiers by how much care they need. Sign a rule in [RuleTiers.tsv](Tables/RuleTiers.tsv). |
+| The GF rules, shown as generated cards in [RULE-CARDS.md](RULE-CARDS.md), each with up to two real examples from the checked readings | **Yes, once per rule.** 165 of the 170 rules are used by the 882 checked texts: the 328 readings of P00–P39 and 554 glossary definitions. They are grouped into seven tiers by how much care they need. Sign a rule in [RuleTiers.tsv](Tables/RuleTiers.tsv). |
 | The sentence frames and noun phrases in [Frames.tsv](Tables/Frames.tsv) | **Yes, once per row.** Read the label's glossary entry, which states the definition in the same sentence (see "Sentence frames" below). |
 | The label algorithm (`label_words`, `labels`, `plural` and `VERBS`) | **Yes, once.** It makes the label of every constant mechanically, so the 775 constants with a label on the reading pages need no review of their own. |
 | The three formal devices in [Vocabulary.lean](Vocabulary.lean) | **Yes, once.** |
@@ -141,9 +141,11 @@ Each page ends with a table mapping its labels to Lean constants. Arguments are 
 | function | *label*(X, Y), or *label* with no explicit argument | `c X Y`, `c` |
 | function of one argument with the frame `the {label} of {1}` | the *label* of X, e.g. the *range* of f | `c X` |
 | type | a *label* over A and B | `c A B` |
-| class instance | Assume that α is *label*. | `[c α]` |
+| class instance | Assume that α is *label*, or Assume that α *label* when the label begins with a verb such as *is* | `[c α]` |
 | adjacent instances of one class, up to three | Assume that α and β are *label*. | `[c α] [c β]` |
 | adjacent instances on one type, up to three | Assume that α is *label₁* and *label₂*. Assume that α is *label* and infinite. | `[c₁ α] [c₂ α]`, `[c α] [Infinite α]` |
+
+A class whose label begins with a verb is never merged: it keeps a sentence of its own.
 
 A proof argument is not shown when it is an assumption in scope: *scheduler entry time*(f, i) stands for `schedulerEntryTime f (hf := by assumption) i`, and the assumption needs no name ("call this assumption hf" disappears). Another proof argument is not shown either when Lean proves it from the context: the exporter tries the tactic `first | assumption | linarith | positivity | simp_all +zetaDelta` on the argument's type, and only a proof it finds is hidden; the label then stands for `c (h := by …)` with that tactic. Proofs do not change what a statement says (proof irrelevance), and the kernel checks the result. The label algorithm writes such a constant as `c#h` (`c#h!` for the tactic) internally; the page's label table shows `c`.
 
@@ -167,7 +169,7 @@ These conventions are part of the structure rules. Their cards say what to check
 - "All of the following hold:" is followed by a bullet for each conjunct. "The following are equivalent:", "At least one of the following holds:" and "Exactly one of the following holds:" are followed by two bullets.
 - "for every x ∈ S" after an atomic claim covers only that claim. Before a claim, it covers all of it.
 - "Let t ≥ T." and "for every t ≥ T" bind a natural number t, and so do "for every i < n" and "there is i < n such that".
-- Notation: (x, y) is a pair, [x, y] a list, () the element of the one-point type, {0, …, k − 1} is Fin k, {0, …, m} is Fin (m + 1), {0, 1, …, n − 1} is the finite set `Finset.range n`, ⟨x⟩ is x as an element of a subtype, "a member of S" is an element of the set S as a type (↥S), "the set F" is a finite set F as a set, and (x ∈ T ↦ Y) is a function whose argument Y does not use (or uses only under a coercion), so its type is shown.
+- Notation: (x, y) is a pair, [x, y] a list, () the element of the one-point type, {0, …, k − 1} is Fin k, {0, …, m} is Fin (m + 1), “the universal set” is `Set.univ`, {0, 1, …, n − 1} is the finite set `Finset.range n`, ⟨x⟩ is x as an element of a subtype, "a member of S" is an element of the set S as a type (↥S), "the set F" is a finite set F as a set, and (x ∈ T ↦ Y) is a function whose argument Y does not use (or uses only under a coercion), so its type is shown.
 - "Let F = …, with languages M_0, M_1, M_2, …." names a family of languages given by a formula; M_i is its i-th language.
 - Brackets mark compound operands and compound left conjuncts, and "and" and "or" never mix without brackets.
 - Introductions share a paragraph. Each choice and each run of assumptions starts a new one.

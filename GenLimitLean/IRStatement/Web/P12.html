@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2507.15319v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2507.15319v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -76,7 +76,7 @@
       (UniformlyGeneratableWithoutRepetitions C₂ ∧
         UniformlyGeneratableWithoutSamples C₂) ∧
       ¬GeneratableInLimitWithoutRepetitions (C₁ ∪ C₂)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L29">Overview.lean, line 29</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L29">Overview.lean, line 29</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝒞_1» : ( Set ( GenLimit.Generic.Language ℕ ) ) , ∃ «𝒞_2» : ( Set ( GenLimit.Generic.Language ℕ ) ) , ( ( ( GenLimit.NoiseLossFeedback.NonuniformlyGeneratableWithoutRepetitions «𝒞_1» ) ∧ ( GenLimit.NoiseLossFeedback.GeneratableInLimitWithoutSamples «𝒞_1» ) ) ) ∧ ( ( ( ( GenLimit.NoiseLossFeedback.UniformlyGeneratableWithoutRepetitions «𝒞_2» ) ∧ ( GenLimit.NoiseLossFeedback.UniformlyGeneratableWithoutSamples «𝒞_2» ) ) ) ∧ ( ( ¬ ( GenLimit.NoiseLossFeedback.GeneratableInLimitWithoutRepetitions ( «𝒞_1» ∪ «𝒞_2» ) ) ) ) ) )</code></pre></div>
   </details>
@@ -103,7 +103,7 @@
         UniformlyGeneratableWithoutSamples C) ∧
       (NonuniformlyNoisilyGeneratable C ↔
         GeneratableInLimitWithoutSamples C)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L42">Overview.lean, line 42</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L42">Overview.lean, line 42</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒞» : ( Set ( GenLimit.Generic.Language ℕ ) ) ) , ∀ ( _ : ( ∀ L ∈ «𝒞» , ( Set.Infinite L ) ) ) , ( ( ( GenLimit.NoiseLossFeedback.UniformlyNoisilyGeneratable «𝒞» ) ↔ ( GenLimit.NoiseLossFeedback.UniformlyGeneratableWithoutSamples «𝒞» ) ) ) ∧ ( ( ( GenLimit.NoiseLossFeedback.NonuniformlyNoisilyGeneratable «𝒞» ) ↔ ( GenLimit.NoiseLossFeedback.GeneratableInLimitWithoutSamples «𝒞» ) ) )</code></pre></div>
   </details>
@@ -128,7 +128,7 @@
     (C : LanguageClass α) :
     GeneratableInLimitWithoutSamples C ↔
       HasIncreasingInfiniteCoreCover C</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L52">Overview.lean, line 52</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L52">Overview.lean, line 52</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ ( «𝒞» : ( Set ( GenLimit.Generic.Language α ) ) ) , ( ( GenLimit.NoiseLossFeedback.GeneratableInLimitWithoutSamples «𝒞» ) ↔ ( GenLimit.NoiseLossFeedback.HasIncreasingInfiniteCoreCover «𝒞» ) )</code></pre></div>
   </details>
@@ -155,7 +155,7 @@
         IsUniformInfiniteOmissionGenerator gen C) ∧
       (∀ gen, IsNonuniformGenerator gen C →
         IsNonuniformInfiniteOmissionGenerator gen C)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L61">Overview.lean, line 61</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L61">Overview.lean, line 61</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ ( «𝒞» : ( Set ( GenLimit.Generic.Language α ) ) ) , ∀ ( _ : ( ∀ L ∈ «𝒞» , ( Set.Infinite L ) ) ) , ( ∀ ( G : ( GenLimit.Generic.Generator α ) ) , ∀ ( _ : ( GenLimit.NoiseLossFeedback.IsUniformGenerator G «𝒞» ) ) , ( GenLimit.NoiseLossFeedback.IsUniformInfiniteOmissionGenerator G «𝒞» ) ) ∧ ( ∀ ( G : ( GenLimit.Generic.Generator α ) ) , ∀ ( _ : ( GenLimit.NoiseLossFeedback.IsNonuniformGenerator G «𝒞» ) ) , ( GenLimit.NoiseLossFeedback.IsNonuniformInfiniteOmissionGenerator G «𝒞» ) )</code></pre></div>
   </details>
@@ -183,7 +183,7 @@
             ¬GeneratableInLimitWithOmissions C (i + 1) ∧
               GeneratableInLimitWithNoiseLevel C i ∧
                 ¬GeneratableInLimitWithNoiseLevel C (i + 1)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L75">Overview.lean, line 75</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L75">Overview.lean, line 75</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( i : ℕ ) , ( ∃ «𝒞» : ( Set ( GenLimit.Generic.Language ℤ ) ) , ( ( ∀ L ∈ «𝒞» , ( Set.Infinite L ) ) ) ∧ ( ( ( GenLimit.NoiseLossFeedback.GeneratableInLimitWithOmissions «𝒞» i ) ) ∧ ( ( ( ¬ ( GenLimit.NoiseLossFeedback.GeneratableInLimitWithOmissions «𝒞» ( i + 1 ) ) ) ) ∧ ( ( ( GenLimit.NoiseLossFeedback.GeneratableInLimitWithNoiseLevel «𝒞» i ) ) ∧ ( ( ¬ ( GenLimit.NoiseLossFeedback.GeneratableInLimitWithNoiseLevel «𝒞» ( i + 1 ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -206,7 +206,7 @@
     ∃ C : LanguageClass ℤ,
       (∀ i : ℕ, GeneratableInLimitWithNoiseLevel C i) ∧
         ¬NoisilyGeneratableInLimit C</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L87">Overview.lean, line 87</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L87">Overview.lean, line 87</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝒞» : ( Set ( GenLimit.Generic.Language ℤ ) ) , ( ( ∀ i : ℕ , ( GenLimit.NoiseLossFeedback.GeneratableInLimitWithNoiseLevel «𝒞» i ) ) ) ∧ ( ( ¬ ( GenLimit.NoiseLossFeedback.NoisilyGeneratableInLimit «𝒞» ) ) ) )</code></pre></div>
   </details>
@@ -230,7 +230,7 @@
       GeneratableInLimitWithTotalFeedback C ∧
         ¬GeneratableInLimitWithoutRepetitions C ∧
         ∀ budget : ℕ, ¬GeneratableInLimitWithQueries C budget</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L96">Overview.lean, line 96</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L96">Overview.lean, line 96</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>( ∃ «𝒞» : ( Set ( GenLimit.Generic.Language ℕ ) ) , ( ( GenLimit.NoiseLossFeedback.GeneratableInLimitWithTotalFeedback «𝒞» ) ) ∧ ( ( ( ¬ ( GenLimit.NoiseLossFeedback.GeneratableInLimitWithoutRepetitions «𝒞» ) ) ) ∧ ( ( ∀ budget : ℕ , ( ¬ ( GenLimit.NoiseLossFeedback.GeneratableInLimitWithQueries «𝒞» budget ) ) ) ) ) )</code></pre></div>
   </details>
@@ -252,7 +252,7 @@
     <summary><span class="form-label">Lean statement</span> <code class="name">theorem_1_8</code></summary>
     <div class="source"><code class="name">GenLimit.NoiseLossFeedback.Results.theorem_1_8</code><p class="doc"><span>Docstring.</span> Summary Theorem 1.8: every explicitly indexed countable language family is non-uniformly identifiable with membership feedback.</p><pre><code>theorem theorem_1_8 (C : GenLimit.Generic.LanguageFamily ℕ) :
     NonuniformlyIdentifiableWithFeedback C</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L106">Overview.lean, line 106</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Results/Overview.lean#L106">Overview.lean, line 106</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language ℕ ) ) ) , ( GenLimit.NoiseLossFeedback.NonuniformlyIdentifiableWithFeedback «𝒞» )</code></pre></div>
   </details>
@@ -273,114 +273,114 @@
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α. Let i ∈ ℕ.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.GeneratableInLimitWithNoiseLevel">generatable in limit with noise level</em> i if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that <em title="GenLimit.NoiseLossFeedback.IsLimitGeneratorWithNoiseLevel">is limit generator with noise level</em>(gen, C, i).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/FiniteNoiseSeparation.lean#L39">Lean definition, line 39</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/FiniteNoiseSeparation.lean#L39">Lean definition, line 39</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-GeneratableInLimitWithOmissions">
             <h3><em>generatable in limit with omissions</em> <code>GenLimit.NoiseLossFeedback.GeneratableInLimitWithOmissions</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α. Let i ∈ ℕ.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.GeneratableInLimitWithOmissions">generatable in limit with omissions</em> i if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that <em title="GenLimit.NoiseLossFeedback.IsLimitGeneratorWithOmissions">is limit generator with omissions</em>(gen, C, i).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/FiniteOmissionSeparation.lean#L48">Lean definition, line 48</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/FiniteOmissionSeparation.lean#L48">Lean definition, line 48</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-GeneratableInLimitWithQueries">
             <h3><em>generatable in limit with queries</em> <code>GenLimit.NoiseLossFeedback.GeneratableInLimitWithQueries</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α. Let budget ∈ ℕ.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.GeneratableInLimitWithQueries">generatable in limit with queries</em> budget if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.NoiseLossFeedback.FeedbackGenerator">feedback generator</em> gen over α such that <em title="GenLimit.NoiseLossFeedback.IsLimitFeedbackGeneratorWithQueries">is limit feedback generator with queries</em>(gen, C, budget).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/FiniteFeedback.lean#L184">Lean definition, line 184</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/FiniteFeedback.lean#L184">Lean definition, line 184</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-GeneratableInLimitWithTotalFeedback">
             <h3><em>generatable in limit with total feedback</em> <code>GenLimit.NoiseLossFeedback.GeneratableInLimitWithTotalFeedback</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.GeneratableInLimitWithTotalFeedback">generatable in limit with total feedback</em> if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.NoiseLossFeedback.TotalFeedbackGenerator">total feedback generator</em> gen over α such that <em title="GenLimit.NoiseLossFeedback.IsLimitTotalFeedbackGenerator">is limit total feedback generator</em>(gen, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/TotalFeedback.lean#L180">Lean definition, line 180</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/TotalFeedback.lean#L180">Lean definition, line 180</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-GeneratableInLimitWithoutRepetitions">
             <h3><em>generatable in limit without repetitions</em> <code>GenLimit.NoiseLossFeedback.GeneratableInLimitWithoutRepetitions</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.GeneratableInLimitWithoutRepetitions">generatable in limit without repetitions</em> if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that <em title="GenLimit.NoiseLossFeedback.IsLimitGeneratorWithoutRepetitions">is limit generator without repetitions</em>(gen, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Repetitions.lean#L104">Lean definition, line 104</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Repetitions.lean#L104">Lean definition, line 104</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-GeneratableInLimitWithoutSamples">
             <h3><em>generatable in limit without samples</em> <code>GenLimit.NoiseLossFeedback.GeneratableInLimitWithoutSamples</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.GeneratableInLimitWithoutSamples">generatable in limit without samples</em> if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.NoiseLossFeedback.WithoutSamplesGenerator">without samples generator</em> gen over α such that <em title="GenLimit.NoiseLossFeedback.GeneratesInLimitWithoutSamples">generates in limit without samples</em>(gen, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/WithoutSamples.lean#L45">Lean definition, line 45</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/WithoutSamples.lean#L45">Lean definition, line 45</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-Generator">
             <h3><em>generator</em> <code>GenLimit.Generic.Generator</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.Generic.Generator">generator</em> over α is a <em title="GenLimit.Generic.FiniteHistoryOperator">finite history operator</em> over α and α.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L40">Lean definition, line 40</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L40">Lean definition, line 40</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-HasIncreasingInfiniteCoreCover">
             <h3><em>has increasing infinite core cover</em> <code>GenLimit.NoiseLossFeedback.HasIncreasingInfiniteCoreCover</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C <em title="GenLimit.NoiseLossFeedback.HasIncreasingInfiniteCoreCover">has increasing infinite core cover</em> if and only if the following holds.</p>
 <p>There is a sequence classes of <em title="GenLimit.Generic.LanguageClass">language classes</em> over α such that <em title="GenLimit.NoiseLossFeedback.IsIncreasingInfiniteCoreCover">is increasing infinite core cover</em>(C, classes).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/NoSampleCharacterization.lean#L39">Lean definition, line 39</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/NoSampleCharacterization.lean#L39">Lean definition, line 39</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-IsNonuniformGenerator">
             <h3><em>is nonuniform generator</em> <code>GenLimit.NoiseLossFeedback.IsNonuniformGenerator</code></h3>
             <div class="reading"><p>Let α be a type. Let gen be a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> over α. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, gen <em title="GenLimit.NoiseLossFeedback.IsNonuniformGenerator">is nonuniform generator</em> for C if and only if <em title="GenLimit.Generic.IsTargetwiseEventuallyCorrect">is targetwise eventually correct</em>(<em title="GenLimit.NoiseLossFeedback.CorrectAt">correct at</em>, <em title="GenLimit.NoiseLossFeedback.ExactEnumeration">exact enumeration</em>, gen, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/InfiniteOmissions.lean#L42">Lean definition, line 42</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/InfiniteOmissions.lean#L42">Lean definition, line 42</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-IsNonuniformInfiniteOmissionGenerator">
             <h3><em>is nonuniform infinite omission generator</em> <code>GenLimit.NoiseLossFeedback.IsNonuniformInfiniteOmissionGenerator</code></h3>
             <div class="reading"><p>Let α be a type. Let gen be a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> over α. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, gen <em title="GenLimit.NoiseLossFeedback.IsNonuniformInfiniteOmissionGenerator">is nonuniform infinite omission generator</em> for C if and only if <em title="GenLimit.Generic.IsTargetwiseEventuallyCorrect">is targetwise eventually correct</em>(<em title="GenLimit.NoiseLossFeedback.CorrectAt">correct at</em>, <em title="GenLimit.NoiseLossFeedback.InfiniteOmissionEnumeration">infinite omission enumeration</em>, gen, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/InfiniteOmissions.lean#L56">Lean definition, line 56</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/InfiniteOmissions.lean#L56">Lean definition, line 56</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-IsUniformGenerator">
             <h3><em>is uniform generator</em> <code>GenLimit.NoiseLossFeedback.IsUniformGenerator</code></h3>
             <div class="reading"><p>Let α be a type. Let gen be a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> over α. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, gen <em title="GenLimit.NoiseLossFeedback.IsUniformGenerator">is uniform generator</em> for C if and only if <em title="GenLimit.Generic.IsUniformEventuallyCorrect">is uniform eventually correct</em>(<em title="GenLimit.NoiseLossFeedback.CorrectAt">correct at</em>, <em title="GenLimit.NoiseLossFeedback.ExactEnumeration">exact enumeration</em>, gen, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/InfiniteOmissions.lean#L35">Lean definition, line 35</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/InfiniteOmissions.lean#L35">Lean definition, line 35</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-IsUniformInfiniteOmissionGenerator">
             <h3><em>is uniform infinite omission generator</em> <code>GenLimit.NoiseLossFeedback.IsUniformInfiniteOmissionGenerator</code></h3>
             <div class="reading"><p>Let α be a type. Let gen be a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> over α. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, gen <em title="GenLimit.NoiseLossFeedback.IsUniformInfiniteOmissionGenerator">is uniform infinite omission generator</em> for C if and only if <em title="GenLimit.Generic.IsUniformEventuallyCorrect">is uniform eventually correct</em>(<em title="GenLimit.NoiseLossFeedback.CorrectAt">correct at</em>, <em title="GenLimit.NoiseLossFeedback.InfiniteOmissionEnumeration">infinite omission enumeration</em>, gen, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/InfiniteOmissions.lean#L49">Lean definition, line 49</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/InfiniteOmissions.lean#L49">Lean definition, line 49</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-NoisilyGeneratableInLimit">
             <h3><em>noisily generatable in limit</em> <code>GenLimit.NoiseLossFeedback.NoisilyGeneratableInLimit</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.NoisilyGeneratableInLimit">noisily generatable in limit</em> if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that <em title="GenLimit.NoiseLossFeedback.IsNoisyLimitGenerator">is noisy limit generator</em>(gen, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/NoisyWithoutSamples.lean#L66">Lean definition, line 66</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/NoisyWithoutSamples.lean#L66">Lean definition, line 66</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-NonuniformlyGeneratableWithoutRepetitions">
             <h3><em>nonuniformly generatable without repetitions</em> <code>GenLimit.NoiseLossFeedback.NonuniformlyGeneratableWithoutRepetitions</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.NonuniformlyGeneratableWithoutRepetitions">nonuniformly generatable without repetitions</em> if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that gen <a class="label" href="#def-GenLimit-NoiseLossFeedback-IsNonuniformGenerator" title="GenLimit.NoiseLossFeedback.IsNonuniformGenerator"><em>is nonuniform generator</em></a> for C.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Repetitions.lean#L116">Lean definition, line 116</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Repetitions.lean#L116">Lean definition, line 116</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-NonuniformlyIdentifiableWithFeedback">
             <h3><em>nonuniformly identifiable with feedback</em> <code>GenLimit.NoiseLossFeedback.NonuniformlyIdentifiableWithFeedback</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageFamily">language family</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.NonuniformlyIdentifiableWithFeedback">nonuniformly identifiable with feedback</em> if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.NoiseLossFeedback.FeedbackIdentifier">feedback identifier</em> identifier over α such that <em title="GenLimit.NoiseLossFeedback.NonuniformlyIdentifiesWithFeedback">nonuniformly identifies with feedback</em>(identifier, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/FeedbackIdentification.lean#L86">Lean definition, line 86</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/FeedbackIdentification.lean#L86">Lean definition, line 86</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-NonuniformlyNoisilyGeneratable">
             <h3><em>nonuniformly noisily generatable</em> <code>GenLimit.NoiseLossFeedback.NonuniformlyNoisilyGeneratable</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.NonuniformlyNoisilyGeneratable">nonuniformly noisily generatable</em> if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that <em title="GenLimit.NoiseLossFeedback.IsNonuniformNoisyGenerator">is nonuniform noisy generator</em>(gen, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/NoisyWithoutSamples.lean#L54">Lean definition, line 54</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/NoisyWithoutSamples.lean#L54">Lean definition, line 54</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-UniformlyGeneratableWithoutRepetitions">
             <h3><em>uniformly generatable without repetitions</em> <code>GenLimit.NoiseLossFeedback.UniformlyGeneratableWithoutRepetitions</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.UniformlyGeneratableWithoutRepetitions">uniformly generatable without repetitions</em> if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that gen <a class="label" href="#def-GenLimit-NoiseLossFeedback-IsUniformGenerator" title="GenLimit.NoiseLossFeedback.IsUniformGenerator"><em>is uniform generator</em></a> for C.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Repetitions.lean#L110">Lean definition, line 110</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/Repetitions.lean#L110">Lean definition, line 110</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-UniformlyGeneratableWithoutSamples">
             <h3><em>uniformly generatable without samples</em> <code>GenLimit.NoiseLossFeedback.UniformlyGeneratableWithoutSamples</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.UniformlyGeneratableWithoutSamples">uniformly generatable without samples</em> if and only if the following holds.</p>
 <p>There is a <em title="GenLimit.NoiseLossFeedback.WithoutSamplesGenerator">without samples generator</em> gen over α such that <em title="GenLimit.NoiseLossFeedback.UniformlyGeneratesWithoutSamples">uniformly generates without samples</em>(gen, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/WithoutSamples.lean#L31">Lean definition, line 31</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/WithoutSamples.lean#L31">Lean definition, line 31</a></p>
           </div><div class="definition" id="def-GenLimit-NoiseLossFeedback-UniformlyNoisilyGeneratable">
             <h3><em>uniformly noisily generatable</em> <code>GenLimit.NoiseLossFeedback.UniformlyNoisilyGeneratable</code></h3>
             <div class="reading"><p>Let α be a type. Let C be a <em title="GenLimit.Generic.LanguageClass">language class</em> over α.</p>
 <p>By definition, C is <em title="GenLimit.NoiseLossFeedback.UniformlyNoisilyGeneratable">uniformly noisily generatable</em> if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that <em title="GenLimit.NoiseLossFeedback.IsUniformNoisyGenerator">is uniform noisy generator</em>(gen, C).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/NoisyWithoutSamples.lean#L42">Lean definition, line 42</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper12_NoiseLossAndFeedback/NoisyWithoutSamples.lean#L42">Lean definition, line 42</a></p>
           </div>
         </details>
         <footer>
-          Built from <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/Readings/P12.md">the checked readings</a> (SHA-256 <code>299623b6c258…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 790 of 790 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2507.15319v2">the PDF</a> (SHA-256 <code>ef6dc568b581…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2507.15319v2">the source</a> (SHA-256 <code>924ee6e14e12…</code>). 
+          Built from <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/Readings/P12.md">the checked readings</a> (SHA-256 <code>299623b6c258…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 774 of 774 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2507.15319v2">the PDF</a> (SHA-256 <code>ef6dc568b581…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2507.15319v2">the source</a> (SHA-256 <code>924ee6e14e12…</code>). 
         </footer>
       </main>
     </div>

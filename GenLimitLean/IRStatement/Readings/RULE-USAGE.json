@@ -1,5 +1,5 @@
 {
- "grammar_sha256": "6e7e8f87265408771a95292b73af4bccfcf6c532f67dc91180b89fbcda29b595",
+ "grammar_sha256": "ad3c3fa88674f46ac4ab97f845dc88efbcd24b679b7799925f1a3ba6c8637cb6",
  "texts": [
   {
    "paper": "00",
@@ -2843,7 +2843,6 @@
     "IsLbl",
     "Lam",
     "LblApp",
-    "LblT",
     "LetTy",
     "MoreArgs",
     "OneArg",
@@ -2856,6 +2855,7 @@
     "TType",
     "TVar",
     "Then",
+    "Univ",
     "V"
    ]
   },
@@ -3330,6 +3330,7 @@
     "TSet",
     "Then",
     "Union",
+    "Univ",
     "V"
    ]
   },
@@ -3366,6 +3367,7 @@
     "TProd",
     "TSet",
     "Then",
+    "Univ",
     "V"
    ]
   },
@@ -3904,6 +3906,7 @@
     "TType0",
     "TVar",
     "ThereAreFree",
+    "Univ",
     "V"
    ]
   },
@@ -5833,7 +5836,6 @@
     "Finally",
     "Iff",
     "LblFails",
-    "LblT",
     "LetTy",
     "MoreArgs",
     "OneArg",
@@ -5847,6 +5849,7 @@
     "TProd",
     "TSeq",
     "Then",
+    "Univ",
     "V"
    ]
   },
@@ -7207,7 +7210,6 @@
     "Lam",
     "LblApp",
     "LblOf",
-    "LblT",
     "LetTy",
     "Mem",
     "MoreArgs",
@@ -7225,6 +7227,7 @@
     "TSet",
     "Then",
     "ThereIsFree",
+    "Univ",
     "V",
     "ValuesExactly"
    ]
@@ -7292,7 +7295,6 @@
     "Injective",
     "IsLbl",
     "LblApp",
-    "LblT",
     "LetTy",
     "Mem",
     "MoreArgs",
@@ -7311,6 +7313,7 @@
     "TSet",
     "Then",
     "ThereIsFree",
+    "Univ",
     "V",
     "ValuesExactly"
    ]
@@ -7336,7 +7339,6 @@
     "LamTy",
     "LblApp",
     "LblOf",
-    "LblT",
     "Le",
     "LetTy",
     "Mem",
@@ -7358,6 +7360,7 @@
     "TSeq",
     "Then",
     "ThereIs",
+    "Univ",
     "V",
     "ValuesExactly"
    ]
@@ -8824,7 +8827,6 @@
     "IsLbl",
     "LblApp",
     "LblHolds",
-    "LblT",
     "LetMany",
     "LetTy",
     "MoreArgs",
@@ -8843,6 +8845,7 @@
     "TVar",
     "Then",
     "Union",
+    "Univ",
     "V"
    ]
   },
@@ -9920,6 +9923,7 @@
     "TLbl",
     "Then",
     "ThereIsFree",
+    "Univ",
     "V"
    ]
   },
@@ -10013,6 +10017,7 @@
     "Reading",
     "TLbl",
     "Then",
+    "Univ",
     "V"
    ]
   },
@@ -10236,6 +10241,7 @@
     "Reading",
     "TLbl",
     "Then",
+    "Univ",
     "V",
     "ValuesExactly"
    ]
@@ -10307,6 +10313,7 @@
     "TType",
     "TVar",
     "Then",
+    "Univ",
     "V"
    ]
   },
@@ -10361,6 +10368,7 @@
     "TVar",
     "Then",
     "ThereIs",
+    "Univ",
     "V",
     "ValuesExactly"
    ]
@@ -12967,13 +12975,13 @@
    },
    {
     "size": 14,
-    "paper": "11",
+    "paper": "09",
     "part": "reading",
-    "heading": "Theorem 17",
-    "name": "GenLimit.LearningAlgorithmsLimit.Results.theorem_17",
-    "tree": "(Suppose (IsLbl (Lam v_1b16b1df538b (Call v_2245c1c8daf7 (OneArg (LblApp l_3cdb5957acee (OneArg (V v_1b16b1df538b)))))) l_0f4183945bc1) SO)",
-    "eng": "Suppose that (n ↦ β(*decode turing program*(n))) is *computable*. ¶ …",
-    "lean": "∀ ( _ : ( Computable ( fun n => ( β ( GenLimit.LearningAlgorithmsLimit.decodeTuringProgram n ) ) ) ) ) , …"
+    "heading": "Corrected theorem 4.4",
+    "name": "GenLimit.RepresentativeGeneration.Published.corrected_theorem_4_4",
+    "tree": "(Suppose (Eq (LblApp l_544a22e0b345 (OneArg (Lam v_de7d1b721a1e (Call v_62ed0ff9718f (OneArg (V v_de7d1b721a1e)))))) Univ) SO)",
+    "eng": "Suppose that *i union*((i ↦ 𝒜(i))) = the universal set. ¶ …",
+    "lean": "∀ ( _ : ( ( Set.iUnion ( fun i => ( «𝒜» i ) ) ) = Set.univ ) ) , …"
    }
   ],
   "Define": [
@@ -13238,13 +13246,13 @@
   ],
   "Mem": [
    {
-    "size": 6,
+    "size": 5,
     "paper": "23",
     "part": "reading",
     "heading": "Corollary 4.3",
     "name": "GenLimit.KleinbergWei.Banach.Results.corollary_4_3",
-    "tree": "(Claim (Mem (LblT l_e073d949ecd1) (V v_871cd859f018)))",
-    "eng": "*univ* ∈ 𝒳.",
+    "tree": "(Claim (Mem Univ (V v_871cd859f018)))",
+    "eng": "the universal set ∈ 𝒳.",
     "lean": "( Set.univ ∈ «𝒳» )"
    },
    {
@@ -15328,13 +15336,13 @@
   ],
   "Eq": [
    {
-    "size": 8,
+    "size": 7,
     "paper": "32",
     "part": "reading",
     "heading": "Theorem 3.6",
     "name": "GenLimit.InfinitelyManyHallucinations.Results.theorem_3_6",
-    "tree": "(Claim (Eq (LblOf l_7dc9ba16daad (V v_559aead08264)) (LblT l_e073d949ecd1)))",
-    "eng": "the *limit* of A = *univ*.",
+    "tree": "(Claim (Eq (LblOf l_7dc9ba16daad (V v_559aead08264)) Univ))",
+    "eng": "the *limit* of A = the universal set.",
     "lean": "( ( GenLimit.InfinitelyManyHallucinations.Exhaustion.limit A ) = Set.univ )"
    },
    {
@@ -16230,13 +16238,13 @@
     "lean": "∀ ( _ : ( ∀ s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( Set.range s = K ) → ( GenLimit.KleinbergWei.Banach.cubeValid A s K ) ) ) ) , …"
    },
    {
-    "size": 24,
+    "size": 22,
     "paper": "23",
     "part": "reading",
     "heading": "Theorem 4.5",
     "name": "GenLimit.KleinbergWei.Banach.Results.theorem_4_5",
-    "tree": "(Suppose (ForallOne v_043a718774c5 (TSeq TNat) (Imp (ValuesExactly v_043a718774c5 (LblT l_e073d949ecd1)) (s_3bd484b284e6 (V v_043a718774c5) (LblApp l_d59a5b0ab0cf (MoreArgs (V v_559aead08264) (OneArg (V v_043a718774c5)))) (LblT l_e073d949ecd1)))) SO)",
-    "eng": "Suppose that for every sequence s of natural numbers, if the set of values of s is exactly *univ*, then *play*(A, s) is *element valid* on s for *univ*. ¶ …",
+    "tree": "(Suppose (ForallOne v_043a718774c5 (TSeq TNat) (Imp (ValuesExactly v_043a718774c5 Univ) (s_3bd484b284e6 (V v_043a718774c5) (LblApp l_d59a5b0ab0cf (MoreArgs (V v_559aead08264) (OneArg (V v_043a718774c5)))) Univ))) SO)",
+    "eng": "Suppose that for every sequence s of natural numbers, if the set of values of s is exactly the universal set, then *play*(A, s) is *element valid* on s for the universal set. ¶ …",
     "lean": "∀ ( _ : ( ∀ s : ( ℕ → ℕ ) , ( ( Set.range s = Set.univ ) → ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid s ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play A s ) Set.univ ) ) ) ) , …"
    },
    {
@@ -16502,6 +16510,16 @@
     "lean": "let B := { i : ℕ \\| ( ( GenLimit.KleinbergWei.OrderedLanguage.enumeration ( GenLimit.KleinbergWei.OrderedLanguage.increasing (hK := by first \\| assumption \\| linarith \\| positivity \\| simp_all +zetaDelta) ( «𝒳» z ) ) i ) ∈ ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play A s ) ) ) } ; …"
    },
    {
+    "size": 42,
+    "paper": "23",
+    "part": "reading",
+    "heading": "Corollary 4.3",
+    "name": "GenLimit.KleinbergWei.Banach.Results.corollary_4_3",
+    "tree": "(Then (Finally (ExistsSuch v_043a718774c5 (TSeq TNat) (And (Injective v_043a718774c5) (And (ValuesExactly v_043a718774c5 Univ) (Eq (LblApp l_f94d249f54f8 (OneArg (SetOfTy v_2d711642b726 TNat (ExistsSuch v_e3b98a4da31a TNat (Mem (V v_2d711642b726) (Call v_559aead08264 (OneArg (LblApp l_285b9fa37e8d (MoreArgs (V v_043a718774c5) (OneArg (Add (V v_e3b98a4da31a) (NumT n_6b86b273ff34)))))))))))) (NumT n_5feceb66ffc8)))))))",
+    "eng": "Then there is a sequence s of natural numbers such that s is injective and the set of values of s is exactly the universal set and *lower banach density*({x ∈ ℕ : there is t ∈ ℕ such that x ∈ A(*text prefix*(s, t + 1))}) = 0.",
+    "lean": "( ∃ s : ( ℕ → ℕ ) , ( ( Function.Injective s ) ∧ ( ( Set.range s = Set.univ ) ∧ ( ( GenLimit.KleinbergWei.Banach.lowerBanachDensity { x : ℕ \\| ( ∃ t : ℕ , ( x ∈ ( A ( GenLimit.textPrefix s ( t + 1 ) ) ) ) ) } ) = 0 ) ) ) )"
+   },
+   {
     "size": 43,
     "paper": "20",
     "part": "reading",
@@ -16510,16 +16528,6 @@
     "tree": "(Claim (Le (LblApp l_193d51f5a493 (MoreArgs (Lam v_1b16b1df538b (LblApp l_cb7f36306144 (MoreArgs (LblApp l_538db07e748e (MoreArgs (V v_f480331a0534) (OneArg (V v_1b16b1df538b)))) (OneArg (SetOfTy v_8de0b3c47f11 (TList (TProd TBool TNat)) (s_e3069101798e (V v_e1d13e783fe5) (V v_f480331a0534) (Call v_62ed0ff9718f (OneArg (V v_8de0b3c47f11))))))))) (OneArg (LblT l_9afc62be97ee)))) (Div (NumT n_6b86b273ff34) (NumT n_d4735e3a265e))))",
     "eng": "*liminf*((n ↦ *probability*(*samples*(𝒟, n), (the set of lists S of pairs in Bool × ℕ such that 𝒜(S) is *minimal optimal* in 𝒞 for 𝒟))), *at top*) ≤ 1 / 2.",
     "lean": "( ( Filter.liminf ( fun n => ( GenLimit.DiscreteIID.probability ( GenLimit.DiscreteIID.samples «𝒟» n ) { S : ( List ( Bool × ℕ ) ) \\| ( GenLimit.AgnosticLanguage.MinimalOptimal «𝒞» «𝒟» ( «𝒜» S ) ) } ) ) Filter.atTop ) ≤ ( 1 / 2 ) )"
-   },
-   {
-    "size": 43,
-    "paper": "23",
-    "part": "reading",
-    "heading": "Corollary 4.3",
-    "name": "GenLimit.KleinbergWei.Banach.Results.corollary_4_3",
-    "tree": "(Then (Finally (ExistsSuch v_043a718774c5 (TSeq TNat) (And (Injective v_043a718774c5) (And (ValuesExactly v_043a718774c5 (LblT l_e073d949ecd1)) (Eq (LblApp l_f94d249f54f8 (OneArg (SetOfTy v_2d711642b726 TNat (ExistsSuch v_e3b98a4da31a TNat (Mem (V v_2d711642b726) (Call v_559aead08264 (OneArg (LblApp l_285b9fa37e8d (MoreArgs (V v_043a718774c5) (OneArg (Add (V v_e3b98a4da31a) (NumT n_6b86b273ff34)))))))))))) (NumT n_5feceb66ffc8)))))))",
-    "eng": "Then there is a sequence s of natural numbers such that s is injective and the set of values of s is exactly *univ* and *lower banach density*({x ∈ ℕ : there is t ∈ ℕ such that x ∈ A(*text prefix*(s, t + 1))}) = 0.",
-    "lean": "( ∃ s : ( ℕ → ℕ ) , ( ( Function.Injective s ) ∧ ( ( Set.range s = Set.univ ) ∧ ( ( GenLimit.KleinbergWei.Banach.lowerBanachDensity { x : ℕ \\| ( ∃ t : ℕ , ( x ∈ ( A ( GenLimit.textPrefix s ( t + 1 ) ) ) ) ) } ) = 0 ) ) ) )"
    },
    {
     "size": 43,
@@ -16764,13 +16772,13 @@
     "lean": "∀ ( _ : ( Set.Infinite ( ( «𝓛» i ) ∩ ( «𝓛» j ) ) ) ) , …"
    },
    {
-    "size": 23,
+    "size": 22,
     "paper": "28",
     "part": "reading",
     "heading": "Theorem 4.3",
     "name": "GenLimit.ContrastiveGeneration.Results.theorem_4_3",
-    "tree": "(Claim (And (s_6b7ee9684849 (V v_aaa9402664f1) (V v_cd0aa9856147)) (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Ne (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) (LblT l_e073d949ecd1)))))",
-    "eng": "h is *incomparable* with g and h ∩ g is *set nonempty* and h ∪ g ≠ *univ*.",
+    "tree": "(Claim (And (s_6b7ee9684849 (V v_aaa9402664f1) (V v_cd0aa9856147)) (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Ne (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) Univ))))",
+    "eng": "h is *incomparable* with g and h ∩ g is *set nonempty* and h ∪ g ≠ the universal set.",
     "lean": "( ( GenLimit.ContrastiveGeneration.Incomparable h g ) ∧ ( ( Set.Nonempty ( h ∩ g ) ) ∧ ( ( h ∪ g ) ≠ Set.univ ) ) )"
    },
    {
@@ -16868,6 +16876,68 @@
     "lean": "( ∃ ( hi : ( ∀ i : ℕ , ( Set.Infinite ( «𝒳» i ) ) ) ) , … )"
    }
   ],
+  "Univ": [
+   {
+    "size": 5,
+    "paper": "23",
+    "part": "reading",
+    "heading": "Corollary 4.3",
+    "name": "GenLimit.KleinbergWei.Banach.Results.corollary_4_3",
+    "tree": "(Claim (Mem Univ (V v_871cd859f018)))",
+    "eng": "the universal set ∈ 𝒳.",
+    "lean": "( Set.univ ∈ «𝒳» )"
+   },
+   {
+    "size": 7,
+    "paper": "32",
+    "part": "reading",
+    "heading": "Theorem 3.6",
+    "name": "GenLimit.InfinitelyManyHallucinations.Results.theorem_3_6",
+    "tree": "(Claim (Eq (LblOf l_7dc9ba16daad (V v_559aead08264)) Univ))",
+    "eng": "the *limit* of A = the universal set.",
+    "lean": "( ( GenLimit.InfinitelyManyHallucinations.Exhaustion.limit A ) = Set.univ )"
+   },
+   {
+    "size": 10,
+    "paper": "23",
+    "part": "reading",
+    "heading": "Theorem 4.5",
+    "name": "GenLimit.KleinbergWei.Banach.Results.theorem_4_5",
+    "tree": "(Claim (s_bc8bcf74b520 (LblOf l_c8d50e34ef36 (LamTy v_2d711642b726 TNat Univ)) (NumT n_6b86b273ff34)))",
+    "eng": "the *range* of (x ∈ ℕ ↦ the universal set) has *finite rank at most* 1.",
+    "lean": "( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range ( fun ( x : ℕ ) => Set.univ ) ) 1 )"
+   },
+   {
+    "size": 14,
+    "paper": "09",
+    "part": "reading",
+    "heading": "Corrected theorem 4.4",
+    "name": "GenLimit.RepresentativeGeneration.Published.corrected_theorem_4_4",
+    "tree": "(Suppose (Eq (LblApp l_544a22e0b345 (OneArg (Lam v_de7d1b721a1e (Call v_62ed0ff9718f (OneArg (V v_de7d1b721a1e)))))) Univ) SO)",
+    "eng": "Suppose that *i union*((i ↦ 𝒜(i))) = the universal set. ¶ …",
+    "lean": "∀ ( _ : ( ( Set.iUnion ( fun i => ( «𝒜» i ) ) ) = Set.univ ) ) , …"
+   },
+   {
+    "size": 15,
+    "paper": "11",
+    "part": "reading",
+    "heading": "Theorem 21",
+    "name": "GenLimit.LearningAlgorithmsLimit.Results.theorem_21",
+    "tree": "(Claim (s_0cc2a578bb5a (LblApp l_e299dd4b42e5 (MoreArgs (V v_1b16b1df538b) (OneArg (V v_4021fadf187f)))) (V v_e632b7095b0b) (V v_252f10c83610) Univ))",
+    "eng": "T *turing computes on* (the universal set) function f under *lift IO*(n, io).",
+    "lean": "( GenLimit.LearningAlgorithmsLimit.TuringComputesOn ( GenLimit.LearningAlgorithmsLimit.TaggedTape.liftIO n io ) T f Set.univ )"
+   },
+   {
+    "size": 16,
+    "paper": "18",
+    "part": "reading",
+    "heading": "Corollary 6.1 printed reduction collapses",
+    "name": "GenLimit.SafeGeneration.Results.corollary_6_1_printed_reduction_collapses",
+    "tree": "(Then (Finally (Iff (s_f00606de7f1a (V v_333e0a1e2781) Univ (V v_559aead08264) (V v_2d711642b726)) (s_9f08508474b9 (V v_333e0a1e2781) (V v_2d711642b726)))))",
+    "eng": "Then G *safely generates* from the universal set given A on x if and only if G is *eventually bottom* on x.",
+    "lean": "( ( GenLimit.SafeGeneration.SafelyGenerates G Set.univ A x ) ↔ ( GenLimit.SafeGeneration.EventuallyBottom G x ) )"
+   }
+  ],
   "Union": [
    {
     "size": 8,
@@ -16920,13 +16990,13 @@
     "lean": "∀ ( _ : ( ∀ S ∈ «𝒮» , ( ∀ i : ( Fin q ) , ( ( S ∪ ( T i ) ) ∈ «ℋ» ) ) ) ) , …"
    },
    {
-    "size": 23,
+    "size": 22,
     "paper": "28",
     "part": "reading",
     "heading": "Theorem 4.3",
     "name": "GenLimit.ContrastiveGeneration.Results.theorem_4_3",
-    "tree": "(Claim (And (s_6b7ee9684849 (V v_aaa9402664f1) (V v_cd0aa9856147)) (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Ne (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) (LblT l_e073d949ecd1)))))",
-    "eng": "h is *incomparable* with g and h ∩ g is *set nonempty* and h ∪ g ≠ *univ*.",
+    "tree": "(Claim (And (s_6b7ee9684849 (V v_aaa9402664f1) (V v_cd0aa9856147)) (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Ne (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) Univ))))",
+    "eng": "h is *incomparable* with g and h ∩ g is *set nonempty* and h ∪ g ≠ the universal set.",
     "lean": "( ( GenLimit.ContrastiveGeneration.Incomparable h g ) ∧ ( ( Set.Nonempty ( h ∩ g ) ) ∧ ( ( h ∪ g ) ≠ Set.univ ) ) )"
    }
   ],
@@ -17132,23 +17202,23 @@
     "lean": "( GenLimit.ComplexityBarriers.MGeneratable ( Finset.toSet «ℱ» ) ( ( Fintype.card «Σ» ) ^ ( s ^ ( Finset.card «ℱ» ) ) ) )"
    },
    {
-    "size": 26,
+    "size": 25,
     "paper": "11",
     "part": "reading",
     "heading": "Theorem 17 mass lower bound core",
     "name": "GenLimit.LearningAlgorithmsLimit.Results.theorem_17_mass_lower_bound_core",
-    "tree": "(Suppose (LblHolds l_f4402d6fbfd7 (MoreArgs (V v_4539bb682f2f) (MoreArgs (V v_72dfcfb0c470) (MoreArgs (V v_8ce86a6ae65d) (MoreArgs (V v_8ce86a6ae65d) (MoreArgs (LblT l_e073d949ecd1) (MoreArgs (LblT l_c33b1b229b6e) (OneArg (FinsetSet (V v_873d7cd767c7)))))))))) SO)",
-    "eng": "Suppose that *is characteristic set*(𝓛, L, N, N, *univ*, *false*, (the set coreFalse)). ¶ …",
+    "tree": "(Suppose (LblHolds l_f4402d6fbfd7 (MoreArgs (V v_4539bb682f2f) (MoreArgs (V v_72dfcfb0c470) (MoreArgs (V v_8ce86a6ae65d) (MoreArgs (V v_8ce86a6ae65d) (MoreArgs Univ (MoreArgs (LblT l_c33b1b229b6e) (OneArg (FinsetSet (V v_873d7cd767c7)))))))))) SO)",
+    "eng": "Suppose that *is characteristic set*(𝓛, L, N, N, the universal set, *false*, (the set coreFalse)). ¶ …",
     "lean": "∀ ( _ : ( GenLimit.LearningAlgorithmsLimit.IsCharacteristicSet «𝓛» L N N Set.univ Bool.false ( Finset.toSet coreFalse ) ) ) , …"
    },
    {
-    "size": 26,
+    "size": 25,
     "paper": "11",
     "part": "reading",
     "heading": "Theorem 17 mass lower bound core",
     "name": "GenLimit.LearningAlgorithmsLimit.Results.theorem_17_mass_lower_bound_core",
-    "tree": "(Suppose (LblHolds l_f4402d6fbfd7 (MoreArgs (V v_4539bb682f2f) (MoreArgs (V v_72dfcfb0c470) (MoreArgs (V v_8ce86a6ae65d) (MoreArgs (V v_8ce86a6ae65d) (MoreArgs (LblT l_e073d949ecd1) (MoreArgs (LblT l_df05c6025c86) (OneArg (FinsetSet (V v_322fe1e8151f)))))))))) SO)",
-    "eng": "Suppose that *is characteristic set*(𝓛, L, N, N, *univ*, *true*, (the set coreTrue)). ¶ …",
+    "tree": "(Suppose (LblHolds l_f4402d6fbfd7 (MoreArgs (V v_4539bb682f2f) (MoreArgs (V v_72dfcfb0c470) (MoreArgs (V v_8ce86a6ae65d) (MoreArgs (V v_8ce86a6ae65d) (MoreArgs Univ (MoreArgs (LblT l_df05c6025c86) (OneArg (FinsetSet (V v_322fe1e8151f)))))))))) SO)",
+    "eng": "Suppose that *is characteristic set*(𝓛, L, N, N, the universal set, *true*, (the set coreTrue)). ¶ …",
     "lean": "∀ ( _ : ( GenLimit.LearningAlgorithmsLimit.IsCharacteristicSet «𝓛» L N N Set.univ Bool.true ( Finset.toSet coreTrue ) ) ) , …"
    },
    {
@@ -17241,6 +17311,16 @@
   "LamTy": [
    {
     "size": 10,
+    "paper": "23",
+    "part": "reading",
+    "heading": "Theorem 4.5",
+    "name": "GenLimit.KleinbergWei.Banach.Results.theorem_4_5",
+    "tree": "(Claim (s_bc8bcf74b520 (LblOf l_c8d50e34ef36 (LamTy v_2d711642b726 TNat Univ)) (NumT n_6b86b273ff34)))",
+    "eng": "the *range* of (x ∈ ℕ ↦ the universal set) has *finite rank at most* 1.",
+    "lean": "( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range ( fun ( x : ℕ ) => Set.univ ) ) 1 )"
+   },
+   {
+    "size": 10,
     "paper": "32",
     "part": "reading",
     "heading": "Theorem E.1",
@@ -17248,16 +17328,6 @@
     "tree": "(Suppose (s_ba372f43e3ef (LamTy v_2d711642b726 TNat (V v_2e7d2c03a950)) (V v_333e0a1e2781)) SO)",
     "eng": "Suppose that G is *bounded by* (x ∈ ℕ ↦ c). ¶ …",
     "lean": "∀ ( _ : ( GenLimit.InfinitelyManyHallucinations.Exhaustion.BoundedBy ( fun ( x : ℕ ) => c ) G ) ) , …"
-   },
-   {
-    "size": 11,
-    "paper": "23",
-    "part": "reading",
-    "heading": "Theorem 4.5",
-    "name": "GenLimit.KleinbergWei.Banach.Results.theorem_4_5",
-    "tree": "(Claim (s_bc8bcf74b520 (LblOf l_c8d50e34ef36 (LamTy v_2d711642b726 TNat (LblT l_e073d949ecd1))) (NumT n_6b86b273ff34)))",
-    "eng": "the *range* of (x ∈ ℕ ↦ *univ*) has *finite rank at most* 1.",
-    "lean": "( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range ( fun ( x : ℕ ) => Set.univ ) ) 1 )"
    },
    {
     "size": 17,
@@ -17586,13 +17656,13 @@
     "lean": "( ( GenLimit.InfinitelyManyHallucinations.Exhaustion.BoundedBy f G ) ) ∧ ( ( ( ( GenLimit.InfinitelyManyHallucinations.lowerRecall target ( GenLimit.InfinitelyManyHallucinations.Exhaustion.limit G ) ) = 1 ) ) ∧ ( ( ( GenLimit.InfinitelyManyHallucinations.lowerMembershipPrecision T G ) = 1 ) ) )"
    },
    {
-    "size": 36,
+    "size": 34,
     "paper": "39",
     "part": "reading",
     "heading": "Theorem 3.15 optimality",
     "name": "GenLimit.DenseGeneration.Results.theorem_3_15_optimality",
-    "tree": "(Then (Also (Injective v_559aead08264) (Also (ValuesExactly v_559aead08264 (LblT l_e073d949ecd1)) (Finally (Le (LblApp l_546b21d55745 (MoreArgs (LblApp l_af604b05b318 (MoreArgs (V v_559aead08264) (OneArg (LblApp l_62db4c5ea5d5 (OneArg (V v_cd0aa9856147)))))) (MoreArgs (LblT l_e073d949ecd1) (OneArg (LblT l_8655a0f1095e))))) (Div (NumT n_6b86b273ff34) (NumT n_d4735e3a265e)))))))",
-    "eng": "Then A is injective. Also, the set of values of A is exactly *univ*. Also, *relative lower density*(*generator first*(A, *optimality output*(g)), *univ*, *infinite univ*) ≤ 1 / 2.",
+    "tree": "(Then (Also (Injective v_559aead08264) (Also (ValuesExactly v_559aead08264 Univ) (Finally (Le (LblApp l_546b21d55745 (MoreArgs (LblApp l_af604b05b318 (MoreArgs (V v_559aead08264) (OneArg (LblApp l_62db4c5ea5d5 (OneArg (V v_cd0aa9856147)))))) (MoreArgs Univ (OneArg (LblT l_8655a0f1095e))))) (Div (NumT n_6b86b273ff34) (NumT n_d4735e3a265e)))))))",
+    "eng": "Then A is injective. Also, the set of values of A is exactly the universal set. Also, *relative lower density*(*generator first*(A, *optimality output*(g)), the universal set, *infinite univ*) ≤ 1 / 2.",
     "lean": "( ( Function.Injective A ) ) ∧ ( ( ( Set.range A = Set.univ ) ) ∧ ( ( ( GenLimit.PatientScope.relativeLowerDensity ( GenLimit.GeneratorFirst A ( GenLimit.DenseGeneration.Optimality.output g ) ) Set.univ Set.infinite_univ ) ≤ ( 1 / 2 ) ) ) )"
    },
    {
@@ -17908,23 +17978,23 @@
   ],
   "EitherOr": [
    {
-    "size": 39,
+    "size": 38,
     "paper": "28",
     "part": "reading",
     "heading": "Theorem 4.3",
     "name": "GenLimit.ContrastiveGeneration.Results.theorem_4_3",
-    "tree": "(EitherOr (Claim (And (s_6b7ee9684849 (V v_aaa9402664f1) (V v_cd0aa9856147)) (LblHolds l_b2174f119f7d (MoreArgs (V v_aaa9402664f1) (OneArg (V v_cd0aa9856147)))))) (Claim (And (s_6b7ee9684849 (V v_aaa9402664f1) (V v_cd0aa9856147)) (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Ne (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) (LblT l_e073d949ecd1))))))",
-    "eng": "At least one of the following holds: [– h is *incomparable* with g and *disjoint*(h, g). – h is *incomparable* with g and h ∩ g is *set nonempty* and h ∪ g ≠ *univ*. ]",
+    "tree": "(EitherOr (Claim (And (s_6b7ee9684849 (V v_aaa9402664f1) (V v_cd0aa9856147)) (LblHolds l_b2174f119f7d (MoreArgs (V v_aaa9402664f1) (OneArg (V v_cd0aa9856147)))))) (Claim (And (s_6b7ee9684849 (V v_aaa9402664f1) (V v_cd0aa9856147)) (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Ne (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) Univ)))))",
+    "eng": "At least one of the following holds: [– h is *incomparable* with g and *disjoint*(h, g). – h is *incomparable* with g and h ∩ g is *set nonempty* and h ∪ g ≠ the universal set. ]",
     "lean": "( ( ( GenLimit.ContrastiveGeneration.Incomparable h g ) ∧ ( Disjoint h g ) ) ) ∨ ( ( ( GenLimit.ContrastiveGeneration.Incomparable h g ) ∧ ( ( Set.Nonempty ( h ∩ g ) ) ∧ ( ( h ∪ g ) ≠ Set.univ ) ) ) )"
    },
    {
-    "size": 49,
+    "size": 48,
     "paper": "28",
     "part": "reading",
     "heading": "Theorem 4.3",
     "name": "GenLimit.ContrastiveGeneration.Results.theorem_4_3",
-    "tree": "(EitherOr (Claim (LblHolds l_761a99a25932 (MoreArgs (V v_aaa9402664f1) (OneArg (V v_cd0aa9856147))))) (EitherOr (Claim (And (s_6b7ee9684849 (V v_aaa9402664f1) (V v_cd0aa9856147)) (LblHolds l_b2174f119f7d (MoreArgs (V v_aaa9402664f1) (OneArg (V v_cd0aa9856147)))))) (Claim (And (s_6b7ee9684849 (V v_aaa9402664f1) (V v_cd0aa9856147)) (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Ne (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) (LblT l_e073d949ecd1)))))))",
-    "eng": "At least one of the following holds: [– *s subset*(h, g). – At least one of the following holds: [– h is *incomparable* with g and *disjoint*(h, g). – h is *incomparable* with g and h ∩ g is *set nonempty* and h ∪ g ≠ *univ*. ] OUTMARK",
+    "tree": "(EitherOr (Claim (LblHolds l_761a99a25932 (MoreArgs (V v_aaa9402664f1) (OneArg (V v_cd0aa9856147))))) (EitherOr (Claim (And (s_6b7ee9684849 (V v_aaa9402664f1) (V v_cd0aa9856147)) (LblHolds l_b2174f119f7d (MoreArgs (V v_aaa9402664f1) (OneArg (V v_cd0aa9856147)))))) (Claim (And (s_6b7ee9684849 (V v_aaa9402664f1) (V v_cd0aa9856147)) (And (IsLbl (Inter (V v_aaa9402664f1) (V v_cd0aa9856147)) l_be9fa8796b24) (Ne (Union (V v_aaa9402664f1) (V v_cd0aa9856147)) Univ))))))",
+    "eng": "At least one of the following holds: [– *s subset*(h, g). – At least one of the following holds: [– h is *incomparable* with g and *disjoint*(h, g). – h is *incomparable* with g and h ∩ g is *set nonempty* and h ∪ g ≠ the universal set. ] OUTMARK",
     "lean": "( ( HasSSubset.SSubset h g ) ) ∨ ( ( ( ( GenLimit.ContrastiveGeneration.Incomparable h g ) ∧ ( Disjoint h g ) ) ) ∨ ( ( ( GenLimit.ContrastiveGeneration.Incomparable h g ) ∧ ( ( Set.Nonempty ( h ∩ g ) ) ∧ ( ( h ∪ g ) ≠ Set.univ ) ) ) ) )"
    }
   ],

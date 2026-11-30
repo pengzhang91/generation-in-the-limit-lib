@@ -8,7 +8,7 @@
 </head>
 <body id="top">
   <header class="top"><div class="shell"><a class="brand" href="index.html">GenLimitLib</a>
-    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2602.07710v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
+    <nav aria-label="Sources"><a href="index.html">All papers</a><a href="https://arxiv.org/pdf/2602.07710v2">Source paper</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean">Lean source</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/README.md">About IR</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULES.md">Rules</a><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/RULE-CARDS.md">Rule cards</a></nav>
   </div></header>
   <div class="shell">
     <header class="hero">
@@ -100,7 +100,7 @@
     {H : GenLimit.Generic.LanguageClass α}
     (hrefl : ∀ x, ρ x x = 0) (hε : 0 ≤ ε) :
     UniformlyGeneratableAt ρ ε ε&#x27; H ↔ HasFiniteScaleClosureDimension ρ ε ε&#x27; H</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L51">Overview.lean, line 51</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L51">Overview.lean, line 51</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Nonempty «𝒳» ] , ∀ ( ρ : ( «𝒳» → ( «𝒳» → ℝ ) ) ) , ∀ ( ε_a ε_g : ℝ ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( _ : ( ∀ x : «𝒳» , ( ( ρ x x ) = 0 ) ) ) , ∀ ( _ : ( 0 ≤ ε_a ) ) , ( ( GenLimit.MetricSpaces.UniformlyGeneratableAt ρ ε_a ε_g «ℋ» ) ↔ ( GenLimit.MetricSpaces.HasFiniteScaleClosureDimension ρ ε_a ε_g «ℋ» ) )</code></pre></div>
   </details>
@@ -130,7 +130,7 @@
     (hε : 0 ≤ ε)
     (hε&#x27;ε : ε&#x27; ≤ ε) (hFinite : H.Finite) :
     UniformlyGeneratableAt ρ ε ε&#x27; H</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L64">Overview.lean, line 64</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L64">Overview.lean, line 64</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Nonempty «𝒳» ] , ∀ ( ρ : ( «𝒳» → ( «𝒳» → ℝ ) ) ) , ∀ ( ε_a ε_g : ℝ ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( _ : ( ∀ x : «𝒳» , ( ( ρ x x ) = 0 ) ) ) , ∀ ( _ : ( 0 ≤ ε_a ) ) , ∀ ( _ : ( ε_g ≤ ε_a ) ) , ∀ ( _ : ( Set.Finite «ℋ» ) ) , ( GenLimit.MetricSpaces.UniformlyGeneratableAt ρ ε_a ε_g «ℋ» )</code></pre></div>
   </details>
@@ -165,7 +165,7 @@
       ∃ classes : ℕ → GenLimit.Generic.LanguageClass α,
         IsNondecreasingMetricCover H classes ∧
         ∀ n, HasFiniteScaleClosureDimension ρ ε ε&#x27; (classes n)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L84">Overview.lean, line 84</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L84">Overview.lean, line 84</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Nonempty «𝒳» ] , ∀ ( ρ : ( «𝒳» → ( «𝒳» → ℝ ) ) ) , ∀ ( ε_a ε_g : ℝ ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( _ : ( ∀ x : «𝒳» , ( ( ρ x x ) = 0 ) ) ) , ∀ ( _ : ( 0 ≤ ε_a ) ) , ( ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt ρ ε_a ε_g «ℋ» ) ) ↔ ( ( ∃ classes : ( ℕ → ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ( ( GenLimit.Generic.IsNondecreasingCover «ℋ» classes ) ) ∧ ( ( ∀ n : ℕ , ( GenLimit.MetricSpaces.HasFiniteScaleClosureDimension ρ ε_a ε_g ( classes n ) ) ) ) ) )</code></pre></div>
   </details>
@@ -195,7 +195,7 @@
     (hε : 0 ≤ ε)
     (hε&#x27;ε : ε&#x27; ≤ ε) (hCountable : H.Countable) :
     NonuniformlyGeneratableAt ρ ε ε&#x27; H</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L100">Overview.lean, line 100</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L100">Overview.lean, line 100</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ Nonempty «𝒳» ] , ∀ ( ρ : ( «𝒳» → ( «𝒳» → ℝ ) ) ) , ∀ ( ε_a ε_g : ℝ ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( _ : ( ∀ x : «𝒳» , ( ( ρ x x ) = 0 ) ) ) , ∀ ( _ : ( 0 ≤ ε_a ) ) , ∀ ( _ : ( ε_g ≤ ε_a ) ) , ∀ ( _ : ( Set.Countable «ℋ» ) ) , ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt ρ ε_a ε_g «ℋ» )</code></pre></div>
   </details>
@@ -225,7 +225,7 @@
       UniformlyGeneratableAt dist ε ε&#x27; H₁ ∧
       UniformlyGeneratableAt dist ε ε&#x27; H₂ ∧
       ¬ GeneratableInLimitAt dist ε ε&#x27; (H₁ ∪ H₂)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L115">Overview.lean, line 115</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L115">Overview.lean, line 115</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( r ε_a ε_g : ℝ ) , ∀ ( _ : ( 0 &lt; r ) ) , ∀ ( _ : ( 0 &lt; ε_a ) ) , ∀ ( _ : ( 0 &lt; ε_g ) ) , ∀ ( _ : ( ε_a ≤ r ) ) , ∀ ( _ : ( ε_g ≤ r ) ) , ( ∃ «ℋ_1» : ( GenLimit.Generic.LanguageClass ℝ ) , ∃ «ℋ_2» : ( GenLimit.Generic.LanguageClass ℝ ) , ( ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt Dist.dist r «ℋ_1» ) ∧ ( ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt Dist.dist r «ℋ_2» ) ∧ ( ( GenLimit.MetricSpaces.UniformlyGeneratableAt Dist.dist ε_a ε_g «ℋ_1» ) ∧ ( ( GenLimit.MetricSpaces.UniformlyGeneratableAt Dist.dist ε_a ε_g «ℋ_2» ) ∧ ( ¬ ( GenLimit.MetricSpaces.GeneratableInLimitAt Dist.dist ε_a ε_g ( «ℋ_1» ∪ «ℋ_2» ) ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -258,7 +258,7 @@
     (hr : 0 &lt; r)
     (hUUS : UniformlyUnboundedSupportAt ρ r H) :
     ∀ r&#x27; : ℝ, 0 &lt; r&#x27; → UniformlyUnboundedSupportAt ρ r&#x27; H</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L131">Overview.lean, line 131</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L131">Overview.lean, line 131</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( ρ : ( «𝒳» → ( «𝒳» → ℝ ) ) ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( r : ℝ ) , ∀ ( _ : ( GenLimit.MetricSpaces.IsDoublingDistance ρ ) ) , ∀ ( _ : ( ∀ x : «𝒳» , ( ( ρ x x ) = 0 ) ) ) , ∀ ( _ : ( ∀ ( x y : «𝒳» ) , ( ( ρ x y ) = ( ρ y x ) ) ) ) , ∀ ( _ : ( ∀ ( x y z : «𝒳» ) , ( ( ρ x z ) ≤ ( ( ρ x y ) + ( ρ y z ) ) ) ) ) , ∀ ( _ : ( 0 &lt; r ) ) , ∀ ( _ : ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt ρ r «ℋ» ) ) , ∀ ( r&#x27; : ℝ ) , ∀ ( _ : ( 0 &lt; r&#x27; ) ) , ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt ρ r&#x27; «ℋ» )</code></pre></div>
   </details>
@@ -292,7 +292,7 @@
       UniformlyGeneratableAt ρ δ δ&#x27; H) ∧
     (NonuniformlyGeneratableAt ρ ε ε&#x27; H ↔
       NonuniformlyGeneratableAt ρ δ δ&#x27; H)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L150">Overview.lean, line 150</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L150">Overview.lean, line 150</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( ρ : ( «𝒳» → ( «𝒳» → ℝ ) ) ) , ∀ ( δ_a δ_g ε_a ε_g : ℝ ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( _ : ( GenLimit.MetricSpaces.IsDoublingDistance ρ ) ) , ∀ ( _ : ( ∀ x : «𝒳» , ( ( ρ x x ) = 0 ) ) ) , ∀ ( _ : ( ∀ ( x y : «𝒳» ) , ( ( ρ x y ) = ( ρ y x ) ) ) ) , ∀ ( _ : ( ∀ ( x y z : «𝒳» ) , ( ( ρ x z ) ≤ ( ( ρ x y ) + ( ρ y z ) ) ) ) ) , ∀ ( _ : ( 0 &lt; δ_a ) ) , ∀ ( _ : ( δ_a &lt; ε_a ) ) , ∀ ( _ : ( 0 &lt; δ_g ) ) , ∀ ( _ : ( δ_g &lt; ε_g ) ) , ( ( ( GenLimit.MetricSpaces.UniformlyGeneratableAt ρ ε_a ε_g «ℋ» ) ↔ ( GenLimit.MetricSpaces.UniformlyGeneratableAt ρ δ_a δ_g «ℋ» ) ) ) ∧ ( ( ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt ρ ε_a ε_g «ℋ» ) ↔ ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt ρ δ_a δ_g «ℋ» ) ) )</code></pre></div>
   </details>
@@ -327,7 +327,7 @@
       UniformlyGeneratableAt (dist : E → E → ℝ) δ δ&#x27; H) ∧
     (NonuniformlyGeneratableAt (dist : E → E → ℝ) ε ε&#x27; H ↔
       NonuniformlyGeneratableAt (dist : E → E → ℝ) δ δ&#x27; H)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L174">Overview.lean, line 174</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L174">Overview.lean, line 174</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ NormedAddCommGroup «𝒳» ] , ∀ [ NormedSpace ℝ «𝒳» ] , ∀ [ FiniteDimensional ℝ «𝒳» ] , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( r δ_a δ_g ε_a ε_g : ℝ ) , ∀ ( _ : ( 0 &lt; r ) ) , ∀ ( _ : ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt Dist.dist r «ℋ» ) ) , ∀ ( _ : ( 0 &lt; δ_a ) ) , ∀ ( _ : ( 0 &lt; δ_g ) ) , ∀ ( _ : ( 0 &lt; ε_a ) ) , ∀ ( _ : ( 0 &lt; ε_g ) ) , ( ( ( GenLimit.MetricSpaces.UniformlyGeneratableAt Dist.dist ε_a ε_g «ℋ» ) ↔ ( GenLimit.MetricSpaces.UniformlyGeneratableAt Dist.dist δ_a δ_g «ℋ» ) ) ) ∧ ( ( ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt Dist.dist ε_a ε_g «ℋ» ) ↔ ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt Dist.dist δ_a δ_g «ℋ» ) ) )</code></pre></div>
   </details>
@@ -370,7 +370,7 @@
       UniformlyGeneratableAt ρ₂ ε₂ ε₂&#x27; H) ∧
     (NonuniformlyGeneratableAt ρ₁ ε₁ ε₁&#x27; H ↔
       NonuniformlyGeneratableAt ρ₂ ε₂ ε₂&#x27; H)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L192">Overview.lean, line 192</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L192">Overview.lean, line 192</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( ρ₁ ρ₂ : ( «𝒳» → ( «𝒳» → ℝ ) ) ) , ∀ ( M₁₂ M₂₁ r₁ r₂ ε₁ ε₁&#x27; ε₂ ε₂&#x27; : ℝ ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( _ : ( GenLimit.MetricSpaces.IsDoublingDistance ρ₁ ) ) , ∀ ( _ : ( ∀ x : «𝒳» , ( ( ρ₁ x x ) = 0 ) ) ) , ∀ ( _ : ( ∀ ( x y : «𝒳» ) , ( ( ρ₁ x y ) = ( ρ₁ y x ) ) ) ) , ∀ ( _ : ( ∀ ( x y z : «𝒳» ) , ( ( ρ₁ x z ) ≤ ( ( ρ₁ x y ) + ( ρ₁ y z ) ) ) ) ) , ∀ ( _ : ( ∀ x : «𝒳» , ( ( ρ₂ x x ) = 0 ) ) ) , ∀ ( _ : ( ∀ ( x y : «𝒳» ) , ( ( ρ₂ x y ) = ( ρ₂ y x ) ) ) ) , ∀ ( _ : ( ∀ ( x y z : «𝒳» ) , ( ( ρ₂ x z ) ≤ ( ( ρ₂ x y ) + ( ρ₂ y z ) ) ) ) ) , ∀ ( _ : ( 0 &lt; M₁₂ ) ) , ∀ ( _ : ( 0 &lt; M₂₁ ) ) , ∀ ( _ : ( ( ∀ ( x y : «𝒳» ) , ( ( ρ₂ x y ) ≤ ( M₁₂ * ( ρ₁ x y ) ) ) ) ∧ ( ∀ ( x y : «𝒳» ) , ( ( ρ₁ x y ) ≤ ( M₂₁ * ( ρ₂ x y ) ) ) ) ) ) , ∀ ( _ : ( 0 &lt; r₁ ) ) , ∀ ( _ : ( 0 &lt; r₂ ) ) , ∀ ( _ : ( 0 &lt; ε₁ ) ) , ∀ ( _ : ( 0 &lt; ε₁&#x27; ) ) , ∀ ( _ : ( 0 &lt; ε₂ ) ) , ∀ ( _ : ( 0 &lt; ε₂&#x27; ) ) , ( ( ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt ρ₁ r₁ «ℋ» ) ↔ ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt ρ₂ r₂ «ℋ» ) ) ) ∧ ( ( ( ( GenLimit.MetricSpaces.UniformlyGeneratableAt ρ₁ ε₁ ε₁&#x27; «ℋ» ) ↔ ( GenLimit.MetricSpaces.UniformlyGeneratableAt ρ₂ ε₂ ε₂&#x27; «ℋ» ) ) ) ∧ ( ( ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt ρ₁ ε₁ ε₁&#x27; «ℋ» ) ↔ ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt ρ₂ ε₂ ε₂&#x27; «ℋ» ) ) ) )</code></pre></div>
   </details>
@@ -399,7 +399,7 @@
         RealLineThreshold.languageClass ∧
       ¬ GeneratableInLimitAt RealLineThreshold.realDistance 1 1
         RealLineThreshold.languageClass</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L221">Overview.lean, line 221</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L221">Overview.lean, line 221</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( ε_a : ℝ ) , ∀ ( _ : ( 0 &lt; ε_a ) ) , ∀ ( _ : ( ε_a &lt; 1 ) ) , ( ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt GenLimit.MetricSpaces.RealLineThreshold.realDistance 1 GenLimit.MetricSpaces.RealLineThreshold.languageClass ) ) ∧ ( ( ( GenLimit.MetricSpaces.GeneratableInLimitAt GenLimit.MetricSpaces.RealLineThreshold.realDistance ε_a 1 GenLimit.MetricSpaces.RealLineThreshold.languageClass ) ) ∧ ( ( ¬ ( GenLimit.MetricSpaces.GeneratableInLimitAt GenLimit.MetricSpaces.RealLineThreshold.realDistance 1 1 GenLimit.MetricSpaces.RealLineThreshold.languageClass ) ) ) )</code></pre></div>
   </details>
@@ -427,7 +427,7 @@
     (hδε : δ ≤ ε) (hδ&#x27;ε&#x27; : δ&#x27; ≤ ε&#x27;)
     (hgen : GeneratableInLimitAt ρ ε ε&#x27; H) :
     GeneratableInLimitAt ρ δ δ&#x27; H</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L234">Overview.lean, line 234</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L234">Overview.lean, line 234</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( ρ : ( «𝒳» → ( «𝒳» → ℝ ) ) ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( δ_a δ_g ε_a ε_g : ℝ ) , ∀ ( _ : ( δ_a ≤ ε_a ) ) , ∀ ( _ : ( δ_g ≤ ε_g ) ) , ∀ ( _ : ( GenLimit.MetricSpaces.GeneratableInLimitAt ρ ε_a ε_g «ℋ» ) ) , ( GenLimit.MetricSpaces.GeneratableInLimitAt ρ δ_a δ_g «ℋ» )</code></pre></div>
   </details>
@@ -457,7 +457,7 @@
       UniformlyGeneratableAt ρ δ δ&#x27; H) ∧
     (NonuniformlyGeneratableAt ρ ε ε&#x27; H →
       NonuniformlyGeneratableAt ρ δ δ&#x27; H)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L246">Overview.lean, line 246</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L246">Overview.lean, line 246</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( ρ : ( «𝒳» → ( «𝒳» → ℝ ) ) ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( ε_a ε_g δ_a δ_g : ℝ ) , ∀ ( _ : ( ε_a ≤ δ_a ) ) , ∀ ( _ : ( δ_g ≤ ε_g ) ) , ( ∀ ( _ : ( GenLimit.MetricSpaces.UniformlyGeneratableAt ρ ε_a ε_g «ℋ» ) ) , ( GenLimit.MetricSpaces.UniformlyGeneratableAt ρ δ_a δ_g «ℋ» ) ) ∧ ( ∀ ( _ : ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt ρ ε_a ε_g «ℋ» ) ) , ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt ρ δ_a δ_g «ℋ» ) )</code></pre></div>
   </details>
@@ -484,7 +484,7 @@
     (hr : 0 &lt; r) (hε : 0 &lt; ε) (hεr : ε ≤ r)
     (hε&#x27; : 0 &lt; ε&#x27;) (hε&#x27;r : ε&#x27; ≤ r) :
     let H</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L263">Overview.lean, line 263</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L263">Overview.lean, line 263</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( r ε_a ε_g : ℝ ) , ∀ ( _ : ( 0 &lt; r ) ) , ∀ ( _ : ( 0 &lt; ε_a ) ) , ∀ ( _ : ( ε_a ≤ r ) ) , ∀ ( _ : ( 0 &lt; ε_g ) ) , ∀ ( _ : ( ε_g ≤ r ) ) , let «ℋ» := ( GenLimit.MetricSpaces.HilbertAxisReservoir.example48LanguageClass r ε_a ε_g ) ; ( ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt GenLimit.MetricSpaces.HilbertAxisReservoir.hilbertDistance r «ℋ» ) ) ∧ ( ( ∀ ( γ_a γ_g : ℝ ) , ∀ ( _ : ( 0 &lt; γ_a ) ) , ∀ ( _ : ( γ_a ≤ r ) ) , ∀ ( _ : ( 0 &lt; γ_g ) ) , ∀ ( _ : ( γ_g ≤ r ) ) , ( ( GenLimit.MetricSpaces.GeneratableInLimitAt GenLimit.MetricSpaces.HilbertAxisReservoir.hilbertDistance γ_a γ_g «ℋ» ) ) ↔ ( ( ( γ_a &lt; ε_a ) ∧ ( γ_g &lt; ε_g ) ) ) ) ∧ ( ∀ ( γ_a γ_g : ℝ ) , ∀ ( _ : ( 0 &lt; γ_a ) ) , ∀ ( _ : ( γ_a &lt; ε_a ) ) , ∀ ( _ : ( 0 &lt; γ_g ) ) , ∀ ( _ : ( γ_g &lt; ε_g ) ) , ( GenLimit.MetricSpaces.IsLimitGeneratorAt GenLimit.MetricSpaces.HilbertAxisReservoir.hilbertDistance γ_a γ_g ( GenLimit.MetricSpaces.HilbertAxisReservoir.example48CausalGenerator ε_a ε_g γ_g ) «ℋ» ) ) )</code></pre></div>
   </details>
@@ -519,7 +519,7 @@
         GeneratableInLimitAt dist γ γ&#x27; H ∧ ¬ NonuniformlyGeneratableAt dist γ γ&#x27; H) ∧
       (∀ γ γ&#x27;, 0 &lt; γ → γ ≤ r → ε&#x27; ≤ γ&#x27; → γ&#x27; ≤ r →
         ¬ GeneratableInLimitAt dist γ γ&#x27; H)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L288">Overview.lean, line 288</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L288">Overview.lean, line 288</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( r ε₁ ε₂ ε_g : ℝ ) , ∀ ( _ : ( 0 &lt; r ) ) , ∀ ( _ : ( 0 &lt; ε₁ ) ) , ∀ ( _ : ( ε₁ ≤ ε₂ ) ) , ∀ ( _ : ( ε₂ ≤ r ) ) , ∀ ( _ : ( 0 &lt; ε_g ) ) , ∀ ( _ : ( ε_g ≤ r ) ) , ( ∃ «ℋ» : ( GenLimit.Generic.LanguageClass ( ↥ GenLimit.MetricSpaces.HilbertAxisReservoir.Hilbert2 ) ) , ( ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt Dist.dist r «ℋ» ) ) ∧ ( ( ∀ ( γ_a γ_g : ℝ ) , ∀ ( _ : ( ε₂ ≤ γ_a ) ) , ∀ ( _ : ( γ_a ≤ r ) ) , ∀ ( _ : ( 0 &lt; γ_g ) ) , ∀ ( _ : ( γ_g &lt; ε_g ) ) , ( GenLimit.MetricSpaces.UniformlyGeneratableAt Dist.dist γ_a γ_g «ℋ» ) ) ∧ ( ( ∀ ( γ_a γ_g : ℝ ) , ∀ ( _ : ( ε₁ ≤ γ_a ) ) , ∀ ( _ : ( γ_a &lt; ε₂ ) ) , ∀ ( _ : ( 0 &lt; γ_g ) ) , ∀ ( _ : ( γ_g &lt; ε_g ) ) , ( ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt Dist.dist γ_a γ_g «ℋ» ) ∧ ( ¬ ( GenLimit.MetricSpaces.UniformlyGeneratableAt Dist.dist γ_a γ_g «ℋ» ) ) ) ) ∧ ( ( ∀ ( γ_a γ_g : ℝ ) , ∀ ( _ : ( 0 &lt; γ_a ) ) , ∀ ( _ : ( γ_a &lt; ε₁ ) ) , ∀ ( _ : ( 0 &lt; γ_g ) ) , ∀ ( _ : ( γ_g &lt; ε_g ) ) , ( ( GenLimit.MetricSpaces.GeneratableInLimitAt Dist.dist γ_a γ_g «ℋ» ) ∧ ( ¬ ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt Dist.dist γ_a γ_g «ℋ» ) ) ) ) ∧ ( ∀ ( γ_a γ_g : ℝ ) , ∀ ( _ : ( 0 &lt; γ_a ) ) , ∀ ( _ : ( γ_a ≤ r ) ) , ∀ ( _ : ( ε_g ≤ γ_g ) ) , ∀ ( _ : ( γ_g ≤ r ) ) , ( ¬ ( GenLimit.MetricSpaces.GeneratableInLimitAt Dist.dist γ_a γ_g «ℋ» ) ) ) ) ) ) )</code></pre></div>
   </details>
@@ -549,7 +549,7 @@
       UniformlyUnboundedSupportAt ρ₁ (r / M) H) ∧
     (GeneratableInLimitAt ρ₂ ε ε&#x27; H →
       GeneratableInLimitAt ρ₁ (ε / M) (ε&#x27; / M) H)</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L307">Overview.lean, line 307</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L307">Overview.lean, line 307</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( ρ₁ ρ₂ : ( «𝒳» → ( «𝒳» → ℝ ) ) ) , ∀ ( M r ε_a ε_g : ℝ ) , ∀ ( _ : ( 0 &lt; M ) ) , ∀ ( _ : ( ∀ ( x y : «𝒳» ) , ( ( ρ₂ x y ) ≤ ( M * ( ρ₁ x y ) ) ) ) ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ( ∀ ( _ : ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt ρ₂ r «ℋ» ) ) , ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt ρ₁ ( r / M ) «ℋ» ) ) ∧ ( ∀ ( _ : ( GenLimit.MetricSpaces.GeneratableInLimitAt ρ₂ ε_a ε_g «ℋ» ) ) , ( GenLimit.MetricSpaces.GeneratableInLimitAt ρ₁ ( ε_a / M ) ( ε_g / M ) «ℋ» ) )</code></pre></div>
   </details>
@@ -576,7 +576,7 @@
     (hε0 : 0 ≤ ε) (hε1 : ε &lt; 1)
     (hε&#x27;0 : 0 ≤ ε&#x27;) (hε&#x27;1 : ε&#x27; &lt; 1) :
     (GeneratableInLimitAt (discreteDistance (α</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L347">Overview.lean, line 347</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L347">Overview.lean, line 347</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ [ DecidableEq «𝒳» ] , ∀ ( ε_a ε_g : ℝ ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( _ : ( 0 ≤ ε_a ) ) , ∀ ( _ : ( ε_a &lt; 1 ) ) , ∀ ( _ : ( 0 ≤ ε_g ) ) , ∀ ( _ : ( ε_g &lt; 1 ) ) , ( ( ( GenLimit.MetricSpaces.GeneratableInLimitAt GenLimit.MetricSpaces.discreteDistance ε_a ε_g «ℋ» ) ↔ ( GenLimit.LiRamanTewari.GeneratableInLimit «ℋ» ) ) ) ∧ ( ( ( ( GenLimit.MetricSpaces.UniformlyGeneratableAt GenLimit.MetricSpaces.discreteDistance ε_a ε_g «ℋ» ) ↔ ( GenLimit.LiRamanTewari.UniformlyGeneratable «ℋ» ) ) ) ∧ ( ( ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt GenLimit.MetricSpaces.discreteDistance ε_a ε_g «ℋ» ) ↔ ( GenLimit.LiRamanTewari.NonuniformlyGeneratable «ℋ» ) ) ) )</code></pre></div>
   </details>
@@ -617,7 +617,7 @@
       ∀ stream : GenLimit.Generic.Stream α, GenLimit.Generic.StreamIn stream S →
       ∀ t, CoveringNumberAtLeast ρ ε (GenLimit.Generic.sample stream t : Set α) d →
       ∀ s, t ≤ s → MetricCorrectAt ρ ε&#x27; G S stream s</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L366">Overview.lean, line 366</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L366">Overview.lean, line 366</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( ρ : ( «𝒳» → ( «𝒳» → ℝ ) ) ) , ∀ ( ε_a ε_g : ℝ ) , ∀ ( «ℋ» «𝒮» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( q : ℕ ) , ∀ ( _ : ( 0 &lt; q ) ) , ∀ ( T : ( ( Fin q ) → ( Set «𝒳» ) ) ) , ∀ ( _ : ( ( Set.iInter ( fun i =&gt; ( T i ) ) ) = EmptyCollection.emptyCollection ) ) , ∀ ( _ : ( ∀ S ∈ «𝒮» , ( ∀ i : ( Fin q ) , ( ( S ∪ ( T i ) ) ∈ «ℋ» ) ) ) ) , ∀ ( «𝒢» : ( GenLimit.Generic.Generator «𝒳» ) ) , ∀ ( _ : ( GenLimit.MetricSpaces.IsNonuniformGeneratorAt ρ ε_a ε_g «𝒢» «ℋ» ) ) , ∀ S ∈ «𝒮» , depends_only% [ «𝒳» , ρ , ε_a , ε_g , «ℋ» , «𝒮» , q , T , «𝒢» , S ] ( ∃ d_S : ℕ , ∀ ( x : ( ℕ → «𝒳» ) ) , ∀ ( _ : ( GenLimit.Generic.StreamIn x S ) ) , ∀ ( t : ℕ ) , ∀ ( _ : ( GenLimit.MetricSpaces.CoveringNumberAtLeast ρ ε_a ( Finset.toSet ( IRStatement.FirstTerms.firstTerms x t ) ) d_S ) ) , ( ∀ ( s : ℕ ) , t ≤ s → ( ( GenLimit.Generic.output «𝒢» x s ) ∈ ( S \ ( GenLimit.MetricSpaces.closedNeighborhood ρ ( Finset.toSet ( IRStatement.FirstTerms.firstTerms x s ) ) ε_g ) ) ) ) )</code></pre></div>
   </details>
@@ -649,7 +649,7 @@
     {fixed : List α} {row : ℕ → GenLimit.Generic.Stream α} {A : ℕ → Set α}
     (criterion : RowDiagonal.Criterion ρ ε ε&#x27; H fixed row A) :
     ¬ GeneratableInLimitAt ρ ε ε&#x27; H</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L379">Overview.lean, line 379</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L379">Overview.lean, line 379</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( «𝒳» : Type _ ) , ∀ ( ρ : ( «𝒳» → ( «𝒳» → ℝ ) ) ) , ∀ ( ε_a ε_g : ℝ ) , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( y : ( List «𝒳» ) ) , ∀ ( x : ( ℕ → ( ℕ → «𝒳» ) ) ) , ∀ ( A : ( ℕ → ( Set «𝒳» ) ) ) , ∀ ( _ : ( GenLimit.MetricSpaces.RowDiagonal.Criterion ρ ε_a ε_g «ℋ» y x A ) ) , ( ¬ ( GenLimit.MetricSpaces.GeneratableInLimitAt ρ ε_a ε_g «ℋ» ) )</code></pre></div>
   </details>
@@ -676,7 +676,7 @@
     ∃ H : GenLimit.Generic.LanguageClass HilbertAxisReservoir.Hilbert2,
       H.ncard = 2 ∧ UniformlyUnboundedSupportAt dist r H ∧
       ¬ NonuniformlyGeneratableAt dist ε ε&#x27; H</code></pre>
-      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L387">Overview.lean, line 387</a>
+      <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Results/Overview.lean#L387">Overview.lean, line 387</a>
       <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
       <pre><code>∀ ( r ε_a ε_g : ℝ ) , ∀ ( _ : ( 0 &lt; r ) ) , ∀ ( _ : ( 0 &lt; ε_a ) ) , ∀ ( _ : ( ε_a &lt; ε_g ) ) , ∀ ( _ : ( ε_g ≤ r ) ) , ( ∃ «ℋ» : ( GenLimit.Generic.LanguageClass ( ↥ GenLimit.MetricSpaces.HilbertAxisReservoir.Hilbert2 ) ) , ( ( ( Set.ncard «ℋ» ) = 2 ) ∧ ( ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt Dist.dist r «ℋ» ) ∧ ( ¬ ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt Dist.dist ε_a ε_g «ℋ» ) ) ) ) )</code></pre></div>
   </details>
@@ -702,45 +702,45 @@
             <h3><em>closed neighborhood</em> <code>GenLimit.MetricSpaces.closedNeighborhood</code></h3>
             <div class="reading"><p>Let α be a type. Let ρ be a <em title="GenLimit.MetricSpaces.Distance">distance</em> over α. Let A ⊆ α. Let r ∈ ℝ.</p>
 <p>By definition, <em title="GenLimit.MetricSpaces.closedNeighborhood">closed neighborhood</em>(ρ, A, r) = (the set of elements y of α such that <em title="GenLimit.MetricSpaces.InClosedNeighborhood">in closed neighborhood</em>(ρ, A, r, y)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L43">Lean definition, line 43</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L43">Lean definition, line 43</a></p>
           </div><div class="definition" id="def-GenLimit-MetricSpaces-CoveringNumberAtLeast">
             <h3><em>covering number at least</em> <code>GenLimit.MetricSpaces.CoveringNumberAtLeast</code></h3>
             <div class="reading"><p>Let α be a type. Let ρ be a <em title="GenLimit.MetricSpaces.Distance">distance</em> over α. Let r ∈ ℝ. Let A ⊆ α. Let d ∈ ℕ.</p>
 <p>By definition, A has <em title="GenLimit.MetricSpaces.CoveringNumberAtLeast">covering number at least</em> d at radius r under ρ if and only if the following holds.</p>
 <p>Let centers be a finite set of elements of α with A ⊆ <a class="label" href="#def-GenLimit-MetricSpaces-closedNeighborhood" title="GenLimit.MetricSpaces.closedNeighborhood"><em>closed neighborhood</em></a>(ρ, (the set centers), r).</p>
 <p>Then |centers| ≥ d.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L117">Lean definition, line 117</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L117">Lean definition, line 117</a></p>
           </div><div class="definition" id="def-GenLimit-MetricSpaces-discreteDistance">
             <h3><em>discrete distance</em> <code>GenLimit.MetricSpaces.discreteDistance</code></h3>
             <div class="reading"><p>Let α be a type. Assume that equality on α is decidable. Let x<sub>1</sub> and y be elements of α.</p>
 <p>By definition, <em title="GenLimit.MetricSpaces.discreteDistance">discrete distance</em>(x<sub>1</sub>, y) = <em title="ite">ite</em>(<em title="Eq">eq</em>(x<sub>1</sub>, y), 0, 1).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/DiscreteReduction.lean#L19">Lean definition, line 19</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/DiscreteReduction.lean#L19">Lean definition, line 19</a></p>
           </div><div class="definition" id="def-GenLimit-MetricSpaces-HilbertAxisReservoir-example48LanguageClass">
             <h3><em>example 48 language class</em> <code>GenLimit.MetricSpaces.HilbertAxisReservoir.example48LanguageClass</code></h3>
             <div class="reading"><p>Let r, ε and ε' be real numbers.</p>
 <p>By definition, <em title="GenLimit.MetricSpaces.HilbertAxisReservoir.example48LanguageClass">example 48 language class</em>(r, ε, ε') = (the set of <em title="GenLimit.Generic.Language">languages</em> L over ↥<em title="GenLimit.MetricSpaces.HilbertAxisReservoir.Hilbert2">hilbert 2</em> such that there is I₁ ⊆ ℕ such that there is I₂ ⊆ ℕ such that there is I₃ ⊆ ℕ such that I₁ is <em title="Set.Infinite">infinite</em> and I₂ is <em title="Set.Infinite">infinite</em> and I₃ is <em title="Set.Infinite">infinite</em> and (0 &lt; k for every k ∈ I₁) and (0 &lt; k for every k ∈ I₂) and (0 &lt; k for every k ∈ I₃) and L = <em title="GenLimit.MetricSpaces.HilbertAxisReservoir.example48Language">example 48 language</em>(r, ε, ε', I₁, I₂, I₃)).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Example48Positive.lean#L43">Lean definition, line 43</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Example48Positive.lean#L43">Lean definition, line 43</a></p>
           </div><div class="definition" id="def-GenLimit-LiRamanTewari-GeneratableInLimit">
             <h3><em>generatable in limit</em> <code>GenLimit.LiRamanTewari.GeneratableInLimit</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>generic language class</em></a> over α.</p>
 <p>By definition, H is <em title="GenLimit.LiRamanTewari.GeneratableInLimit">generatable in limit</em> if and only if H is <em title="GenLimit.Generic.GeneratableInLimit">generic generatable in limit</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper02_LearningTheory/Definitions.lean#L34">Lean definition, line 34</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper02_LearningTheory/Definitions.lean#L34">Lean definition, line 34</a></p>
           </div><div class="definition" id="def-GenLimit-MetricSpaces-GeneratableInLimitAt">
             <h3><em>generatable in limit at</em> <code>GenLimit.MetricSpaces.GeneratableInLimitAt</code></h3>
             <div class="reading"><p>Let α be a type. Let ρ be a <em title="GenLimit.MetricSpaces.Distance">distance</em> over α. Let ε and ε' be real numbers. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>generic language class</em></a> over α.</p>
 <p>By definition, H is <em title="GenLimit.MetricSpaces.GeneratableInLimitAt">generatable in limit at</em> ε with output novelty ε' under ρ if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that <a class="label" href="#def-GenLimit-MetricSpaces-IsLimitGeneratorAt" title="GenLimit.MetricSpaces.IsLimitGeneratorAt"><em>is limit generator at</em></a>(ρ, ε, ε', gen, H).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L259">Lean definition, line 259</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L259">Lean definition, line 259</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-Generator">
             <h3><em>generator</em> <code>GenLimit.Generic.Generator</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.Generic.Generator">generator</em> over α is a <em title="GenLimit.Generic.FiniteHistoryOperator">finite history operator</em> over α and α.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L40">Lean definition, line 40</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L40">Lean definition, line 40</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-LanguageClass">
             <h3><em>generic language class</em> <code>GenLimit.Generic.LanguageClass</code></h3>
             <div class="reading"><p>Let α be a type.</p>
 <p>By definition, a <em title="GenLimit.Generic.LanguageClass">generic language class</em> over α is a set of <em title="GenLimit.Generic.Language">languages</em> over α.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L23">Lean definition, line 23</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L23">Lean definition, line 23</a></p>
           </div><div class="definition" id="def-GenLimit-MetricSpaces-HasFiniteScaleClosureDimension">
             <h3><em>has finite scale closure dimension</em> <code>GenLimit.MetricSpaces.HasFiniteScaleClosureDimension</code></h3>
             <div class="reading"><p>Let α be a type. Let ρ be a <em title="GenLimit.MetricSpaces.Distance">distance</em> over α. Let ε and ε' be real numbers. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>generic language class</em></a> over α.</p>
@@ -749,7 +749,7 @@
 <p>Let d ∈ ℕ.</p>
 <p>Suppose that D &lt; d.</p>
 <p>Then there is no finite set S of elements of α such that <em title="GenLimit.MetricSpaces.IsScaleClosureWitness">is scale closure witness</em>(ρ, ε, ε', H, S, d).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L190">Lean definition, line 190</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L190">Lean definition, line 190</a></p>
           </div><div class="definition" id="def-GenLimit-MetricSpaces-IsLimitGeneratorAt">
             <h3><em>is limit generator at</em> <code>GenLimit.MetricSpaces.IsLimitGeneratorAt</code></h3>
             <div class="reading"><p>Let α be a type. Let ρ be a <em title="GenLimit.MetricSpaces.Distance">distance</em> over α. Let ε and ε' be real numbers. Let gen be a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> over α. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>generic language class</em></a> over α.</p>
@@ -757,13 +757,13 @@
 <p>Let L ∈ H. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α.</p>
 <p>Suppose that <em title="GenLimit.MetricSpaces.MetricPresentation">metric presentation</em>(ρ, ε, x, L).</p>
 <p>Then there is T ∈ ℕ, depending only on α, ρ, ε, ε', gen, H, L and x, with the following property. For every t ≥ T, <em title="GenLimit.MetricSpaces.MetricCorrectAt">metric correct at</em>(ρ, ε', gen, L, x, t).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L247">Lean definition, line 247</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L247">Lean definition, line 247</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-IsNondecreasingCover">
             <h3><em>is nondecreasing cover</em> <code>GenLimit.Generic.IsNondecreasingCover</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>generic language class</em></a> over α. Let classes be a sequence of <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>generic language classes</em></a> over α.</p>
 <p>By definition, classes <em title="GenLimit.Generic.IsNondecreasingCover">is nondecreasing cover</em> of H if and only if the following holds.</p>
 <p>classes is <em title="Monotone">monotone</em> and H = <em title="Set.iUnion">i union</em>((n ↦ classes(n))).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/ClassCovers.lean#L13">Lean definition, line 13</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Core/ClassCovers.lean#L13">Lean definition, line 13</a></p>
           </div><div class="definition" id="def-GenLimit-MetricSpaces-IsNonuniformGeneratorAt">
             <h3><em>is nonuniform generator at</em> <code>GenLimit.MetricSpaces.IsNonuniformGeneratorAt</code></h3>
             <div class="reading"><p>Let α be a type. Let ρ be a <em title="GenLimit.MetricSpaces.Distance">distance</em> over α. Let ε and ε' be real numbers. Let gen be a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> over α. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>generic language class</em></a> over α.</p>
@@ -775,59 +775,59 @@
 <p>Let t ∈ ℕ.</p>
 <p>Suppose that (the set {x(n) : n &lt; t}) has <a class="label" href="#def-GenLimit-MetricSpaces-CoveringNumberAtLeast" title="GenLimit.MetricSpaces.CoveringNumberAtLeast"><em>covering number at least</em></a> d at radius ε under ρ.</p>
 <p>For every s ≥ t, <em title="GenLimit.MetricSpaces.MetricCorrectAt">metric correct at</em>(ρ, ε', gen, L, x, s).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L292">Lean definition, line 292</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L292">Lean definition, line 292</a></p>
           </div><div class="definition" id="def-GenLimit-LiRamanTewari-NonuniformlyGeneratable">
             <h3><em>nonuniformly generatable</em> <code>GenLimit.LiRamanTewari.NonuniformlyGeneratable</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>generic language class</em></a> over α.</p>
 <p>By definition, H is <em title="GenLimit.LiRamanTewari.NonuniformlyGeneratable">nonuniformly generatable</em> if and only if H is <em title="GenLimit.Generic.NonuniformlyGeneratable">generic nonuniformly generatable</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper02_LearningTheory/Definitions.lean#L47">Lean definition, line 47</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper02_LearningTheory/Definitions.lean#L47">Lean definition, line 47</a></p>
           </div><div class="definition" id="def-GenLimit-MetricSpaces-NonuniformlyGeneratableAt">
             <h3><em>nonuniformly generatable at</em> <code>GenLimit.MetricSpaces.NonuniformlyGeneratableAt</code></h3>
             <div class="reading"><p>Let α be a type. Let ρ be a <em title="GenLimit.MetricSpaces.Distance">distance</em> over α. Let ε and ε' be real numbers. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>generic language class</em></a> over α.</p>
 <p>By definition, H is <em title="GenLimit.MetricSpaces.NonuniformlyGeneratableAt">nonuniformly generatable at</em> ε with output novelty ε' under ρ if and only if the following holds.</p>
 <p>There is a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α such that <a class="label" href="#def-GenLimit-MetricSpaces-IsNonuniformGeneratorAt" title="GenLimit.MetricSpaces.IsNonuniformGeneratorAt"><em>is nonuniform generator at</em></a>(ρ, ε, ε', gen, H).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L308">Lean definition, line 308</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L308">Lean definition, line 308</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-output">
             <h3><em>output</em> <code>GenLimit.Generic.output</code></h3>
             <div class="reading"><p>Let α be a type. Let G be a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> over α. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α. Let t ∈ ℕ.</p>
 <p>By definition, <em title="GenLimit.Generic.output">output</em>(G, x, t) = G(t, (i ↦ x(<em title="Fin.val">val</em>(i)))).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L86">Lean definition, line 86</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L86">Lean definition, line 86</a></p>
           </div><div class="definition" id="def-GenLimit-MetricSpaces-RealLineThreshold-realDistance">
             <h3><em>real distance</em> <code>GenLimit.MetricSpaces.RealLineThreshold.realDistance</code></h3>
             <div class="reading"><p>Let x and y be real numbers.</p>
 <p>By definition, <em title="GenLimit.MetricSpaces.RealLineThreshold.realDistance">real distance</em>(x, y) = <em title="abs">abs</em>(x − y).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/RealLineThreshold.lean#L41">Lean definition, line 41</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/RealLineThreshold.lean#L41">Lean definition, line 41</a></p>
           </div><div class="definition" id="def-GenLimit-MetricSpaces-RealLineThreshold-languageClass">
             <h3><em>real line threshold language class</em> <code>GenLimit.MetricSpaces.RealLineThreshold.languageClass</code></h3>
             <div class="reading"><p>By definition, <em title="GenLimit.MetricSpaces.RealLineThreshold.languageClass">real line threshold language class</em> = (the set of <em title="GenLimit.Generic.Language">languages</em> L over ℝ such that there is p ∈ ℕ such that p is <em title="Nat.Prime">prime</em> and p is <em title="Odd">odd</em> and there is a set B of real numbers such that B ⊆ <em title="GenLimit.MetricSpaces.RealLineThreshold.positiveEvenIntegers">positive even integers</em> and L = <em title="GenLimit.MetricSpaces.RealLineThreshold.primePairSupport">prime pair support</em>(p) ∪ B).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/RealLineThreshold.lean#L55">Lean definition, line 55</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/RealLineThreshold.lean#L55">Lean definition, line 55</a></p>
           </div><div class="definition" id="def-GenLimit-Generic-StreamIn">
             <h3><em>stream in</em> <code>GenLimit.Generic.StreamIn</code></h3>
             <div class="reading"><p>Let α be a type. Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α. Let L be a <em title="GenLimit.Generic.Language">language</em> over α.</p>
 <p>By definition, x is a <em title="GenLimit.Generic.StreamIn">stream in</em> L if and only if every value of x lies in L.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L53">Lean definition, line 53</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Core/GenericGeneration.lean#L53">Lean definition, line 53</a></p>
           </div><div class="definition" id="def-GenLimit-LiRamanTewari-UniformlyGeneratable">
             <h3><em>uniformly generatable</em> <code>GenLimit.LiRamanTewari.UniformlyGeneratable</code></h3>
             <div class="reading"><p>Let α be a type. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>generic language class</em></a> over α.</p>
 <p>By definition, H is <em title="GenLimit.LiRamanTewari.UniformlyGeneratable">uniformly generatable</em> if and only if H is <em title="GenLimit.Generic.UniformlyGeneratable">generic uniformly generatable</em>.</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper02_LearningTheory/Definitions.lean#L41">Lean definition, line 41</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper02_LearningTheory/Definitions.lean#L41">Lean definition, line 41</a></p>
           </div><div class="definition" id="def-GenLimit-MetricSpaces-UniformlyGeneratableAt">
             <h3><em>uniformly generatable at</em> <code>GenLimit.MetricSpaces.UniformlyGeneratableAt</code></h3>
             <div class="reading"><p>Let α be a type. Let ρ be a <em title="GenLimit.MetricSpaces.Distance">distance</em> over α. Let ε and ε' be real numbers. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>generic language class</em></a> over α.</p>
 <p>By definition, H is <em title="GenLimit.MetricSpaces.UniformlyGeneratableAt">uniformly generatable at</em> ε with output novelty ε' under ρ if and only if the following holds.</p>
 <p>There are a <a class="label" href="#def-GenLimit-Generic-Generator" title="GenLimit.Generic.Generator"><em>generator</em></a> gen over α and d ∈ ℕ with the following property. <em title="GenLimit.MetricSpaces.IsUniformGeneratorAt">is uniform generator at</em>(ρ, ε, ε', gen, H, d).</p></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L285">Lean definition, line 285</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L285">Lean definition, line 285</a></p>
           </div><div class="definition" id="def-GenLimit-MetricSpaces-UniformlyUnboundedSupportAt">
             <h3><em>uniformly unbounded support at</em> <code>GenLimit.MetricSpaces.UniformlyUnboundedSupportAt</code></h3>
             <div class="reading"><p>Let α be a type. Let ρ be a <em title="GenLimit.MetricSpaces.Distance">distance</em> over α. Let r ∈ ℝ. Let H be a <a class="label" href="#def-GenLimit-Generic-LanguageClass" title="GenLimit.Generic.LanguageClass"><em>generic language class</em></a> over α.</p>
 <p>By definition, H has <em title="GenLimit.MetricSpaces.UniformlyUnboundedSupportAt">uniformly unbounded support at</em> radius r under ρ if and only if the following holds.</p>
 <p>Let L ∈ H.</p>
 <p>All of the following hold:</p><ul><li>L is <em title="Set.Nonempty">set nonempty</em>.</li><li>Let x be a <em title="GenLimit.Generic.Stream">stream</em> over α. Suppose that <em title="GenLimit.MetricSpaces.MetricPresentation">metric presentation</em>(ρ, r, x, L). Let d ∈ ℕ. Then there is t ∈ ℕ such that (the set {x(n) : n &lt; t}) has <a class="label" href="#def-GenLimit-MetricSpaces-CoveringNumberAtLeast" title="GenLimit.MetricSpaces.CoveringNumberAtLeast"><em>covering number at least</em></a> d at radius r under ρ.</li></ul></div>
-            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/5540ae99e0fe1ff6d078ba8c7027860bbe77f165/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L208">Lean definition, line 208</a></p>
+            <p class="hint"><a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/389161a967a08a7fd5484811fe468c9ff912a306/GenLimitLean/GenLimit/Paper21_GenerationInMetricSpaces/Definitions.lean#L208">Lean definition, line 208</a></p>
           </div>
         </details>
         <footer>
-          Built from <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/Readings/P21.md">the checked readings</a> (SHA-256 <code>66524b4e86a0…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 1889 of 1889 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2602.07710v2">the PDF</a> (SHA-256 <code>b4e14e33fce1…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2602.07710v2">the source</a> (SHA-256 <code>e2437a287d60…</code>). 
+          Built from <a href="https://github.com/pengzhang91/generation-in-the-limit-lib/blob/main/GenLimitLean/IRStatement/Readings/P21.md">the checked readings</a> (SHA-256 <code>66524b4e86a0…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011). Ambiguity test: 1887 of 1887 random sentences made from the same rules parse back to their own tree and to no other. The quotations are verbatim from <a href="https://arxiv.org/pdf/2602.07710v2">the PDF</a> (SHA-256 <code>b4e14e33fce1…</code>; matches the registry). LaTeX from <a href="https://arxiv.org/e-print/2602.07710v2">the source</a> (SHA-256 <code>e2437a287d60…</code>). 
         </footer>
       </main>
     </div>

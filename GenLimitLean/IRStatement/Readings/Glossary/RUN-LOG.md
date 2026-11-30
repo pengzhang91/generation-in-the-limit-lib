@@ -2,41 +2,41 @@
 
 Written by `glossary.py` from the saved glossary pages; do not edit.
 
-- P00: 39/41 library labels have a checked definition; 2 without; 1929/1929 random trees recovered
-- P00A: 13/16 library labels have a checked definition; 3 without; 646/646 random trees recovered
+- P00: 39/41 library labels have a checked definition; 2 without; 1944/1944 random trees recovered
+- P00A: 13/16 library labels have a checked definition; 3 without; 649/649 random trees recovered
 - P01: 0/0 library labels have a checked definition; 0 without; 0/0 random trees recovered
-- P02: 19/20 library labels have a checked definition; 1 without; 946/946 random trees recovered
+- P02: 19/20 library labels have a checked definition; 1 without; 940/940 random trees recovered
 - P03: 32/44 library labels have a checked definition; 12 without; 1591/1591 random trees recovered
-- P04: 6/7 library labels have a checked definition; 1 without; 298/298 random trees recovered
-- P05: 36/46 library labels have a checked definition; 10 without; 1785/1785 random trees recovered
-- P06: 8/8 library labels have a checked definition; 0 without; 397/397 random trees recovered
-- P07: 21/26 library labels have a checked definition; 5 without; 1045/1045 random trees recovered
-- P08: 5/5 library labels have a checked definition; 0 without; 250/250 random trees recovered
-- P09: 8/8 library labels have a checked definition; 0 without; 396/396 random trees recovered
+- P04: 6/7 library labels have a checked definition; 1 without; 297/297 random trees recovered
+- P05: 36/46 library labels have a checked definition; 10 without; 1791/1791 random trees recovered
+- P06: 8/8 library labels have a checked definition; 0 without; 396/396 random trees recovered
+- P07: 21/26 library labels have a checked definition; 5 without; 1047/1047 random trees recovered
+- P08: 5/5 library labels have a checked definition; 0 without; 247/247 random trees recovered
+- P09: 8/8 library labels have a checked definition; 0 without; 399/399 random trees recovered
 - P10: 10/10 library labels have a checked definition; 0 without; 497/497 random trees recovered
 - P11: 29/66 library labels have a checked definition; 37 without; 1443/1443 random trees recovered
-- P12: 19/19 library labels have a checked definition; 0 without; 945/945 random trees recovered
-- P13: 11/18 library labels have a checked definition; 7 without; 545/545 random trees recovered
-- P14: 9/9 library labels have a checked definition; 0 without; 448/448 random trees recovered
-- P15: 13/19 library labels have a checked definition; 6 without; 647/647 random trees recovered
-- P16: 9/12 library labels have a checked definition; 3 without; 446/446 random trees recovered
-- P17: 32/48 library labels have a checked definition; 16 without; 1589/1589 random trees recovered
-- P18: 16/21 library labels have a checked definition; 5 without; 797/797 random trees recovered
+- P12: 19/19 library labels have a checked definition; 0 without; 942/942 random trees recovered
+- P13: 11/18 library labels have a checked definition; 7 without; 548/548 random trees recovered
+- P14: 9/9 library labels have a checked definition; 0 without; 450/450 random trees recovered
+- P15: 13/19 library labels have a checked definition; 6 without; 644/644 random trees recovered
+- P16: 9/12 library labels have a checked definition; 3 without; 445/445 random trees recovered
+- P17: 32/48 library labels have a checked definition; 16 without; 1594/1594 random trees recovered
+- P18: 16/21 library labels have a checked definition; 5 without; 791/791 random trees recovered
 - P19: 6/6 library labels have a checked definition; 0 without; 298/298 random trees recovered
-- P20: 10/14 library labels have a checked definition; 4 without; 498/498 random trees recovered
-- P21: 21/26 library labels have a checked definition; 5 without; 1042/1042 random trees recovered
-- P22: 17/22 library labels have a checked definition; 5 without; 843/843 random trees recovered
-- P23: 15/29 library labels have a checked definition; 14 without; 744/744 random trees recovered
-- P24: 18/20 library labels have a checked definition; 2 without; 896/896 random trees recovered
-- P25: 4/13 library labels have a checked definition; 9 without; 197/197 random trees recovered
-- P26: 17/30 library labels have a checked definition; 13 without; 847/847 random trees recovered
-- P27: 12/12 library labels have a checked definition; 0 without; 598/598 random trees recovered
-- P28: 26/28 library labels have a checked definition; 2 without; 1296/1296 random trees recovered
-- P29: 11/17 library labels have a checked definition; 6 without; 542/542 random trees recovered
-- P30: 4/11 library labels have a checked definition; 7 without; 200/200 random trees recovered
-- P31: 17/30 library labels have a checked definition; 13 without; 842/842 random trees recovered
-- P32: 20/28 library labels have a checked definition; 8 without; 995/995 random trees recovered
-- P39: 21/28 library labels have a checked definition; 7 without; 1042/1042 random trees recovered
+- P20: 10/14 library labels have a checked definition; 4 without; 500/500 random trees recovered
+- P21: 21/26 library labels have a checked definition; 5 without; 1046/1046 random trees recovered
+- P22: 17/22 library labels have a checked definition; 5 without; 845/845 random trees recovered
+- P23: 15/29 library labels have a checked definition; 14 without; 749/749 random trees recovered
+- P24: 18/20 library labels have a checked definition; 2 without; 899/899 random trees recovered
+- P25: 4/13 library labels have a checked definition; 9 without; 198/198 random trees recovered
+- P26: 17/30 library labels have a checked definition; 13 without; 844/844 random trees recovered
+- P27: 12/12 library labels have a checked definition; 0 without; 591/591 random trees recovered
+- P28: 26/28 library labels have a checked definition; 2 without; 1287/1287 random trees recovered
+- P29: 11/17 library labels have a checked definition; 6 without; 548/548 random trees recovered
+- P30: 4/11 library labels have a checked definition; 7 without; 199/199 random trees recovered
+- P31: 17/30 library labels have a checked definition; 13 without; 846/846 random trees recovered
+- P32: 20/28 library labels have a checked definition; 8 without; 994/994 random trees recovered
+- P39: 21/28 library labels have a checked definition; 7 without; 1036/1036 random trees recovered
 
 ## P00
 
@@ -2407,7 +2407,7 @@ Recovered proposition P′:
 
 ## P09
 
-SHA-256 of the checked page: `760fec0439c611adc901e82221455928379edd130cec0eb84bb58c79f6feab42`
+SHA-256 of the checked page: `fad9b47d495517b594f9aaeae1e655cefe2340c6170461e3c42ca8358818aa94`
 
 ### *alpha representative uniformly generatable* · `GenLimit.RepresentativeGeneration.AlphaRepresentativeUniformlyGeneratable`
 
@@ -3549,7 +3549,7 @@ Recovered proposition P′:
 
 ## P15
 
-SHA-256 of the checked page: `5f796545b2a3b65180a9e634ae30a662a2acf2cb1a059b06553499a07e9890b0`
+SHA-256 of the checked page: `4ce4aa15e290822d5e27e5e21ec42db84af152de03ad58a899507c0f6dacae53`
 
 ### *co single class* · `GenLimit.KleinbergWei.PartialEnumeration.PartialTopology.coSingleClass`
 
@@ -3843,7 +3843,7 @@ Recovered proposition P′:
 
 ## P17
 
-SHA-256 of the checked page: `4b8314f37780148afa31b75f5cb34503ad471975799f700ad704625821c56c94`
+SHA-256 of the checked page: `d84e5a1594553ca0f96164447b469f4fbf19c010666a0d0da1952de700c23d2f`
 
 ### *algorithm five generator* · `GenLimit.InfiniteContamination.algorithmFiveGenerator`
 
@@ -5193,7 +5193,7 @@ Recovered proposition P′:
 
 ## P23
 
-SHA-256 of the checked page: `0c6ba256eaf8430df1c83b65b9efad8af115e78885cfacafc3327c0d44c93488`
+SHA-256 of the checked page: `7a793d55e24428e27521b63bd014caefece88aab575db2b466c394ce8aa4d4e2`
 
 ### *admissible box* · `GenLimit.KleinbergWei.Banach.admissibleBox`
 
@@ -6071,7 +6071,7 @@ Recovered proposition P′:
 
 ## P28
 
-SHA-256 of the checked page: `a72a65760f9fe416faa267ae9dc483d80db4942345f512911204461c3507d140`
+SHA-256 of the checked page: `4f6b6d333429c2d007a6325caa198d25b0cab6769dd0839a59f33774e376745d`
 
 ### *all proper nontrivial* · `GenLimit.ContrastiveGeneration.AllProperNontrivial`
 
@@ -6841,7 +6841,7 @@ Recovered proposition P′:
 
 ## P32
 
-SHA-256 of the checked page: `d24c878a0d443881105332a9590701bd29ebc451bd9291b365d86335dc183761`
+SHA-256 of the checked page: `b9e787783a80d14fa8128816dde73877314e434ff0bd54ac582608b090524bc4`
 
 ### *algorithm 6* · `GenLimit.InfinitelyManyHallucinations.Pods.algorithm6`
 
@@ -7105,7 +7105,7 @@ Recovered proposition P′:
 
 ## P39
 
-SHA-256 of the checked page: `c03ddc58c93d89cc61cca4ba7aff8c166a7ee2c5471b419d918f5fa179858baf`
+SHA-256 of the checked page: `25154a8f08f9167775992aba44ebc6a5ccbb57ec94fe904b5e1b502e5d76ec27`
 
 ### *adversary* · `GenLimit.DenseGeneration.Optimality.adversary`
 
