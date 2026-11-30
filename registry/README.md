@@ -5,11 +5,11 @@ Its primary entity is a mathematical claim from a pinned source edition, not
 a Lean declaration.  A claim may have several Lean realizations, a partial
 realization, a counterexample, a correction, or no Lean counterpart at all.
 
-The current `0.2.0` registry covers all 36 paper umbrellas imported by
-`GenLimit.lean`. Every declared `claim_inventory` is complete relative to its
-explicit headline, custom, or edition-specific scope; this does not mean that
-every proof lemma has its own card. [`registry.json`](registry.json) therefore
-declares `umbrella-complete`, and CI enforces exact agreement with those imports.
+The current `0.2.0` registry covers all 37 paper umbrellas imported by
+`GenLimit.lean`. P43 has an identity card and a theorem-by-theorem PaperMap.
+The other papers have claim inventories for their declared scopes.
+[`registry.json`](registry.json) declares `umbrella-complete`, and CI enforces
+exact agreement with those imports.
 Claim-level coverage is always relative to each card's explicit source-claim
 and Lean-declaration inventory scope, not an assertion that every source result
 or every helper declaration has been inventoried.
