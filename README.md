@@ -75,6 +75,7 @@ We follow the order in the
 | **#32&nbsp;—&nbsp;Infinitely&nbsp;Many&nbsp;Hallucinations** [\[SBC 26\]](https://arxiv.org/abs/2606.28354v1) | [Precision, recall and novelty theorems](GenLimitLean/GenLimit/Paper32_InfinitelyManyHallucinations/Results/Overview.lean), including 4.9 for Algorithm 7. Lean counterexamples give zero lower recall for Algorithms 2 and 6 on full input (4.5 and 4.8). A different generator attains the 4.8 bound. [Proofs and counterexamples](GenLimitLean/PaperMaps/Paper32_InfinitelyManyHallucinations.md). |
 | **#38&nbsp;—&nbsp;Hallucination&nbsp;Rates** [\[PWZ 26\]](https://arxiv.org/abs/2607.23361v1) | [Theorems 1.1–1.7](GenLimitLean/GenLimit/Paper38_HallucinationRates/Results/Overview.lean) cover hallucination rates and breadth, including joint hierarchies with and without repeated outputs. [Paper map](GenLimitLean/PaperMaps/Paper38_HallucinationRates.md). |
 | **#39&nbsp;—&nbsp;Dense&nbsp;Generation** [\[CLSWZ 26\]](https://arxiv.org/abs/2608.01320v2) | [Optimal lower densities](GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean) are `1/2` for deterministic generators and `1−1/e` in expectation for randomized generators against oblivious presentations, even for finitely many orders at once. [Paper map](GenLimitLean/PaperMaps/Paper39_DenseGeneration.md). |
+| **#43&nbsp;—&nbsp;No-Regret&nbsp;Language&nbsp;Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1) | [Finite-horizon and anytime no-regret generation](GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Results/Overview.lean) in the realizable and agnostic settings. [Paper map](GenLimitLean/PaperMaps/Paper43_NoRegretLanguageGeneration.md). |
 
 The Lean formalization for this research topic is surprisingly short. Building
 on the shared definitions in [`Core`](GenLimitLean/GenLimit/Core/), the
@@ -316,6 +317,9 @@ points and module-level reading order.
   Multi-Order Algorithms." arXiv:2608.01320v2, 2026.
   [arXiv v2](https://arxiv.org/abs/2608.01320v2) ·
   [DOI](https://doi.org/10.48550/arXiv.2608.01320).
+
+- **#43 — No-Regret Language Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1).
+  Jiaxun Li, Vinod Raman, and Ambuj Tewari. arXiv:2610.23641v1, 2026.
 
 Bibliographic entries for the source papers are collected in
 [`GenLimitLean/CITATION.bib`](GenLimitLean/CITATION.bib).
