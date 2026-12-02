@@ -281,6 +281,19 @@ concrete IREng of IR = {
     Pow = infix "^" ;
     Neg a = simple (glue "−" (tight a)) ;
     Cast a = simple (glue "↑" (tight a)) ;
+    -- Division of natural numbers rounds down, as the paper's ⌊a/b⌋.
+    NatDiv a b = simple (glue (glue "⌊" (tight a ++ "/" ++ tight b)) "⌋") ;
+    -- Subtraction of natural numbers stops at 0: (a − b)₊ = max(a − b, 0).
+    NatSub a b = simple (glue (paren (tight a ++ "−" ++ tight b)) "₊") ;
+    -- The brackets around "n choose k" belong to the notation, so n and k need none of their own.
+    Choose n k = simple (paren (operand n ++ "choose" ++ operand k)) ;
+    Log2 x = simple (glue "log₂" (paren x.s)) ;
+    Sqrt x = simple (glue "√" (paren x.s)) ;
+    -- Nat.floor, Mathlib's ⌊x⌋₊: the greatest natural number at most x, and 0 when x < 0.
+    NatFloor x = simple (glue (glue (glue "⌊" x.s) "⌋") "₊") ;
+    -- Finset.range (m + 1), the natural numbers up to m. A compound m is bracketed, as in TFinUpTo.
+    FinsetRangeUpTo m = simple (braces ("0" ++ comma ++ "1" ++ comma ++ "…" ++ comma ++ tight m)) ;
+    SumOver i s b = described ("the sum of" ++ operand b ++ "over" ++ i ++ "∈" ++ tight s) ;
     Lam x b = simple (paren (x ++ "↦" ++ b.s)) ;
     -- A function whose argument the body does not use shows the argument's type.
     LamTy x t b = simple (paren (x ++ "∈" ++ t.sym ++ "↦" ++ b.s)) ;
@@ -330,6 +343,8 @@ concrete IREng of IR = {
     Injective f = atom (f ++ "is injective") ;
     -- The class Infinite as a claim. "X is infinite" would clash with ThenInfinite.
     InfiniteType x = atom (operand x ++ "is an infinite type") ;
+    -- Countable {h // K h}: K is a class (a predicate), and Countable includes the finite case.
+    CountableMembers k = atom (operand k ++ "has at most countably many members") ;
     Confirms f x i = worded "the oracle confirms" "The oracle confirms" (operand x ++ "∈" ++ sub f.lang i) Atom ;
     Holds x a = atom (operand x ++ "is" ++ a) ;
     IsLbl x l = case l.v of { Copular => atom (operand x ++ "is" ++ l.s) ; Verb => atom (operand x ++ l.s) } ;
@@ -372,6 +387,9 @@ concrete IREng of IR = {
                  c = p.c ++ "for infinitely many" ++ x ++ "∈" ++ "ℕ" ; k = Post} ;
         _ => worded "for infinitely many" "For infinitely many" (x ++ "∈" ++ "ℕ" ++ comma ++ p.s) Quant } ;
     Eventually x p = worded "for all sufficiently large" "For all sufficiently large" (x ++ "∈" ++ "ℕ" ++ comma ++ p.s) Quant ;
+    -- "a = o(b) as n → ∞": a and b are real-valued functions of n ∈ ℕ (Asymptotics.IsLittleO, IsTheta).
+    LittleO x a b = atom (operand a ++ "=" ++ glue "o" (paren b.s) ++ "as" ++ x ++ "→" ++ "∞") ;
+    BigTheta x a b = atom (operand a ++ "=" ++ glue "Θ" (paren b.s) ++ "as" ++ x ++ "→" ++ "∞") ;
 
     LongExtensions f = "has arbitrarily long extensions in every" ++ sub f.lang "i" ;
 }

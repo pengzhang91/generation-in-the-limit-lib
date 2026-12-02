@@ -1,0 +1,383 @@
+{
+  "edition": "arxiv-2610-23641-v1",
+  "pdf": "https://arxiv.org/pdf/2610.23641v1",
+  "pdf_sha256": "3e9ae0483945cb09e74ee3890acf9163846fe0a36ba769a496568367a1bfc677",
+  "source": "https://arxiv.org/e-print/2610.23641v1",
+  "source_sha256": "51fd61b0f7bd9da250ec59cedd8105c7f2bf54516c496d593502717771ca93fe",
+  "preamble": [
+    "\\newcommand{\\Xcal}{\\mathcal X}",
+    "\\newcommand{\\Hcal}{\\mathcal H}",
+    "\\newcommand{\\MF}{\\operatorname{MF}}",
+    "\\newcommand{\\MFUnif}{\\MF_{\\mathrm{unif}}}",
+    "\\newcommand{\\SMF}{\\operatorname{SMF}}",
+    "\\newcommand{\\Reg}{\\operatorname{Reg}}",
+    "\\newcommand{\\supp}{\\operatorname{supp}}",
+    "\\newcommand{\\Ldim}{\\operatorname{Ldim}}"
+  ],
+  "refs": {
+    "fig:generation-criteria": "1"
+  },
+  "declarations": {
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_3_1": {
+      "item": "Theorem 3.1",
+      "quotes": [
+        {
+          "page": 12,
+          "tex": "For every nonempty UUS class \\(\\Hcal\\) and every \\(T\\geq1\\),\n\\[\n    \\MF_T(\\Hcal)\n    =\n    \\min_{G_T}\n    \\sup_{\\substack{x_{1:T}\\\\ h\\in\\Hcal(x_{1:T})}}\n    M_T(G_T,h;x_{1:T}).\n\\]\nFor each \\(T\\), the minimum is attained by a generator \\(G_T\\), which may\ndepend on \\(T\\)."
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 8,
+          "tex": "A \\emph{deterministic anytime generator} \\(G\\) assigns to every finite\nsequence of distinct demonstrations \\(x_{1:n}\\) an output\n\\[\n    G(x_{1:n})\n    \\in\n    \\Xcal\\setminus\\{x_1,\\ldots,x_n\\}.\n\\]\nAt round \\(t\\), the generator outputs\n\\[\n    \\widehat x_t:=G(x_{1:t-1}).\n\\]\n\nA \\emph{horizon-\\(T\\) generator} is defined analogously, but only for\nhistories of length less than \\(T\\). It may depend on the horizon \\(T\\)."
+        },
+        {
+          "page": 9,
+          "tex": "The resulting length-\\(T\\) trajectory is \\emph{realizable by}\n\\(h\\in\\Hcal\\) if\n\\[\n    h(x_t)=1\n    \\qquad\n    \\text{for every }t\\leq T.\n\\]\nThe generator's realizable mistake count with respect to \\(h\\) is\n\\[\n    M_T(G,h;x_{1:T})\n    :=\n    \\sum_{t=1}^T\n    \\ell_h(\\widehat x_t).\n\\]\nFor an infinite realizable trajectory \\(x_{1:\\infty}\\) and\n\\(h\\in\\Hcal(x_{1:\\infty})\\), the total mistake count of an anytime generator\n\\(G\\) is\n\\[\n    M_\\infty(G,h;x_{1:\\infty})\n    :=\n    \\sup_{T\\geq1}M_T(G,h;x_{1:T})\n    =\n    \\sum_{t=1}^{\\infty}\\ell_h(\\widehat{x}_t).\n\\]"
+        },
+        {
+          "page": 12,
+          "tex": "For \\(T\\in\\mathbb{N}_0\\), the \\emph{horizon-$T$ mistake-forcing\ndimension} of \\(\\Hcal\\) is\n\\[\n    \\MF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-mistake-forcing tree of horizon \\(T\\)}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nThe \\emph{uniform mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\MFUnif(\\Hcal)\n    :=\n    \\sup\n    \\left\\{\n        m\\in\\mathbb{N}_0:\n        \\begin{array}{c}\n        \\text{there exists a well-founded \\(m\\)-mistake-forcing tree}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nWe set \\(\\MFUnif(\\Hcal)=\\infty\\) when the forceable integers are unbounded."
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_3_2": {
+      "item": "Theorem 3.2",
+      "quotes": [
+        {
+          "page": 12,
+          "tex": "For every nonempty UUS class \\(\\Hcal\\),\n\\[\n    \\MFUnif(\\Hcal)\n    =\n    \\min_G\n    \\sup_{\\substack{x_{1:\\infty}\\\\h\\in\\Hcal(x_{1:\\infty})}}\n    M_\\infty(G,h;x_{1:\\infty}).\n\\]\nThe minimum is taken over deterministic anytime generators."
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 8,
+          "tex": "A \\emph{deterministic anytime generator} \\(G\\) assigns to every finite\nsequence of distinct demonstrations \\(x_{1:n}\\) an output\n\\[\n    G(x_{1:n})\n    \\in\n    \\Xcal\\setminus\\{x_1,\\ldots,x_n\\}.\n\\]\nAt round \\(t\\), the generator outputs\n\\[\n    \\widehat x_t:=G(x_{1:t-1}).\n\\]\n\nA \\emph{horizon-\\(T\\) generator} is defined analogously, but only for\nhistories of length less than \\(T\\). It may depend on the horizon \\(T\\)."
+        },
+        {
+          "page": 9,
+          "tex": "The resulting length-\\(T\\) trajectory is \\emph{realizable by}\n\\(h\\in\\Hcal\\) if\n\\[\n    h(x_t)=1\n    \\qquad\n    \\text{for every }t\\leq T.\n\\]\nThe generator's realizable mistake count with respect to \\(h\\) is\n\\[\n    M_T(G,h;x_{1:T})\n    :=\n    \\sum_{t=1}^T\n    \\ell_h(\\widehat x_t).\n\\]\nFor an infinite realizable trajectory \\(x_{1:\\infty}\\) and\n\\(h\\in\\Hcal(x_{1:\\infty})\\), the total mistake count of an anytime generator\n\\(G\\) is\n\\[\n    M_\\infty(G,h;x_{1:\\infty})\n    :=\n    \\sup_{T\\geq1}M_T(G,h;x_{1:T})\n    =\n    \\sum_{t=1}^{\\infty}\\ell_h(\\widehat{x}_t).\n\\]"
+        },
+        {
+          "page": 10,
+          "tex": "A class \\(\\Hcal\\) is \\emph{uniformly mistake-bounded generatable} if there\nexist a deterministic anytime generator \\(G\\) and a finite constant\n\\(B<\\infty\\) such that\n\\[\n    \\sup_{\\substack{x_{1:\\infty}\\\\h\\in\\Hcal(x_{1:\\infty})}}\n    M_\\infty(G,h;x_{1:\\infty})\n    \\leq B.\n\\]"
+        },
+        {
+          "page": 12,
+          "tex": "For \\(T\\in\\mathbb{N}_0\\), the \\emph{horizon-$T$ mistake-forcing\ndimension} of \\(\\Hcal\\) is\n\\[\n    \\MF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-mistake-forcing tree of horizon \\(T\\)}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nThe \\emph{uniform mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\MFUnif(\\Hcal)\n    :=\n    \\sup\n    \\left\\{\n        m\\in\\mathbb{N}_0:\n        \\begin{array}{c}\n        \\text{there exists a well-founded \\(m\\)-mistake-forcing tree}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nWe set \\(\\MFUnif(\\Hcal)=\\infty\\) when the forceable integers are unbounded."
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_3_3": {
+      "item": "Theorem 3.3",
+      "quotes": [
+        {
+          "page": 13,
+          "tex": "For every nonempty UUS class \\(\\Hcal\\), the following are equivalent:\n\\begin{enumerate}\n    \\item \\(\\Hcal\\) is realizably no-regret generatable;\n    \\item \\(\\MF_T(\\Hcal)=o(T)\\) as \\(T\\to\\infty\\).\n\\end{enumerate}\nMoreover, let \\(b:\\mathbb N\\to[1,\\infty)\\) be nondecreasing and\nunbounded. If\n\\[\n    \\MF_T(\\Hcal)\\leq b(T)\n    \\qquad\n    \\text{for every }T\\geq1,\n\\]\nthen there exists one deterministic anytime generator \\(G\\) such that,\nsimultaneously for every \\(T\\geq1\\),\n\\[\n    \\sup_{\\substack{x_{1:T}\\\\h\\in\\Hcal(x_{1:T})}}\n    M_T(G,h;x_{1:T})\n    \\leq 4b(T).\n\\]"
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 9,
+          "tex": "The resulting length-\\(T\\) trajectory is \\emph{realizable by}\n\\(h\\in\\Hcal\\) if\n\\[\n    h(x_t)=1\n    \\qquad\n    \\text{for every }t\\leq T.\n\\]\nThe generator's realizable mistake count with respect to \\(h\\) is\n\\[\n    M_T(G,h;x_{1:T})\n    :=\n    \\sum_{t=1}^T\n    \\ell_h(\\widehat x_t).\n\\]\nFor an infinite realizable trajectory \\(x_{1:\\infty}\\) and\n\\(h\\in\\Hcal(x_{1:\\infty})\\), the total mistake count of an anytime generator\n\\(G\\) is\n\\[\n    M_\\infty(G,h;x_{1:\\infty})\n    :=\n    \\sup_{T\\geq1}M_T(G,h;x_{1:T})\n    =\n    \\sum_{t=1}^{\\infty}\\ell_h(\\widehat{x}_t).\n\\]"
+        },
+        {
+          "page": 10,
+          "tex": "A class \\(\\Hcal\\) is \\emph{realizably no-regret generatable} if there exists\none deterministic anytime generator \\(G\\) such that\n\\[\n    \\sup_{\\substack{ x_{1:T}\\\\ h\\in \\Hcal(x_{1:T})\n    }}\n    M_T(G,h;x_{1:T})\n    =\n    o(T).\n\\]"
+        },
+        {
+          "page": 12,
+          "tex": "For \\(T\\in\\mathbb{N}_0\\), the \\emph{horizon-$T$ mistake-forcing\ndimension} of \\(\\Hcal\\) is\n\\[\n    \\MF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-mistake-forcing tree of horizon \\(T\\)}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nThe \\emph{uniform mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\MFUnif(\\Hcal)\n    :=\n    \\sup\n    \\left\\{\n        m\\in\\mathbb{N}_0:\n        \\begin{array}{c}\n        \\text{there exists a well-founded \\(m\\)-mistake-forcing tree}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nWe set \\(\\MFUnif(\\Hcal)=\\infty\\) when the forceable integers are unbounded."
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_3_4": {
+      "item": "Theorem 3.4",
+      "quotes": [
+        {
+          "page": 13,
+          "tex": "For every \\(k\\in\\mathbb{N}\\cup\\{\\infty\\}\\), there exists a countable UUS\nclass \\(\\Hcal_k\\) such that\n\\[\n    \\MF_T(\\Hcal_k)=1\n    \\qquad\n    \\text{for every }T\\geq1.\n\\]\nFor every finite \\(k\\),\n\\[\n    \\MFUnif(\\Hcal_k)=k,\n\\]\nwhereas\n\\[\n    \\MFUnif(\\Hcal_\\infty)=\\infty.\n\\]"
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 12,
+          "tex": "For \\(T\\in\\mathbb{N}_0\\), the \\emph{horizon-$T$ mistake-forcing\ndimension} of \\(\\Hcal\\) is\n\\[\n    \\MF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-mistake-forcing tree of horizon \\(T\\)}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nThe \\emph{uniform mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\MFUnif(\\Hcal)\n    :=\n    \\sup\n    \\left\\{\n        m\\in\\mathbb{N}_0:\n        \\begin{array}{c}\n        \\text{there exists a well-founded \\(m\\)-mistake-forcing tree}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nWe set \\(\\MFUnif(\\Hcal)=\\infty\\) when the forceable integers are unbounded."
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_3_5": {
+      "item": "Theorem 3.5",
+      "quotes": [
+        {
+          "page": 14,
+          "tex": "Suppose\n$\n    d:=\\sup_{T\\geq1}\\MF_T(\\Hcal)<\\infty.\n$\nFor every nondecreasing unbounded function\n\\(r:\\mathbb{N}\\to\\mathbb{N}\\) satisfying \\(r(T)\\geq1\\), there exists one\nanytime generator \\(G\\) such that\n\\[\n    \\sup_{\\substack{h\\in\\Hcal(x_{1:T})}}\n    M_T(G,h;x_{1:T})\n    \\leq d\\,r(T)\n    \\qquad\n    \\text{for every }T\\geq1.\n\\]"
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 8,
+          "tex": "A \\emph{deterministic anytime generator} \\(G\\) assigns to every finite\nsequence of distinct demonstrations \\(x_{1:n}\\) an output\n\\[\n    G(x_{1:n})\n    \\in\n    \\Xcal\\setminus\\{x_1,\\ldots,x_n\\}.\n\\]\nAt round \\(t\\), the generator outputs\n\\[\n    \\widehat x_t:=G(x_{1:t-1}).\n\\]\n\nA \\emph{horizon-\\(T\\) generator} is defined analogously, but only for\nhistories of length less than \\(T\\). It may depend on the horizon \\(T\\)."
+        },
+        {
+          "page": 9,
+          "tex": "The resulting length-\\(T\\) trajectory is \\emph{realizable by}\n\\(h\\in\\Hcal\\) if\n\\[\n    h(x_t)=1\n    \\qquad\n    \\text{for every }t\\leq T.\n\\]\nThe generator's realizable mistake count with respect to \\(h\\) is\n\\[\n    M_T(G,h;x_{1:T})\n    :=\n    \\sum_{t=1}^T\n    \\ell_h(\\widehat x_t).\n\\]\nFor an infinite realizable trajectory \\(x_{1:\\infty}\\) and\n\\(h\\in\\Hcal(x_{1:\\infty})\\), the total mistake count of an anytime generator\n\\(G\\) is\n\\[\n    M_\\infty(G,h;x_{1:\\infty})\n    :=\n    \\sup_{T\\geq1}M_T(G,h;x_{1:T})\n    =\n    \\sum_{t=1}^{\\infty}\\ell_h(\\widehat{x}_t).\n\\]"
+        },
+        {
+          "page": 12,
+          "tex": "For \\(T\\in\\mathbb{N}_0\\), the \\emph{horizon-$T$ mistake-forcing\ndimension} of \\(\\Hcal\\) is\n\\[\n    \\MF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-mistake-forcing tree of horizon \\(T\\)}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nThe \\emph{uniform mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\MFUnif(\\Hcal)\n    :=\n    \\sup\n    \\left\\{\n        m\\in\\mathbb{N}_0:\n        \\begin{array}{c}\n        \\text{there exists a well-founded \\(m\\)-mistake-forcing tree}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nWe set \\(\\MFUnif(\\Hcal)=\\infty\\) when the forceable integers are unbounded."
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_3_6": {
+      "item": "Theorem 3.6",
+      "quotes": [
+        {
+          "page": 14,
+          "tex": "Let \\(f:\\mathbb{N}\\to\\mathbb{N}\\) be nondecreasing and satisfy\n\\[\n    1\\leq f(T)\\leq T\n    \\qquad\n    \\text{for every }T\\geq1.\n\\]\nThere exists a countable UUS class \\(\\Hcal_f\\) such that, for every\n\\(T\\geq4\\),\n\\[\n    f(\\lfloor T/4\\rfloor)\n    \\leq\n    \\MF_T(\\Hcal_f)\n    \\leq\n    f(8T).\n\\]\nConsequently, if \\(f\\) is stable under constant rescaling, in the sense\nthat, for every fixed \\(c>0\\),\n\\[\n    f(cT)=\\Theta(f(T)),\n\\]\nwhere the implicit constants\nmay depend on \\(c\\), then\n\\[\n    \\MF_T(\\Hcal_f)=\\Theta(f(T)).\n\\]"
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 12,
+          "tex": "For \\(T\\in\\mathbb{N}_0\\), the \\emph{horizon-$T$ mistake-forcing\ndimension} of \\(\\Hcal\\) is\n\\[\n    \\MF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-mistake-forcing tree of horizon \\(T\\)}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nThe \\emph{uniform mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\MFUnif(\\Hcal)\n    :=\n    \\sup\n    \\left\\{\n        m\\in\\mathbb{N}_0:\n        \\begin{array}{c}\n        \\text{there exists a well-founded \\(m\\)-mistake-forcing tree}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nWe set \\(\\MFUnif(\\Hcal)=\\infty\\) when the forceable integers are unbounded."
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_4_1": {
+      "item": "Theorem 4.1",
+      "quotes": [
+        {
+          "page": 16,
+          "tex": "For every nonempty UUS class \\(\\Hcal\\) and every \\(T\\geq1\\),\n\\[\n    \\SMF_T(\\Hcal)\n    =\n    \\min_{G_T}\n    \\sup_{\\substack{x_{1:T}\\\\ h\\in\\Hcal}}\n    \\Reg_T(G,h;x_{1:T}).\n\\]\n\nFor each \\(T\\), the minimum is attained by a generator \\(G_T\\), which may\ndepend on \\(T\\)."
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 9,
+          "tex": "In the agnostic game, the demonstrations need not be realized by any\nlanguage in \\(\\Hcal\\). For \\(h\\in\\Hcal\\), the generator's regret with\nrespect to \\(h\\) is\n\\[\n\\begin{aligned}\n    \\Reg_T(G,h;x_{1:T})\n    &:=\n    \\sum_{t=1}^T\n    \\left(\n        \\ell_h(\\widehat x_t)\n        -\n        \\ell_h(x_t)\n    \\right)\\\\\n    &=\n    \\sum_{t=1}^T\n    \\bigl(h(x_t)-h(\\widehat x_t)\\bigr).\n\\end{aligned}\n\\]"
+        },
+        {
+          "page": 16,
+          "tex": "Let \\(m,T\\in\\mathbb{N}_0\\). An\n\\emph{\\(m\\)-signed-mistake-forcing tree of horizon \\(T\\)} for \\(\\Hcal\\)\nis a generator-complete trajectory tree of horizon \\(T\\), rooted at\n\\(\\tau_\\varnothing\\), whose leaves are all \\(m\\)-signed-bad for \\(\\Hcal\\).\n\nThe \\emph{horizon-\\(T\\) signed mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\SMF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-signed-mistake-forcing tree}\\\\\n        \\text{of horizon \\(T\\) for \\(\\Hcal\\)}\n        \\end{array}\n    \\right\\}.\n\\]"
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_4_2": {
+      "item": "Theorem 4.2",
+      "quotes": [
+        {
+          "page": 16,
+          "tex": "For every nonempty UUS class \\(\\Hcal\\), the following are equivalent:\n\\begin{enumerate}\n    \\item \\(\\Hcal\\) is agnostically no-regret generatable;\n    \\item \\(\\SMF_T(\\Hcal)=o(T)\\) as \\(T\\to\\infty\\).\n\\end{enumerate}\nMoreover, let \\(b:\\mathbb N\\to[1,\\infty)\\) be nondecreasing and\nunbounded. If\n\\[\n    \\SMF_T(\\Hcal)\\leq b(T)\n    \\qquad\n    \\text{for every }T\\geq1,\n\\]\nthen there exists one deterministic anytime generator \\(G\\) such that,\nsimultaneously for every \\(T\\geq1\\),\n\\[\n    \\sup_{\\substack{x_{1:T}\\\\h\\in\\Hcal}}\n    \\Reg_T(G,h;x_{1:T})\n    \\leq 4b(T).\n\\]"
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 9,
+          "tex": "In the agnostic game, the demonstrations need not be realized by any\nlanguage in \\(\\Hcal\\). For \\(h\\in\\Hcal\\), the generator's regret with\nrespect to \\(h\\) is\n\\[\n\\begin{aligned}\n    \\Reg_T(G,h;x_{1:T})\n    &:=\n    \\sum_{t=1}^T\n    \\left(\n        \\ell_h(\\widehat x_t)\n        -\n        \\ell_h(x_t)\n    \\right)\\\\\n    &=\n    \\sum_{t=1}^T\n    \\bigl(h(x_t)-h(\\widehat x_t)\\bigr).\n\\end{aligned}\n\\]"
+        },
+        {
+          "page": 10,
+          "tex": "A class \\(\\Hcal\\) is \\emph{agnostically no-regret generatable} if there\nexists one deterministic anytime generator \\(G\\) such that\n\\[\n    \\sup_{\\substack{ x_{1:T}\\\\ h\\in\\Hcal}}\n    \\Reg_T(G,h;x_{1:T})\n    =\n    o(T).\n\\]"
+        },
+        {
+          "page": 16,
+          "tex": "Let \\(m,T\\in\\mathbb{N}_0\\). An\n\\emph{\\(m\\)-signed-mistake-forcing tree of horizon \\(T\\)} for \\(\\Hcal\\)\nis a generator-complete trajectory tree of horizon \\(T\\), rooted at\n\\(\\tau_\\varnothing\\), whose leaves are all \\(m\\)-signed-bad for \\(\\Hcal\\).\n\nThe \\emph{horizon-\\(T\\) signed mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\SMF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-signed-mistake-forcing tree}\\\\\n        \\text{of horizon \\(T\\) for \\(\\Hcal\\)}\n        \\end{array}\n    \\right\\}.\n\\]"
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_4_4": {
+      "item": "Theorem 4.4",
+      "quotes": [
+        {
+          "page": 17,
+          "tex": "There exists a countable UUS class \\(\\Hcal_{\\mathrm{pair}}\\) satisfies\n\\[\n    \\MFUnif(\\Hcal_{\\mathrm{pair}})\\leq2,\n\\]\nwhereas\n\\[\n    \\SMF_T(\\Hcal_{\\mathrm{pair}})\n    \\geq\n    \\frac{T}{3}\n    \\qquad\n    \\text{for every }T\\geq1.\n\\]"
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 12,
+          "tex": "For \\(T\\in\\mathbb{N}_0\\), the \\emph{horizon-$T$ mistake-forcing\ndimension} of \\(\\Hcal\\) is\n\\[\n    \\MF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-mistake-forcing tree of horizon \\(T\\)}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nThe \\emph{uniform mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\MFUnif(\\Hcal)\n    :=\n    \\sup\n    \\left\\{\n        m\\in\\mathbb{N}_0:\n        \\begin{array}{c}\n        \\text{there exists a well-founded \\(m\\)-mistake-forcing tree}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nWe set \\(\\MFUnif(\\Hcal)=\\infty\\) when the forceable integers are unbounded."
+        },
+        {
+          "page": 16,
+          "tex": "Let \\(m,T\\in\\mathbb{N}_0\\). An\n\\emph{\\(m\\)-signed-mistake-forcing tree of horizon \\(T\\)} for \\(\\Hcal\\)\nis a generator-complete trajectory tree of horizon \\(T\\), rooted at\n\\(\\tau_\\varnothing\\), whose leaves are all \\(m\\)-signed-bad for \\(\\Hcal\\).\n\nThe \\emph{horizon-\\(T\\) signed mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\SMF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-signed-mistake-forcing tree}\\\\\n        \\text{of horizon \\(T\\) for \\(\\Hcal\\)}\n        \\end{array}\n    \\right\\}.\n\\]"
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_4_5": {
+      "item": "Theorem 4.5",
+      "quotes": [
+        {
+          "page": 17,
+          "tex": "Let \\(f:\\mathbb{N}\\to\\mathbb{N}\\) be nondecreasing and satisfy\n\\[\n    1\\leq f(T)\\leq T\n    \\qquad\n    \\text{for every }T\\geq1.\n\\]\nThere exists a countable UUS class \\(\\Hcal_f\\) such that, for every\n\\(T\\geq4\\),\n\\[\n    f(\\lfloor T/4\\rfloor)\n    \\leq\n    \\MF_T(\\Hcal_f)\n    \\leq\n    \\SMF_T(\\Hcal_f)\n    \\leq\n    f(8T).\n\\]\nConsequently, if \\(f\\) is stable under constant rescaling, then\n\\[\n    \\SMF_T(\\Hcal_f)=\\Theta(f(T)).\n\\]"
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 12,
+          "tex": "For \\(T\\in\\mathbb{N}_0\\), the \\emph{horizon-$T$ mistake-forcing\ndimension} of \\(\\Hcal\\) is\n\\[\n    \\MF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-mistake-forcing tree of horizon \\(T\\)}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nThe \\emph{uniform mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\MFUnif(\\Hcal)\n    :=\n    \\sup\n    \\left\\{\n        m\\in\\mathbb{N}_0:\n        \\begin{array}{c}\n        \\text{there exists a well-founded \\(m\\)-mistake-forcing tree}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nWe set \\(\\MFUnif(\\Hcal)=\\infty\\) when the forceable integers are unbounded."
+        },
+        {
+          "page": 16,
+          "tex": "Let \\(m,T\\in\\mathbb{N}_0\\). An\n\\emph{\\(m\\)-signed-mistake-forcing tree of horizon \\(T\\)} for \\(\\Hcal\\)\nis a generator-complete trajectory tree of horizon \\(T\\), rooted at\n\\(\\tau_\\varnothing\\), whose leaves are all \\(m\\)-signed-bad for \\(\\Hcal\\).\n\nThe \\emph{horizon-\\(T\\) signed mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\SMF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-signed-mistake-forcing tree}\\\\\n        \\text{of horizon \\(T\\) for \\(\\Hcal\\)}\n        \\end{array}\n    \\right\\}.\n\\]"
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_5_1": {
+      "item": "Theorem 5.1",
+      "quotes": [
+        {
+          "page": 19,
+          "tex": "For every nonempty UUS class, the implication diagram in\nFigure~\\ref{fig:generation-criteria} is complete: every arrow represents a\nstrict implication, and two criteria are incomparable whenever neither can\nbe reached from the other by a directed path."
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_5_3": {
+      "item": "Theorem 5.3",
+      "quotes": [
+        {
+          "page": 19,
+          "tex": "If \\(1\\leq|\\Hcal|=N<\\infty\\), then\n\\[\n    \\MFUnif(\\Hcal)\n    \\leq\n    \\lfloor\\log N\\rfloor\n\\]\nand\n\\[\n    \\SMF_T(\\Hcal)\n    \\leq\n    \\sqrt{8T\\log N}\n    \\qquad\n    \\text{for every }T\\geq1.\n\\]"
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 12,
+          "tex": "For \\(T\\in\\mathbb{N}_0\\), the \\emph{horizon-$T$ mistake-forcing\ndimension} of \\(\\Hcal\\) is\n\\[\n    \\MF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-mistake-forcing tree of horizon \\(T\\)}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nThe \\emph{uniform mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\MFUnif(\\Hcal)\n    :=\n    \\sup\n    \\left\\{\n        m\\in\\mathbb{N}_0:\n        \\begin{array}{c}\n        \\text{there exists a well-founded \\(m\\)-mistake-forcing tree}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nWe set \\(\\MFUnif(\\Hcal)=\\infty\\) when the forceable integers are unbounded."
+        },
+        {
+          "page": 16,
+          "tex": "Let \\(m,T\\in\\mathbb{N}_0\\). An\n\\emph{\\(m\\)-signed-mistake-forcing tree of horizon \\(T\\)} for \\(\\Hcal\\)\nis a generator-complete trajectory tree of horizon \\(T\\), rooted at\n\\(\\tau_\\varnothing\\), whose leaves are all \\(m\\)-signed-bad for \\(\\Hcal\\).\n\nThe \\emph{horizon-\\(T\\) signed mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\SMF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-signed-mistake-forcing tree}\\\\\n        \\text{of horizon \\(T\\) for \\(\\Hcal\\)}\n        \\end{array}\n    \\right\\}.\n\\]"
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_6_1": {
+      "item": "Theorem 6.1",
+      "quotes": [
+        {
+          "page": 21,
+          "tex": "Let \\(\\Hcal\\) be nonempty and UUS, and suppose\n\\[\n0<d:=\\Ldim(\\Hcal)<\\infty.\n\\]\nThen for every \\(T\\),\n\\[\n\\MF_T(\\Hcal)\n  \\leq\n  \\left\\lfloor\n  \\log\\left(\n    \\sum_{i=0}^{\\min\\{d,2T\\}}\\binom{2T}{i}\n  \\right)\n  \\right\\rfloor.\n\\]\nConsequently, for fixed \\(d\\),\n\\[\n\\MF_T(\\Hcal)=O\\left(d\\log \\left(1+\\frac{T}{d}\\right)\\right)=o(T).\n\\]\nMoreover, there exists one deterministic anytime generator \\(G\\) such that,\nsimultaneously for every \\(T\\geq1\\),\n\\[\n    \\sup_{\\substack{x_{1:T}\\\\h\\in\\Hcal(x_{1:T})}}\n    M_T(G,h;x_{1:T})\n    =\n    O\\left(\n        d\\log\\left(1+\\frac{T}{d}\\right)\n    \\right).\n\\]"
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 9,
+          "tex": "The resulting length-\\(T\\) trajectory is \\emph{realizable by}\n\\(h\\in\\Hcal\\) if\n\\[\n    h(x_t)=1\n    \\qquad\n    \\text{for every }t\\leq T.\n\\]\nThe generator's realizable mistake count with respect to \\(h\\) is\n\\[\n    M_T(G,h;x_{1:T})\n    :=\n    \\sum_{t=1}^T\n    \\ell_h(\\widehat x_t).\n\\]\nFor an infinite realizable trajectory \\(x_{1:\\infty}\\) and\n\\(h\\in\\Hcal(x_{1:\\infty})\\), the total mistake count of an anytime generator\n\\(G\\) is\n\\[\n    M_\\infty(G,h;x_{1:\\infty})\n    :=\n    \\sup_{T\\geq1}M_T(G,h;x_{1:T})\n    =\n    \\sum_{t=1}^{\\infty}\\ell_h(\\widehat{x}_t).\n\\]"
+        },
+        {
+          "page": 12,
+          "tex": "For \\(T\\in\\mathbb{N}_0\\), the \\emph{horizon-$T$ mistake-forcing\ndimension} of \\(\\Hcal\\) is\n\\[\n    \\MF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-mistake-forcing tree of horizon \\(T\\)}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nThe \\emph{uniform mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\MFUnif(\\Hcal)\n    :=\n    \\sup\n    \\left\\{\n        m\\in\\mathbb{N}_0:\n        \\begin{array}{c}\n        \\text{there exists a well-founded \\(m\\)-mistake-forcing tree}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nWe set \\(\\MFUnif(\\Hcal)=\\infty\\) when the forceable integers are unbounded."
+        },
+        {
+          "page": 20,
+          "tex": "A \\emph{binary instance tree of depth \\(d\\)} is a complete binary tree whose\ninternal nodes are labeled by examples from \\(\\Xcal\\) and whose two outgoing\nedges are labeled by \\(0\\) and \\(1\\). The tree is \\emph{shattered} by\n\\(\\Hcal\\) if every root-to-leaf sequence of edge labels is realized by some\n\\(h\\in\\Hcal\\) on the corresponding node labels.\n\nThe \\emph{Littlestone dimension} \\(\\Ldim(\\Hcal)\\) is the largest depth of a\nbinary instance tree shattered by \\(\\Hcal\\), or infinity if such trees exist\nat every finite depth."
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_6_2": {
+      "item": "Theorem 6.2",
+      "quotes": [
+        {
+          "page": 21,
+          "tex": "Let \\(\\Hcal\\) be nonempty and UUS, and suppose\n\\[\n0<d:=\\Ldim(\\Hcal)<\\infty.\n\\]\nFor every \\(T\\) and every \\(\\eta\\in(0,1/2]\\), there is a deterministic generator\nsuch that\n\\[\n\\SMF_T(\\Hcal)\n  \\leq\n  \\frac{1}{\\eta}\n  \\log\\left(\n    \\sum_{i=0}^{\\min\\{d,2T\\}}\\binom{2T}{i}\n  \\right)\n  +\\eta T.\n\\]\nConsequently, for fixed \\(d\\),\n\\[\n\\SMF_T(\\Hcal)\n  =O\\left(\\sqrt{dT\\log\\left(1+\\frac{T}{d}\\right)}\n  \\right)\n  =o(T).\n\\]\nMoreover, there exists one deterministic anytime generator \\(G\\) such that,\nsimultaneously for every \\(T\\geq1\\),\n\\[\n    \\sup_{\\substack{x_{1:T}\\\\h\\in\\Hcal}}\n    \\Reg_T(G,h;x_{1:T})\n    =\n    O\\left(\n        \\sqrt{\n            dT\\log\\left(1+\\frac{T}{d}\\right)\n        }\n    \\right).\n\\]"
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 9,
+          "tex": "In the agnostic game, the demonstrations need not be realized by any\nlanguage in \\(\\Hcal\\). For \\(h\\in\\Hcal\\), the generator's regret with\nrespect to \\(h\\) is\n\\[\n\\begin{aligned}\n    \\Reg_T(G,h;x_{1:T})\n    &:=\n    \\sum_{t=1}^T\n    \\left(\n        \\ell_h(\\widehat x_t)\n        -\n        \\ell_h(x_t)\n    \\right)\\\\\n    &=\n    \\sum_{t=1}^T\n    \\bigl(h(x_t)-h(\\widehat x_t)\\bigr).\n\\end{aligned}\n\\]"
+        },
+        {
+          "page": 16,
+          "tex": "Let \\(m,T\\in\\mathbb{N}_0\\). An\n\\emph{\\(m\\)-signed-mistake-forcing tree of horizon \\(T\\)} for \\(\\Hcal\\)\nis a generator-complete trajectory tree of horizon \\(T\\), rooted at\n\\(\\tau_\\varnothing\\), whose leaves are all \\(m\\)-signed-bad for \\(\\Hcal\\).\n\nThe \\emph{horizon-\\(T\\) signed mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\SMF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-signed-mistake-forcing tree}\\\\\n        \\text{of horizon \\(T\\) for \\(\\Hcal\\)}\n        \\end{array}\n    \\right\\}.\n\\]"
+        },
+        {
+          "page": 20,
+          "tex": "A \\emph{binary instance tree of depth \\(d\\)} is a complete binary tree whose\ninternal nodes are labeled by examples from \\(\\Xcal\\) and whose two outgoing\nedges are labeled by \\(0\\) and \\(1\\). The tree is \\emph{shattered} by\n\\(\\Hcal\\) if every root-to-leaf sequence of edge labels is realized by some\n\\(h\\in\\Hcal\\) on the corresponding node labels.\n\nThe \\emph{Littlestone dimension} \\(\\Ldim(\\Hcal)\\) is the largest depth of a\nbinary instance tree shattered by \\(\\Hcal\\), or infinity if such trees exist\nat every finite depth."
+        }
+      ]
+    },
+    "GenLimit.NoRegretLanguageGeneration.Results.theorem_6_3": {
+      "item": "Theorem 6.3",
+      "quotes": [
+        {
+          "page": 22,
+          "tex": "For every integer \\(d\\geq2\\), there exists a countable UUS class\n\\(\\Hcal_d^{\\mathrm{sharp}}\\) satisfying\n\\[\n\\Ldim(\\Hcal_d^{\\mathrm{sharp}})=d\n\\]\nsuch that, for every \\(T\\geq3\\),\n\\[\n\\MF_T(\\Hcal_d^{\\mathrm{sharp}})\n    =\n    \\Theta\\left(\n        d\\log\\left(1+\\frac{T}{d}\\right)\n    \\right),\n\\]\nwhere the implicit constants are universal."
+        }
+      ],
+      "terms": [
+        {
+          "page": 7,
+          "tex": "A hypothesis class \\(\\Hcal\\subseteq\\{0,1\\}^{\\Xcal}\\) satisfies the\n\\emph{uniformly unbounded support}\\/ (UUS) condition if\n\\[\n    |\\supp(h)|=\\infty\n    \\qquad\n    \\text{for every }h\\in\\Hcal.\n\\]"
+        },
+        {
+          "page": 12,
+          "tex": "For \\(T\\in\\mathbb{N}_0\\), the \\emph{horizon-$T$ mistake-forcing\ndimension} of \\(\\Hcal\\) is\n\\[\n    \\MF_T(\\Hcal)\n    :=\n    \\max\n    \\left\\{\n        m\\in\\{0,\\ldots,T\\}:\n        \\begin{array}{c}\n        \\text{there exists an \\(m\\)-mistake-forcing tree of horizon \\(T\\)}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nThe \\emph{uniform mistake-forcing dimension} of \\(\\Hcal\\) is\n\\[\n    \\MFUnif(\\Hcal)\n    :=\n    \\sup\n    \\left\\{\n        m\\in\\mathbb{N}_0:\n        \\begin{array}{c}\n        \\text{there exists a well-founded \\(m\\)-mistake-forcing tree}\\\\\n        \\text{for \\(\\Hcal\\) rooted at \\(\\tau_\\varnothing\\)}\n        \\end{array}\n    \\right\\}.\n\\]\nWe set \\(\\MFUnif(\\Hcal)=\\infty\\) when the forceable integers are unbounded."
+        },
+        {
+          "page": 20,
+          "tex": "A \\emph{binary instance tree of depth \\(d\\)} is a complete binary tree whose\ninternal nodes are labeled by examples from \\(\\Xcal\\) and whose two outgoing\nedges are labeled by \\(0\\) and \\(1\\). The tree is \\emph{shattered} by\n\\(\\Hcal\\) if every root-to-leaf sequence of edge labels is realized by some\n\\(h\\in\\Hcal\\) on the corresponding node labels.\n\nThe \\emph{Littlestone dimension} \\(\\Ldim(\\Hcal)\\) is the largest depth of a\nbinary instance tree shattered by \\(\\Hcal\\), or infinity if such trees exist\nat every finite depth."
+        }
+      ]
+    }
+  }
+}

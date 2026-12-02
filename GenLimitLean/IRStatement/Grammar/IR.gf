@@ -99,6 +99,11 @@ abstract IR = {
     LangFamily : Fam -> Term ;
     Diff, Union, Inter, Add, Minus, Mul, Div, Pow : Term -> Term -> Term ;
     Neg, Cast : Term -> Term ;
+    -- Functions written as in mathematics: ⌊a / b⌋ and (a − b)₊ (division and subtraction of natural numbers), binomial
+    -- coefficients, log₂, √, ⌊x⌋₊ (Nat.floor), {0, 1, …, m} (Finset.range (m + 1)) and sums.
+    NatDiv, NatSub, Choose : Term -> Term -> Term ;
+    Log2, Sqrt, NatFloor, FinsetRangeUpTo : Term -> Term ;
+    SumOver : Var -> Term -> Term -> Term ;
     Lam : Var -> Term -> Term ;
     LamTy : Var -> Ty -> Term -> Term ;
     LamP : Var -> Prop -> Term ;
@@ -124,6 +129,7 @@ abstract IR = {
     ValuesExactly, ValuesIn : Var -> Term -> Prop ;
     Injective : Var -> Prop ;
     InfiniteType : Term -> Prop ;
+    CountableMembers : Term -> Prop ;
     Confirms : Fam -> Term -> Var -> Prop ;
     Holds : Term -> Var -> Prop ;
     IsLbl, IsNotLbl : Term -> Lbl -> Prop ;
@@ -141,6 +147,8 @@ abstract IR = {
     ExistsIn, ExistsGe : Var -> Term -> Prop -> Prop ;
     ForallBelow, ExistsBelow : Var -> Term -> Prop -> Prop ;
     Frequently, Eventually : Var -> Prop -> Prop ;
+    -- Real-valued functions of a natural number n, compared as n → ∞.
+    LittleO, BigTheta : Var -> Term -> Term -> Prop ;
 
     -- Properties of one object, used to define a local adjective.
     LongExtensions : Fam -> Pred ;

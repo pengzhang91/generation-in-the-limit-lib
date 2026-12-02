@@ -7,7 +7,7 @@ reading that contains it, with the rest of the text as "…", linearized by that
 grammar. A reviewer signs a card in RuleTiers.tsv; a theorem is reviewed when every rule its
 reading uses is signed.
 
-The cards cover every checked text: the readings of P00–P39 and the glossary definitions. Each full
+The cards cover every checked text: the readings of all papers and the glossary definitions. Each full
 run saves which rules its texts use, with example candidates linearized by their own lexicons:
 
     reader.py --all  → Readings/RULE-USAGE.json
@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from runner import Grammar  # noqa: E402
 
 USAGE = {
-    "readings": (BASE / "Readings" / "RULE-USAGE.json", "reader.py --all", "the readings of P00–P39"),
+    "readings": (BASE / "Readings" / "RULE-USAGE.json", "reader.py --all", "the readings of all papers"),
     "glossary": (BASE / "Readings" / "Glossary" / "RULE-USAGE.json", "glossary.py", "the glossary definitions"),
 }
 TIERS = ["plumbing", "type", "notation", "label", "structure", "hidden", "domain"]

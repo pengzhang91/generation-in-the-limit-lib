@@ -1,7 +1,7 @@
 """Generate, save and verify the IR statements.
 
 Default: verify Readings/P01.md (the first experiment) with its negative controls.
-`--papers 00 00A 02 …` verifies the papers listed; `--all` verifies every paper, P00–P39, and
+`--papers 00 00A 02 …` verifies the papers listed; `--all` verifies every paper and
 writes the check log Readings/RUN-LOG.md, the reading index and the rule cards. With --write the
 selected pages are regenerated, verified as staged copies, and only then published.
 
@@ -32,11 +32,13 @@ import unfolding
 
 FIRST = "01"
 # Papers with a Results/Overview.lean that are not read yet. Remove a paper here to start reading it.
-NOT_YET = ("38", "43")
+NOT_YET = ()
 # The papers after P15 that have a Results/Overview.lean (runner.KEYS lists P00–P15).
 LATER = tuple(sorted(d.name[5:].split("_")[0] for d in (LEAN / "GenLimit").glob("Paper*_*")
                      if (d / "Results" / "Overview.lean").is_file()
                      and d.name[5:].split("_")[0] not in KEYS + NOT_YET))
+# The papers that are read, as in the index title: P00–P43.
+SPAN = f"P{KEYS[0]}–P{(list(KEYS) + list(LATER))[-1]}"
 READINGS = BASE / "Readings"
 EXPORTER = "IRStatement.Export"
 VOCABULARY = "IRStatement.Vocabulary"
@@ -258,10 +260,18 @@ def plain_labels(consts):
 
 
 
+IRREGULAR = {"criterion": "criteria", "datum": "data", "phenomenon": "phenomena"}
+
+
 def plural(words):
-    """English plural of a label: its last word gets -s, -es or -ies."""
+    """English plural of a label: its last word gets -s, -es or -ies; a hypothesis, a criterion and a datum
+    have their Greek and Latin plurals."""
     *head, last = words.split()
-    if last.isupper():
+    if last in IRREGULAR:
+        last = IRREGULAR[last]
+    elif last.endswith("sis") and len(last) > 4:
+        last = last[:-3] + "ses"
+    elif last.isupper():
         last += "s"
     elif last.endswith("y") and len(last) > 1 and last[-2] not in "aeiou":
         last = last[:-1] + "ies"
@@ -566,7 +576,23 @@ def build(work, key):
         gname = f"R{key}x{k}"
         readings.append({"entry": e, "tree": tree, "sel": sel, "gname": gname,
                          "g": compile_grammar(folder, gname, [sel], names)})
+    keep_casts(work, key, readings, exported, avoid, names, folder)
     return entries, readings, missing, names, folder
+
+
+def keep_casts(work, key, readings, exported, avoid, names, folder):
+    """A reading writes no type conversion, and Lean places them again. Where the kernel rejects such a reading,
+    it is selected once more with its conversions shown (↑X). Checking and saving use the same choice."""
+    left = [r for r in readings if r["sel"].dropped_casts]
+    if not left:
+        return
+    checks = [(r["entry"].name, lean_text(render(r, "Lean"))) for r in left]
+    modules = sorted({r["entry"].module for r in left})
+    for r, errors in zip(left, kernel(work, f"Casts{key}.lean", checks, modules)):
+        if errors:
+            tree, sel = select(exported[r["entry"].name], avoid, paper=key, casts=True)
+            gname = r["gname"] + "c"
+            r.update(tree=tree, sel=sel, gname=gname, g=compile_grammar(folder, gname, [sel], names))
 
 
 def render(r, lang):
@@ -625,10 +651,10 @@ def write_index(keys, summary):
     total = [re.match(r"P\w+: (\d+)/(\d+)", s).groups() for s in summary]
     READINGS.mkdir(exist_ok=True)
     (READINGS / "README.md").write_text(
-        "# IR statements of P00–P39\n\n"
+        f"# IR statements of {SPAN}\n\n"
         "Controlled-English readings of the theorem, lemma and alias declarations in each paper's "
         "`Results/Overview.lean`, in file order. Every reading listed here was parsed back from the saved page "
-        "and accepted by the Lean kernel as definitionally equal to its declaration's entire type. "
+        "and accepted by the Lean kernel as definitionally equal to its declaration's entire type, or equivalent to it by a kernel-checked `push_cast` proof that only moves type conversions. "
         "[Rules](../RULES.md) · [Rule cards](../RULE-CARDS.md) · [Check log](RUN-LOG.md)\n\n"
         "| Paper | Title | Checked readings |\n|---|---|---:|\n" + "\n".join(rows) +
         f"\n| **Total** | | **{sum(int(a) for a, _ in total)} / {sum(int(b) for _, b in total)}** |\n")
@@ -638,7 +664,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--write", action="store_true", help="regenerate the selected pages, verify them, then publish")
     cli.add_argument("--papers", nargs="+", choices=KEYS + LATER, default=[FIRST], help="papers to process (default: 01)")
-    cli.add_argument("--all", action="store_true", help="process every paper, P00–P39, and write the log")
+    cli.add_argument("--all", action="store_true", help=f"process every paper, {SPAN}, and write the log")
     cli.add_argument("--page", type=Path, help="verify another copy of Readings/P01.md (for trying edits)")
     args = cli.parse_args()
     keys = list(KEYS) + list(LATER) if args.all else args.papers

@@ -1,6 +1,6 @@
 # IRStatement: checked English readings of Lean theorems
 
-IRStatement reads the full Lean type of each theorem in this repository (35 papers on language generation in the limit, P00–P39) as short controlled English: the IR (Intermediate Representation) statement. The Lean kernel checks every IR statement against the Lean theorem.
+IRStatement reads the full Lean type of each theorem in this repository (37 papers on language generation in the limit, P00–P43) as short controlled English: the IR (Intermediate Representation) statement. The Lean kernel checks every IR statement against the Lean theorem.
 
 ![For each theorem: the Lean statement, the IR statement and the paper statement. The Lean kernel checks the IR statement against the Lean statement; a human checks it against the paper statement.](layers.svg)
 
@@ -20,7 +20,7 @@ Example: [one theorem, P39 Theorem 3.15, through every step](STRUCTURE.md#follow
 
 ## What is checked by Lean, and what a person still checks
 
-- **Trusted base:** the tokenizer, GF, `#check_statement` ([Check.lean](Check.lean), 38 lines) and the Lean kernel.
+- **Trusted base:** the tokenizer, GF, `#check_statement` ([Check.lean](Check.lean), 62 lines) and the Lean kernel.
 - **Reviewed once:** the rule cards, the frames, `Vocabulary.lean`, the label algorithm, `#ir_glossary` and the Throughout substitution. After that, every reading says what its Lean declaration says. [RULES.md](RULES.md), "How to review", lists the steps.
 
 ## Run it
@@ -36,7 +36,7 @@ From the repository root:
 ```sh
 D=GenLimitLean/IRStatement
 python3 $D/Scripts/reader.py                # P01 with its negative controls, under a minute; writes no log
-python3 $D/Scripts/reader.py --write --all  # every paper, P00–P39, about 10 min
+python3 $D/Scripts/reader.py --write --all  # every paper, P00–P43, about 30 min
 python3 $D/Scripts/glossary.py --write      # the definitions of the labels
 python3 $D/Scripts/web.py --fetch           # the web pages, about 3 min; --fetch downloads missing papers
 ```

@@ -2,45 +2,47 @@
 
 Written by `reader.py` from the saved pages; do not edit.
 
-- P00: 19/19 readings checked; 1859/1859 random trees recovered
-- P00A: 9/9 readings checked; 870/870 random trees recovered
-- P01: 3/3 readings checked; control A rejected by the kernel; 3205/3205 random trees recovered
-- P02: 12/12 readings checked; 1180/1180 random trees recovered
-- P03: 13/13 readings checked; 1276/1276 random trees recovered
+- P00: 19/19 readings checked; 1895/1895 random trees recovered
+- P00A: 9/9 readings checked; 894/894 random trees recovered
+- P01: 3/3 readings checked; control A rejected by the kernel; 3172/3172 random trees recovered
+- P02: 12/12 readings checked; 1198/1198 random trees recovered
+- P03: 13/13 readings checked; 1291/1291 random trees recovered
 - P04: 5/5 readings checked; 500/500 random trees recovered
-- P05: 13/13 readings checked; 1287/1287 random trees recovered
-- P06: 4/4 readings checked; 394/394 random trees recovered
-- P07: 16/16 readings checked; 1582/1582 random trees recovered
-- P08: 2/2 readings checked; 200/200 random trees recovered
-- P09: 3/3 readings checked; 297/297 random trees recovered
-- P10: 10/10 readings checked; 971/971 random trees recovered
-- P11: 23/23 readings checked; 2265/2265 random trees recovered
-- P12: 8/8 readings checked; 774/774 random trees recovered
-- P13: 7/7 readings checked; 700/700 random trees recovered
-- P14: 5/5 readings checked; 495/495 random trees recovered
-- P15: 9/9 readings checked; 890/890 random trees recovered
-- P16: 4/4 readings checked; 398/398 random trees recovered
-- P17: 22/22 readings checked; 2186/2186 random trees recovered
-- P18: 7/7 readings checked; 686/686 random trees recovered
-- P19: 4/4 readings checked; 400/400 random trees recovered
-- P20: 10/10 readings checked; 993/993 random trees recovered
-- P21: 19/20 readings checked; 1 without a reading; 1887/1887 random trees recovered
-- P22: 6/6 readings checked; 594/594 random trees recovered
+- P05: 13/13 readings checked; 1296/1296 random trees recovered
+- P06: 4/4 readings checked; 398/398 random trees recovered
+- P07: 16/16 readings checked; 1596/1596 random trees recovered
+- P08: 2/2 readings checked; 199/199 random trees recovered
+- P09: 3/3 readings checked; 300/300 random trees recovered
+- P10: 10/10 readings checked; 992/992 random trees recovered
+- P11: 23/23 readings checked; 2289/2289 random trees recovered
+- P12: 8/8 readings checked; 794/794 random trees recovered
+- P13: 7/7 readings checked; 698/698 random trees recovered
+- P14: 5/5 readings checked; 499/499 random trees recovered
+- P15: 9/9 readings checked; 898/898 random trees recovered
+- P16: 4/4 readings checked; 399/399 random trees recovered
+- P17: 22/22 readings checked; 2199/2199 random trees recovered
+- P18: 7/7 readings checked; 700/700 random trees recovered
+- P19: 4/4 readings checked; 397/397 random trees recovered
+- P20: 10/10 readings checked; 999/999 random trees recovered
+- P21: 19/20 readings checked; 1 without a reading; 1893/1893 random trees recovered
+- P22: 6/6 readings checked; 598/598 random trees recovered
 - P23: 13/13 readings checked; 1298/1298 random trees recovered
-- P24: 6/6 readings checked; 599/599 random trees recovered
+- P24: 6/6 readings checked; 597/597 random trees recovered
 - P25: 6/6 readings checked; 600/600 random trees recovered
-- P26: 4/4 readings checked; 396/396 random trees recovered
-- P27: 9/9 readings checked; 889/889 random trees recovered
-- P28: 15/15 readings checked; 1483/1483 random trees recovered
-- P29: 4/4 readings checked; 396/396 random trees recovered
-- P30: 4/4 readings checked; 398/398 random trees recovered
-- P31: 13/13 readings checked; 1286/1286 random trees recovered
-- P32: 11/11 readings checked; 1095/1095 random trees recovered
-- P39: 10/10 readings checked; 980/980 random trees recovered
+- P26: 4/4 readings checked; 399/399 random trees recovered
+- P27: 9/9 readings checked; 898/898 random trees recovered
+- P28: 15/15 readings checked; 1495/1495 random trees recovered
+- P29: 4/4 readings checked; 399/399 random trees recovered
+- P30: 4/4 readings checked; 397/397 random trees recovered
+- P31: 13/13 readings checked; 1297/1297 random trees recovered
+- P32: 11/11 readings checked; 1098/1098 random trees recovered
+- P38: 7/7 readings checked; 697/697 random trees recovered
+- P39: 10/10 readings checked; 996/996 random trees recovered
+- P43: 15/15 readings checked; 1493/1493 random trees recovered
 
 ## P00
 
-SHA-256 of the checked page: `e88fa97803b263437feadef9d446ad206f03f4a49ef7541077b1abec0414ebd8`
+SHA-256 of the checked page: `afaa0f3428543a2a74ca061acd012952ccd468a27e538dcc294c9b3b52b06cad`
 
 ### Theorem 7.1 · `GenLimit.Gold.Results.theorem_7_1`
 
@@ -289,7 +291,7 @@ Recovered proposition P′:
 ∀ ( C : ( Set GenLimit.Language ) ) , ∀ ( _ : ( GenLimit.Gold.Text.IsSuperfinite C ) ) , ( ¬ ( ( ( GenLimit.Gold.Effective.Named GenLimit.Gold.Effective.Tester C ) ∧ ( GenLimit.Gold.Effective.Identifiable GenLimit.Gold.Effective.Tester GenLimit.Gold.Effective.primitiveRecursiveText C ) ) ) )
 ```
 
-Grammar regression for P00: 1859/1859 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P00: 1895/1895 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P00A
 
@@ -412,7 +414,7 @@ Recovered proposition P′:
 ∀ ( F : GenLimit.Angluin.EffectiveIndexedFamily ) , ∀ ( _ : ( GenLimit.Angluin.ConditionTwo ( GenLimit.Angluin.EffectiveIndexedFamily.language F ) ) ) , ∀ ( _ : ( GenLimit.Angluin.ConditionFour F ) ) , ( GenLimit.Angluin.EffectiveInferrable F )
 ```
 
-Grammar regression for P00A: 870/870 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P00A: 894/894 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P01
 
@@ -509,11 +511,11 @@ Recovered proposition P′:
 ∀ ( O : GenLimit.OracleFamily ) , ∀ ( C : ( Finset ℕ ) ) , ∀ ( S : ( Finset ℕ ) ) , depends_only% [ O , C ] ( ∃ t_C : ℕ , ∀ ( _ : ( t_C ≤ Finset.card S ) ) , let I := ( Finset.filter ( fun i => ( ∀ x ∈ S , ( O.query i x = true ) ) ) C ) ; let A := { x : ℕ | ( x ∉ S ) ∧ ( ( ∀ i ∈ I , ( O.query i x = true ) ) ) } ; ∀ z ∈ C , ∀ ( _ : ( binrel% HasSubset.Subset S ( O.language z ) ) ) , ∃ ( _ : Set.Infinite A ) , let u := IRStatement.increasingEnumeration A ( by assumption ) ; ( ( Function.Injective u ) ∧ ( Set.range u ⊆ ( ( O.language z ) \ S ) ) ) )
 ```
 
-Grammar regression for P01: 3205/3205 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P01: 3172/3172 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P02
 
-SHA-256 of the checked page: `460b4d114723f2a5e092f8da7cdbec44f262f6c0a64042211029ebac9acf1bb9`
+SHA-256 of the checked page: `acb853bc01de5576df302620d3e84decd5f9eab0db7e572bbd07484eb2699bcc`
 
 ### Proposition 2.1 · `GenLimit.LiRamanTewari.Results.proposition_2_1`
 
@@ -552,7 +554,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝒳» : Type _ ) , ∀ [ Nonempty «𝒳» ] , ∀ [ Countable «𝒳» ] , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , let O := ( GenLimit.LiRamanTewari.optimalUniformGenerationSampleComplexity «ℋ» ) ; ∀ ( _ : ( GenLimit.LiRamanTewari.UUS «ℋ» ) ) , ∀ ( d : ℕ ) , ∀ ( _ : ( GenLimit.LiRamanTewari.HasClosureDimension «ℋ» d ) ) , ( ( ( ↑ d ) ≤ O ) ∧ ( O ≤ ( ↑ ( d + 1 ) ) ) )
+∀ ( «𝒳» : Type _ ) , ∀ [ Nonempty «𝒳» ] , ∀ [ Countable «𝒳» ] , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , let O := ( GenLimit.LiRamanTewari.optimalUniformGenerationSampleComplexity «ℋ» ) ; ∀ ( _ : ( GenLimit.LiRamanTewari.UUS «ℋ» ) ) , ∀ ( d : ℕ ) , ∀ ( _ : ( GenLimit.LiRamanTewari.HasClosureDimension «ℋ» d ) ) , ( ( d ≤ O ) ∧ ( O ≤ ( d + 1 ) ) )
 ```
 
 ### Theorem 3.5 · `GenLimit.LiRamanTewari.Results.theorem_3_5`
@@ -676,11 +678,11 @@ Recovered proposition P′:
 ( ∃ «ℋ» : ( GenLimit.Generic.LanguageClass ( ℕ ⊕ ( ℕ × ℕ ) ) ) , ( ( Set.Countable «ℋ» ) ∧ ( ( GenLimit.LiRamanTewari.UUS «ℋ» ) ∧ ( ( GenLimit.LiRamanTewari.EventuallyUnboundedClosure «ℋ» ) ∧ ( ¬ ( GenLimit.LiRamanTewari.UniformlyGeneratable «ℋ» ) ) ) ) ) )
 ```
 
-Grammar regression for P02: 1180/1180 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P02: 1198/1198 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P03
 
-SHA-256 of the checked page: `6d0a465caa40b6e5dc52b98efeaf373f864dfcf4f13d08f03144a231fc36e02d`
+SHA-256 of the checked page: `0d51b0b968bb5d928d8613022a9e85844eb5486baee32c0ed1d46b64b00db077`
 
 ### Theorem 3.1 · `GenLimit.HallucinationModeCollapse.Results.theorem_3_1`
 
@@ -692,7 +694,7 @@ SHA-256 of the checked page: `6d0a465caa40b6e5dc52b98efeaf373f864dfcf4f13d08f031
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝓛» : ( ℕ → ( GenLimit.Generic.Language ℕ ) ) ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.NontrivialCollection «𝓛» ) ) , ( ( ( ( GenLimit.HallucinationModeCollapse.AlmostExponentialIdentifiable «𝓛» ) ) ∧ ¬ ( ( GenLimit.HallucinationModeCollapse.NoIdentificationRate «𝓛» ) ) ) ∨ ( ¬ ( ( GenLimit.HallucinationModeCollapse.AlmostExponentialIdentifiable «𝓛» ) ) ∧ ( ( GenLimit.HallucinationModeCollapse.NoIdentificationRate «𝓛» ) ) ) ) ∧ ( ( ( ( GenLimit.HallucinationModeCollapse.AlmostExponentialIdentifiable «𝓛» ) ) ↔ ( ∀ ( i : ℕ ) , ( ∃ T : ( Finset ℕ ) , ( GenLimit.Angluin.IsTellTale «𝓛» i T ) ) ) ) ∧ ( ∀ ( A : ( ( List ℕ ) → ( PMF ℕ ) ) ) , ( ∃ i : ℕ , ∃ «𝒫» : ( PMF ℕ ) , ( ( GenLimit.HallucinationModeCollapse.ValidDistribution «𝓛» i «𝒫» ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 2 ) * ( ↑ n ) ) ) ≤ ( GenLimit.HallucinationModeCollapse.identificationError «𝓛» A «𝒫» i n ) ) ) ) ) ) )
+∀ ( «𝓛» : ( ℕ → ( GenLimit.Generic.Language ℕ ) ) ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.NontrivialCollection «𝓛» ) ) , ( ( ( ( GenLimit.HallucinationModeCollapse.AlmostExponentialIdentifiable «𝓛» ) ) ∧ ¬ ( ( GenLimit.HallucinationModeCollapse.NoIdentificationRate «𝓛» ) ) ) ∨ ( ¬ ( ( GenLimit.HallucinationModeCollapse.AlmostExponentialIdentifiable «𝓛» ) ) ∧ ( ( GenLimit.HallucinationModeCollapse.NoIdentificationRate «𝓛» ) ) ) ) ∧ ( ( ( ( GenLimit.HallucinationModeCollapse.AlmostExponentialIdentifiable «𝓛» ) ) ↔ ( ∀ ( i : ℕ ) , ( ∃ T : ( Finset ℕ ) , ( GenLimit.Angluin.IsTellTale «𝓛» i T ) ) ) ) ∧ ( ∀ ( A : ( ( List ℕ ) → ( PMF ℕ ) ) ) , ( ∃ i : ℕ , ∃ «𝒫» : ( PMF ℕ ) , ( ( GenLimit.HallucinationModeCollapse.ValidDistribution «𝓛» i «𝒫» ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 2 ) * n ) ) ≤ ( GenLimit.HallucinationModeCollapse.identificationError «𝓛» A «𝒫» i n ) ) ) ) ) ) )
 ```
 
 ### Theorem 3.2 · `GenLimit.HallucinationModeCollapse.Results.theorem_3_2`
@@ -705,7 +707,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( O : GenLimit.OracleFamily ) , ( ( GenLimit.HallucinationModeCollapse.ExponentialGenerates ( O.language ) ( GenLimit.HallucinationModeCollapse.deterministicIdentifier ( GenLimit.HallucinationModeCollapse.certifiedKM O ) ) ) ) ∧ ( ( ∀ ( _ : ( Computable₂ ( GenLimit.OracleFamily.query O ) ) ) , ( Computable ( GenLimit.HallucinationModeCollapse.certifiedKM O ) ) ) ∧ ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.GenerationNontrivial ( O.language ) ) ) , ∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , ( ∃ i : ℕ , ∃ «𝒫» : ( PMF ℕ ) , ( ( GenLimit.HallucinationModeCollapse.ValidDistribution ( O.language ) i «𝒫» ) ) ∧ ( ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( D * ( Real.exp ( ( - c ) * ( ↑ n ) ) ) ) ≤ ( GenLimit.HallucinationModeCollapse.generationError ( O.language ) G «𝒫» i n ) ) ) ) ) ) ) ) ) ) )
+∀ ( O : GenLimit.OracleFamily ) , ( ( GenLimit.HallucinationModeCollapse.ExponentialGenerates ( O.language ) ( GenLimit.HallucinationModeCollapse.deterministicIdentifier ( GenLimit.HallucinationModeCollapse.certifiedKM O ) ) ) ) ∧ ( ( ∀ ( _ : ( Computable₂ ( GenLimit.OracleFamily.query O ) ) ) , ( Computable ( GenLimit.HallucinationModeCollapse.certifiedKM O ) ) ) ∧ ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.GenerationNontrivial ( O.language ) ) ) , ∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , ( ∃ i : ℕ , ∃ «𝒫» : ( PMF ℕ ) , ( ( GenLimit.HallucinationModeCollapse.ValidDistribution ( O.language ) i «𝒫» ) ) ∧ ( ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( D * ( Real.exp ( ( - c ) * n ) ) ) ≤ ( GenLimit.HallucinationModeCollapse.generationError ( O.language ) G «𝒫» i n ) ) ) ) ) ) ) ) ) ) )
 ```
 
 ### Theorem 3.3 · `GenLimit.HallucinationModeCollapse.Results.theorem_3_3`
@@ -718,7 +720,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( O : GenLimit.OracleFamily ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.GenerationNontrivial ( O.language ) ) ) , ( ∀ ( _ : ( ¬ ( GenLimit.HallucinationModeCollapse.IdentifiableInLimit ( O.language ) ) ) ) , ∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.DecidableMOP G ) ) , ( GenLimit.HallucinationModeCollapse.NoBreadthRate ( O.language ) G ) ) ∧ ( ( ( ∃ G : GenLimit.HallucinationModeCollapse.StatisticalGenerator , ( ( GenLimit.HallucinationModeCollapse.DecidableMOP G ) ) ∧ ( ( ( GenLimit.HallucinationModeCollapse.OracleMOP ( GenLimit.HallucinationModeCollapse.generationOracle O ) G ) ) ∧ ( ( ( GenLimit.HallucinationModeCollapse.ExponentialGenerates ( O.language ) G ) ) ∧ ( ∀ ( _ : ( Computable₂ ( GenLimit.OracleFamily.query O ) ) ) , ( GenLimit.HallucinationModeCollapse.HasComputableSampler G ) ) ) ) ) ) ∧ ( ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.IdentifiableInLimit ( O.language ) ) ) , ( GenLimit.HallucinationModeCollapse.CertifiedBreadthPositiveBranch O ) ) ∧ ( ∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , ( ∃ i : ℕ , ∃ «𝒫» : ( PMF ℕ ) , ( ( GenLimit.HallucinationModeCollapse.ValidDistribution ( O.language ) i «𝒫» ) ) ∧ ( ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( D * ( Real.exp ( ( - c ) * ( ↑ n ) ) ) ) ≤ ( GenLimit.HallucinationModeCollapse.generationError ( O.language ) G «𝒫» i n ) ) ) ) ) ) ) ) ) ) ) )
+∀ ( O : GenLimit.OracleFamily ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.GenerationNontrivial ( O.language ) ) ) , ( ∀ ( _ : ( ¬ ( GenLimit.HallucinationModeCollapse.IdentifiableInLimit ( O.language ) ) ) ) , ∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.DecidableMOP G ) ) , ( GenLimit.HallucinationModeCollapse.NoBreadthRate ( O.language ) G ) ) ∧ ( ( ( ∃ G : GenLimit.HallucinationModeCollapse.StatisticalGenerator , ( ( GenLimit.HallucinationModeCollapse.DecidableMOP G ) ) ∧ ( ( ( GenLimit.HallucinationModeCollapse.OracleMOP ( GenLimit.HallucinationModeCollapse.generationOracle O ) G ) ) ∧ ( ( ( GenLimit.HallucinationModeCollapse.ExponentialGenerates ( O.language ) G ) ) ∧ ( ∀ ( _ : ( Computable₂ ( GenLimit.OracleFamily.query O ) ) ) , ( GenLimit.HallucinationModeCollapse.HasComputableSampler G ) ) ) ) ) ) ∧ ( ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.IdentifiableInLimit ( O.language ) ) ) , ( GenLimit.HallucinationModeCollapse.CertifiedBreadthPositiveBranch O ) ) ∧ ( ∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , ( ∃ i : ℕ , ∃ «𝒫» : ( PMF ℕ ) , ( ( GenLimit.HallucinationModeCollapse.ValidDistribution ( O.language ) i «𝒫» ) ) ∧ ( ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( D * ( Real.exp ( ( - c ) * n ) ) ) ≤ ( GenLimit.HallucinationModeCollapse.generationError ( O.language ) G «𝒫» i n ) ) ) ) ) ) ) ) ) ) ) )
 ```
 
 ### Theorem 3.4 · `GenLimit.HallucinationModeCollapse.Results.theorem_3_4`
@@ -852,10 +854,10 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝓛» : ( ℕ → ( GenLimit.Generic.Language ℕ ) ) ) , ∀ ( O : ( GenLimit.MembershipOracle «𝓛» ) ) , let L := ( GenLimit.HallucinationModeCollapse.labeledEnumerationLearner O ) ; ( ( GenLimit.HallucinationModeCollapse.ExponentialLabeledIdentifies «𝓛» ( GenLimit.HallucinationModeCollapse.deterministicLabeledIdentifier L ) ) ) ∧ ( ( ∀ ( _ : ( Computable₂ ( GenLimit.MembershipOracle.query O ) ) ) , ( Computable L ) ) ∧ ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.NontrivialCollection «𝓛» ) ) , ∀ ( A : ( ( List GenLimit.HallucinationModeCollapse.LabeledDatum ) → ( PMF ℕ ) ) ) , ( ∃ i : ℕ , ∃ «𝒫» : ( PMF GenLimit.HallucinationModeCollapse.LabeledDatum ) , ( ( GenLimit.HallucinationModeCollapse.ValidLabeledDistribution «𝓛» i «𝒫» ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 2 ) * ( ↑ n ) ) ) ≤ ( GenLimit.HallucinationModeCollapse.labeledIdentificationError «𝓛» A «𝒫» i n ) ) ) ) ) ) )
+∀ ( «𝓛» : ( ℕ → ( GenLimit.Generic.Language ℕ ) ) ) , ∀ ( O : ( GenLimit.MembershipOracle «𝓛» ) ) , let L := ( GenLimit.HallucinationModeCollapse.labeledEnumerationLearner O ) ; ( ( GenLimit.HallucinationModeCollapse.ExponentialLabeledIdentifies «𝓛» ( GenLimit.HallucinationModeCollapse.deterministicLabeledIdentifier L ) ) ) ∧ ( ( ∀ ( _ : ( Computable₂ ( GenLimit.MembershipOracle.query O ) ) ) , ( Computable L ) ) ∧ ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.NontrivialCollection «𝓛» ) ) , ∀ ( A : ( ( List GenLimit.HallucinationModeCollapse.LabeledDatum ) → ( PMF ℕ ) ) ) , ( ∃ i : ℕ , ∃ «𝒫» : ( PMF GenLimit.HallucinationModeCollapse.LabeledDatum ) , ( ( GenLimit.HallucinationModeCollapse.ValidLabeledDistribution «𝓛» i «𝒫» ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 2 ) * n ) ) ≤ ( GenLimit.HallucinationModeCollapse.labeledIdentificationError «𝓛» A «𝒫» i n ) ) ) ) ) ) )
 ```
 
-Grammar regression for P03: 1276/1276 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P03: 1291/1291 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P04
 
@@ -930,7 +932,7 @@ Grammar regression for P04: 500/500 random trees of the readings' grammars (fixe
 
 ## P05
 
-SHA-256 of the checked page: `7cc35977245495fda3315460ed1ec4b8c0d8d0536c5f3d91e089a9ebcab04493`
+SHA-256 of the checked page: `94e5091906759357a857e35f15204a5b81061a6d6a20004c41a08de1786d8d5d`
 
 ### Theorem 3.3 · `GenLimit.BreadthCharacterizations.Results.theorem_3_3`
 
@@ -1033,7 +1035,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( O : GenLimit.OracleFamily ) , ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.NontrivialCollection ( O.language ) ) ) , ∀ ( «𝒢» : ( ( List ℕ ) → ( PMF ℕ ) ) ) , ( ∃ i : ℕ , ∃ p : ( PMF ℕ ) , ( ( GenLimit.HallucinationModeCollapse.ValidDistribution ( O.language ) i p ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 2 ) * ( ↑ n ) ) ) ≤ ( GenLimit.DiscreteIID.probability ( GenLimit.DiscreteIID.samples p n ) { S : ( List ℕ ) | ( ( PMF.support ( «𝒢» S ) ) ≠ ( ( O.language i ) \ { x : ℕ | ( x ∈ S ) } ) ) } ) ) ) ) ) ) ∧ ( ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.IdentifiableInLimit ( O.language ) ) ) , ( ∃ «𝒢» : ( ( List ℕ ) → ( PMF ℕ ) ) , ( GenLimit.HallucinationModeCollapse.ExponentialBreadth ( O.language ) «𝒢» ) ) ) ∧ ( ∀ ( _ : ( ¬ ( GenLimit.HallucinationModeCollapse.IdentifiableInLimit ( O.language ) ) ) ) , ∀ ( «𝒢» : ( ( List ℕ ) → ( PMF ℕ ) ) ) , ( GenLimit.HallucinationModeCollapse.NoBreadthRate ( O.language ) «𝒢» ) ) )
+∀ ( O : GenLimit.OracleFamily ) , ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.NontrivialCollection ( O.language ) ) ) , ∀ ( «𝒢» : ( ( List ℕ ) → ( PMF ℕ ) ) ) , ( ∃ i : ℕ , ∃ p : ( PMF ℕ ) , ( ( GenLimit.HallucinationModeCollapse.ValidDistribution ( O.language ) i p ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 2 ) * n ) ) ≤ ( GenLimit.DiscreteIID.probability ( GenLimit.DiscreteIID.samples p n ) { S : ( List ℕ ) | ( ( PMF.support ( «𝒢» S ) ) ≠ ( ( O.language i ) \ { x : ℕ | ( x ∈ S ) } ) ) } ) ) ) ) ) ) ∧ ( ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.IdentifiableInLimit ( O.language ) ) ) , ( ∃ «𝒢» : ( ( List ℕ ) → ( PMF ℕ ) ) , ( GenLimit.HallucinationModeCollapse.ExponentialBreadth ( O.language ) «𝒢» ) ) ) ∧ ( ∀ ( _ : ( ¬ ( GenLimit.HallucinationModeCollapse.IdentifiableInLimit ( O.language ) ) ) ) , ∀ ( «𝒢» : ( ( List ℕ ) → ( PMF ℕ ) ) ) , ( GenLimit.HallucinationModeCollapse.NoBreadthRate ( O.language ) «𝒢» ) ) )
 ```
 
 ### Theorem 5.3 · `GenLimit.BreadthCharacterizations.Results.theorem_5_3`
@@ -1046,7 +1048,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( O : GenLimit.OracleFamily ) , ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.GenerationNontrivial ( O.language ) ) ) , ∀ ( «𝒢» : ( ( List ℕ ) → ( PMF ℕ ) ) ) , ( ∃ i : ℕ , ∃ p : ( PMF ℕ ) , ( ( GenLimit.HallucinationModeCollapse.ValidDistribution ( O.language ) i p ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 2 ) * ( ↑ n ) ) ) ≤ ( GenLimit.DiscreteIID.probability ( GenLimit.DiscreteIID.samples p n ) { S : ( List ℕ ) | ( ¬ ( GenLimit.HallucinationModeCollapse.ApproximateBreadthAt ( PMF.support ( «𝒢» S ) ) ( O.language i ) ) ) } ) ) ) ) ) ) ∧ ( ( ∀ ( _ : ( GenLimit.BreadthCharacterizations.WeakAngluinCondition ( O.language ) ) ) , ( ∃ «𝒢» : ( ( List ℕ ) → ( PMF ℕ ) ) , ( GenLimit.HallucinationModeCollapse.AchievesScaledApproximateBreadthRate ( O.language ) «𝒢» ( fun r => ( Real.exp ( - r ) ) ) ) ) ) ∧ ( ∀ ( _ : ( ¬ ( GenLimit.BreadthCharacterizations.WeakAngluinCondition ( O.language ) ) ) ) , ∀ ( «𝒢» : ( ( List ℕ ) → ( PMF ℕ ) ) ) , ( GenLimit.HallucinationModeCollapse.NoBreadthRate ( O.language ) «𝒢» ) ) )
+∀ ( O : GenLimit.OracleFamily ) , ( ∀ ( _ : ( GenLimit.HallucinationModeCollapse.GenerationNontrivial ( O.language ) ) ) , ∀ ( «𝒢» : ( ( List ℕ ) → ( PMF ℕ ) ) ) , ( ∃ i : ℕ , ∃ p : ( PMF ℕ ) , ( ( GenLimit.HallucinationModeCollapse.ValidDistribution ( O.language ) i p ) ∧ ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 2 ) * n ) ) ≤ ( GenLimit.DiscreteIID.probability ( GenLimit.DiscreteIID.samples p n ) { S : ( List ℕ ) | ( ¬ ( GenLimit.HallucinationModeCollapse.ApproximateBreadthAt ( PMF.support ( «𝒢» S ) ) ( O.language i ) ) ) } ) ) ) ) ) ) ∧ ( ( ∀ ( _ : ( GenLimit.BreadthCharacterizations.WeakAngluinCondition ( O.language ) ) ) , ( ∃ «𝒢» : ( ( List ℕ ) → ( PMF ℕ ) ) , ( GenLimit.HallucinationModeCollapse.AchievesScaledApproximateBreadthRate ( O.language ) «𝒢» ( fun r => ( Real.exp ( - r ) ) ) ) ) ) ∧ ( ∀ ( _ : ( ¬ ( GenLimit.BreadthCharacterizations.WeakAngluinCondition ( O.language ) ) ) ) , ∀ ( «𝒢» : ( ( List ℕ ) → ( PMF ℕ ) ) ) , ( GenLimit.HallucinationModeCollapse.NoBreadthRate ( O.language ) «𝒢» ) ) )
 ```
 
 ### Corollary 6.1 · `GenLimit.BreadthCharacterizations.Results.corollary_6_1`
@@ -1101,7 +1103,7 @@ Recovered proposition P′:
 ∀ ( O : GenLimit.OracleFamily ) , ∀ ( _ : ( Set.Finite ( Set.range ( O.language ) ) ) ) , ( let A := ( GenLimit.HallucinationModeCollapse.finiteVersionSpaceLearner ( GenLimit.HallucinationModeCollapse.familyMembership O ) ) ; let «𝒢» := ( fun S => ( GenLimit.HallucinationModeCollapse.exactFreshSampler O [] ( A S ) ) ) ; ( ( GenLimit.BreadthCharacterizations.IsWholeTargetGenerator ( fun S => ( PMF.support ( «𝒢» S ) ) ) ( O.language ) ) ) ∧ ( ( ( GenLimit.BreadthCharacterizations.IsStableGenerator ( fun S => ( PMF.support ( «𝒢» S ) ) ) ( O.language ) ) ) ∧ ( ∀ ( _ : ( Computable₂ ( GenLimit.OracleFamily.query O ) ) ) , ( GenLimit.HallucinationModeCollapse.HasComputableSampler «𝒢» ) ) ) ) ∧ ( ( ∀ ( m : ℕ ) , ∀ ( _ : ( ∀ i : ℕ , ( ∃ ( j : ℕ ) , j < m ∧ ( ( O.language j ) = ( O.language i ) ) ) ) ) , ( ∃ d : ℕ , ( ( GenLimit.Generic.HasClosureDimension ( Set.range ( O.language ) ) d ) ) ∧ ( ∀ ( i : ℕ ) , ∀ ( S : ( List ℕ ) ) , ∀ ( _ : ( ∀ x ∈ S , ( x ∈ ( O.language i ) ) ) ) , ∀ ( _ : ( d < ( Finset.card ( List.toFinset S ) ) ) ) , ( ∃ U : ( Set ℕ ) , ( ( Set.Infinite U ) ) ∧ ( ( ( binrel% HasSubset.Subset U ( O.language i ) ) ) ∧ ( ( ∀ ys : ( List ℕ ) , ( ( PMF.support ( GenLimit.BreadthCharacterizations.frozenCoverageLaw ( GenLimit.BreadthCharacterizations.finiteVSI (covers := by assumption) O m ) d ( HAppend.hAppend S ys ) ) ) = U ) ) ) ) ) ) ) ) ∧ ( ( ( ¬ ( ∃ «𝒢» : ( ( List ℕ ) → ( Set ℕ ) ) , ( ( GenLimit.BreadthCharacterizations.IsStableGenerator «𝒢» ( O.language ) ) ∧ ( GenLimit.BreadthCharacterizations.IsExactBreadthGenerator «𝒢» ( O.language ) ) ) ) ) ) ∧ ( ( ¬ ( ∃ «𝒢» : ( ( List ℕ ) → ( Set ℕ ) ) , ( ( GenLimit.BreadthCharacterizations.IsStableGenerator «𝒢» ( O.language ) ) ∧ ( GenLimit.BreadthCharacterizations.IsInfiniteCoverageGenerator «𝒢» ( O.language ) ) ) ) ) ) ) )
 ```
 
-Grammar regression for P05: 1287/1287 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P05: 1296/1296 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P06
 
@@ -1159,11 +1161,11 @@ Recovered proposition P′:
 ∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( _ : ( GenLimit.Generic.UUS «ℋ» ) ) , ∀ ( _ : ( ∃ k : ℕ , ( ∃ classes : ( ( Fin k ) → ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ( ( «ℋ» = ( Set.iUnion ( fun i => ( classes i ) ) ) ) ∧ ( ∀ i : ( Fin k ) , ( GenLimit.NoisyExamples.UniformNoiseIndependentGeneratable ( classes i ) ) ) ) ) ) ) , ( GenLimit.NoisyExamples.NoisilyGeneratableInLimit «ℋ» )
 ```
 
-Grammar regression for P06: 394/394 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P06: 398/398 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P07
 
-SHA-256 of the checked page: `a450e74222582269f581369ac35a8c8bb691d1786fd94f063c914dc5b7689de1`
+SHA-256 of the checked page: `e54fa90939cf1c5d9fde50b7b252fb78f8ba516e2c796b652ec6f3dab7c8e7f2`
 
 ### Theorem 2.1 · `GenLimit.KleinbergWei.DensityMeasures.Results.theorem_2_1`
 
@@ -1308,7 +1310,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝒳» : ( Set GenLimit.Language ) ) , ∀ ( L' : ( ↥ «𝒳» ) ) , ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = ( ↑ L' ) ) ) , ( ( GenLimit.KleinbergWei.TowerTopology.IsLimitPoint L' ) ) ↔ ( ( ∃ Λ : ( ℕ → ( ↥ «𝒳» ) ) , ( GenLimit.KleinbergWei.DensityMeasures.PerfectTower «𝒳» Λ L' ) ) )
+∀ ( «𝒳» : ( Set GenLimit.Language ) ) , ∀ ( L' : ( ↥ «𝒳» ) ) , ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = L' ) ) , ( ( GenLimit.KleinbergWei.TowerTopology.IsLimitPoint L' ) ) ↔ ( ( ∃ Λ : ( ℕ → ( ↥ «𝒳» ) ) , ( GenLimit.KleinbergWei.DensityMeasures.PerfectTower «𝒳» Λ L' ) ) )
 ```
 
 ### Theorem 6.2 · `GenLimit.KleinbergWei.DensityMeasures.Results.theorem_6_2`
@@ -1321,7 +1323,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) , depends_only% [ O ] ( ∃ «𝒜» : ( ( List ℕ ) → ℕ ) , ∀ ( r : ℕ ) , ∀ ( _ : ( 0 < r ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range ( fun i => ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O i ) ) ) ) r ) ) , ∀ ( z : ℕ ) , let K := ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ; ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = K ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid E ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) K ) ∧ ( ( 1 / ( 3 * ( ( ↑ r ) + 1 ) ) ) ≤ ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) ( ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) ) ∩ K ) ) ) ) )
+∀ ( O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) , depends_only% [ O ] ( ∃ «𝒜» : ( ( List ℕ ) → ℕ ) , ∀ ( r : ℕ ) , ∀ ( _ : ( 0 < r ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range ( fun i => ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O i ) ) ) ) r ) ) , ∀ ( z : ℕ ) , let K := ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ; ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = K ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid E ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) K ) ∧ ( ( 1 / ( 3 * ( r + 1 ) ) ) ≤ ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) ( ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.play «𝒜» E ) ) ∩ K ) ) ) ) )
 ```
 
 ### Claim 6.11 counterexample · `GenLimit.KleinbergWei.DensityMeasures.Results.claim_6_11_counterexample`
@@ -1376,7 +1378,7 @@ Recovered proposition P′:
 ( ∃ O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) , ∃ z : ℕ , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) ∧ ( ( ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range ( fun i => ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O i ) ) ) ) 2 ) ) ∧ ( ∀ ( «𝒜» : ( ( Finset ℕ ) → ℕ ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.ValidElementOnInjective ( fun i => ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O i ) ) ) «𝒜» ) ) , ( ∃ E : ( ℕ → ℕ ) , ( ( Function.Injective E ) ∧ ( ( Set.range E = ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ∧ ( ( ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity ( O z ) ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.output «𝒜» E ) ) ) = 0 ) ∧ ( ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.SetDriven.output «𝒜» E ) ) ) = 0 ) ) ) ) ) ) ) )
 ```
 
-Grammar regression for P07: 1582/1582 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P07: 1596/1596 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P08
 
@@ -1408,7 +1410,7 @@ Recovered proposition P′:
 ∀ ( «𝒳» : Type _ ) , ∀ ( «𝓛» : ( ℕ → ( GenLimit.Generic.Language «𝒳» ) ) ) , ( ∃ D : ( GenLimit.HallucinationDetection.NegativeExampleDetector «𝒳» ) , ( GenLimit.HallucinationDetection.DetectsWithNegativeExamples D «𝓛» ) )
 ```
 
-Grammar regression for P08: 200/200 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P08: 199/199 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P09
 
@@ -1453,7 +1455,7 @@ Recovered proposition P′:
 ∀ ( «𝒳» : Type _ ) , ∀ [ Nonempty «𝒳» ] , ∀ [ Countable «𝒳» ] , ∀ ( «ℋ» : ( GenLimit.Generic.LanguageClass «𝒳» ) ) , ∀ ( «𝒜» : ( ℕ → ( Set «𝒳» ) ) ) , ∀ ( _ : ( Set.Countable «ℋ» ) ) , ∀ ( _ : ( GenLimit.Generic.UUS «ℋ» ) ) , ∀ ( _ : ( ( Set.iUnion ( fun i => ( «𝒜» i ) ) ) = Set.univ ) ) , ∀ ( _ : ( ∀ L ∈ «ℋ» , ( Set.Finite ( GenLimit.RepresentativeGeneration.finiteExactProfilePoints L «𝒜» ) ) ) ) , ( GenLimit.RepresentativeGeneration.RepresentativelyGeneratableInLimit «ℋ» «𝒜» )
 ```
 
-Grammar regression for P09: 297/297 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P09: 300/300 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P10
 
@@ -1589,11 +1591,11 @@ Recovered proposition P′:
 ∀ L ∈ GenLimit.UnionClosedness.finiteNegativeInfinitePositiveClass , ( Set.Infinite L )
 ```
 
-Grammar regression for P10: 971/971 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P10: 992/992 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P11
 
-SHA-256 of the checked page: `c7c7add966e59a46993bb296383a3d67441000c06062d8c48caa26d90fa8de62`
+SHA-256 of the checked page: `259eb07db2dcfb19c4669d971506d8732aac32d1f3f2e6dedfd9ab6fb7b1f3b5`
 
 ### Lemma 9 distinguishability · `GenLimit.LearningAlgorithmsLimit.Results.lemma_9_distinguishability`
 
@@ -1899,7 +1901,7 @@ Recovered proposition P′:
 ∀ ( X Y : Type _ ) , ∀ ( Γ : Type ) , ∀ [ Fintype Γ ] , ∀ [ Encodable Γ ] , ∀ [ DecidableEq Γ ] , ∀ ( io : ( GenLimit.LearningAlgorithmsLimit.TuringIO Γ X Y ) ) , ∀ ( f : ( X → Y ) ) , ∀ ( _ : ( ∃ P : ( GenLimit.LearningAlgorithmsLimit.TuringProgram Γ ) , ( GenLimit.LearningAlgorithmsLimit.TuringComputesOn io P f Set.univ ) ) ) , ( ∃ n : ℕ , ∃ T : ( GenLimit.LearningAlgorithmsLimit.TuringProgram ( Γ ⊕ ( ( Fin n ) × ( Γ × ( Fin n ) ) ) ) ) , ( ( GenLimit.LearningAlgorithmsLimit.TuringComputesOn ( GenLimit.LearningAlgorithmsLimit.TaggedTape.liftIO n io ) T f Set.univ ) ) ∧ ( ( ∀ I : ( Set X ) , ( GenLimit.LearningAlgorithmsLimit.MSM.Learning.LearnsWithSamples GenLimit.LearningAlgorithmsLimit.TaggedTape.endpoints ( GenLimit.LearningAlgorithmsLimit.TaggedTape.liftIO n io ) T f I ( ( 2 * ( Finset.card ( GenLimit.LearningAlgorithmsLimit.Policy.states T ) ) ) * ( Fintype.card Γ ) ) ) ) ) )
 ```
 
-Grammar regression for P11: 2265/2265 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P11: 2289/2289 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P12
 
@@ -2009,7 +2011,7 @@ Recovered proposition P′:
 ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language ℕ ) ) ) , ( GenLimit.NoiseLossFeedback.NonuniformlyIdentifiableWithFeedback «𝒞» )
 ```
 
-Grammar regression for P12: 774/774 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P12: 794/794 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P13
 
@@ -2113,11 +2115,11 @@ Recovered proposition P′:
 ∀ ( α : Type _ ) , ∀ [ DecidableEq α ] , ∀ ( k : ℕ ) , ∀ [ Nonempty α ] , ∀ ( «𝒞» : ( ℕ → ( Set α ) ) ) , ∀ ( groups : ( ( Fin k ) → ( Set α ) ) ) , let E := ( GenLimit.RepresentativeGeneration.extendFinitePartition groups ) ; ∀ ( _ : ( GenLimit.RepresentativeGeneration.IsFinitePartition groups ) ) , ∀ ( ε : ℝ ) , let R := ( GenLimit.ParetoGeneration.Representative.Realizable «𝒞» E ε ) ; let «m⋆» := ( GenLimit.ParetoGeneration.Representative.complexity «𝒞» E ε ) ; let «t⋆» := ( fun i => ( ( «m⋆» i ) + 1 ) ) ; ∀ ( _ : ( 0 < ε ) ) , ∀ ( _ : ( ∀ t : ℕ , ( Set.Finite { i : ℕ | ( ( ( «m⋆» i ) + 1 ) ≤ t ) } ) ) ) , ( ( «t⋆» ∈ R ) ∧ ( GenLimit.ParetoGeneration.ParetoOptimal R «t⋆» ) )
 ```
 
-Grammar regression for P13: 700/700 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P13: 698/698 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P14
 
-SHA-256 of the checked page: `d38e24391adf29949c9c6eff955cd65738a90c7768d55e76cd69209e8aaa6fa7`
+SHA-256 of the checked page: `1461de924c0c9c4d219af0bd291d09777901cb64b58124ef6b08babdb20cd46a`
 
 ### Theorem 1 · `GenLimit.ListIdentification.Results.theorem_1`
 
@@ -2155,7 +2157,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ [ DecidableEq α ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( k : ℕ ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Nonempty ( «𝒞» i ) ) ) ) , ( ∀ ( _ : ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) ) , ( ∃ «𝒜» : ( GenLimit.ListIdentification.Statistical.Kernel α k ) , ( GenLimit.ListIdentification.Statistical.Exponential «𝒞» «𝒜» ) ) ) ∧ ( ( ∀ ( _ : ( GenLimit.ListIdentification.Statistical.NontrivialFor «𝒞» k ) ) , ∀ ( «𝒜» : ( GenLimit.ListIdentification.Statistical.Kernel α k ) ) , ( ∃ i : ℕ , ∃ p : ( PMF α ) , ( ( ( PMF.support p ) = ( «𝒞» i ) ) ∧ ( ∃ᶠ ( t : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 2 ) * ( ↑ t ) ) ) ≤ ( GenLimit.ListIdentification.Statistical.error «𝒞» «𝒜» p ( «𝒞» i ) t ) ) ) ) ) ) ∧ ( ∀ ( _ : ( ¬ ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) ) ) , ∀ ( «𝒜» : ( GenLimit.ListIdentification.Statistical.Kernel α k ) ) , ( ∃ i : ℕ , ∃ p : ( PMF α ) , ( ( ( PMF.support p ) = ( «𝒞» i ) ) ∧ ( ∃ᶠ ( t : ℕ ) in Filter.atTop , ( ( 1 / ( ( ↑ k ) + 2 ) ) < ( GenLimit.ListIdentification.Statistical.error «𝒞» «𝒜» p ( «𝒞» i ) t ) ) ) ) ) ) )
+∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ [ DecidableEq α ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( k : ℕ ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Nonempty ( «𝒞» i ) ) ) ) , ( ∀ ( _ : ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) ) , ( ∃ «𝒜» : ( GenLimit.ListIdentification.Statistical.Kernel α k ) , ( GenLimit.ListIdentification.Statistical.Exponential «𝒞» «𝒜» ) ) ) ∧ ( ( ∀ ( _ : ( GenLimit.ListIdentification.Statistical.NontrivialFor «𝒞» k ) ) , ∀ ( «𝒜» : ( GenLimit.ListIdentification.Statistical.Kernel α k ) ) , ( ∃ i : ℕ , ∃ p : ( PMF α ) , ( ( ( PMF.support p ) = ( «𝒞» i ) ) ∧ ( ∃ᶠ ( t : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 2 ) * t ) ) ≤ ( GenLimit.ListIdentification.Statistical.error «𝒞» «𝒜» p ( «𝒞» i ) t ) ) ) ) ) ) ∧ ( ∀ ( _ : ( ¬ ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) ) ) , ∀ ( «𝒜» : ( GenLimit.ListIdentification.Statistical.Kernel α k ) ) , ( ∃ i : ℕ , ∃ p : ( PMF α ) , ( ( ( PMF.support p ) = ( «𝒞» i ) ) ∧ ( ∃ᶠ ( t : ℕ ) in Filter.atTop , ( ( 1 / ( k + 2 ) ) < ( GenLimit.ListIdentification.Statistical.error «𝒞» «𝒜» p ( «𝒞» i ) t ) ) ) ) ) ) )
 ```
 
 ### Theorem 9 · `GenLimit.ListIdentification.Results.theorem_9`
@@ -2168,7 +2170,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( α : Type _ ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( k : ℕ ) , ∀ ( p : ℝ ) , ∀ ( _ : ( p ≤ 1 ) ) , ( ∀ ( _ : ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) ) , ( GenLimit.ListIdentification.Probabilistic.Identifies «𝒞» k p ) ) ∧ ( ∀ ( _ : ( ( ( ↑ k ) / ( ( ↑ k ) + 1 ) ) < p ) ) , ∀ ( _ : ( GenLimit.ListIdentification.Probabilistic.Identifies «𝒞» k p ) ) , ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) )
+∀ ( α : Type _ ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( k : ℕ ) , ∀ ( p : ℝ ) , ∀ ( _ : ( p ≤ 1 ) ) , ( ∀ ( _ : ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) ) , ( GenLimit.ListIdentification.Probabilistic.Identifies «𝒞» k p ) ) ∧ ( ∀ ( _ : ( ( k / ( k + 1 ) ) < p ) ) , ∀ ( _ : ( GenLimit.ListIdentification.Probabilistic.Identifies «𝒞» k p ) ) , ( GenLimit.ListIdentification.ListIdentifiable «𝒞» k ) )
 ```
 
 ### Theorem 10 · `GenLimit.ListIdentification.Results.theorem_10`
@@ -2184,7 +2186,7 @@ Recovered proposition P′:
 ∀ ( α : Type _ ) , ∀ [ MeasurableSpace α ] , ∀ [ Countable α ] , ∀ [ MeasurableSingletonClass α ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language α ) ) ) , ∀ ( k : ℕ ) , ∀ ( p : ℝ ) , ∀ ( _ : ( p ≤ 1 ) ) , ( ( GenLimit.ListIdentification.InfiniteDraws.Identifies «𝒞» k p ) ↔ ( GenLimit.ListIdentification.Probabilistic.Identifies «𝒞» k p ) )
 ```
 
-Grammar regression for P14: 495/495 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P14: 499/499 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P15
 
@@ -2312,11 +2314,11 @@ Recovered proposition P′:
 ∀ ( O : ( ℕ → GenLimit.KleinbergWei.OrderedLanguage ) ) , let M := ( GenLimit.Bridge.Paper39ToPaper15.orderedClosure O ) ; ∀ ( _ : ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.Compatible O ) ) , ∀ ( z : ℕ ) , ∀ ( E : GenLimit.Language ) , ∀ ( s : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range s = E ) ) , ∀ ( _ : ( Set.Infinite E ) ) , ∀ ( _ : ( binrel% HasSubset.Subset E ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ) , ∀ ( α : ℝ ) , ∀ ( _ : ( α ≤ ( GenLimit.KleinbergWei.OrderedLanguage.lowerDensity ( O z ) E ) ) ) , ( ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.ElementValid s ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.generate M s ) ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( O z ) ) ) ∧ ( ( α / 2 ) ≤ ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity ( O z ) ( Set.range ( GenLimit.KleinbergWei.DensityMeasures.OrderedFocus.generate M s ) ) ) ) )
 ```
 
-Grammar regression for P15: 890/890 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P15: 898/898 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P16
 
-SHA-256 of the checked page: `0033abfaccb6a02f228c5467f53e7f3b763156cda13638d1d7808c129ea5fd6f`
+SHA-256 of the checked page: `c19a0a2f4ab28a08d80ec19074f2a6e121dfcca3a67a6d3d98b4f2100dd25f77`
 
 ### Theorem 3.1 · `GenLimit.ComplexityBarriers.Results.theorem_3_1`
 
@@ -2341,7 +2343,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-( ∀ ( «Σ» : Type ) , ∀ [ Fintype «Σ» ] , ∀ ( _ : ( 2 ≤ ( Fintype.card «Σ» ) ) ) , ∀ ( «ℱ» : ( Finset ( Set ( List «Σ» ) ) ) ) , ∀ ( s : ℕ ) , ∀ ( _ : ( ∀ L ∈ «ℱ» , ( Set.Infinite L ) ) ) , ∀ ( _ : ( ( ∀ L ∈ «ℱ» , ( GenLimit.ComplexityBarriers.Automata.NFAAtMost s L ) ) ∨ ( ∀ L ∈ «ℱ» , ( ∃ r : ( RegularExpression «Σ» ) , ( ( ( RegularExpression.matches' r ) = L ) ∧ ( ( GenLimit.ComplexityBarriers.Automata.writtenSize r ) ≤ ( s - 1 ) ) ) ) ) ) ) , ( GenLimit.ComplexityBarriers.MGeneratable ( Finset.toSet «ℱ» ) ( ( Fintype.card «Σ» ) ^ ( s ^ ( Finset.card «ℱ» ) ) ) ) ) ∧ ( ( ∃ k : ℕ , ∀ ( «ℓ» n : ℕ ) , ∀ ( _ : ( 0 < «ℓ» ) ) , ∀ ( _ : ( 0 < n ) ) , ( ∃ «ℱ» : ( Finset ( Set ( List Bool ) ) ) , ( ( ( Finset.card «ℱ» ) = ( 2 ^ «ℓ» ) ) ) ∧ ( ( ∀ L ∈ «ℱ» , ( ( Set.Infinite L ) ) ∧ ( ( ( GenLimit.ComplexityBarriers.Blocks.DFAAtMost ( ( k * «ℓ» ) * n ) L ) ) ∧ ( ( ∃ r : ( RegularExpression Bool ) , ( ( ( RegularExpression.matches' r ) = L ) ∧ ( ( GenLimit.ComplexityBarriers.Automata.writtenSize r ) ≤ ( ( k * ( «ℓ» ^ 2 ) ) * ( n ^ 2 ) ) ) ) ) ) ) ) ∧ ( ( ¬ ( GenLimit.ComplexityBarriers.MGeneratable ( Finset.toSet «ℱ» ) ( 2 ^ ( n ^ ( Finset.card «ℱ» ) ) ) ) ) ) ) ) ) )
+( ∀ ( «Σ» : Type ) , ∀ [ Fintype «Σ» ] , ∀ ( _ : ( 2 ≤ ( Fintype.card «Σ» ) ) ) , ∀ ( «ℱ» : ( Finset ( Set ( List «Σ» ) ) ) ) , ∀ ( s : ℕ ) , ∀ ( _ : ( ∀ L ∈ «ℱ» , ( Set.Infinite L ) ) ) , ∀ ( _ : ( ( ∀ L ∈ «ℱ» , ( GenLimit.ComplexityBarriers.Automata.NFAAtMost s L ) ) ∨ ( ∀ L ∈ «ℱ» , ( ∃ r : ( RegularExpression «Σ» ) , ( ( ( RegularExpression.matches' r ) = L ) ∧ ( ( GenLimit.ComplexityBarriers.Automata.writtenSize r ) ≤ ( ( s - 1 ) : ℕ ) ) ) ) ) ) ) , ( GenLimit.ComplexityBarriers.MGeneratable ( Finset.toSet «ℱ» ) ( ( Fintype.card «Σ» ) ^ ( s ^ ( Finset.card «ℱ» ) ) ) ) ) ∧ ( ( ∃ k : ℕ , ∀ ( «ℓ» n : ℕ ) , ∀ ( _ : ( 0 < «ℓ» ) ) , ∀ ( _ : ( 0 < n ) ) , ( ∃ «ℱ» : ( Finset ( Set ( List Bool ) ) ) , ( ( ( Finset.card «ℱ» ) = ( 2 ^ «ℓ» ) ) ) ∧ ( ( ∀ L ∈ «ℱ» , ( ( Set.Infinite L ) ) ∧ ( ( ( GenLimit.ComplexityBarriers.Blocks.DFAAtMost ( ( k * «ℓ» ) * n ) L ) ) ∧ ( ( ∃ r : ( RegularExpression Bool ) , ( ( ( RegularExpression.matches' r ) = L ) ∧ ( ( GenLimit.ComplexityBarriers.Automata.writtenSize r ) ≤ ( ( k * ( «ℓ» ^ 2 ) ) * ( n ^ 2 ) ) ) ) ) ) ) ) ∧ ( ( ¬ ( GenLimit.ComplexityBarriers.MGeneratable ( Finset.toSet «ℱ» ) ( 2 ^ ( n ^ ( Finset.card «ℱ» ) ) ) ) ) ) ) ) ) )
 ```
 
 ### Theorem 5.1 · `GenLimit.ComplexityBarriers.Results.theorem_5_1`
@@ -2370,11 +2372,11 @@ Recovered proposition P′:
 ∀ ( n : ℕ ) , ( ( ∃ p_1 : GenLimit.ComplexityBarriers.Patterns.Pattern , ∃ p_2 : GenLimit.ComplexityBarriers.Patterns.Pattern , let K := ( GenLimit.ComplexityBarriers.Patterns.language p_1 ) ; let M := ( GenLimit.ComplexityBarriers.Patterns.language p_2 ) ; ( ( List.length p_1 = ( 44 * n ) ) ) ∧ ( ( ( List.length p_2 = 2 ) ) ∧ ( ( ( Set.Infinite K ) ) ∧ ( ( ( Set.Infinite M ) ) ∧ ( ( ( K ≠ M ) ) ∧ ( ( ¬ ( GenLimit.ComplexityBarriers.MGeneratable ( Insert.insert K ( Singleton.singleton M ) ) ( 2 ^ n ) ) ) ) ) ) ) ) ) ) ↔ ( ( 0 < n ) )
 ```
 
-Grammar regression for P16: 398/398 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P16: 399/399 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P17
 
-SHA-256 of the checked page: `33f966dec2deb96375f0e23d95ae0f21880a344a04bec667a93c81e168703c65`
+SHA-256 of the checked page: `f007f31912cab0cf1e69d78466ed154441a66ce3f3f2955224d37308d48c2924`
 
 ### Corollary 4.5 · `GenLimit.InfiniteContamination.Results.corollary_4_5`
 
@@ -2557,7 +2559,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( k : ℕ ) , ∀ ( _ : 2 ≤ k ) , ∀ ( K : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( _ : ( Function.Injective x ) ) , ∀ ( _ : ( GenLimit.InfiniteContamination.ConstantNoise x ( GenLimit.KleinbergWei.OrderedLanguage.carrier K ) ( 1 / ( ↑ k ) ) ) ) , ( ¬ ( GenLimit.InfiniteContamination.BoundedDisplacement K x ( GenLimit.KleinbergWei.OrderedLanguage.carrier K ) ( 1 / ( ↑ k ) ) ) )
+∀ ( k : ℕ ) , ∀ ( _ : 2 ≤ k ) , ∀ ( K : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( _ : ( Function.Injective x ) ) , ∀ ( _ : ( GenLimit.InfiniteContamination.ConstantNoise x ( GenLimit.KleinbergWei.OrderedLanguage.carrier K ) ( 1 / k ) ) ) , ( ¬ ( GenLimit.InfiniteContamination.BoundedDisplacement K x ( GenLimit.KleinbergWei.OrderedLanguage.carrier K ) ( 1 / k ) ) )
 ```
 
 ### Theorem 7.7 corrected · `GenLimit.InfiniteContamination.Results.theorem_7_7_corrected`
@@ -2570,7 +2572,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( k : ℕ ) , ∀ ( _ : 2 ≤ k ) , ∀ ( M : ℝ ) , ∀ ( _ : ( 1 ≤ M ) ) , ( ∃ K : ( ( Fin k ) → GenLimit.KleinbergWei.OrderedLanguage ) , ( ( Function.Injective ( fun i => ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( K i ) ) ) ) ) ∧ ( ( ∃ x : ( ℕ → ℕ ) , ( ∀ ( i : ( Fin k ) ) , ( ( GenLimit.InfiniteContamination.ConstantNoiseEnumeration x ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( K i ) ) ( 1 / ( ↑ k ) ) ) ∧ ( GenLimit.InfiniteContamination.BoundedDisplacement ( K i ) x ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( K i ) ) M ) ) ) ∧ ( ( ¬ ( ∃ «𝔾» : ( GenLimit.Generic.Generator ℕ ) , ( ∀ i : ( Fin k ) , ( GenLimit.InfiniteContamination.GeneratesElementInLimitOn «𝔾» ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( K i ) ) x ) ) ) ) ) ) ) )
+∀ ( k : ℕ ) , ∀ ( _ : 2 ≤ k ) , ∀ ( M : ℝ ) , ∀ ( _ : ( 1 ≤ M ) ) , ( ∃ K : ( ( Fin k ) → GenLimit.KleinbergWei.OrderedLanguage ) , ( ( Function.Injective ( fun i => ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( K i ) ) ) ) ) ∧ ( ( ∃ x : ( ℕ → ℕ ) , ( ∀ ( i : ( Fin k ) ) , ( ( GenLimit.InfiniteContamination.ConstantNoiseEnumeration x ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( K i ) ) ( 1 / k ) ) ∧ ( GenLimit.InfiniteContamination.BoundedDisplacement ( K i ) x ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( K i ) ) M ) ) ) ∧ ( ( ¬ ( ∃ «𝔾» : ( GenLimit.Generic.Generator ℕ ) , ( ∀ i : ( Fin k ) , ( GenLimit.InfiniteContamination.GeneratesElementInLimitOn «𝔾» ( GenLimit.KleinbergWei.OrderedLanguage.carrier ( K i ) ) x ) ) ) ) ) ) ) )
 ```
 
 ### Theorem 7.8 · `GenLimit.InfiniteContamination.Results.theorem_7_8`
@@ -2650,7 +2652,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( k : ℕ ) , ∀ ( _ : 2 ≤ k ) , ∀ ( c : ℝ ) , ( ∀ ( _ : ( ( 1 / ( ↑ k ) ) ≤ c ) ) , ( ∃ «𝓛» : ( ( Fin k ) → ( Set ℕ ) ) , ( ( Function.Injective «𝓛» ) ) ∧ ( ( ( ∀ i : ( Fin k ) , ( Set.Infinite ( «𝓛» i ) ) ) ) ∧ ( ( ∃ x : ( ℕ → ℕ ) , ( ( ∀ i : ( Fin k ) , ( GenLimit.InfiniteContamination.ConstantNoiseEnumeration x ( «𝓛» i ) c ) ) ) ∧ ( ( ¬ ( ∃ «𝔾» : ( GenLimit.Generic.Generator ℕ ) , ( ∀ i : ( Fin k ) , ( GenLimit.InfiniteContamination.GeneratesElementInLimitOn «𝔾» ( «𝓛» i ) x ) ) ) ) ) ) ) ) ) ) ∧ ( ∀ ( _ : ( c < ( 1 / ( ↑ k ) ) ) ) , ∀ ( «𝓛» : ( ( Fin k ) → ( Set ℕ ) ) ) , depends_only% [ k , c , «𝓛» ] ( ∃ «𝔾» : ( GenLimit.Generic.Generator ℕ ) , ∀ ( i : ( Fin k ) ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( _ : ( Function.Injective x ) ) , ∀ ( _ : ( GenLimit.InfiniteContamination.ConstantNoise x ( «𝓛» i ) c ) ) , ( GenLimit.InfiniteContamination.GeneratesElementInLimitOn «𝔾» ( «𝓛» i ) x ) ) )
+∀ ( k : ℕ ) , ∀ ( _ : 2 ≤ k ) , ∀ ( c : ℝ ) , ( ∀ ( _ : ( ( 1 / k ) ≤ c ) ) , ( ∃ «𝓛» : ( ( Fin k ) → ( Set ℕ ) ) , ( ( Function.Injective «𝓛» ) ) ∧ ( ( ( ∀ i : ( Fin k ) , ( Set.Infinite ( «𝓛» i ) ) ) ) ∧ ( ( ∃ x : ( ℕ → ℕ ) , ( ( ∀ i : ( Fin k ) , ( GenLimit.InfiniteContamination.ConstantNoiseEnumeration x ( «𝓛» i ) c ) ) ) ∧ ( ( ¬ ( ∃ «𝔾» : ( GenLimit.Generic.Generator ℕ ) , ( ∀ i : ( Fin k ) , ( GenLimit.InfiniteContamination.GeneratesElementInLimitOn «𝔾» ( «𝓛» i ) x ) ) ) ) ) ) ) ) ) ) ∧ ( ∀ ( _ : ( c < ( 1 / k ) ) ) , ∀ ( «𝓛» : ( ( Fin k ) → ( Set ℕ ) ) ) , depends_only% [ k , c , «𝓛» ] ( ∃ «𝔾» : ( GenLimit.Generic.Generator ℕ ) , ∀ ( i : ( Fin k ) ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( _ : ( Function.Injective x ) ) , ∀ ( _ : ( GenLimit.InfiniteContamination.ConstantNoise x ( «𝓛» i ) c ) ) , ( GenLimit.InfiniteContamination.GeneratesElementInLimitOn «𝔾» ( «𝓛» i ) x ) ) )
 ```
 
 ### Theorem B.4 · `GenLimit.InfiniteContamination.Results.theorem_B_4`
@@ -2663,10 +2665,10 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( k : ℕ ) , ∀ ( _ : ( 0 < k ) ) , ∀ ( «𝓛» : ( ( Fin k ) → ( Set ℕ ) ) ) , depends_only% [ k , «𝓛» ] ( ∃ «𝔾» : ( GenLimit.Generic.Generator ℕ ) , ∀ ( z : ( Fin k ) ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( _ : ( Function.Injective x ) ) , ∀ ( _ : ( ( Filter.limsup ( GenLimit.InfiniteContamination.empiricalNoiseRate x ( «𝓛» z ) ) Filter.atTop ) < ( 1 / ( ↑ k ) ) ) ) , ( GenLimit.InfiniteContamination.GeneratesElementInLimitOn «𝔾» ( «𝓛» z ) x ) )
+∀ ( k : ℕ ) , ∀ ( _ : ( 0 < k ) ) , ∀ ( «𝓛» : ( ( Fin k ) → ( Set ℕ ) ) ) , depends_only% [ k , «𝓛» ] ( ∃ «𝔾» : ( GenLimit.Generic.Generator ℕ ) , ∀ ( z : ( Fin k ) ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( _ : ( Function.Injective x ) ) , ∀ ( _ : ( ( Filter.limsup ( GenLimit.InfiniteContamination.empiricalNoiseRate x ( «𝓛» z ) ) Filter.atTop ) < ( 1 / k ) ) ) , ( GenLimit.InfiniteContamination.GeneratesElementInLimitOn «𝔾» ( «𝓛» z ) x ) )
 ```
 
-Grammar regression for P17: 2186/2186 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P17: 2199/2199 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P18
 
@@ -2763,7 +2765,7 @@ Recovered proposition P′:
 ∀ ( «𝒳» : Type _ ) , ∀ ( «𝓛_K» «𝓛_H» : ( ℕ → ( GenLimit.Generic.Language «𝒳» ) ) ) , ∀ ( _ : ( ∀ ( i j : ℕ ) , ( Set.Infinite ( ( «𝓛_K» i ) \ ( «𝓛_H» j ) ) ) ) ) , ( GenLimit.SafeGeneration.SafelyGeneratesInfiniteDifferences ( GenLimit.SafeGeneration.infiniteDifferenceGenerator (hCross := by assumption) «𝓛_K» «𝓛_H» ) «𝓛_K» «𝓛_H» )
 ```
 
-Grammar regression for P18: 686/686 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P18: 700/700 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P19
 
@@ -2824,11 +2826,11 @@ Recovered proposition P′:
 ∀ ( U : Type _ ) , ∀ [ Countable U ] , ∀ [ Nonempty U ] , ∀ ( «𝒞» : ( Set ( GenLimit.Generic.Language U ) ) ) , ∀ ( _ : ( ∀ L ∈ «𝒞» , ( Set.Infinite L ) ) ) , ( ( ( ( GenLimit.QuantifyingNoise.HasFiniteDimensionExhaustionAt «𝒞» 1 ) ) ↔ ( ( ∀ ( i : ℕ ) , 1 ≤ i → ( GenLimit.QuantifyingNoise.NonuniformGeneratableAtNoiseLevel «𝒞» i ) ) ) ) ∧ ( ( ( GenLimit.QuantifyingNoise.HasFiniteDimensionExhaustionAt «𝒞» 1 ) ↔ ( GenLimit.QuantifyingNoise.NonuniformNoiseDependentGeneratable «𝒞» ) ) ) ) ∧ ( ( ∃ D : ( Set ( GenLimit.Generic.Language ( ℕ × ℕ ) ) ) , ( ( GenLimit.QuantifyingNoise.NonuniformGeneratableAtNoiseLevel D 0 ) ∧ ( ¬ ( GenLimit.QuantifyingNoise.NonuniformGeneratableAtNoiseLevel D 1 ) ) ) ) )
 ```
 
-Grammar regression for P19: 400/400 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P19: 397/397 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P20
 
-SHA-256 of the checked page: `65126494c9250166150d20408085ab960403a486d65fa69a13d901e498cf891b`
+SHA-256 of the checked page: `55ee609b468492f48eb7af77dd68e688cb37f37a413e51b09726dbedf4db70d9`
 
 ### Theorem 2.1 · `GenLimit.AgnosticLanguage.Results.theorem_2_1`
 
@@ -2840,7 +2842,7 @@ SHA-256 of the checked page: `65126494c9250166150d20408085ab960403a486d65fa69a13
 Recovered proposition P′:
 
 ```lean
-∀ ( U : Type _ ) , ∀ [ Countable U ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( f : ( ℕ → ℕ ) ) , let «𝒜» := ( GenLimit.AgnosticLanguage.algorithmOne «𝒞» f ) ; ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , ∀ ( «𝒟» : ( PMF U ) ) , ∀ ( _ : ( ∃ i : ℕ , ( GenLimit.AgnosticLanguage.Optimal «𝒞» «𝒟» i ) ) ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( GenLimit.DiscreteIID.probability ( GenLimit.DiscreteIID.samples «𝒟» n ) { S : ( List U ) | ( ¬ ( GenLimit.AgnosticLanguage.Optimal «𝒞» «𝒟» ( «𝒜» S ) ) ) } ) ≤ ( ( 2 * ( ↑ ( f n ) ) ) * ( Real.exp ( ( - ( ↑ n ) ) / ( 2 * ( ( ↑ ( f n ) ) ^ 2 ) ) ) ) ) ) ∧ ( ( GenLimit.AgnosticLanguage.idErr «𝒞» ( GenLimit.AgnosticLanguage.deterministic «𝒜» ) «𝒟» n ) ≤ ( ( 2 * ( ↑ ( f n ) ) ) * ( Real.exp ( ( - ( ↑ n ) ) / ( 2 * ( ( ↑ ( f n ) ) ^ 2 ) ) ) ) ) ) ) )
+∀ ( U : Type _ ) , ∀ [ Countable U ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( f : ( ℕ → ℕ ) ) , let «𝒜» := ( GenLimit.AgnosticLanguage.algorithmOne «𝒞» f ) ; ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , ∀ ( «𝒟» : ( PMF U ) ) , ∀ ( _ : ( ∃ i : ℕ , ( GenLimit.AgnosticLanguage.Optimal «𝒞» «𝒟» i ) ) ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( GenLimit.DiscreteIID.probability ( GenLimit.DiscreteIID.samples «𝒟» n ) { S : ( List U ) | ( ¬ ( GenLimit.AgnosticLanguage.Optimal «𝒞» «𝒟» ( «𝒜» S ) ) ) } ) ≤ ( ( 2 * ( f n ) ) * ( Real.exp ( ( - n ) / ( 2 * ( ( f n ) ^ 2 ) ) ) ) ) ) ∧ ( ( GenLimit.AgnosticLanguage.idErr «𝒞» ( GenLimit.AgnosticLanguage.deterministic «𝒜» ) «𝒟» n ) ≤ ( ( 2 * ( f n ) ) * ( Real.exp ( ( - n ) / ( 2 * ( ( f n ) ^ 2 ) ) ) ) ) ) ) )
 ```
 
 ### Theorem 2.2 · `GenLimit.AgnosticLanguage.Results.theorem_2_2`
@@ -2853,7 +2855,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( U : Type _ ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( i j : ℕ ) , ∀ ( _ : ( ( «𝒞» i ) ≠ ( «𝒞» j ) ) ) , ∀ ( x y : U ) , ∀ ( _ : ( ∀ k : ℕ , ( ( x ∈ ( «𝒞» k ) ) ↔ ( ( «𝒞» k ) = ( «𝒞» i ) ) ) ) ) , ∀ ( _ : ( ∀ k : ℕ , ( ( y ∈ ( «𝒞» k ) ) ↔ ( ( «𝒞» k ) = ( «𝒞» j ) ) ) ) ) , ∀ ( «𝒜» : ( ( List U ) → ( PMF ℕ ) ) ) , ( ∃ «𝒟» : ( PMF U ) , ( ( ∃ k : ℕ , ( GenLimit.AgnosticLanguage.Optimal «𝒞» «𝒟» k ) ) ) ∧ ( ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 5 ) * ( ↑ n ) ) ) ≤ ( GenLimit.AgnosticLanguage.idErr «𝒞» «𝒜» «𝒟» n ) ) ) ) )
+∀ ( U : Type _ ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( i j : ℕ ) , ∀ ( _ : ( ( «𝒞» i ) ≠ ( «𝒞» j ) ) ) , ∀ ( x y : U ) , ∀ ( _ : ( ∀ k : ℕ , ( ( x ∈ ( «𝒞» k ) ) ↔ ( ( «𝒞» k ) = ( «𝒞» i ) ) ) ) ) , ∀ ( _ : ( ∀ k : ℕ , ( ( y ∈ ( «𝒞» k ) ) ↔ ( ( «𝒞» k ) = ( «𝒞» j ) ) ) ) ) , ∀ ( «𝒜» : ( ( List U ) → ( PMF ℕ ) ) ) , ( ∃ «𝒟» : ( PMF U ) , ( ( ∃ k : ℕ , ( GenLimit.AgnosticLanguage.Optimal «𝒞» «𝒟» k ) ) ) ∧ ( ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( Real.exp ( ( - 5 ) * n ) ) ≤ ( GenLimit.AgnosticLanguage.idErr «𝒞» «𝒜» «𝒟» n ) ) ) ) )
 ```
 
 ### Theorem 2.3 · `GenLimit.AgnosticLanguage.Results.theorem_2_3`
@@ -2879,7 +2881,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( U : Type _ ) , ∀ [ Countable U ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( f : ( ℕ → ℕ ) ) , ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , ∀ ( «𝒟» : ( PMF U ) ) , ∀ ( _ : ( GenLimit.AgnosticLanguage.HasSupportedTellTale «𝒞» «𝒟» ) ) , ( ∃ c : ℝ , ( ( c > 0 ) ) ∧ ( ( ∃ C : ℝ , ( ( C > 0 ) ∧ ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( GenLimit.AgnosticLanguage.idP «𝒞» ( GenLimit.AgnosticLanguage.deterministic ( GenLimit.AgnosticLanguage.algorithmTwo «𝒞» f ) ) «𝒟» n ) ≤ ( ( c * ( ↑ ( f n ) ) ) * ( Real.exp ( ( ( - C ) * ( ↑ n ) ) / ( ( ↑ ( f n ) ) ^ 2 ) ) ) ) ) ) ) ) ) )
+∀ ( U : Type _ ) , ∀ [ Countable U ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( f : ( ℕ → ℕ ) ) , ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , ∀ ( «𝒟» : ( PMF U ) ) , ∀ ( _ : ( GenLimit.AgnosticLanguage.HasSupportedTellTale «𝒞» «𝒟» ) ) , ( ∃ c : ℝ , ( ( c > 0 ) ) ∧ ( ( ∃ C : ℝ , ( ( C > 0 ) ∧ ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( GenLimit.AgnosticLanguage.idP «𝒞» ( GenLimit.AgnosticLanguage.deterministic ( GenLimit.AgnosticLanguage.algorithmTwo «𝒞» f ) ) «𝒟» n ) ≤ ( ( c * ( f n ) ) * ( Real.exp ( ( ( - C ) * n ) / ( ( f n ) ^ 2 ) ) ) ) ) ) ) ) ) )
 ```
 
 ### Theorem 2.5 · `GenLimit.AgnosticLanguage.Results.theorem_2_5`
@@ -2918,7 +2920,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( U : Type _ ) , ∀ ( u : ( ℕ ≃ U ) ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒞» i ) ) ) ) , ∀ ( «𝒟» : ( PMF U ) ) , ∀ ( _ : ( GenLimit.AgnosticLanguage.FiniteWitnessIndex u «𝒞» «𝒟» ) ) , ∀ ( _ : ( ∃ i : ℕ , ( binrel% HasSubset.Subset ( «𝒞» i ) ( PMF.support «𝒟» ) ) ) ) , ( ∃ c : ℝ , ( ( c > 0 ) ) ∧ ( ( ∃ C : ℝ , ( ( C > 0 ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.AgnosticLanguage.deterministic ( GenLimit.AgnosticLanguage.algorithmThree (hC := by assumption) u «𝒞» ) ) «𝒟» n ) ≤ ( c * ( Real.exp ( ( - C ) * ( ↑ n ) ) ) ) ) ) ) ) ) )
+∀ ( U : Type _ ) , ∀ ( u : ( ℕ ≃ U ) ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒞» i ) ) ) ) , ∀ ( «𝒟» : ( PMF U ) ) , ∀ ( _ : ( GenLimit.AgnosticLanguage.FiniteWitnessIndex u «𝒞» «𝒟» ) ) , ∀ ( _ : ( ∃ i : ℕ , ( binrel% HasSubset.Subset ( «𝒞» i ) ( PMF.support «𝒟» ) ) ) ) , ( ∃ c : ℝ , ( ( c > 0 ) ) ∧ ( ( ∃ C : ℝ , ( ( C > 0 ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.AgnosticLanguage.deterministic ( GenLimit.AgnosticLanguage.algorithmThree (hC := by assumption) u «𝒞» ) ) «𝒟» n ) ≤ ( c * ( Real.exp ( ( - C ) * n ) ) ) ) ) ) ) ) )
 ```
 
 ### Corollary 3.3 · `GenLimit.AgnosticLanguage.Results.corollary_3_3`
@@ -2931,7 +2933,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( U : Type _ ) , ∀ ( u : ( ℕ ≃ U ) ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒞» i ) ) ) ) , ∀ ( _ : ( Set.Finite ( Set.range «𝒞» ) ) ) , ∀ ( «𝒟» : ( PMF U ) ) , ∀ ( _ : ( ∃ i : ℕ , ( binrel% HasSubset.Subset ( «𝒞» i ) ( PMF.support «𝒟» ) ) ) ) , ( ∃ c : ℝ , ( ( c > 0 ) ) ∧ ( ( ∃ C : ℝ , ( ( C > 0 ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.AgnosticLanguage.deterministic ( GenLimit.AgnosticLanguage.algorithmThree (hC := by assumption) u «𝒞» ) ) «𝒟» n ) ≤ ( c * ( Real.exp ( ( - C ) * ( ↑ n ) ) ) ) ) ) ) ) ) )
+∀ ( U : Type _ ) , ∀ ( u : ( ℕ ≃ U ) ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒞» i ) ) ) ) , ∀ ( _ : ( Set.Finite ( Set.range «𝒞» ) ) ) , ∀ ( «𝒟» : ( PMF U ) ) , ∀ ( _ : ( ∃ i : ℕ , ( binrel% HasSubset.Subset ( «𝒞» i ) ( PMF.support «𝒟» ) ) ) ) , ( ∃ c : ℝ , ( ( c > 0 ) ) ∧ ( ( ∃ C : ℝ , ( ( C > 0 ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.AgnosticLanguage.deterministic ( GenLimit.AgnosticLanguage.algorithmThree (hC := by assumption) u «𝒞» ) ) «𝒟» n ) ≤ ( c * ( Real.exp ( ( - C ) * n ) ) ) ) ) ) ) ) )
 ```
 
 ### Theorem 3.4 · `GenLimit.AgnosticLanguage.Results.theorem_3_4`
@@ -2957,10 +2959,10 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( U : Type _ ) , ∀ [ Countable U ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( i j : ℕ ) , ∀ ( _ : ( Set.Finite ( ( «𝒞» i ) ∩ ( «𝒞» j ) ) ) ) , ∀ ( x : U ) , ∀ ( _ : ( x ∉ ( ( «𝒞» i ) ∪ ( «𝒞» j ) ) ) ) , ∀ ( «𝒜» : ( ( List U ) → ( PMF U ) ) ) , ( ∃ «𝒟» : ( PMF U ) , ( ( ∃ k : ℕ , ( binrel% HasSubset.Subset ( «𝒞» k ) ( PMF.support «𝒟» ) ) ) ) ∧ ( ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( Real.exp ( ( - 2 ) * ( ↑ n ) ) ) / 4 ) ≤ ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟» n ) ) ) ) )
+∀ ( U : Type _ ) , ∀ [ Countable U ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language U ) ) ) , ∀ ( i j : ℕ ) , ∀ ( _ : ( Set.Finite ( ( «𝒞» i ) ∩ ( «𝒞» j ) ) ) ) , ∀ ( x : U ) , ∀ ( _ : ( x ∉ ( ( «𝒞» i ) ∪ ( «𝒞» j ) ) ) ) , ∀ ( «𝒜» : ( ( List U ) → ( PMF U ) ) ) , ( ∃ «𝒟» : ( PMF U ) , ( ( ∃ k : ℕ , ( binrel% HasSubset.Subset ( «𝒞» k ) ( PMF.support «𝒟» ) ) ) ) ∧ ( ( ∃ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( Real.exp ( ( - 2 ) * n ) ) / 4 ) ≤ ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟» n ) ) ) ) )
 ```
 
-Grammar regression for P20: 993/993 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P20: 999/999 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P21
 
@@ -3217,7 +3219,7 @@ Recovered proposition P′:
 ∀ ( r ε_a ε_g : ℝ ) , ∀ ( _ : ( 0 < r ) ) , ∀ ( _ : ( 0 < ε_a ) ) , ∀ ( _ : ( ε_a < ε_g ) ) , ∀ ( _ : ( ε_g ≤ r ) ) , ( ∃ «ℋ» : ( GenLimit.Generic.LanguageClass ( ↥ GenLimit.MetricSpaces.HilbertAxisReservoir.Hilbert2 ) ) , ( ( ( Set.ncard «ℋ» ) = 2 ) ∧ ( ( GenLimit.MetricSpaces.UniformlyUnboundedSupportAt Dist.dist r «ℋ» ) ∧ ( ¬ ( GenLimit.MetricSpaces.NonuniformlyGeneratableAt Dist.dist ε_a ε_g «ℋ» ) ) ) ) )
 ```
 
-Grammar regression for P21: 1887/1887 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P21: 1893/1893 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P22
 
@@ -3301,11 +3303,11 @@ Recovered proposition P′:
 ( ∃ «ℋ» : ( GenLimit.Replay.HardHypothesis → ( Set ℤ ) ) , ( ( ( Fintype.card GenLimit.Replay.HardHypothesis ) = 4 ) ) ∧ ( ( ( ∀ i : GenLimit.Replay.HardHypothesis , ( Set.Infinite ( «ℋ» i ) ) ) ) ∧ ( ( ¬ ( GenLimit.Replay.ProperlyGeneratableInLimitWithReplay «ℋ» ) ) ) ) )
 ```
 
-Grammar regression for P22: 594/594 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P22: 598/598 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P23
 
-SHA-256 of the checked page: `6954dc14e327ff80a267233e6ce536a0fd8f9a728dea2a6745031792d9c4e1dc`
+SHA-256 of the checked page: `b7f515ab478e8a9f18d1a6ae53116cf66fd7e64a0b2ba89091981cc846268e5d`
 
 ### Theorem 2.2 · `GenLimit.KleinbergWei.Banach.Results.theorem_2_2`
 
@@ -3330,7 +3332,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( f : ( ℕ → ( WithTop ℕ ) ) ) , ∀ ( _ : ( Monotone f ) ) , ∀ ( _ : ( ∀ n : ℕ , ( ∃ k : ℕ , ( ( ↑ n ) ≤ ( f k ) ) ) ) ) , ( ∃ «𝒳» : ( Set ( Set ℕ ) ) , ( ( Set.Countable «𝒳» ) ) ∧ ( ( ( ∀ L ∈ «𝒳» , ( Set.Infinite L ) ) ) ∧ ( ( ∃ K : ( Set ℕ ) , ( ( K ∈ «𝒳» ) ) ∧ ( ∀ ( A : ( ( List ℕ ) → ( Finset ℕ ) ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.Banach.Adversary.ValidOn A «𝒳» ) ) , ( ∃ s : ( ℕ → ℕ ) , ( ( Set.range s = K ) ∧ ( ( Function.Injective s ) ∧ ( ( GenLimit.KleinbergWei.Banach.Adversary.ambientRelativeWindowDensity f { x : ℕ | ( ∃ t : ℕ , ( x ∈ ( A ( GenLimit.textPrefix s ( t + 1 ) ) ) ) ) } K ) = 0 ) ) ) ) ) ) ) ) )
+∀ ( f : ( ℕ → ( WithTop ℕ ) ) ) , ∀ ( _ : ( Monotone f ) ) , ∀ ( _ : ( ∀ n : ℕ , ( ∃ k : ℕ , ( n ≤ ( f k ) ) ) ) ) , ( ∃ «𝒳» : ( Set ( Set ℕ ) ) , ( ( Set.Countable «𝒳» ) ) ∧ ( ( ( ∀ L ∈ «𝒳» , ( Set.Infinite L ) ) ) ∧ ( ( ∃ K : ( Set ℕ ) , ( ( K ∈ «𝒳» ) ) ∧ ( ∀ ( A : ( ( List ℕ ) → ( Finset ℕ ) ) ) , ∀ ( _ : ( GenLimit.KleinbergWei.Banach.Adversary.ValidOn A «𝒳» ) ) , ( ∃ s : ( ℕ → ℕ ) , ( ( Set.range s = K ) ∧ ( ( Function.Injective s ) ∧ ( ( GenLimit.KleinbergWei.Banach.Adversary.ambientRelativeWindowDensity f { x : ℕ | ( ∃ t : ℕ , ( x ∈ ( A ( GenLimit.textPrefix s ( t + 1 ) ) ) ) ) } K ) = 0 ) ) ) ) ) ) ) ) )
 ```
 
 ### Corollary 4.3 · `GenLimit.KleinbergWei.Banach.Results.corollary_4_3`
@@ -3408,7 +3410,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( d : ℕ ) , ( ∃ «𝒳» : ( Set ( Set ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) ) , ( ( Set.Countable «𝒳» ) ) ∧ ( ( ( ∀ L ∈ «𝒳» , ( Set.Infinite L ) ) ) ∧ ( ( ∃ K : ( Set ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( K ∈ «𝒳» ) ) ∧ ( ∀ ( A : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) → ( Finset ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) ) ) , ∀ ( _ : ( ∀ L ∈ «𝒳» , ( ∀ s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( Set.range s = L ) → ( ( Function.Injective s ) → ( ∃ T : ℕ , ( ∀ t : ℕ , ( ( t ≥ T ) → ( ∀ x ∈ ( A ( GenLimit.textPrefix s t ) ) , ( ( x ∈ L ) ∧ ( x ∉ ( GenLimit.textPrefix s t ) ) ) ) ) ) ) ) ) ) ) ) , ( ∃ s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( Set.range s = K ) ) ∧ ( ( ( Function.Injective s ) ) ∧ ( ∀ ( f : ( ℕ → ℝ ) ) , ∀ ( _ : ( Monotone f ) ) , ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , ∀ ( _ : ( ∀ n : ℕ , ( ∃ V : ℕ , ( ( 2 ≤ V ) ∧ ( ( n ≤ V ) ∧ ( ( 0 < ( f V ) ) ∧ ( ( ↑ n ) ≤ ( ( ↑ V ) / ( ( f V ) * ( Real.log ( ↑ V ) ) ) ) ) ) ) ) ) ) ) , ( ( GenLimit.KleinbergWei.Banach.filteredRectangularDensityOn GenLimit.KleinbergWei.Banach.MovingCubes.IsCube f { x : ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) | ( ∃ j : ℕ , ( x ∈ ( A ( GenLimit.textPrefix s ( j + 1 ) ) ) ) ) } K ) = 0 ) ) ) ) ) ) ) ) )
+∀ ( d : ℕ ) , ( ∃ «𝒳» : ( Set ( Set ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) ) , ( ( Set.Countable «𝒳» ) ) ∧ ( ( ( ∀ L ∈ «𝒳» , ( Set.Infinite L ) ) ) ∧ ( ( ∃ K : ( Set ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( K ∈ «𝒳» ) ) ∧ ( ∀ ( A : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) → ( Finset ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) ) ) , ∀ ( _ : ( ∀ L ∈ «𝒳» , ( ∀ s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( Set.range s = L ) → ( ( Function.Injective s ) → ( ∃ T : ℕ , ( ∀ t : ℕ , ( ( t ≥ T ) → ( ∀ x ∈ ( A ( GenLimit.textPrefix s t ) ) , ( ( x ∈ L ) ∧ ( x ∉ ( GenLimit.textPrefix s t ) ) ) ) ) ) ) ) ) ) ) ) , ( ∃ s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) ) , ( ( Set.range s = K ) ) ∧ ( ( ( Function.Injective s ) ) ∧ ( ∀ ( f : ( ℕ → ℝ ) ) , ∀ ( _ : ( Monotone f ) ) , ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , ∀ ( _ : ( ∀ n : ℕ , ( ∃ V : ℕ , ( ( 2 ≤ V ) ∧ ( ( n ≤ V ) ∧ ( ( 0 < ( f V ) ) ∧ ( n ≤ ( V / ( ( f V ) * ( Real.log V ) ) ) ) ) ) ) ) ) ) , ( ( GenLimit.KleinbergWei.Banach.filteredRectangularDensityOn GenLimit.KleinbergWei.Banach.MovingCubes.IsCube f { x : ( GenLimit.KleinbergWei.Banach.Lattice ( d + 1 ) ) | ( ∃ j : ℕ , ( x ∈ ( A ( GenLimit.textPrefix s ( j + 1 ) ) ) ) ) } K ) = 0 ) ) ) ) ) ) ) ) )
 ```
 
 ### Theorem 5.5 on chain targets · `GenLimit.KleinbergWei.Banach.Results.theorem_5_5_on_chain_targets`
@@ -3436,7 +3438,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( d : ℕ ) , ∀ ( e : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( _ : ( Function.Injective e ) ) , ∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ∀ ( _ : ( ∀ z : ℕ , ( Set.Infinite ( «𝒳» z ) ) ) ) , ∀ ( R : ℕ ) , ∀ ( _ : ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range «𝒳» ) R ) ) , ∀ ( ε ρ : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( _ : ( 0 < ρ ) ) , depends_only% [ d , e , «𝒳» , R , ε , ρ ] ( ∃ A : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice d ) ) → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) , ∀ ( z : ℕ ) , ∀ ( s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( _ : ( Set.range s = ( Set.image e ( «𝒳» z ) ) ) ) , ( ( GenLimit.KleinbergWei.Banach.cubeValid A s ( Set.image e ( «𝒳» z ) ) ) ) ∧ ( ∀ ( f : ( ℕ → ℝ ) ) , ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , ∀ ( _ : ( ∃ N : ℕ , ( ∀ ( l u : ( GenLimit.KleinbergWei.Banach.Lattice d ) ) , ( ( GenLimit.KleinbergWei.Banach.admissibleBox f ( Set.image e ( «𝒳» z ) ) N ( l , u ) ) → ( ( ρ * ( ↑ ( GenLimit.KleinbergWei.Banach.geometricVolume l u ) ) ) ≤ ( ↑ ( Finset.card ( GenLimit.KleinbergWei.Banach.Rectangles.box ( Set.image e ( «𝒳» z ) ) l u ) ) ) ) ) ) ) ) , ( ( ENNReal.ofReal ( ( 1 / 2 ) - ε ) ) ≤ ( GenLimit.KleinbergWei.Banach.filteredRectangularDensity f ( Set.range ( GenLimit.KleinbergWei.Banach.cubePlay A s ) ) ( Set.image e ( «𝒳» z ) ) ) ) ) )
+∀ ( d : ℕ ) , ∀ ( e : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( _ : ( Function.Injective e ) ) , ∀ ( «𝒳» : ( ℕ → GenLimit.Language ) ) , ∀ ( _ : ( ∀ z : ℕ , ( Set.Infinite ( «𝒳» z ) ) ) ) , ∀ ( R : ℕ ) , ∀ ( _ : ( GenLimit.KleinbergWei.TowerTopology.FiniteRankAtMost ( Set.range «𝒳» ) R ) ) , ∀ ( ε ρ : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( _ : ( 0 < ρ ) ) , depends_only% [ d , e , «𝒳» , R , ε , ρ ] ( ∃ A : ( ( List ( GenLimit.KleinbergWei.Banach.Lattice d ) ) → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) , ∀ ( z : ℕ ) , ∀ ( s : ( ℕ → ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( _ : ( Set.range s = ( Set.image e ( «𝒳» z ) ) ) ) , ( ( GenLimit.KleinbergWei.Banach.cubeValid A s ( Set.image e ( «𝒳» z ) ) ) ) ∧ ( ∀ ( f : ( ℕ → ℝ ) ) , ∀ ( _ : ( Filter.Tendsto f Filter.atTop Filter.atTop ) ) , ∀ ( _ : ( ∃ N : ℕ , ( ∀ ( l u : ( GenLimit.KleinbergWei.Banach.Lattice d ) ) , ( ( GenLimit.KleinbergWei.Banach.admissibleBox f ( Set.image e ( «𝒳» z ) ) N ( l , u ) ) → ( ( ρ * ( GenLimit.KleinbergWei.Banach.geometricVolume l u ) ) ≤ ( Finset.card ( GenLimit.KleinbergWei.Banach.Rectangles.box ( Set.image e ( «𝒳» z ) ) l u ) ) ) ) ) ) ) , ( ( ENNReal.ofReal ( ( 1 / 2 ) - ε ) ) ≤ ( GenLimit.KleinbergWei.Banach.filteredRectangularDensity f ( Set.range ( GenLimit.KleinbergWei.Banach.cubePlay A s ) ) ( Set.image e ( «𝒳» z ) ) ) ) ) )
 ```
 
 ### Corollary 5.7 counterexample · `GenLimit.KleinbergWei.Banach.Results.corollary_5_7_counterexample`
@@ -3475,14 +3477,14 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( d : ℕ ) , ∀ ( _ : ( 0 < d ) ) , ∀ ( P : ( Set ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( ε α : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( _ : ( 0 < α ) ) , depends_only% [ d , P , ε , α ] ( ∃ χ : ( ( GenLimit.KleinbergWei.Banach.Lattice d ) → Bool ) , ∀ ( l u : ( GenLimit.KleinbergWei.Banach.Lattice d ) ) , let B := ( GenLimit.KleinbergWei.Banach.Rectangles.box P l u ) ; ∀ ( _ : ( Finset.Nonempty B ) ) , let m := ( Finset.card B ) ; let j := ( GenLimit.KleinbergWei.Banach.TierGeometry.tier (positive := by first | assumption | linarith | positivity | simp_all +zetaDelta) ( ( GenLimit.KleinbergWei.Banach.TierGeometry.baseline ε α d ) * ( ( ↑ ( GenLimit.KleinbergWei.Banach.TierGeometry.span l u ) ) ^ α ) ) m ) ; ( ( abs ( Finset.sum B ( fun v => ( GenLimit.KleinbergWei.Banach.RandomSigns.sign ( χ v ) ) ) ) ) ≤ ( GenLimit.KleinbergWei.Banach.TierWeights.threshold ε ( GenLimit.KleinbergWei.Banach.TierGeometry.scale d α ) m j ) ) )
+∀ ( d : ℕ ) , ∀ ( _ : ( 0 < d ) ) , ∀ ( P : ( Set ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( ε α : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( _ : ( 0 < α ) ) , depends_only% [ d , P , ε , α ] ( ∃ χ : ( ( GenLimit.KleinbergWei.Banach.Lattice d ) → Bool ) , ∀ ( l u : ( GenLimit.KleinbergWei.Banach.Lattice d ) ) , let B := ( GenLimit.KleinbergWei.Banach.Rectangles.box P l u ) ; ∀ ( _ : ( Finset.Nonempty B ) ) , let m := ( Finset.card B ) ; let j := ( GenLimit.KleinbergWei.Banach.TierGeometry.tier (positive := by first | assumption | linarith | positivity | simp_all +zetaDelta) ( ( GenLimit.KleinbergWei.Banach.TierGeometry.baseline ε α d ) * ( ( GenLimit.KleinbergWei.Banach.TierGeometry.span l u ) ^ α ) ) m ) ; ( ( abs ( Finset.sum B ( fun v => ( GenLimit.KleinbergWei.Banach.RandomSigns.sign ( χ v ) ) ) ) ) ≤ ( GenLimit.KleinbergWei.Banach.TierWeights.threshold ε ( GenLimit.KleinbergWei.Banach.TierGeometry.scale d α ) m j ) ) )
 ```
 
 Grammar regression for P23: 1298/1298 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P24
 
-SHA-256 of the checked page: `3fd4d91cfa23e3ef112e9e2c194564d72be4d5f1cdf3b7f6b7910cc8bf9d9b67`
+SHA-256 of the checked page: `f47c7fbaef265954fae943c9533e67ae104f4126f2af55692628b3b47e5e910f`
 
 ### Theorem 3.4 · `GenLimit.PriceOfPrivacy.Results.theorem_3_4`
 
@@ -3494,7 +3496,7 @@ SHA-256 of the checked page: `3fd4d91cfa23e3ef112e9e2c194564d72be4d5f1cdf3b7f6b7
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝒰» : Type _ ) , ∀ [ Countable «𝒰» ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language «𝒰» ) ) ) , ∀ ( «𝒟» : ( PMF «𝒰» ) ) , ∀ ( f n : ℕ ) , let E := ( Real.exp ( ( - ( ↑ n ) ) / ( 8 * ( ( ↑ f ) ^ 2 ) ) ) ) ; ∀ [ NeZero f ] , ∀ ( _ : ( 3 ≤ f ) ) , ∀ ( _ : ( 0 < n ) ) , ∀ ( «i⋆» : ( Fin f ) ) , let R := ( GenLimit.AgnosticLanguage.risk «𝒟» ( «𝒞» ( Fin.val «i⋆» ) ) ) ; ∀ ( _ : ( R = ( GenLimit.AgnosticLanguage.optimalRisk «𝒞» «𝒟» ) ) ) , ∀ ( _ : ( ∀ j : ( Fin f ) , ( ( j < «i⋆» ) → ( ( 3 / ( ↑ f ) ) ≤ ( ( GenLimit.AgnosticLanguage.risk «𝒟» ( «𝒞» ( Fin.val j ) ) ) - R ) ) ) ) ) , ( ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ( ( GenLimit.PriceOfPrivacy.PrivateAt ε 0 n ( GenLimit.PriceOfPrivacy.Identification.pureIdentifier «𝒞» f n ε ) ) ∧ ( ( GenLimit.AgnosticLanguage.idErr «𝒞» ( GenLimit.PriceOfPrivacy.Identification.pureIdentifier «𝒞» f n ε ) «𝒟» n ) ≤ ( ( ( 2 * ( ↑ f ) ) * E ) + ( ( ↑ f ) * ( Real.exp ( ( ( - ε ) * ( ↑ n ) ) / ( 4 * ( ↑ f ) ) ) ) ) ) ) ) ) ∧ ( ∀ ( ε δ : ℝ ) , ∀ ( _ : ( ε ∈ ( Set.Ioo 0 1 ) ) ) , ∀ ( _ : ( δ ∈ ( Set.Ioo 0 1 ) ) ) , ( ( GenLimit.PriceOfPrivacy.PrivateAt ε δ n ( GenLimit.PriceOfPrivacy.Identification.gaussianIdentifier «𝒞» f n ε δ ) ) ∧ ( ( GenLimit.AgnosticLanguage.idErr «𝒞» ( GenLimit.PriceOfPrivacy.Identification.gaussianIdentifier «𝒞» f n ε δ ) «𝒟» n ) ≤ ( ( ( 2 * ( ↑ f ) ) * E ) + ( ( 2 * ( ↑ f ) ) * ( Real.exp ( ( ( - ( ε ^ 2 ) ) * ( ( ↑ n ) ^ 2 ) ) / ( ( 64 * ( ( ↑ f ) ^ 3 ) ) * ( Real.log ( ( 5 / 4 ) / δ ) ) ) ) ) ) ) ) ) )
+∀ ( «𝒰» : Type _ ) , ∀ [ Countable «𝒰» ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language «𝒰» ) ) ) , ∀ ( «𝒟» : ( PMF «𝒰» ) ) , ∀ ( f n : ℕ ) , let E := ( Real.exp ( ( - n ) / ( 8 * ( f ^ 2 ) ) ) ) ; ∀ [ NeZero f ] , ∀ ( _ : ( 3 ≤ f ) ) , ∀ ( _ : ( 0 < n ) ) , ∀ ( «i⋆» : ( Fin f ) ) , let R := ( GenLimit.AgnosticLanguage.risk «𝒟» ( «𝒞» ( Fin.val «i⋆» ) ) ) ; ∀ ( _ : ( R = ( GenLimit.AgnosticLanguage.optimalRisk «𝒞» «𝒟» ) ) ) , ∀ ( _ : ( ∀ j : ( Fin f ) , ( ( j < «i⋆» ) → ( ( 3 / f ) ≤ ( ( GenLimit.AgnosticLanguage.risk «𝒟» ( «𝒞» ( Fin.val j ) ) ) - R ) ) ) ) ) , ( ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ( ( GenLimit.PriceOfPrivacy.PrivateAt ε 0 n ( GenLimit.PriceOfPrivacy.Identification.pureIdentifier «𝒞» f n ε ) ) ∧ ( ( GenLimit.AgnosticLanguage.idErr «𝒞» ( GenLimit.PriceOfPrivacy.Identification.pureIdentifier «𝒞» f n ε ) «𝒟» n ) ≤ ( ( ( 2 * f ) * E ) + ( f * ( Real.exp ( ( ( - ε ) * n ) / ( 4 * f ) ) ) ) ) ) ) ) ∧ ( ∀ ( ε δ : ℝ ) , ∀ ( _ : ( ε ∈ ( Set.Ioo 0 1 ) ) ) , ∀ ( _ : ( δ ∈ ( Set.Ioo 0 1 ) ) ) , ( ( GenLimit.PriceOfPrivacy.PrivateAt ε δ n ( GenLimit.PriceOfPrivacy.Identification.gaussianIdentifier «𝒞» f n ε δ ) ) ∧ ( ( GenLimit.AgnosticLanguage.idErr «𝒞» ( GenLimit.PriceOfPrivacy.Identification.gaussianIdentifier «𝒞» f n ε δ ) «𝒟» n ) ≤ ( ( ( 2 * f ) * E ) + ( ( 2 * f ) * ( Real.exp ( ( ( - ( ε ^ 2 ) ) * ( n ^ 2 ) ) / ( ( 64 * ( f ^ 3 ) ) * ( Real.log ( ( 5 / 4 ) / δ ) ) ) ) ) ) ) ) ) )
 ```
 
 ### Theorem 4.4 · `GenLimit.PriceOfPrivacy.Results.theorem_4_4`
@@ -3508,7 +3510,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝒰» : Type _ ) , ∀ ( u : ( ℕ ≃ «𝒰» ) ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language «𝒰» ) ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒞» i ) ) ) ) , ∀ ( «𝒟» : ( PMF «𝒰» ) ) , ∀ ( f : ℕ ) , ∀ [ NeZero f ] , ∀ ( n W : ℕ ) , let P := ( GenLimit.PriceOfPrivacy.Generation.publicScores u «𝒞» f W ) ; ∀ ( _ : ( 0 < n ) ) , ∀ ( _ : ( GenLimit.PriceOfPrivacy.WitnessBy u «𝒞» «𝒟» W ) ) , ∀ ( t : ( Fin f ) ) , ∀ ( _ : ( binrel% HasSubset.Subset ( «𝒞» ( Fin.val t ) ) ( PMF.support «𝒟» ) ) ) , let m_W := ( GenLimit.PriceOfPrivacy.Generation.massFloor u ( «𝒞» ( Fin.val t ) ) «𝒟» W ) ; let E := ( Real.exp ( ( ( - ( ↑ n ) ) * m_W ) / 8 ) ) ; ( ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ( ( GenLimit.PriceOfPrivacy.PrivateAt ε 0 n ( GenLimit.PriceOfPrivacy.Generation.pureGenerator u «𝒞» n P ε ) ) ∧ ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.PriceOfPrivacy.Generation.pureGenerator u «𝒞» n P ε ) «𝒟» n ) ≤ ( ( ( ( ↑ W ) * E ) + ( ( ↑ f ) * ( Real.exp ( ( ( ( - ε ) * ( ↑ n ) ) * m_W ) / 4 ) ) ) ) + ( ( ↑ n ) / ( 2 ^ n ) ) ) ) ) ) ∧ ( ∀ ( ε δ : ℝ ) , ∀ ( _ : ( ε ∈ ( Set.Ioo 0 1 ) ) ) , ∀ ( _ : ( δ ∈ ( Set.Ioo 0 1 ) ) ) , ( ( GenLimit.PriceOfPrivacy.PrivateAt ε δ n ( GenLimit.PriceOfPrivacy.Generation.gaussianGenerator u «𝒞» n P ε δ ) ) ∧ ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.PriceOfPrivacy.Generation.gaussianGenerator u «𝒞» n P ε δ ) «𝒟» n ) ≤ ( ( ( ( ↑ W ) * E ) + ( ( 2 * ( ↑ f ) ) * ( Real.exp ( ( ( ( - ( ε ^ 2 ) ) * ( ( ↑ n ) ^ 2 ) ) * ( m_W ^ 2 ) ) / ( ( 64 * ( ↑ f ) ) * ( Real.log ( ( 5 / 4 ) / δ ) ) ) ) ) ) ) + ( ( ↑ n ) / ( 2 ^ n ) ) ) ) ) )
+∀ ( «𝒰» : Type _ ) , ∀ ( u : ( ℕ ≃ «𝒰» ) ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language «𝒰» ) ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒞» i ) ) ) ) , ∀ ( «𝒟» : ( PMF «𝒰» ) ) , ∀ ( f : ℕ ) , ∀ [ NeZero f ] , ∀ ( n W : ℕ ) , let P := ( GenLimit.PriceOfPrivacy.Generation.publicScores u «𝒞» f W ) ; ∀ ( _ : ( 0 < n ) ) , ∀ ( _ : ( GenLimit.PriceOfPrivacy.WitnessBy u «𝒞» «𝒟» W ) ) , ∀ ( t : ( Fin f ) ) , ∀ ( _ : ( binrel% HasSubset.Subset ( «𝒞» ( Fin.val t ) ) ( PMF.support «𝒟» ) ) ) , let m_W := ( GenLimit.PriceOfPrivacy.Generation.massFloor u ( «𝒞» ( Fin.val t ) ) «𝒟» W ) ; let E := ( Real.exp ( ( ( - n ) * m_W ) / 8 ) ) ; ( ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ( ( GenLimit.PriceOfPrivacy.PrivateAt ε 0 n ( GenLimit.PriceOfPrivacy.Generation.pureGenerator u «𝒞» n P ε ) ) ∧ ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.PriceOfPrivacy.Generation.pureGenerator u «𝒞» n P ε ) «𝒟» n ) ≤ ( ( ( W * E ) + ( f * ( Real.exp ( ( ( ( - ε ) * n ) * m_W ) / 4 ) ) ) ) + ( n / ( 2 ^ n ) ) ) ) ) ) ∧ ( ∀ ( ε δ : ℝ ) , ∀ ( _ : ( ε ∈ ( Set.Ioo 0 1 ) ) ) , ∀ ( _ : ( δ ∈ ( Set.Ioo 0 1 ) ) ) , ( ( GenLimit.PriceOfPrivacy.PrivateAt ε δ n ( GenLimit.PriceOfPrivacy.Generation.gaussianGenerator u «𝒞» n P ε δ ) ) ∧ ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.PriceOfPrivacy.Generation.gaussianGenerator u «𝒞» n P ε δ ) «𝒟» n ) ≤ ( ( ( W * E ) + ( ( 2 * f ) * ( Real.exp ( ( ( ( - ( ε ^ 2 ) ) * ( n ^ 2 ) ) * ( m_W ^ 2 ) ) / ( ( 64 * f ) * ( Real.log ( ( 5 / 4 ) / δ ) ) ) ) ) ) ) + ( n / ( 2 ^ n ) ) ) ) ) )
 ```
 
 ### Theorem 4.5 · `GenLimit.PriceOfPrivacy.Results.theorem_4_5`
@@ -3522,7 +3524,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝒰» : Type _ ) , ∀ ( u : ( ℕ ≃ «𝒰» ) ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language «𝒰» ) ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒞» i ) ) ) ) , ∀ ( «𝒟» : ( PMF «𝒰» ) ) , ∀ ( f : ℕ ) , ∀ [ NeZero f ] , ∀ ( n W : ℕ ) , ∀ ( _ : ( 0 < W ) ) , ∀ ( _ : ( GenLimit.PriceOfPrivacy.WitnessBy u «𝒞» «𝒟» W ) ) , ∀ ( t : ( Fin f ) ) , ∀ ( _ : ( binrel% HasSubset.Subset ( «𝒞» ( Fin.val t ) ) ( PMF.support «𝒟» ) ) ) , let m_W := ( GenLimit.PriceOfPrivacy.Generation.massFloor u ( «𝒞» ( Fin.val t ) ) «𝒟» W ) ; let E := ( Real.exp ( ( ( - ( ↑ n ) ) * m_W ) / 8 ) ) ; ∀ ( g : ℝ ) , let U := ( GenLimit.PriceOfPrivacy.Generation.unknownScores u «𝒞» f g ) ; ∀ ( _ : ( 0 < g ) ) , ∀ ( _ : ( g ≤ ( ( ( ↑ n ) * m_W ) / 2 ) ) ) , ( ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ( ( GenLimit.PriceOfPrivacy.PrivateAt ε 0 n ( GenLimit.PriceOfPrivacy.Generation.pureGenerator u «𝒞» n U ε ) ) ∧ ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.PriceOfPrivacy.Generation.pureGenerator u «𝒞» n U ε ) «𝒟» n ) ≤ ( ( ( ( ↑ W ) * E ) + ( ( ↑ f ) * ( Real.exp ( ( ( - ε ) * g ) / ( ( 2 * ( ↑ W ) ) * ( ( ↑ W ) + 1 ) ) ) ) ) ) + ( ( ↑ n ) / ( 2 ^ n ) ) ) ) ) ) ∧ ( ∀ ( ε δ : ℝ ) , ∀ ( _ : ( ε ∈ ( Set.Ioo 0 1 ) ) ) , ∀ ( _ : ( δ ∈ ( Set.Ioo 0 1 ) ) ) , ( ( GenLimit.PriceOfPrivacy.PrivateAt ε δ n ( GenLimit.PriceOfPrivacy.Generation.gaussianGenerator u «𝒞» n U ε δ ) ) ∧ ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.PriceOfPrivacy.Generation.gaussianGenerator u «𝒞» n U ε δ ) «𝒟» n ) ≤ ( ( ( ( ↑ W ) * E ) + ( ( 2 * ( ↑ f ) ) * ( Real.exp ( ( ( - ( ε ^ 2 ) ) * ( g ^ 2 ) ) / ( ( ( ( 16 * ( ( ↑ W ) ^ 2 ) ) * ( ( ( ↑ W ) + 1 ) ^ 2 ) ) * ( ↑ f ) ) * ( Real.log ( ( 5 / 4 ) / δ ) ) ) ) ) ) ) + ( ( ↑ n ) / ( 2 ^ n ) ) ) ) ) )
+∀ ( «𝒰» : Type _ ) , ∀ ( u : ( ℕ ≃ «𝒰» ) ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language «𝒰» ) ) ) , ∀ ( _ : ( ∀ i : ℕ , ( Set.Infinite ( «𝒞» i ) ) ) ) , ∀ ( «𝒟» : ( PMF «𝒰» ) ) , ∀ ( f : ℕ ) , ∀ [ NeZero f ] , ∀ ( n W : ℕ ) , ∀ ( _ : ( 0 < W ) ) , ∀ ( _ : ( GenLimit.PriceOfPrivacy.WitnessBy u «𝒞» «𝒟» W ) ) , ∀ ( t : ( Fin f ) ) , ∀ ( _ : ( binrel% HasSubset.Subset ( «𝒞» ( Fin.val t ) ) ( PMF.support «𝒟» ) ) ) , let m_W := ( GenLimit.PriceOfPrivacy.Generation.massFloor u ( «𝒞» ( Fin.val t ) ) «𝒟» W ) ; let E := ( Real.exp ( ( ( - n ) * m_W ) / 8 ) ) ; ∀ ( g : ℝ ) , let U := ( GenLimit.PriceOfPrivacy.Generation.unknownScores u «𝒞» f g ) ; ∀ ( _ : ( 0 < g ) ) , ∀ ( _ : ( g ≤ ( ( n * m_W ) / 2 ) ) ) , ( ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ( ( GenLimit.PriceOfPrivacy.PrivateAt ε 0 n ( GenLimit.PriceOfPrivacy.Generation.pureGenerator u «𝒞» n U ε ) ) ∧ ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.PriceOfPrivacy.Generation.pureGenerator u «𝒞» n U ε ) «𝒟» n ) ≤ ( ( ( W * E ) + ( f * ( Real.exp ( ( ( - ε ) * g ) / ( ( 2 * W ) * ( W + 1 ) ) ) ) ) ) + ( n / ( 2 ^ n ) ) ) ) ) ) ∧ ( ∀ ( ε δ : ℝ ) , ∀ ( _ : ( ε ∈ ( Set.Ioo 0 1 ) ) ) , ∀ ( _ : ( δ ∈ ( Set.Ioo 0 1 ) ) ) , ( ( GenLimit.PriceOfPrivacy.PrivateAt ε δ n ( GenLimit.PriceOfPrivacy.Generation.gaussianGenerator u «𝒞» n U ε δ ) ) ∧ ( ( GenLimit.AgnosticLanguage.genErr ( GenLimit.PriceOfPrivacy.Generation.gaussianGenerator u «𝒞» n U ε δ ) «𝒟» n ) ≤ ( ( ( W * E ) + ( ( 2 * f ) * ( Real.exp ( ( ( - ( ε ^ 2 ) ) * ( g ^ 2 ) ) / ( ( ( ( 16 * ( W ^ 2 ) ) * ( ( W + 1 ) ^ 2 ) ) * f ) * ( Real.log ( ( 5 / 4 ) / δ ) ) ) ) ) ) ) + ( n / ( 2 ^ n ) ) ) ) ) )
 ```
 
 ### Theorem 4.7 · `GenLimit.PriceOfPrivacy.Results.theorem_4_7`
@@ -3535,7 +3537,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝒰» : Type _ ) , ∀ [ Countable «𝒰» ] , ∀ ( u : ( ℕ ≃ «𝒰» ) ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language «𝒰» ) ) ) , ∀ ( _ : ( Set.Finite ( Set.range «𝒞» ) ) ) , ∀ ( i j : ℕ ) , ∀ ( _ : ( Set.Infinite ( «𝒞» i ) ) ) , ∀ ( _ : ( Set.Infinite ( «𝒞» j ) ) ) , ∀ ( _ : ( Set.Finite ( ( «𝒞» i ) ∩ ( «𝒞» j ) ) ) ) , ∀ ( «𝒜» : ( ( List «𝒰» ) → ( PMF «𝒰» ) ) ) , ∀ ( _ : ( ∀ q : ( PMF «𝒰» ) , ( ( GenLimit.PriceOfPrivacy.GenerationAssumptions u «𝒞» q ) → ( Filter.Tendsto ( GenLimit.AgnosticLanguage.genErr «𝒜» q ) Filter.atTop ( nhds 0 ) ) ) ) ) , ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( «𝒟» : ( PMF «𝒰» ) ) , ∀ ( _ : ( ( PMF.support «𝒟» ) = ( «𝒞» i ) ) ) , ( ∀ ( _ : ( GenLimit.PriceOfPrivacy.IsPrivate ( ENNReal.ofReal ε ) «𝒜» ) ) , ∀ ( c : ℝ ) , ∀ ( _ : ( 0 < c ) ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( 1 / 2 ) * ( Real.exp ( ( - c ) * ( ↑ n ) ) ) ) ≤ ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟» n ) ) ) ) ∧ ( ∀ ( δ : ( ℕ → ℝ ) ) , ∀ ( _ : ( ∀ n : ℕ , ( 0 ≤ ( δ n ) ) ) ) , ∀ ( _ : ( ∀ n : ℕ , ( GenLimit.PriceOfPrivacy.PrivateAt ε ( δ n ) n «𝒜» ) ) ) , ∀ ( _ : ( ∃ s : ℝ , ( ( 0 < s ) ∧ ( ∀ n : ℕ , ( ( δ n ) ≤ ( Real.exp ( ( - s ) * ( ↑ n ) ) ) ) ) ) ) ) , ∀ ( c : ℝ ) , ∀ ( _ : ( 0 < c ) ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( 1 / 2 ) * ( Real.exp ( ( - c ) * ( ↑ n ) ) ) ) ≤ ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟» n ) ) ) )
+∀ ( «𝒰» : Type _ ) , ∀ [ Countable «𝒰» ] , ∀ ( u : ( ℕ ≃ «𝒰» ) ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language «𝒰» ) ) ) , ∀ ( _ : ( Set.Finite ( Set.range «𝒞» ) ) ) , ∀ ( i j : ℕ ) , ∀ ( _ : ( Set.Infinite ( «𝒞» i ) ) ) , ∀ ( _ : ( Set.Infinite ( «𝒞» j ) ) ) , ∀ ( _ : ( Set.Finite ( ( «𝒞» i ) ∩ ( «𝒞» j ) ) ) ) , ∀ ( «𝒜» : ( ( List «𝒰» ) → ( PMF «𝒰» ) ) ) , ∀ ( _ : ( ∀ q : ( PMF «𝒰» ) , ( ( GenLimit.PriceOfPrivacy.GenerationAssumptions u «𝒞» q ) → ( Filter.Tendsto ( GenLimit.AgnosticLanguage.genErr «𝒜» q ) Filter.atTop ( nhds 0 ) ) ) ) ) , ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( «𝒟» : ( PMF «𝒰» ) ) , ∀ ( _ : ( ( PMF.support «𝒟» ) = ( «𝒞» i ) ) ) , ( ∀ ( _ : ( GenLimit.PriceOfPrivacy.IsPrivate ( ENNReal.ofReal ε ) «𝒜» ) ) , ∀ ( c : ℝ ) , ∀ ( _ : ( 0 < c ) ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( 1 / 2 ) * ( Real.exp ( ( - c ) * n ) ) ) ≤ ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟» n ) ) ) ) ∧ ( ∀ ( δ : ( ℕ → ℝ ) ) , ∀ ( _ : ( ∀ n : ℕ , ( 0 ≤ ( δ n ) ) ) ) , ∀ ( _ : ( ∀ n : ℕ , ( GenLimit.PriceOfPrivacy.PrivateAt ε ( δ n ) n «𝒜» ) ) ) , ∀ ( _ : ( ∃ s : ℝ , ( ( 0 < s ) ∧ ( ∀ n : ℕ , ( ( δ n ) ≤ ( Real.exp ( ( - s ) * n ) ) ) ) ) ) ) , ∀ ( c : ℝ ) , ∀ ( _ : ( 0 < c ) ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( 1 / 2 ) * ( Real.exp ( ( - c ) * n ) ) ) ≤ ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟» n ) ) ) )
 ```
 
 ### Theorem 5.2 · `GenLimit.PriceOfPrivacy.Results.theorem_5_2`
@@ -3548,7 +3550,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝒰» : Type _ ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language «𝒰» ) ) ) , ∀ ( _ : ( GenLimit.PriceOfPrivacy.IntersectingPrivatePair «𝒞» ) ) , ( ∃ «𝒟_0» : ( PMF «𝒰» ) , ∃ «𝒟_1» : ( PMF «𝒰» ) , ( ( ∃ i : ℕ , ( ( GenLimit.AgnosticLanguage.risk «𝒟_0» ( «𝒞» i ) ) = ( GenLimit.AgnosticLanguage.optimalRisk «𝒞» «𝒟_0» ) ) ) ) ∧ ( ( ( ∃ j : ℕ , ( ( GenLimit.AgnosticLanguage.risk «𝒟_1» ( «𝒞» j ) ) = ( GenLimit.AgnosticLanguage.optimalRisk «𝒞» «𝒟_1» ) ) ) ) ∧ ( ∀ ( ε : ENNReal ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( «𝒜» : ( GenLimit.AgnosticLanguage.Identifier «𝒰» ) ) , ∀ ( _ : ( GenLimit.PriceOfPrivacy.IsPrivate ε ( GenLimit.PriceOfPrivacy.languageOutput «𝒞» «𝒜» ) ) ) , ( ∀ ( n : ℕ ) , 1 ≤ n → ( ( ( ( ( 1 - ( ( 1 - ( GenLimit.PriceOfPrivacy.retention ε ) ) / 4 ) ) ^ n ) / 8 ) ≤ ( Max.max ( GenLimit.AgnosticLanguage.idErr «𝒞» «𝒜» «𝒟_0» n ) ( GenLimit.AgnosticLanguage.idErr «𝒞» «𝒜» «𝒟_1» n ) ) ) ∧ ( ( ( Real.exp ( ( ( - ( ENNReal.toReal ( Min.min 1 ε ) ) ) * ( ↑ n ) ) / 3 ) ) / 8 ) ≤ ( ( ( 1 - ( ( 1 - ( GenLimit.PriceOfPrivacy.retention ε ) ) / 4 ) ) ^ n ) / 8 ) ) ) ) ) ) )
+∀ ( «𝒰» : Type _ ) , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language «𝒰» ) ) ) , ∀ ( _ : ( GenLimit.PriceOfPrivacy.IntersectingPrivatePair «𝒞» ) ) , ( ∃ «𝒟_0» : ( PMF «𝒰» ) , ∃ «𝒟_1» : ( PMF «𝒰» ) , ( ( ∃ i : ℕ , ( ( GenLimit.AgnosticLanguage.risk «𝒟_0» ( «𝒞» i ) ) = ( GenLimit.AgnosticLanguage.optimalRisk «𝒞» «𝒟_0» ) ) ) ) ∧ ( ( ( ∃ j : ℕ , ( ( GenLimit.AgnosticLanguage.risk «𝒟_1» ( «𝒞» j ) ) = ( GenLimit.AgnosticLanguage.optimalRisk «𝒞» «𝒟_1» ) ) ) ) ∧ ( ∀ ( ε : ENNReal ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( «𝒜» : ( GenLimit.AgnosticLanguage.Identifier «𝒰» ) ) , ∀ ( _ : ( GenLimit.PriceOfPrivacy.IsPrivate ε ( GenLimit.PriceOfPrivacy.languageOutput «𝒞» «𝒜» ) ) ) , ( ∀ ( n : ℕ ) , 1 ≤ n → ( ( ( ( ( 1 - ( ( 1 - ( GenLimit.PriceOfPrivacy.retention ε ) ) / 4 ) ) ^ n ) / 8 ) ≤ ( Max.max ( GenLimit.AgnosticLanguage.idErr «𝒞» «𝒜» «𝒟_0» n ) ( GenLimit.AgnosticLanguage.idErr «𝒞» «𝒜» «𝒟_1» n ) ) ) ∧ ( ( ( Real.exp ( ( ( - ( ENNReal.toReal ( Min.min 1 ε ) ) ) * n ) / 3 ) ) / 8 ) ≤ ( ( ( 1 - ( ( 1 - ( GenLimit.PriceOfPrivacy.retention ε ) ) / 4 ) ) ^ n ) / 8 ) ) ) ) ) ) )
 ```
 
 ### Theorem 5.4 · `GenLimit.PriceOfPrivacy.Results.theorem_5_4`
@@ -3561,14 +3563,14 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝒰» : Type _ ) , ∀ [ Countable «𝒰» ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language «𝒰» ) ) ) , ∀ ( _ : ( GenLimit.PriceOfPrivacy.IntersectingInfiniteDifferencePair «𝒞» ) ) , ( ∃ «𝒟_0» : ( PMF «𝒰» ) , ∃ «𝒟_1» : ( PMF «𝒰» ) , ( ( Set.Infinite ( PMF.support «𝒟_0» ) ) ) ∧ ( ( ( Set.Infinite ( PMF.support «𝒟_1» ) ) ) ∧ ( ∀ ( ε : ENNReal ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( «𝒜» : ( ( List «𝒰» ) → ( PMF «𝒰» ) ) ) , ∀ ( _ : ( GenLimit.PriceOfPrivacy.IsPrivate ε «𝒜» ) ) , ( ∀ ( n : ℕ ) , 1 ≤ n → ( ( ( ( ( 1 - ( ( 1 - ( GenLimit.PriceOfPrivacy.retention ε ) ) / 4 ) ) ^ n ) / 3 ) ≤ ( Max.max ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟_0» n ) ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟_1» n ) ) ) ∧ ( ( ( Real.exp ( ( ( - ( ENNReal.toReal ( Min.min 1 ε ) ) ) * ( ↑ n ) ) / 3 ) ) / 3 ) ≤ ( ( ( 1 - ( ( 1 - ( GenLimit.PriceOfPrivacy.retention ε ) ) / 4 ) ) ^ n ) / 3 ) ) ) ) ) ) )
+∀ ( «𝒰» : Type _ ) , ∀ [ Countable «𝒰» ] , ∀ ( «𝒞» : ( ℕ → ( GenLimit.Generic.Language «𝒰» ) ) ) , ∀ ( _ : ( GenLimit.PriceOfPrivacy.IntersectingInfiniteDifferencePair «𝒞» ) ) , ( ∃ «𝒟_0» : ( PMF «𝒰» ) , ∃ «𝒟_1» : ( PMF «𝒰» ) , ( ( Set.Infinite ( PMF.support «𝒟_0» ) ) ) ∧ ( ( ( Set.Infinite ( PMF.support «𝒟_1» ) ) ) ∧ ( ∀ ( ε : ENNReal ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( «𝒜» : ( ( List «𝒰» ) → ( PMF «𝒰» ) ) ) , ∀ ( _ : ( GenLimit.PriceOfPrivacy.IsPrivate ε «𝒜» ) ) , ( ∀ ( n : ℕ ) , 1 ≤ n → ( ( ( ( ( 1 - ( ( 1 - ( GenLimit.PriceOfPrivacy.retention ε ) ) / 4 ) ) ^ n ) / 3 ) ≤ ( Max.max ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟_0» n ) ( GenLimit.AgnosticLanguage.genErr «𝒜» «𝒟_1» n ) ) ) ∧ ( ( ( Real.exp ( ( ( - ( ENNReal.toReal ( Min.min 1 ε ) ) ) * n ) / 3 ) ) / 3 ) ≤ ( ( ( 1 - ( ( 1 - ( GenLimit.PriceOfPrivacy.retention ε ) ) / 4 ) ) ^ n ) / 3 ) ) ) ) ) ) )
 ```
 
-Grammar regression for P24: 599/599 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P24: 597/597 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P25
 
-SHA-256 of the checked page: `b3ec0a04217309a2e2692dae48a02f41a552fe5de4e6490435c148eef1ee7eac`
+SHA-256 of the checked page: `d1ee49146ed8e92a420633c4fd275ecf82608154aa5ea2fe63f7309a96649072`
 
 ### Theorem 1.1 · `GenLimit.PrivateLimit.Results.theorem_1_1`
 
@@ -3593,7 +3595,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( k : ℕ ) , ∀ ( «𝓛» : ( ( Fin k ) → ( Set ℕ ) ) ) , ∀ ( d : ℤ ) , ∀ ( _ : ( ( - 1 ) ≤ d ) ) , ∀ ( _ : ( ∀ V : ( Set ( Set ℕ ) ) , ( ( binrel% HasSubset.Subset V ( Set.range «𝓛» ) ) → ( ( Set.Finite ( Set.sInter V ) ) → ( ( ↑ ( Set.ncard ( Set.sInter V ) ) ) ≤ d ) ) ) ) ) , ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ( ∃ M : ( GenLimit.Privacy.ContinualRelease ℕ ℕ ) , ( ( GenLimit.Privacy.DifferentiallyPrivate ε 0 ( GenLimit.Privacy.ContinualRelease.law M ) ) ) ∧ ( ∀ ( z : ( Fin k ) ) , ∀ ( s : ( ℕ → ℕ ) ) , ∀ ( _ : ( Function.Injective s ) ) , ∀ ( _ : ( Set.range s ⊆ ( «𝓛» z ) ) ) , ∀ ( m : ℕ ) , let u := ( Int.toNat ( ( ↑ m ) - d ) ) ; ∀ ( _ : ( 33 ≤ u ) ) , ( ( MeasureTheory.Measure.real ( GenLimit.Privacy.ContinualRelease.law M s ) ( GenLimit.PrivateLimit.Epoch.failsAfter ( «𝓛» z ) s ( m - 1 ) ) ) ≤ ( 10 * ( Real.exp ( ( ( - ε ) * ( ↑ u ) ) / ( ( 8 * ( ↑ k ) ) * ( ( ( ↑ ( Nat.log 2 u ) ) + 2 ) ^ 2 ) ) ) ) ) ) ) )
+∀ ( k : ℕ ) , ∀ ( «𝓛» : ( ( Fin k ) → ( Set ℕ ) ) ) , ∀ ( d : ℤ ) , ∀ ( _ : ( ( - 1 ) ≤ d ) ) , ∀ ( _ : ( ∀ V : ( Set ( Set ℕ ) ) , ( ( binrel% HasSubset.Subset V ( Set.range «𝓛» ) ) → ( ( Set.Finite ( Set.sInter V ) ) → ( ( Set.ncard ( Set.sInter V ) ) ≤ d ) ) ) ) ) , ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ( ∃ M : ( GenLimit.Privacy.ContinualRelease ℕ ℕ ) , ( ( GenLimit.Privacy.DifferentiallyPrivate ε 0 ( GenLimit.Privacy.ContinualRelease.law M ) ) ) ∧ ( ∀ ( z : ( Fin k ) ) , ∀ ( s : ( ℕ → ℕ ) ) , ∀ ( _ : ( Function.Injective s ) ) , ∀ ( _ : ( Set.range s ⊆ ( «𝓛» z ) ) ) , ∀ ( m : ℕ ) , let u := ( Int.toNat ( m - d ) ) ; ∀ ( _ : ( 33 ≤ u ) ) , ( ( MeasureTheory.Measure.real ( GenLimit.Privacy.ContinualRelease.law M s ) ( GenLimit.PrivateLimit.Epoch.failsAfter ( «𝓛» z ) s ( ( m - 1 ) : ℕ ) ) ) ≤ ( 10 * ( Real.exp ( ( ( - ε ) * u ) / ( ( 8 * k ) * ( ( ( Nat.log 2 u ) + 2 ) ^ 2 ) ) ) ) ) ) ) )
 ```
 
 ### Theorem 1.3 corrected · `GenLimit.PrivateLimit.Results.theorem_1_3_corrected`
@@ -3606,7 +3608,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( k d : ℕ ) , ∀ ( _ : ( 2 ≤ k ) ) , ( ∃ «𝓛» : ( Set ( Set ℕ ) ) , ( ( Set.Finite «𝓛» ) ) ∧ ( ( ( ( Set.ncard «𝓛» ) = k ) ) ∧ ( ( ( ∀ L ∈ «𝓛» , ( Set.Infinite L ) ) ) ∧ ( ( ∀ ( S : ( Set ( Set ℕ ) ) ) , ∀ ( _ : ( binrel% HasSubset.Subset S «𝓛» ) ) , ∀ ( _ : ( Set.Finite ( Set.sInter S ) ) ) , ( ( Set.ncard ( Set.sInter S ) ) ≤ d ) ) ∧ ( ( ( Set.Finite ( Set.sInter «𝓛» ) ) ) ∧ ( ( ( ( Set.ncard ( Set.sInter «𝓛» ) ) = d ) ) ∧ ( ( ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( M : ( GenLimit.Privacy.ContinualRelease ℕ ℕ ) ) , ∀ ( _ : ( GenLimit.Privacy.DifferentiallyPrivate ε 0 ( GenLimit.Privacy.ContinualRelease.law M ) ) ) , ∀ ( m : ℕ ) , ∀ ( _ : ( 0 < m ) ) , ∀ ( _ : ( GenLimit.PrivateLimit.Packing.UniformFrom M «𝓛» m ) ) , ( ( ( ↑ d ) + ( ( ( GenLimit.PrivateLimit.Packing.coefficient / 3 ) * ( ↑ k ) ) / ε ) ) ≤ ( ↑ m ) ) ) ∧ ( depends_only% [ k , d , «𝓛» ] ( ∃ «𝔾» : ( GenLimit.Generic.Generator ℕ ) , ∀ K ∈ «𝓛» , ∀ ( n : ℕ ) , ∀ ( _ : ( d < n ) ) , ∀ ( xs : ( ( Fin n ) → ℕ ) ) , ∀ ( _ : ( Function.Injective xs ) ) , ∀ ( _ : ( Set.range xs ⊆ K ) ) , ( ( «𝔾» n xs ) ∈ ( K \ ( Set.range xs ) ) ) ) ) ) ) ) ) ) ) )
+∀ ( k d : ℕ ) , ∀ ( _ : ( 2 ≤ k ) ) , ( ∃ «𝓛» : ( Set ( Set ℕ ) ) , ( ( Set.Finite «𝓛» ) ) ∧ ( ( ( ( Set.ncard «𝓛» ) = k ) ) ∧ ( ( ( ∀ L ∈ «𝓛» , ( Set.Infinite L ) ) ) ∧ ( ( ∀ ( S : ( Set ( Set ℕ ) ) ) , ∀ ( _ : ( binrel% HasSubset.Subset S «𝓛» ) ) , ∀ ( _ : ( Set.Finite ( Set.sInter S ) ) ) , ( ( Set.ncard ( Set.sInter S ) ) ≤ d ) ) ∧ ( ( ( Set.Finite ( Set.sInter «𝓛» ) ) ) ∧ ( ( ( ( Set.ncard ( Set.sInter «𝓛» ) ) = d ) ) ∧ ( ( ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 < ε ) ) , ∀ ( M : ( GenLimit.Privacy.ContinualRelease ℕ ℕ ) ) , ∀ ( _ : ( GenLimit.Privacy.DifferentiallyPrivate ε 0 ( GenLimit.Privacy.ContinualRelease.law M ) ) ) , ∀ ( m : ℕ ) , ∀ ( _ : ( 0 < m ) ) , ∀ ( _ : ( GenLimit.PrivateLimit.Packing.UniformFrom M «𝓛» m ) ) , ( ( d + ( ( ( GenLimit.PrivateLimit.Packing.coefficient / 3 ) * k ) / ε ) ) ≤ m ) ) ∧ ( depends_only% [ k , d , «𝓛» ] ( ∃ «𝔾» : ( GenLimit.Generic.Generator ℕ ) , ∀ K ∈ «𝓛» , ∀ ( n : ℕ ) , ∀ ( _ : ( d < n ) ) , ∀ ( xs : ( ( Fin n ) → ℕ ) ) , ∀ ( _ : ( Function.Injective xs ) ) , ∀ ( _ : ( Set.range xs ⊆ K ) ) , ( ( «𝔾» n xs ) ∈ ( K \ ( Set.range xs ) ) ) ) ) ) ) ) ) ) ) )
 ```
 
 ### Theorem 1.5 · `GenLimit.PrivateLimit.Results.theorem_1_5`
@@ -3652,7 +3654,7 @@ Grammar regression for P25: 600/600 random trees of the readings' grammars (fixe
 
 ## P26
 
-SHA-256 of the checked page: `8cd2944e53746052b01b45b2a17bdfff663a9f151839a516c7cdbaba603073dd`
+SHA-256 of the checked page: `35fa84214db6b1b99d5a932f6a5c0529fe4a42520266692a80e2fd162158c0e7`
 
 ### Theorem 3.1 · `GenLimit.ComputationalTrace.Results.theorem_3_1`
 
@@ -3690,7 +3692,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-( ∀ ( cut : ( ℝ → ℕ ) ) , ∀ ( P : ( GenLimit.ComputationalTrace.PDA.Program ℕ ) ) , ∀ ( E : ( ℕ → ( GenLimit.ComputationalTrace.Control.Sample GenLimit.ComputationalTrace.PDA.Memory ) ) ) , ∀ ( _ : ( GenLimit.ComputationalTrace.Control.Presentation GenLimit.ComputationalTrace.PDA.device ( GenLimit.ComputationalTrace.PDA.Program.machine P ) ( GenLimit.ComputationalTrace.AllRates cut ) E ) ) , ( GenLimit.IdentifiesInLimit ( fun H => ( GenLimit.ComputationalTrace.Control.Guess.language H GenLimit.ComputationalTrace.PDA.device ) ) ( GenLimit.ComputationalTrace.PDA.learner ( fun ( d : ℕ ) => ( cut ( 1 / ( ( ↑ d ) + 2 ) ) ) ) ) E ( GenLimit.ComputationalTrace.Control.language GenLimit.ComputationalTrace.PDA.device ( GenLimit.ComputationalTrace.PDA.Program.machine P ) ) ) ) ∧ ( ∀ ( α : ℝ ) , ∀ ( _ : ( 0 < α ) ) , ∀ ( H : Type ) , ∀ ( denote : ( H → ( Set ( List Bool ) ) ) ) , ∀ ( learn : ( ( List ( GenLimit.ComputationalTrace.Control.Sample GenLimit.ComputationalTrace.PDA.Memory ) ) → H ) ) , ( ¬ ( ( ∀ P : ( GenLimit.ComputationalTrace.PDA.Program ℕ ) , ( ∀ E : ( ℕ → ( GenLimit.ComputationalTrace.Control.Sample GenLimit.ComputationalTrace.PDA.Memory ) ) , ( ( GenLimit.ComputationalTrace.Control.Presentation GenLimit.ComputationalTrace.PDA.device ( GenLimit.ComputationalTrace.PDA.Program.machine P ) ( GenLimit.ComputationalTrace.RateBound α 1 ) E ) → ( GenLimit.IdentifiesInLimit denote learn E ( GenLimit.ComputationalTrace.Control.language GenLimit.ComputationalTrace.PDA.device ( GenLimit.ComputationalTrace.PDA.Program.machine P ) ) ) ) ) ) ) ) )
+( ∀ ( cut : ( ℝ → ℕ ) ) , ∀ ( P : ( GenLimit.ComputationalTrace.PDA.Program ℕ ) ) , ∀ ( E : ( ℕ → ( GenLimit.ComputationalTrace.Control.Sample GenLimit.ComputationalTrace.PDA.Memory ) ) ) , ∀ ( _ : ( GenLimit.ComputationalTrace.Control.Presentation GenLimit.ComputationalTrace.PDA.device ( GenLimit.ComputationalTrace.PDA.Program.machine P ) ( GenLimit.ComputationalTrace.AllRates cut ) E ) ) , ( GenLimit.IdentifiesInLimit ( fun H => ( GenLimit.ComputationalTrace.Control.Guess.language H GenLimit.ComputationalTrace.PDA.device ) ) ( GenLimit.ComputationalTrace.PDA.learner ( fun ( d : ℕ ) => ( cut ( 1 / ( d + 2 ) ) ) ) ) E ( GenLimit.ComputationalTrace.Control.language GenLimit.ComputationalTrace.PDA.device ( GenLimit.ComputationalTrace.PDA.Program.machine P ) ) ) ) ∧ ( ∀ ( α : ℝ ) , ∀ ( _ : ( 0 < α ) ) , ∀ ( H : Type ) , ∀ ( denote : ( H → ( Set ( List Bool ) ) ) ) , ∀ ( learn : ( ( List ( GenLimit.ComputationalTrace.Control.Sample GenLimit.ComputationalTrace.PDA.Memory ) ) → H ) ) , ( ¬ ( ( ∀ P : ( GenLimit.ComputationalTrace.PDA.Program ℕ ) , ( ∀ E : ( ℕ → ( GenLimit.ComputationalTrace.Control.Sample GenLimit.ComputationalTrace.PDA.Memory ) ) , ( ( GenLimit.ComputationalTrace.Control.Presentation GenLimit.ComputationalTrace.PDA.device ( GenLimit.ComputationalTrace.PDA.Program.machine P ) ( GenLimit.ComputationalTrace.RateBound α 1 ) E ) → ( GenLimit.IdentifiesInLimit denote learn E ( GenLimit.ComputationalTrace.Control.language GenLimit.ComputationalTrace.PDA.device ( GenLimit.ComputationalTrace.PDA.Program.machine P ) ) ) ) ) ) ) ) )
 ```
 
 ### Theorem 4.5 · `GenLimit.ComputationalTrace.Results.theorem_4_5`
@@ -3706,7 +3708,7 @@ Recovered proposition P′:
 ( ∀ ( C «ℓ» : ℕ ) , ∀ ( M : ( GenLimit.ComputationalTrace.Control.Machine ℕ GenLimit.ComputationalTrace.TM.Observation GenLimit.ComputationalTrace.TM.Action ) ) , ∀ ( E : ( ℕ → ( GenLimit.ComputationalTrace.Control.Sample GenLimit.ComputationalTrace.TM.Memory ) ) ) , ∀ ( _ : ( GenLimit.ComputationalTrace.Control.Presentation GenLimit.ComputationalTrace.TM.device M ( GenLimit.ComputationalTrace.FiniteBound C «ℓ» ) E ) ) , ( GenLimit.IdentifiesInLimit ( fun H => ( GenLimit.ComputationalTrace.Control.Guess.language H GenLimit.ComputationalTrace.TM.device ) ) ( GenLimit.ComputationalTrace.Control.learner GenLimit.ComputationalTrace.TM.device C «ℓ» ) E ( GenLimit.ComputationalTrace.Control.language GenLimit.ComputationalTrace.TM.device M ) ) ) ∧ ( ( ∃ cut : ( ℝ → ℕ ) , ∀ ( H : Type ) , ∀ ( denote : ( H → ( Set ( List Bool ) ) ) ) , ∀ ( learn : ( ( List ( GenLimit.ComputationalTrace.Control.Sample GenLimit.ComputationalTrace.TM.Memory ) ) → H ) ) , ( ¬ ( ( ∀ M : ( GenLimit.ComputationalTrace.Control.Machine ℕ GenLimit.ComputationalTrace.TM.Observation GenLimit.ComputationalTrace.TM.Action ) , ( ∀ E : ( ℕ → ( GenLimit.ComputationalTrace.Control.Sample GenLimit.ComputationalTrace.TM.Memory ) ) , ( ( GenLimit.ComputationalTrace.Control.Presentation GenLimit.ComputationalTrace.TM.device M ( GenLimit.ComputationalTrace.AllRates cut ) E ) → ( GenLimit.IdentifiesInLimit denote learn E ( GenLimit.ComputationalTrace.Control.language GenLimit.ComputationalTrace.TM.device M ) ) ) ) ) ) ) ) )
 ```
 
-Grammar regression for P26: 396/396 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P26: 399/399 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P27
 
@@ -3836,7 +3838,7 @@ Recovered proposition P′:
 ∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , ∀ ( «𝓛» : ( Set ( GenLimit.Generic.Language «𝒳» ) ) ) , ∀ ( _ : ( ∀ L ∈ «𝓛» , ( Set.Infinite L ) ) ) , ( ∀ ( _ : ( GenLimit.FeedbackQueries.HasFiniteInnerCover «𝓛» ) ) , ( GenLimit.Generic.GeneratableInLimit «𝓛» ) ) ∧ ( ( ∀ ( _ : ( GenLimit.Generic.GeneratableInLimit «𝓛» ) ) , ( GenLimit.FeedbackQueries.HasCountableInnerCover «𝓛» ) ) ∧ ( ( ( ∃ K : ( Set ( GenLimit.Generic.Language ( ℕ ⊕ ( ℕ × ℕ ) ) ) ) , ( ( ∀ L ∈ K , ( Set.Infinite L ) ) ) ∧ ( ( ( GenLimit.FeedbackQueries.HasCountableInnerCover K ) ) ∧ ( ( ¬ ( GenLimit.Generic.GeneratableInLimit K ) ) ) ) ) ) ∧ ( ( ( ∃ K : ( Set ( GenLimit.Generic.Language ℕ ) ) , ( ( ∀ L ∈ K , ( Set.Infinite L ) ) ) ∧ ( ( ( GenLimit.Generic.GeneratableInLimit K ) ) ∧ ( ( GenLimit.FeedbackQueries.HasCountableInnerCover K ) ) ) ) ) ∧ ( ( ∃ K : ( Set ( GenLimit.Generic.Language ( ℕ × ℕ ) ) ) , ( ( ∀ L ∈ K , ( Set.Infinite L ) ) ) ∧ ( ( ( GenLimit.Generic.GeneratableInLimit K ) ) ∧ ( ( ¬ ( GenLimit.FeedbackQueries.HasFiniteInnerCover K ) ) ) ) ) ) ) ) )
 ```
 
-Grammar regression for P27: 889/889 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P27: 898/898 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P28
 
@@ -4037,11 +4039,11 @@ Recovered proposition P′:
 ∀ ( k : ℕ ) , ∀ ( _ : 1 ≤ k ) , let «ℋ_k» := ( GenLimit.ContrastiveGeneration.robustBlockFamily k ) ; ( ( ( GenLimit.ContrastiveGeneration.KContrastivelyIdentifiable k GenLimit.ContrastiveGeneration.coSingletonFamily ) ∧ ( ¬ ( GenLimit.ContrastiveGeneration.KTextIdentifiable k GenLimit.ContrastiveGeneration.coSingletonFamily ) ) ) ) ∧ ( ( ( GenLimit.ContrastiveGeneration.KTextIdentifiable k «ℋ_k» ) ) ∧ ( ( ¬ ( GenLimit.ContrastiveGeneration.KContrastivelyIdentifiable k «ℋ_k» ) ) ) )
 ```
 
-Grammar regression for P28: 1483/1483 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P28: 1495/1495 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P29
 
-SHA-256 of the checked page: `1b1c6e331fa20aea81832a232a9ecdd827b2d90cf84e6b473b1514dee85454d9`
+SHA-256 of the checked page: `a6db791948139c7b6a323025259d3e5d35746c2d9bd05397301249a898b4bcd7`
 
 ### Theorem 4.1 · `GenLimit.MistakeBounded.Results.theorem_4_1`
 
@@ -4092,10 +4094,10 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝒳» : Type _ ) , ∀ [ Infinite «𝒳» ] , ( ¬ ( ∃ L : ( ℕ → ( GenLimit.Generic.Language «𝒳» ) ) , ( ( ∀ i : ℕ , ( Set.Infinite ( L i ) ) ) ∧ ( ∀ «𝒢» : ( GenLimit.Generic.Generator «𝒳» ) , ( ( ∀ t : ℕ , ( ∀ xs : ( ( Fin t ) → «𝒳» ) , ( ( «𝒢» t xs ) ∉ ( GenLimit.Generic.sequenceSample xs ) ) ) ) → ( ( ∃ C : ℕ , ( ∀ i : ℕ , ( ∀ s : ( GenLimit.MistakeBounded.PositiveRun ( L i ) ) , ( GenLimit.MistakeBounded.LastMistakeBefore ( GenLimit.MistakeBounded.countableTargetTrace L ( GenLimit.Generic.output «𝒢» ( ↑ s ) ) i ) ( C * ( Max.max ( i + 1 ) ( GenLimit.MistakeBounded.prefixComplexity L i ) ) ) ) ) ) ) → ( ∀ ( i : ℕ ) , 1 ≤ i → ( ( ↑ i ) ≤ ( GenLimit.MistakeBounded.worstCaseMistakes ( fun ( s : ( GenLimit.MistakeBounded.PositiveRun ( L i ) ) ) => ( GenLimit.MistakeBounded.countableTargetTrace L ( GenLimit.Generic.output «𝒢» ( ↑ s ) ) i ) ) ) ) ) ) ) ) ) ) )
+∀ ( «𝒳» : Type _ ) , ∀ [ Infinite «𝒳» ] , ( ¬ ( ∃ L : ( ℕ → ( GenLimit.Generic.Language «𝒳» ) ) , ( ( ∀ i : ℕ , ( Set.Infinite ( L i ) ) ) ∧ ( ∀ «𝒢» : ( GenLimit.Generic.Generator «𝒳» ) , ( ( ∀ t : ℕ , ( ∀ xs : ( ( Fin t ) → «𝒳» ) , ( ( «𝒢» t xs ) ∉ ( GenLimit.Generic.sequenceSample xs ) ) ) ) → ( ( ∃ C : ℕ , ( ∀ i : ℕ , ( ∀ s : ( GenLimit.MistakeBounded.PositiveRun ( L i ) ) , ( GenLimit.MistakeBounded.LastMistakeBefore ( GenLimit.MistakeBounded.countableTargetTrace L ( GenLimit.Generic.output «𝒢» s ) i ) ( C * ( Max.max ( i + 1 ) ( GenLimit.MistakeBounded.prefixComplexity L i ) ) ) ) ) ) ) → ( ∀ ( i : ℕ ) , 1 ≤ i → ( i ≤ ( GenLimit.MistakeBounded.worstCaseMistakes ( fun ( s : ( GenLimit.MistakeBounded.PositiveRun ( L i ) ) ) => ( GenLimit.MistakeBounded.countableTargetTrace L ( GenLimit.Generic.output «𝒢» s ) i ) ) ) ) ) ) ) ) ) ) )
 ```
 
-Grammar regression for P29: 396/396 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P29: 399/399 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P30
 
@@ -4156,11 +4158,11 @@ Recovered proposition P′:
 ∀ ( «𝓛» : GenLimit.TimeSensitive.CanonicallyOrderedFamily ) , ∀ ( z : ℕ ) , let R := ( GenLimit.KleinbergWei.OrderedLanguage.enumeration ( GenLimit.TimeSensitive.CanonicallyOrderedFamily.order «𝓛» z ) ) ; let K := ( GenLimit.TimeSensitive.CanonicallyOrderedFamily.language «𝓛» z ) ; ∀ ( _ : ( ∀ ( i : ℕ ) , i < z → ( ( GenLimit.TimeSensitive.CanonicallyOrderedFamily.language «𝓛» i ) ≠ K ) ) ) , ( ∀ ( E : ( ℕ → ℕ ) ) , ∀ ( _ : ( Set.range E = K ) ) , ( depends_only% [ «𝓛» , z , E ] ( ∃ T : ℕ , ( ∀ ( t : ℕ ) , T ≤ t → ( ( GenLimit.TimeSensitive.totalizedGCGOutput «𝓛» E t ) ∈ K ) ) ) ) ∧ ( ( ( 1 / 2 ) ≤ ( Filter.limsup ( GenLimit.TimeSensitive.timelyDensity ( GenLimit.TimeSensitive.totalizedGCGOutput «𝓛» E ) R id ) Filter.atTop ) ) ) ) ∧ ( ( ∃ E : ( ℕ → ℕ ) , ( ( Set.range E = K ) ) ∧ ( ( depends_only% [ «𝓛» , z , E ] ( ∃ T : ℕ , ( ∀ ( t : ℕ ) , T ≤ t → ( ( GenLimit.TimeSensitive.totalizedGCGOutput «𝓛» E t ) ∈ K ) ) ) ) ∧ ( ( ( Filter.limsup ( GenLimit.TimeSensitive.timelyDensity ( GenLimit.TimeSensitive.totalizedGCGOutput «𝓛» E ) R id ) Filter.atTop ) = ( 1 / 2 ) ) ) ) ) )
 ```
 
-Grammar regression for P30: 398/398 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P30: 397/397 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P31
 
-SHA-256 of the checked page: `b8e89c3d13cdec619c07aba39202e1d3374cf1c77c889a5dce8533897629a2e8`
+SHA-256 of the checked page: `920ceddd8277770a54d8349be3b1618c4146c2692533fdcbaf0969353439193b`
 
 ### Theorem 1.1 · `GenLimit.BoundedMemory.Results.theorem_1_1`
 
@@ -4172,7 +4174,7 @@ SHA-256 of the checked page: `b8e89c3d13cdec619c07aba39202e1d3374cf1c77c889a5dce
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , ∀ ( «𝓛» : ( Set ( Set «𝒳» ) ) ) , ∀ ( _ : ( Set.Countable «𝓛» ) ) , ∀ ( _ : ( ∀ K ∈ «𝓛» , ( Set.Infinite K ) ) ) , depends_only% [ «𝒳» , «𝓛» ] ( ∃ «𝒢» : ( «𝒳» → ( GenLimit.BoundedMemory.InfiniteOutput «𝒳» ) ) , ∀ K ∈ «𝓛» , ∀ ( x : ( ℕ → «𝒳» ) ) , ∀ ( _ : ( Set.range x = K ) ) , ∀ ( _ : ( GenLimit.BoundedMemory.FinitelyRepeating x ) ) , depends_only% [ «𝒳» , «𝓛» , «𝒢» , K , x ] ( ∃ T : ℕ , ∀ ( t : ℕ ) , ∀ ( _ : ( t ≥ T ) ) , ( binrel% HasSubset.Subset ( ↑ ( «𝒢» ( x t ) ) ) K ) ) )
+∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , ∀ ( «𝓛» : ( Set ( Set «𝒳» ) ) ) , ∀ ( _ : ( Set.Countable «𝓛» ) ) , ∀ ( _ : ( ∀ K ∈ «𝓛» , ( Set.Infinite K ) ) ) , depends_only% [ «𝒳» , «𝓛» ] ( ∃ «𝒢» : ( «𝒳» → ( GenLimit.BoundedMemory.InfiniteOutput «𝒳» ) ) , ∀ K ∈ «𝓛» , ∀ ( x : ( ℕ → «𝒳» ) ) , ∀ ( _ : ( Set.range x = K ) ) , ∀ ( _ : ( GenLimit.BoundedMemory.FinitelyRepeating x ) ) , depends_only% [ «𝒳» , «𝓛» , «𝒢» , K , x ] ( ∃ T : ℕ , ∀ ( t : ℕ ) , ∀ ( _ : ( t ≥ T ) ) , ( binrel% HasSubset.Subset ( «𝒢» ( x t ) ) K ) ) )
 ```
 
 ### Theorem 3.1 · `GenLimit.BoundedMemory.Results.theorem_3_1`
@@ -4211,7 +4213,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝒳» : Type _ ) , ∀ ( e : ( «𝒳» ≃ ℕ ) ) , ( ∀ ( k : ℕ ) , 1 ≤ k → ( ( SupSet.sSup { σ : ℝ | ( ( σ ∈ ( Set.Icc 0 1 ) ) ∧ ( GenLimit.BoundedMemory.RankedUniverse.Memoryless e k σ ) ) } ) = ( 1 / ( ↑ ( Nat.choose ( k - 1 ) ( ( k - 1 ) / 2 ) ) ) ) ) )
+∀ ( «𝒳» : Type _ ) , ∀ ( e : ( «𝒳» ≃ ℕ ) ) , ( ∀ ( k : ℕ ) , 1 ≤ k → ( ( SupSet.sSup { σ : ℝ | ( ( σ ∈ ( Set.Icc 0 1 ) ) ∧ ( GenLimit.BoundedMemory.RankedUniverse.Memoryless e k σ ) ) } ) = ( 1 / ( Nat.choose ( ( k - 1 ) : ℕ ) ( ( ( ( k - 1 ) : ℕ ) / 2 ) : ℕ ) ) ) ) )
 ```
 
 ### Theorem 4.2 · `GenLimit.BoundedMemory.Results.theorem_4_2`
@@ -4237,7 +4239,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝒳» : Type _ ) , ∀ ( e : ( «𝒳» ≃ ℕ ) ) , ∀ ( k W : ℕ ) , ∀ ( _ : ( 1 ≤ k ) ) , ∀ ( _ : ( 0 < W ) ) , ( ( SupSet.sSup { σ : ℝ | ( ( σ ∈ ( Set.Icc 0 1 ) ) ∧ ( GenLimit.BoundedMemory.RankedUniverse.Windows e k W σ ) ) } ) = ( 1 / ( ↑ ( Nat.choose ( k - 1 ) ( ( k - 1 ) / 2 ) ) ) ) )
+∀ ( «𝒳» : Type _ ) , ∀ ( e : ( «𝒳» ≃ ℕ ) ) , ∀ ( k W : ℕ ) , ∀ ( _ : ( 1 ≤ k ) ) , ∀ ( _ : ( 0 < W ) ) , ( ( SupSet.sSup { σ : ℝ | ( ( σ ∈ ( Set.Icc 0 1 ) ) ∧ ( GenLimit.BoundedMemory.RankedUniverse.Windows e k W σ ) ) } ) = ( 1 / ( Nat.choose ( ( k - 1 ) : ℕ ) ( ( ( ( k - 1 ) : ℕ ) / 2 ) : ℕ ) ) ) )
 ```
 
 ### Theorem 4.15 · `GenLimit.BoundedMemory.Results.theorem_4_15`
@@ -4331,7 +4333,7 @@ Recovered proposition P′:
 ∀ ( «𝒳» : Type _ ) , ∀ [ Countable «𝒳» ] , ∀ [ Infinite «𝒳» ] , ∀ ( N : ℕ ) , ∀ ( «𝓛» : ( ( Fin ( N + 1 ) ) → ( Set «𝒳» ) ) ) , ∀ ( _ : ( ∀ i : ( Fin ( N + 1 ) ) , ( Set.Infinite ( «𝓛» i ) ) ) ) , ( GenLimit.BoundedMemory.IncrementallyElementGenerable «𝓛» )
 ```
 
-Grammar regression for P31: 1286/1286 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P31: 1297/1297 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P32
 
@@ -4482,11 +4484,108 @@ Recovered proposition P′:
 ∀ ( «𝒯» : ( ℕ → GenLimit.Language ) ) , ∀ ( γ : ℝ ) , ∀ ( _ : ( γ < 1 ) ) , depends_only% [ «𝒯» , γ ] ( ∃ «𝒢» : GenLimit.InfinitelyManyHallucinations.BatchGenerator , ∀ ( A : GenLimit.InfinitelyManyHallucinations.Exhaustion ) , ∀ ( z : ℕ ) , ∀ ( K : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( _ : ( ( GenLimit.KleinbergWei.OrderedLanguage.carrier K ) = ( «𝒯» z ) ) ) , ∀ ( _ : ( GenLimit.InfinitelyManyHallucinations.Exhaustion.IsSingleStep A ) ) , ∀ ( _ : ( ( GenLimit.InfinitelyManyHallucinations.Exhaustion.limit A ) = ( «𝒯» z ) ) ) , let G := ( GenLimit.InfinitelyManyHallucinations.generatedExhaustion «𝒢» A ) ; ( ( GenLimit.InfinitelyManyHallucinations.Exhaustion.IsEnumeration G ) ) ∧ ( ( ( GenLimit.InfinitelyManyHallucinations.GammaNovel γ A G ) ) ∧ ( ( ( ( GenLimit.InfinitelyManyHallucinations.lowerRecall K ( GenLimit.InfinitelyManyHallucinations.Exhaustion.limit G ) ) = 1 ) ) ∧ ( ( ( ( GenLimit.InfinitelyManyHallucinations.lowerMembershipPrecision ( «𝒯» z ) G ) = 1 ) ) ∧ ( ( ( GenLimit.InfinitelyManyHallucinations.lowerTailPrecision ( «𝒯» z ) G ) = 1 ) ) ) ) ) )
 ```
 
-Grammar regression for P32: 1095/1095 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P32: 1098/1098 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+
+## P38
+
+SHA-256 of the checked page: `41f10619ba1a4862f4639d53140f800e297e911730f7624e31be991be8949851`
+
+### Theorem 1.1 · `GenLimit.HallucinationRates.Results.theorem_1_1`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ [ Infinite α ] , ( ∃ C : ( GenLimit.Generic.LanguageClass α ) , ( ( ∀ K ∈ C , ( Set.Infinite K ) ) ) ∧ ( ( ( GenLimit.HallucinationRates.RateGeneratable C 0 ) ) ∧ ( ( ¬ ( GenLimit.HallucinationRates.FiniteErrorGeneratable C ) ) ) ) )
+```
+
+### Theorem 1.2 · `GenLimit.HallucinationRates.Results.theorem_1_2`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ [ Infinite α ] , ∀ ( β : ℝ ) , ∀ ( _ : ( 0 < β ) ) , ∀ ( _ : ( β ≤ 1 ) ) , ( ∃ C : ( GenLimit.Generic.LanguageClass α ) , ( ( ∀ K ∈ C , ( Set.Infinite K ) ) ) ∧ ( ( ( GenLimit.HallucinationRates.RateGeneratable C β ) ) ∧ ( ∀ ( β' : ℝ ) , ∀ ( _ : ( β' < β ) ) , ( ¬ ( GenLimit.HallucinationRates.RateGeneratable C β' ) ) ) ) )
+```
+
+### Theorem 1.3 · `GenLimit.HallucinationRates.Results.theorem_1_3`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ [ Infinite α ] , ( ∀ ( β : ℝ ) , ∀ ( _ : ( β < 1 ) ) , ( ¬ ( GenLimit.HallucinationRates.RateGeneratable { K : ( Set α ) | ( Set.Infinite K ) } β ) ) ) ∧ ( ∀ ( G : ( GenLimit.HallucinationRates.FreshGenerator α ) ) , ( ∃ K : ( Set α ) , ( ( Set.Infinite K ) ) ∧ ( ( ∃ x : ( GenLimit.Generic.Stream α ) , ( ( GenLimit.HallucinationRates.Enumeration x K ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.HallucinationRates.prediction G x n ) ∉ K ) ) ) ) ) ) )
+```
+
+### Theorem 1.4 · `GenLimit.HallucinationRates.Results.theorem_1_4`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( order : ( α ≃ ℕ ) ) , ( ∃ C : ( GenLimit.Generic.LanguageClass α ) , ( ( ∀ K ∈ C , ( Set.Infinite K ) ) ) ∧ ( ( ( ∃ G : ( GenLimit.HallucinationRates.FreshGenerator α ) , ( ( GenLimit.HallucinationRates.FiniteErrorGenerates G C ) ∧ ( GenLimit.HallucinationRates.UpperBreadthGeneratesInOrder order G C 0 ) ) ) ) ∧ ( ∀ ( a : ℝ ) , ∀ ( _ : ( 0 < a ) ) , ( ¬ ( ∃ G : ( GenLimit.HallucinationRates.FreshGenerator α ) , ( GenLimit.HallucinationRates.UpperBreadthGeneratesInOrder order G C a ) ) ) ) ) )
+```
+
+### Theorem 1.5 · `GenLimit.HallucinationRates.Results.theorem_1_5`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( order : ( α ≃ ℕ ) ) , ∀ ( β a : ℝ ) , ∀ ( _ : ( 0 < β ) ) , ∀ ( _ : ( β ≤ 1 ) ) , ∀ ( _ : ( 0 ≤ a ) ) , ∀ ( _ : ( a ≤ ( 1 / 2 ) ) ) , ( ∃ C : ( GenLimit.Generic.LanguageClass α ) , ( ( ∀ K ∈ C , ( Set.Infinite K ) ) ) ∧ ( ( ( GenLimit.HallucinationRates.RateWithLowerBreadthGeneratableInOrder order C β a ) ) ∧ ( ( ∀ ( β' : ℝ ) , ∀ ( _ : ( β' < β ) ) , ( ¬ ( GenLimit.HallucinationRates.RateGeneratable C β' ) ) ) ∧ ( ∀ ( a' : ℝ ) , ∀ ( _ : ( a < a' ) ) , ( ¬ ( ∃ G : ( GenLimit.HallucinationRates.FreshGenerator α ) , ( GenLimit.HallucinationRates.UpperBreadthGeneratesInOrder order G C a' ) ) ) ) ) ) )
+```
+
+### Theorem 1.6 · `GenLimit.HallucinationRates.Results.theorem_1_6`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ [ Countable α ] , ∀ [ Infinite α ] , ∀ ( β : ℝ ) , ∀ ( _ : ( 0 < β ) ) , ∀ ( _ : ( β ≤ 1 ) ) , ( ∃ C : ( GenLimit.Generic.LanguageClass α ) , ( ( ∀ K ∈ C , ( Set.Infinite K ) ) ) ∧ ( ( ( GenLimit.HallucinationRates.NonrepeatingRateGeneratable C β ) ) ∧ ( ∀ ( β' : ℝ ) , ∀ ( _ : ( β' < β ) ) , ( ¬ ( GenLimit.HallucinationRates.NonrepeatingRateGeneratable C β' ) ) ) ) )
+```
+
+### Theorem 1.7 · `GenLimit.HallucinationRates.Results.theorem_1_7`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( order : ( α ≃ ℕ ) ) , ∀ ( β a : ℝ ) , ∀ ( _ : ( 0 < β ) ) , ∀ ( _ : ( β ≤ 1 ) ) , ∀ ( _ : ( 0 ≤ a ) ) , ∀ ( _ : ( a ≤ ( 1 / 2 ) ) ) , ( ∃ C : ( GenLimit.Generic.LanguageClass α ) , ( ( ∀ K ∈ C , ( Set.Infinite K ) ) ) ∧ ( ( ( GenLimit.HallucinationRates.NonrepeatingRateWithLowerBreadthGeneratableInOrder order C β a ) ) ∧ ( ( ∀ ( β' : ℝ ) , ∀ ( _ : ( β' < β ) ) , ( ¬ ( GenLimit.HallucinationRates.NonrepeatingRateGeneratable C β' ) ) ) ∧ ( ∀ ( a' : ℝ ) , ∀ ( _ : ( a < a' ) ) , ( ¬ ( ∃ G : ( GenLimit.HallucinationRates.FreshGenerator α ) , ( ( GenLimit.HallucinationRates.NoOutputRepetitions G ) ∧ ( GenLimit.HallucinationRates.UpperBreadthGeneratesInOrder order G C a' ) ) ) ) ) ) ) )
+```
+
+Grammar regression for P38: 697/697 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## P39
 
-SHA-256 of the checked page: `862509e9be5d007ac2ea52edb9f7405a7f5d977cddeb046498c1b9b2988aae04`
+SHA-256 of the checked page: `f11a77cddc7e2b5bcc6a99ebeb7b89e43c3e3f72eb13f85f6660fd749ebe299c`
 
 ### Theorem 3.15 · `GenLimit.DenseGeneration.Results.theorem_3_15`
 
@@ -4563,7 +4662,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( «𝓛» : GenLimit.OracleFamily ) , ∀ ( q : ℕ ) , let R := ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) ; ∀ ( _ : ( 0 < q ) ) , ( depends_only% [ «𝓛» , q ] ( ∃ G : ( GenLimit.DenseGeneration.Randomized.Batch.Strategy q GenLimit.DenseGeneration.Randomized.SingleSeed ) , ∀ ( a : ( ℕ → ℕ ) ) , ∀ ( z : ℕ ) , ∀ ( _ : ( Set.range a = ( «𝓛».language z ) ) ) , ∀ ( _ : ( Function.Injective a ) ) , ( ( ∀ ω : GenLimit.DenseGeneration.Randomized.SingleSeed , ( GenLimit.DenseGeneration.MultiOrder.ValidRun ( fun s => ( GenLimit.DenseGeneration.Randomized.Batch.output (hq := by assumption) G a s ω ) ) ( GenLimit.DenseGeneration.Randomized.Batch.presentation q a ) ( «𝓛».language z ) ) ) ) ∧ ( ( R ≤ ( GenLimit.DenseGeneration.Randomized.lowerDensity ( GenLimit.DenseGeneration.Randomized.Batch.presentation q a ) ( GenLimit.DenseGeneration.Randomized.Batch.output (hq := by assumption) G a ) ( GenLimit.DenseGeneration.Randomized.PriorityLaw.law id ) ( «𝓛».language z ) ) ) ) ) ) ∧ ( ( ∀ ( Ω : Type _ ) , ∀ [ MeasurableSpace Ω ] , ∀ ( G : ( GenLimit.DenseGeneration.Randomized.Batch.Strategy q Ω ) ) , ∀ ( μ : ( MeasureTheory.Measure Ω ) ) , ∀ [ MeasureTheory.IsProbabilityMeasure μ ] , ( ∃ a : ( ℕ → ℕ ) , ( ( Function.Bijective a ) ∧ ( ( GenLimit.DenseGeneration.Randomized.lowerDensity ( GenLimit.DenseGeneration.Randomized.Batch.presentation q a ) ( GenLimit.DenseGeneration.Randomized.Batch.output (hq := by assumption) G a ) μ Set.univ ) ≤ R ) ) ) ) ∧ ( ( ( ( 1 - ( 1 / ( ( ↑ q ) + 1 ) ) ) ≤ R ) ) ∧ ( ( R ≤ 1 ) ) ) )
+∀ ( «𝓛» : GenLimit.OracleFamily ) , ∀ ( q : ℕ ) , let R := ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) ; ∀ ( _ : ( 0 < q ) ) , ( depends_only% [ «𝓛» , q ] ( ∃ G : ( GenLimit.DenseGeneration.Randomized.Batch.Strategy q GenLimit.DenseGeneration.Randomized.SingleSeed ) , ∀ ( a : ( ℕ → ℕ ) ) , ∀ ( z : ℕ ) , ∀ ( _ : ( Set.range a = ( «𝓛».language z ) ) ) , ∀ ( _ : ( Function.Injective a ) ) , ( ( ∀ ω : GenLimit.DenseGeneration.Randomized.SingleSeed , ( GenLimit.DenseGeneration.MultiOrder.ValidRun ( fun s => ( GenLimit.DenseGeneration.Randomized.Batch.output (hq := by assumption) G a s ω ) ) ( GenLimit.DenseGeneration.Randomized.Batch.presentation q a ) ( «𝓛».language z ) ) ) ) ∧ ( ( R ≤ ( GenLimit.DenseGeneration.Randomized.lowerDensity ( GenLimit.DenseGeneration.Randomized.Batch.presentation q a ) ( GenLimit.DenseGeneration.Randomized.Batch.output (hq := by assumption) G a ) ( GenLimit.DenseGeneration.Randomized.PriorityLaw.law id ) ( «𝓛».language z ) ) ) ) ) ) ∧ ( ( ∀ ( Ω : Type _ ) , ∀ [ MeasurableSpace Ω ] , ∀ ( G : ( GenLimit.DenseGeneration.Randomized.Batch.Strategy q Ω ) ) , ∀ ( μ : ( MeasureTheory.Measure Ω ) ) , ∀ [ MeasureTheory.IsProbabilityMeasure μ ] , ( ∃ a : ( ℕ → ℕ ) , ( ( Function.Bijective a ) ∧ ( ( GenLimit.DenseGeneration.Randomized.lowerDensity ( GenLimit.DenseGeneration.Randomized.Batch.presentation q a ) ( GenLimit.DenseGeneration.Randomized.Batch.output (hq := by assumption) G a ) μ Set.univ ) ≤ R ) ) ) ) ∧ ( ( ( ( 1 - ( 1 / ( q + 1 ) ) ) ≤ R ) ) ∧ ( ( R ≤ 1 ) ) ) )
 ```
 
 ### Theorem 5.2 · `GenLimit.DenseGeneration.Results.theorem_5_2`
@@ -4618,4 +4717,212 @@ Recovered proposition P′:
 ∀ ( «𝓛» : GenLimit.OracleFamily ) , ∀ ( x : ( ℕ → ℕ ) ) , ∀ ( K' : GenLimit.Language ) , ∀ ( z : ℕ ) , ∀ ( _ : ( Set.range x = K' ) ) , ∀ ( _ : ( Set.Infinite K' ) ) , ∀ ( _ : ( binrel% HasSubset.Subset K' ( «𝓛».language z ) ) ) , ∀ ( α : ℝ ) , ∀ ( _ : ( ( GenLimit.PatientScope.relativeLowerDensity K' ( «𝓛».language z ) ( GenLimit.OracleFamily.infinite' «𝓛» z ) ) = α ) ) , ( ( α / 2 ) ≤ ( GenLimit.PartialEnumeration.partialPatientLowerDensity «𝓛» x z ) )
 ```
 
-Grammar regression for P39: 980/980 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for P39: 996/996 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+
+## P43
+
+SHA-256 of the checked page: `7e52cd96738445ee40e1fd5579e877ce89cf8383add07d930f26f4705bcfe39c`
+
+### Theorem 3.1 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_3_1`
+
+- The body begins with Setting A; the check reads the setting's text in place of the mark
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( X : Type ) , ∀ ( H : ( PredictionToGeneration.HypothesisClass X ) ) , ∀ ( _ : ( PredictionToGeneration.UUS H ) ) , ∀ ( _ : ( ∃ h : ( PredictionToGeneration.Hypothesis X ) , ( H h ) ) ) , ∀ ( T : ℕ ) , let M := ( PredictionToGeneration.MF H T ) ; ( ( ( PredictionToGeneration.MFForces H T M ) ) ∧ ( ∀ ( m : ℕ ) , ∀ ( _ : ( PredictionToGeneration.MFForces H T m ) ) , ( m ≤ M ) ) ) ∧ ( ( depends_only% [ X , H , T ] ( ∃ G : ( PredictionToGeneration.Generator X ) , ∀ ( xs : ( List X ) ) , ∀ ( _ : ( List.Nodup xs ) ) , ∀ ( _ : ( List.length xs = T ) ) , ∀ ( h_2 : ( PredictionToGeneration.Hypothesis X ) ) , ∀ ( _ : ( H h_2 ) ) , ∀ ( _ : ( PredictionToGeneration.Realizes h_2 ( PredictionToGeneration.Generator.play G xs ) ) ) , ( ( PredictionToGeneration.mistakes h_2 ( PredictionToGeneration.Generator.play G xs ) ) ≤ M ) ) ) ∧ ( ∀ ( G : ( PredictionToGeneration.Generator X ) ) , ( ∃ xs : ( List X ) , ∃ h : ( PredictionToGeneration.Hypothesis X ) , ( ( List.Nodup xs ) ∧ ( ( List.length xs = T ) ∧ ( ( H h ) ∧ ( ( PredictionToGeneration.Realizes h ( PredictionToGeneration.Generator.play G xs ) ) ∧ ( M ≤ ( PredictionToGeneration.mistakes h ( PredictionToGeneration.Generator.play G xs ) ) ) ) ) ) ) ) ) )
+```
+
+### Theorem 3.2 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_3_2`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( X : Type ) , ∀ ( H : ( PredictionToGeneration.HypothesisClass X ) ) , ∀ ( _ : ( PredictionToGeneration.UUS H ) ) , ( ∀ ( _ : ( ∃ h : ( PredictionToGeneration.Hypothesis X ) , ( H h ) ) ) , ∀ ( B : ℕ ) , ( ( ¬ ( PredictionToGeneration.WellFoundedForces ( PredictionToGeneration.RealizableBad H ( B + 1 ) ) [] ) ) ) ↔ ( ( ∃ G : ( PredictionToGeneration.Generator X ) , ( PredictionToGeneration.UniformMistakeBound G H B ) ) ) ) ∧ ( ( ∀ ( G : ( PredictionToGeneration.Generator X ) ) , ∀ ( B : ℕ ) , ( ( PredictionToGeneration.UniformMistakeBound G H B ) ↔ ( PredictionToGeneration.InfiniteMistakeBound G H B ) ) ) ∧ ( ∀ ( m : ℕ ) , ∀ ( _ : ( PredictionToGeneration.WellFoundedForces ( PredictionToGeneration.RealizableBad H m ) [] ) ) , ∀ ( G : ( PredictionToGeneration.Generator X ) ) , ( ∃ h_1 : ( PredictionToGeneration.Hypothesis X ) , ( ( H h_1 ) ) ∧ ( depends_only% [ X , H , m , G , h_1 ] ( ∃ D : ( PredictionToGeneration.PositiveContinuation h_1 List.nil ) , ∃ T : ℕ , ∀ ( n : ℕ ) , ( m ≤ ( PredictionToGeneration.mistakes h_1 ( PredictionToGeneration.Generator.play G ( PredictionToGeneration.PositiveContinuation.history D ( T + n ) ) ) ) ) ) ) ) ) )
+```
+
+### Theorem 3.3 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_3_3`
+
+- The body begins with Setting A; the check reads the setting's text in place of the mark
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( X : Type ) , ∀ ( H : ( PredictionToGeneration.HypothesisClass X ) ) , ∀ ( _ : ( PredictionToGeneration.UUS H ) ) , ∀ ( _ : ( ∃ h : ( PredictionToGeneration.Hypothesis X ) , ( H h ) ) ) , ( ( ( PredictionToGeneration.RealizableNoRegret H ) ↔ ( Asymptotics.IsLittleO Filter.atTop ( fun ( t : ℕ ) => ( ( PredictionToGeneration.MF H t ) : ℝ ) ) ( fun ( t : ℕ ) => ( t : ℝ ) ) ) ) ) ∧ ( ∀ ( b : ( ℕ → ℝ ) ) , ∀ ( _ : ( Monotone b ) ) , ∀ ( _ : ( ∀ c : ℝ , ( ∃ t : ℕ , ( c < ( b t ) ) ) ) ) , ∀ ( _ : ( ∀ ( t : ℕ ) , 1 ≤ t → ( 1 ≤ ( b t ) ) ) ) , ∀ ( _ : ( ∀ ( t : ℕ ) , 1 ≤ t → ( ( PredictionToGeneration.MF H t ) ≤ ( b t ) ) ) ) , depends_only% [ X , H , b ] ( ∃ G : ( PredictionToGeneration.Generator X ) , ∀ ( xs : ( List X ) ) , ∀ ( _ : ( List.Nodup xs ) ) , ∀ ( _ : ( 1 ≤ List.length xs ) ) , ∀ ( h_6 : ( PredictionToGeneration.Hypothesis X ) ) , ∀ ( _ : ( H h_6 ) ) , ∀ ( _ : ( PredictionToGeneration.Realizes h_6 ( PredictionToGeneration.Generator.play G xs ) ) ) , ( ( PredictionToGeneration.mistakes h_6 ( PredictionToGeneration.Generator.play G xs ) ) ≤ ( 4 * ( b ( List.length xs ) ) ) ) ) )
+```
+
+### Theorem 3.4 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_3_4`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+( ( ∀ ( k : ℕ ) , 1 ≤ k → ( ( Countable ( Subtype ( PredictionToGeneration.Blocks.BoundedClass ( fun n => ( n + 1 ) ) k ) ) ) ∧ ( ( PredictionToGeneration.UUS ( PredictionToGeneration.Blocks.BoundedClass ( fun n => ( n + 1 ) ) k ) ) ∧ ( ( ∀ ( T : ℕ ) , 1 ≤ T → ( ( PredictionToGeneration.MF ( PredictionToGeneration.Blocks.BoundedClass ( fun n => ( n + 1 ) ) k ) T ) = 1 ) ) ∧ ( ∀ m : ℕ , ( ( PredictionToGeneration.WellFoundedForces ( PredictionToGeneration.RealizableBad ( PredictionToGeneration.Blocks.BoundedClass ( fun n => ( n + 1 ) ) k ) m ) [] ) ↔ ( m ≤ k ) ) ) ) ) ) ) ) ∧ ( ( ( ( Countable ( Subtype ( PredictionToGeneration.Blocks.Class ( fun n => ( n + 1 ) ) ( fun ( x : ℕ ) => 1 ) ) ) ) ) ∧ ( ( ( PredictionToGeneration.UUS ( PredictionToGeneration.Blocks.Class ( fun n => ( n + 1 ) ) ( fun ( x : ℕ ) => 1 ) ) ) ) ∧ ( ( ( ∀ ( T : ℕ ) , 1 ≤ T → ( ( PredictionToGeneration.MF ( PredictionToGeneration.Blocks.Class ( fun n => ( n + 1 ) ) ( fun ( x : ℕ ) => 1 ) ) T ) = 1 ) ) ) ∧ ( ( ∀ m : ℕ , ( PredictionToGeneration.WellFoundedForces ( PredictionToGeneration.RealizableBad ( PredictionToGeneration.Blocks.Class ( fun n => ( n + 1 ) ) ( fun ( x : ℕ ) => 1 ) ) m ) [] ) ) ) ) ) ) ∧ ( ∀ ( size : ( ℕ → ℕ ) ) , ∀ ( _ : ( ∀ n : ℕ , ( 0 < ( size n ) ) ) ) , ∀ ( T : ℕ ) , ( ( PredictionToGeneration.MF ( PredictionToGeneration.Blocks.BoundedClass size 0 ) T ) = 0 ) ) )
+```
+
+### Theorem 3.5 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_3_5`
+
+- The body begins with Setting A; the check reads the setting's text in place of the mark
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( X : Type ) , ∀ ( H : ( PredictionToGeneration.HypothesisClass X ) ) , ∀ ( _ : ( PredictionToGeneration.UUS H ) ) , ∀ ( _ : ( ∃ h : ( PredictionToGeneration.Hypothesis X ) , ( H h ) ) ) , ∀ ( d : ℕ ) , ∀ ( _ : ( ∀ T : ℕ , ( ( PredictionToGeneration.MF H T ) ≤ d ) ) ) , ∀ ( r : ( ℕ → ℕ ) ) , ∀ ( _ : ( ∀ ( i j : ℕ ) , ( ( i ≤ j ) → ( ( r i ) ≤ ( r j ) ) ) ) ) , ∀ ( _ : ( ∀ b : ℕ , ( ∃ t : ℕ , ( b < ( r t ) ) ) ) ) , ∀ ( _ : ( ∀ ( t : ℕ ) , 1 ≤ t → ( 1 ≤ ( r t ) ) ) ) , depends_only% [ X , H , d , r ] ( ∃ G : ( PredictionToGeneration.Generator X ) , ∀ ( xs : ( List X ) ) , ∀ ( _ : ( List.Nodup xs ) ) , ∀ ( _ : ( 1 ≤ List.length xs ) ) , ∀ ( h_2 : ( PredictionToGeneration.Hypothesis X ) ) , ∀ ( _ : ( H h_2 ) ) , ∀ ( _ : ( PredictionToGeneration.Realizes h_2 ( PredictionToGeneration.Generator.play G xs ) ) ) , ( ( PredictionToGeneration.mistakes h_2 ( PredictionToGeneration.Generator.play G xs ) ) ≤ ( d * ( r ( List.length xs ) ) ) ) )
+```
+
+### Theorem 3.6 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_3_6`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( f : ( ℕ → ℕ ) ) , let «ℋ_f» := ( PredictionToGeneration.ArbitraryProfiles.H f ) ; ∀ ( _ : ( Monotone f ) ) , ( ∀ ( _ : ( ∀ ( t : ℕ ) , 1 ≤ t → ( ( 1 ≤ ( f t ) ) ∧ ( ( f t ) ≤ t ) ) ) ) , ( ( Countable ( Subtype «ℋ_f» ) ) ) ∧ ( ( ( PredictionToGeneration.UUS «ℋ_f» ) ) ∧ ( ( ∀ ( T : ℕ ) , 4 ≤ T → ( ( ( f ( ( T / 4 ) : ℕ ) ) ≤ ( PredictionToGeneration.MF «ℋ_f» T ) ) ∧ ( ( PredictionToGeneration.MF «ℋ_f» T ) ≤ ( f ( 8 * T ) ) ) ) ) ) ) ) ∧ ( ∀ ( _ : ( ∀ ( t : ℕ ) , 1 ≤ t → ( ( f t ) ≤ t ) ) ) , ∀ ( _ : ( ∃ C : ℕ , ( ∃ N : ℕ , ( ∀ ( t : ℕ ) , N ≤ t → ( ( f ( 8 * t ) ) ≤ ( C * ( f t ) ) ) ) ) ) ) , ( Asymptotics.IsTheta Filter.atTop ( fun ( t : ℕ ) => ( ( PredictionToGeneration.MF «ℋ_f» t ) : ℝ ) ) ( fun ( t : ℕ ) => ( ( f t ) : ℝ ) ) ) )
+```
+
+### Theorem 4.1 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_4_1`
+
+- The body begins with Setting A; the check reads the setting's text in place of the mark
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( X : Type ) , ∀ ( H : ( PredictionToGeneration.HypothesisClass X ) ) , ∀ ( _ : ( PredictionToGeneration.UUS H ) ) , ∀ ( _ : ( ∃ h : ( PredictionToGeneration.Hypothesis X ) , ( H h ) ) ) , ∀ ( T : ℕ ) , let S := ( PredictionToGeneration.SMF H T ) ; ( ( ( PredictionToGeneration.SMFForces H T S ) ) ∧ ( ∀ ( m : ℤ ) , ∀ ( _ : ( PredictionToGeneration.SMFForces H T m ) ) , ( m ≤ S ) ) ) ∧ ( ( depends_only% [ X , H , T ] ( ∃ G : ( PredictionToGeneration.Generator X ) , ∀ ( xs : ( List X ) ) , ∀ ( _ : ( List.Nodup xs ) ) , ∀ ( _ : ( List.length xs = T ) ) , ∀ ( h_2 : ( PredictionToGeneration.Hypothesis X ) ) , ∀ ( _ : ( H h_2 ) ) , ( ( PredictionToGeneration.regret h_2 ( PredictionToGeneration.Generator.play G xs ) ) ≤ S ) ) ) ∧ ( ∀ ( G : ( PredictionToGeneration.Generator X ) ) , ( ∃ xs : ( List X ) , ∃ h : ( PredictionToGeneration.Hypothesis X ) , ( ( List.Nodup xs ) ∧ ( ( List.length xs = T ) ∧ ( ( H h ) ∧ ( S ≤ ( PredictionToGeneration.regret h ( PredictionToGeneration.Generator.play G xs ) ) ) ) ) ) ) ) )
+```
+
+### Theorem 4.2 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_4_2`
+
+- The body begins with Setting A; the check reads the setting's text in place of the mark
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( X : Type ) , ∀ ( H : ( PredictionToGeneration.HypothesisClass X ) ) , ∀ ( _ : ( PredictionToGeneration.UUS H ) ) , ∀ ( _ : ( ∃ h : ( PredictionToGeneration.Hypothesis X ) , ( H h ) ) ) , ( ( ( PredictionToGeneration.AgnosticNoRegret H ) ↔ ( Asymptotics.IsLittleO Filter.atTop ( fun ( t : ℕ ) => ( ( PredictionToGeneration.SMF H t ) : ℝ ) ) ( fun ( t : ℕ ) => ( t : ℝ ) ) ) ) ) ∧ ( ∀ ( b : ( ℕ → ℝ ) ) , ∀ ( _ : ( Monotone b ) ) , ∀ ( _ : ( ∀ c : ℝ , ( ∃ t : ℕ , ( c < ( b t ) ) ) ) ) , ∀ ( _ : ( ∀ ( t : ℕ ) , 1 ≤ t → ( 1 ≤ ( b t ) ) ) ) , ∀ ( _ : ( ∀ t : ℕ , ( ( PredictionToGeneration.SMF H t ) ≤ ( b t ) ) ) ) , depends_only% [ X , H , b ] ( ∃ G : ( PredictionToGeneration.Generator X ) , ∀ ( xs : ( List X ) ) , ∀ ( _ : ( List.Nodup xs ) ) , ∀ ( _ : ( 1 ≤ List.length xs ) ) , ∀ ( h_6 : ( PredictionToGeneration.Hypothesis X ) ) , ∀ ( _ : ( H h_6 ) ) , ( ( PredictionToGeneration.regret h_6 ( PredictionToGeneration.Generator.play G xs ) ) ≤ ( 4 * ( b ( List.length xs ) ) ) ) ) )
+```
+
+### Theorem 4.4 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_4_4`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+let «ℋ_pair» := PredictionToGeneration.PairedPoints.H ; ( ( ∃ code : ( ( ↥ { h : ( PredictionToGeneration.Hypothesis PredictionToGeneration.PairedPoints.Point ) | ( «ℋ_pair» h ) } ) → ℕ ) , ∀ ( a b : ( ↥ { h : ( PredictionToGeneration.Hypothesis PredictionToGeneration.PairedPoints.Point ) | ( «ℋ_pair» h ) } ) ) , ∀ ( _ : ( ( code a ) = ( code b ) ) ) , ( a = b ) ) ) ∧ ( ( ( PredictionToGeneration.UUS «ℋ_pair» ) ) ∧ ( ( ( PredictionToGeneration.UniformMistakeBound PredictionToGeneration.PairedPoints.generator «ℋ_pair» 2 ) ) ∧ ( ∀ ( T : ℕ ) , ( ( ( PredictionToGeneration.MF «ℋ_pair» T ) ≤ 2 ) ∧ ( T ≤ ( 3 * ( PredictionToGeneration.SMF «ℋ_pair» T ) ) ) ) ) ) )
+```
+
+### Theorem 4.5 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_4_5`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( f : ( ℕ → ℕ ) ) , let «ℋ_f» := ( PredictionToGeneration.ArbitraryProfiles.H f ) ; ∀ ( _ : ( Monotone f ) ) , ( ∀ ( _ : ( ∀ ( t : ℕ ) , 1 ≤ t → ( ( 1 ≤ ( f t ) ) ∧ ( ( f t ) ≤ t ) ) ) ) , ( ( Countable ( Subtype «ℋ_f» ) ) ) ∧ ( ( ( PredictionToGeneration.UUS «ℋ_f» ) ) ∧ ( ( ∀ ( T : ℕ ) , 4 ≤ T → ( ( ( f ( ( T / 4 ) : ℕ ) ) ≤ ( PredictionToGeneration.MF «ℋ_f» T ) ) ∧ ( ( ( PredictionToGeneration.MF «ℋ_f» T ) ≤ ( PredictionToGeneration.SMF «ℋ_f» T ) ) ∧ ( ( PredictionToGeneration.SMF «ℋ_f» T ) ≤ ( f ( 8 * T ) ) ) ) ) ) ) ) ) ∧ ( ∀ ( _ : ( ∀ ( t : ℕ ) , 1 ≤ t → ( ( f t ) ≤ t ) ) ) , ∀ ( _ : ( ∃ C : ℕ , ( ∃ N : ℕ , ( ∀ ( t : ℕ ) , N ≤ t → ( ( f ( 8 * t ) ) ≤ ( C * ( f t ) ) ) ) ) ) ) , ( Asymptotics.IsTheta Filter.atTop ( fun ( t : ℕ ) => ( ( PredictionToGeneration.SMF «ℋ_f» t ) : ℝ ) ) ( fun ( t : ℕ ) => ( ( f t ) : ℝ ) ) ) )
+```
+
+### Theorem 5.1 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_5_1`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( a b : PredictionToGeneration.GenerationCriterion ) , ( ( ∀ ( X : Type ) , ∀ ( H : ( PredictionToGeneration.HypothesisClass X ) ) , ∀ ( _ : ( PredictionToGeneration.UUS H ) ) , ∀ ( _ : ( ∃ h_1 : ( PredictionToGeneration.Hypothesis X ) , ( H h_1 ) ) ) , ∀ ( _ : ( PredictionToGeneration.GenerationCriterion.Holds a H ) ) , ( PredictionToGeneration.GenerationCriterion.Holds b H ) ) ↔ ( ( PredictionToGeneration.GenerationCriterion.Reaches a b ) ) ) ∧ ( ( ∀ ( _ : ( ¬ ( PredictionToGeneration.GenerationCriterion.Reaches a b ) ) ) , ( ∃ X : Type , ∃ H : ( PredictionToGeneration.HypothesisClass X ) , ( ( PredictionToGeneration.UUS H ) ) ∧ ( ( ( ∃ h_1 : ( PredictionToGeneration.Hypothesis X ) , ( H h_1 ) ) ) ∧ ( ( ( PredictionToGeneration.GenerationCriterion.Holds a H ) ) ∧ ( ( ¬ ( PredictionToGeneration.GenerationCriterion.Holds b H ) ) ) ) ) ) ) ∧ ( ∀ ( _ : ( PredictionToGeneration.GenerationCriterion.Reaches a b ) ) , ∀ ( _ : ( a ≠ b ) ) , ( ∃ X : Type , ∃ H : ( PredictionToGeneration.HypothesisClass X ) , ( ( PredictionToGeneration.UUS H ) ) ∧ ( ( ( ∃ h_2 : ( PredictionToGeneration.Hypothesis X ) , ( H h_2 ) ) ) ∧ ( ( ( PredictionToGeneration.GenerationCriterion.Holds b H ) ) ∧ ( ( ¬ ( PredictionToGeneration.GenerationCriterion.Holds a H ) ) ) ) ) ) ) )
+```
+
+### Theorem 5.3 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_5_3`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( X : Type ) , ∀ ( F : ( Finset ( PredictionToGeneration.Hypothesis X ) ) ) , ∀ ( _ : ( PredictionToGeneration.UUS ( fun h => ( h ∈ F ) ) ) ) , ∀ ( _ : ( Finset.Nonempty F ) ) , ( ( ∃ G : ( PredictionToGeneration.Generator X ) , ( PredictionToGeneration.UniformMistakeBound G ( fun h => ( h ∈ F ) ) ( Nat.floor ( Real.logb 2 ( Finset.card F ) ) ) ) ) ) ∧ ( ( ( ∀ T : ℕ , ( ( PredictionToGeneration.SMF ( fun h => ( h ∈ F ) ) T ) ≤ ( Real.sqrt ( ( 8 * T ) * ( Real.logb 2 ( Finset.card F ) ) ) ) ) ) ) ∧ ( ( Asymptotics.IsLittleO Filter.atTop ( fun ( t : ℕ ) => ( ( PredictionToGeneration.SMF ( fun h => ( h ∈ F ) ) t ) : ℝ ) ) ( fun ( t : ℕ ) => ( t : ℝ ) ) ) ) )
+```
+
+### Theorem 6.1 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_6_1`
+
+- The body begins with Setting A; the check reads the setting's text in place of the mark
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( X : Type ) , ∀ ( H : ( PredictionToGeneration.HypothesisClass X ) ) , ∀ ( _ : ( PredictionToGeneration.UUS H ) ) , ∀ ( _ : ( ∃ h : ( PredictionToGeneration.Hypothesis X ) , ( H h ) ) ) , ∀ ( d : ℕ ) , ( ∀ ( T : ℕ ) , ∀ ( _ : ( PredictionToGeneration.LdimLE H d ) ) , ( ( PredictionToGeneration.MF H T ) ≤ ( Nat.floor ( Real.logb 2 ( Finset.sum ( Finset.range ( ( Min.min d ( 2 * T ) ) + 1 ) ) ( fun i => ( Nat.choose ( 2 * T ) i ) ) ) ) ) ) ) ∧ ( ( ∀ ( T : ℕ ) , ∀ ( _ : ( 0 < d ) ) , ∀ ( _ : ( PredictionToGeneration.LdimLE H d ) ) , ( ( PredictionToGeneration.MF H T ) ≤ ( ( 4 * d ) * ( Real.logb 2 ( 1 + ( T / d ) ) ) ) ) ) ∧ ( ( ∀ ( _ : ( 0 < d ) ) , ∀ ( _ : ( PredictionToGeneration.LdimLE H d ) ) , depends_only% [ X , H , d ] ( ∃ G : ( PredictionToGeneration.Generator X ) , ∀ ( xs : ( List X ) ) , ∀ ( _ : ( List.Nodup xs ) ) , ∀ ( _ : ( 1 ≤ List.length xs ) ) , ∀ ( h_4 : ( PredictionToGeneration.Hypothesis X ) ) , ∀ ( _ : ( H h_4 ) ) , ∀ ( _ : ( PredictionToGeneration.Realizes h_4 ( PredictionToGeneration.Generator.play G xs ) ) ) , ( ( PredictionToGeneration.mistakes h_4 ( PredictionToGeneration.Generator.play G xs ) ) ≤ ( 4 + ( ( 16 * d ) * ( PredictionToGeneration.ldimLog d ( List.length xs ) ) ) ) ) ) ) ∧ ( ∀ ( _ : ( 0 < d ) ) , ∀ ( _ : ( PredictionToGeneration.LdimLE H d ) ) , ( Asymptotics.IsLittleO Filter.atTop ( fun ( t : ℕ ) => ( ( PredictionToGeneration.MF H t ) : ℝ ) ) ( fun ( t : ℕ ) => ( t : ℝ ) ) ) ) ) )
+```
+
+### Theorem 6.2 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_6_2`
+
+- The body begins with Setting A; the check reads the setting's text in place of the mark
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( X : Type ) , ∀ ( H : ( PredictionToGeneration.HypothesisClass X ) ) , ∀ ( _ : ( PredictionToGeneration.UUS H ) ) , ∀ ( _ : ( ∃ h : ( PredictionToGeneration.Hypothesis X ) , ( H h ) ) ) , ∀ ( d : ℕ ) , ( ∀ ( T : ℕ ) , ∀ ( _ : ( PredictionToGeneration.LdimLE H d ) ) , ∀ ( η : ℝ ) , ∀ ( _ : ( 0 < η ) ) , ∀ ( _ : ( η ≤ ( 1 / 2 ) ) ) , ( ( PredictionToGeneration.SMF H T ) ≤ ( ( ( Real.logb 2 ( PredictionToGeneration.sauer ( 2 * T ) d ) ) / η ) + ( η * T ) ) ) ) ∧ ( ( ∀ ( T : ℕ ) , ∀ ( _ : ( 0 < d ) ) , ∀ ( _ : ( PredictionToGeneration.LdimLE H d ) ) , ( ( PredictionToGeneration.SMF H T ) ≤ ( 4 * ( Real.sqrt ( ( d * T ) * ( Real.logb 2 ( 1 + ( T / d ) ) ) ) ) ) ) ) ∧ ( ( ∀ ( _ : ( 0 < d ) ) , ∀ ( _ : ( PredictionToGeneration.LdimLE H d ) ) , depends_only% [ X , H , d ] ( ∃ G : ( PredictionToGeneration.Generator X ) , ∀ ( xs : ( List X ) ) , ∀ ( _ : ( List.Nodup xs ) ) , ∀ ( _ : ( 1 ≤ List.length xs ) ) , ∀ ( h_4 : ( PredictionToGeneration.Hypothesis X ) ) , ∀ ( _ : ( H h_4 ) ) , ( ( PredictionToGeneration.regret h_4 ( PredictionToGeneration.Generator.play G xs ) ) ≤ ( 4 + ( 16 * ( Real.sqrt ( ( d * ( List.length xs ) ) * ( PredictionToGeneration.ldimLog d ( List.length xs ) ) ) ) ) ) ) ) ) ∧ ( ∀ ( _ : ( 0 < d ) ) , ∀ ( _ : ( PredictionToGeneration.LdimLE H d ) ) , ( Asymptotics.IsLittleO Filter.atTop ( fun ( t : ℕ ) => ( ( PredictionToGeneration.SMF H t ) : ℝ ) ) ( fun ( t : ℕ ) => ( t : ℝ ) ) ) ) ) )
+```
+
+### Theorem 6.3 · `GenLimit.NoRegretLanguageGeneration.Results.theorem_6_3`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the Lean export: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( d : ℕ ) , ∀ ( _ : 2 ≤ d ) , let «ℋ_d» := ( PredictionToGeneration.Sharpness.H d ) ; ( ( ( Countable ( Subtype «ℋ_d» ) ) ) ∧ ( ( ( PredictionToGeneration.UUS «ℋ_d» ) ) ∧ ( ( ( PredictionToGeneration.LdimLE «ℋ_d» d ) ) ∧ ( ( ( PredictionToGeneration.Shatters «ℋ_d» d ) ) ∧ ( ( ∀ ( T : ℕ ) , 3 ≤ T → ( ( ( ( d * ( Real.logb 2 ( 1 + ( T / d ) ) ) ) / 16 ) ≤ ( PredictionToGeneration.MF «ℋ_d» T ) ) ∧ ( ( PredictionToGeneration.MF «ℋ_d» T ) ≤ ( ( 8 * d ) * ( Real.logb 2 ( 1 + ( T / d ) ) ) ) ) ) ) ) ) ) ) ) ∧ ( ( Asymptotics.IsTheta Filter.atTop ( fun ( T : ℕ ) => ( ( PredictionToGeneration.MF «ℋ_d» T ) : ℝ ) ) ( fun ( T : ℕ ) => ( ( d * ( Real.log ( 1 + ( T / d ) ) ) ) : ℝ ) ) ) )
+```
+
+Grammar regression for P43: 1493/1493 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.

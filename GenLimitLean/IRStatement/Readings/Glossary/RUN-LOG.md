@@ -2,45 +2,47 @@
 
 Written by `glossary.py` from the saved glossary pages; do not edit.
 
-- P00: 39/41 library labels have a checked definition; 2 without; 1944/1944 random trees recovered
-- P00A: 13/16 library labels have a checked definition; 3 without; 649/649 random trees recovered
+- P00: 39/41 library labels have a checked definition; 2 without; 1942/1942 random trees recovered
+- P00A: 13/16 library labels have a checked definition; 3 without; 650/650 random trees recovered
 - P01: 0/0 library labels have a checked definition; 0 without; 0/0 random trees recovered
-- P02: 19/20 library labels have a checked definition; 1 without; 940/940 random trees recovered
-- P03: 32/44 library labels have a checked definition; 12 without; 1591/1591 random trees recovered
-- P04: 6/7 library labels have a checked definition; 1 without; 297/297 random trees recovered
-- P05: 36/46 library labels have a checked definition; 10 without; 1791/1791 random trees recovered
-- P06: 8/8 library labels have a checked definition; 0 without; 396/396 random trees recovered
-- P07: 21/26 library labels have a checked definition; 5 without; 1047/1047 random trees recovered
-- P08: 5/5 library labels have a checked definition; 0 without; 247/247 random trees recovered
+- P02: 19/20 library labels have a checked definition; 1 without; 948/948 random trees recovered
+- P03: 32/44 library labels have a checked definition; 12 without; 1598/1598 random trees recovered
+- P04: 6/7 library labels have a checked definition; 1 without; 299/299 random trees recovered
+- P05: 36/46 library labels have a checked definition; 10 without; 1799/1799 random trees recovered
+- P06: 8/8 library labels have a checked definition; 0 without; 399/399 random trees recovered
+- P07: 21/26 library labels have a checked definition; 5 without; 1045/1045 random trees recovered
+- P08: 5/5 library labels have a checked definition; 0 without; 250/250 random trees recovered
 - P09: 8/8 library labels have a checked definition; 0 without; 399/399 random trees recovered
-- P10: 10/10 library labels have a checked definition; 0 without; 497/497 random trees recovered
-- P11: 29/66 library labels have a checked definition; 37 without; 1443/1443 random trees recovered
-- P12: 19/19 library labels have a checked definition; 0 without; 942/942 random trees recovered
+- P10: 10/10 library labels have a checked definition; 0 without; 500/500 random trees recovered
+- P11: 29/66 library labels have a checked definition; 37 without; 1446/1446 random trees recovered
+- P12: 19/19 library labels have a checked definition; 0 without; 949/949 random trees recovered
 - P13: 11/18 library labels have a checked definition; 7 without; 548/548 random trees recovered
 - P14: 9/9 library labels have a checked definition; 0 without; 450/450 random trees recovered
-- P15: 13/19 library labels have a checked definition; 6 without; 644/644 random trees recovered
-- P16: 9/12 library labels have a checked definition; 3 without; 445/445 random trees recovered
-- P17: 32/48 library labels have a checked definition; 16 without; 1594/1594 random trees recovered
-- P18: 16/21 library labels have a checked definition; 5 without; 791/791 random trees recovered
-- P19: 6/6 library labels have a checked definition; 0 without; 298/298 random trees recovered
+- P15: 13/19 library labels have a checked definition; 6 without; 648/648 random trees recovered
+- P16: 9/12 library labels have a checked definition; 3 without; 448/448 random trees recovered
+- P17: 32/48 library labels have a checked definition; 16 without; 1597/1597 random trees recovered
+- P18: 16/21 library labels have a checked definition; 5 without; 799/799 random trees recovered
+- P19: 6/6 library labels have a checked definition; 0 without; 300/300 random trees recovered
 - P20: 10/14 library labels have a checked definition; 4 without; 500/500 random trees recovered
-- P21: 21/26 library labels have a checked definition; 5 without; 1046/1046 random trees recovered
-- P22: 17/22 library labels have a checked definition; 5 without; 845/845 random trees recovered
-- P23: 15/29 library labels have a checked definition; 14 without; 749/749 random trees recovered
-- P24: 18/20 library labels have a checked definition; 2 without; 899/899 random trees recovered
-- P25: 4/13 library labels have a checked definition; 9 without; 198/198 random trees recovered
-- P26: 17/30 library labels have a checked definition; 13 without; 844/844 random trees recovered
-- P27: 12/12 library labels have a checked definition; 0 without; 591/591 random trees recovered
-- P28: 26/28 library labels have a checked definition; 2 without; 1287/1287 random trees recovered
-- P29: 11/17 library labels have a checked definition; 6 without; 548/548 random trees recovered
-- P30: 4/11 library labels have a checked definition; 7 without; 199/199 random trees recovered
-- P31: 17/30 library labels have a checked definition; 13 without; 846/846 random trees recovered
-- P32: 20/28 library labels have a checked definition; 8 without; 994/994 random trees recovered
-- P39: 21/28 library labels have a checked definition; 7 without; 1036/1036 random trees recovered
+- P21: 21/26 library labels have a checked definition; 5 without; 1048/1048 random trees recovered
+- P22: 17/22 library labels have a checked definition; 5 without; 848/848 random trees recovered
+- P23: 15/29 library labels have a checked definition; 14 without; 745/745 random trees recovered
+- P24: 18/20 library labels have a checked definition; 2 without; 900/900 random trees recovered
+- P25: 4/13 library labels have a checked definition; 9 without; 199/199 random trees recovered
+- P26: 17/30 library labels have a checked definition; 13 without; 846/846 random trees recovered
+- P27: 12/12 library labels have a checked definition; 0 without; 600/600 random trees recovered
+- P28: 26/28 library labels have a checked definition; 2 without; 1292/1292 random trees recovered
+- P29: 12/17 library labels have a checked definition; 5 without; 598/598 random trees recovered
+- P30: 4/11 library labels have a checked definition; 7 without; 200/200 random trees recovered
+- P31: 18/30 library labels have a checked definition; 12 without; 898/898 random trees recovered
+- P32: 20/28 library labels have a checked definition; 8 without; 997/997 random trees recovered
+- P38: 12/13 library labels have a checked definition; 1 without; 600/600 random trees recovered
+- P39: 21/28 library labels have a checked definition; 7 without; 1038/1038 random trees recovered
+- P43: 0/0 library labels have a checked definition; 0 without; 0/0 random trees recovered
 
 ## P00
 
-SHA-256 of the checked page: `f9c1c339fb63d68ba5178e8d2f09083c0ba710e513cca266310aa755bd145489`
+SHA-256 of the checked page: `144f49881140a285e6f5e38be7d6e78eec6cd45d6f370293d2e0354bc175eb89`
 
 ### *abstract identifiable* · `GenLimit.Gold.Abstract.Identifiable`
 
@@ -728,7 +730,7 @@ SHA-256 of the checked page: `e7237929b36c807c88971be7ebd9d921ec0a896393e9fc1fd2
 
 ## P02
 
-SHA-256 of the checked page: `f0ca725f790bd51d5878e879830fd6b30f571cf35e266fffce5a5911bb1b1550`
+SHA-256 of the checked page: `7d0b37e38d107d430759a17e1d5d172019a5154f6423d4685027d6d69f1f9150`
 
 ### *eventually unbounded closure* · `GenLimit.LiRamanTewari.EventuallyUnboundedClosure`
 
@@ -979,7 +981,7 @@ Recovered proposition P′:
 
 ## P03
 
-SHA-256 of the checked page: `79397a6d1311ffff999d9aa3dc587197945eea155a57f6c2fd7c4ef13522fadf`
+SHA-256 of the checked page: `e8d613087fef51fe993b79cfee91727e0641a5c41e110585470430d2082f49d5`
 
 ### *almost exponential identifiable* · `GenLimit.HallucinationModeCollapse.AlmostExponentialIdentifiable`
 
@@ -1095,7 +1097,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( C : ( GenLimit.Generic.LanguageFamily ℕ ) ) , ∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , ( ( GenLimit.HallucinationModeCollapse.ExponentialGenerates C G ) ) ↔ ( ∀ ( i : ℕ ) , ∀ ( p : ( PMF ℕ ) ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.ValidDistribution C i p ) ) , ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.HallucinationModeCollapse.generationError C G p i n ) ≤ ( D * ( Real.exp ( ( - c ) * ( ↑ n ) ) ) ) ) ) ) ) ) ) )
+∀ ( C : ( GenLimit.Generic.LanguageFamily ℕ ) ) , ∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , ( ( GenLimit.HallucinationModeCollapse.ExponentialGenerates C G ) ) ↔ ( ∀ ( i : ℕ ) , ∀ ( p : ( PMF ℕ ) ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.ValidDistribution C i p ) ) , ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.HallucinationModeCollapse.generationError C G p i n ) ≤ ( D * ( Real.exp ( ( - c ) * n ) ) ) ) ) ) ) ) ) )
 ```
 
 ### *exponential identifies* · `GenLimit.HallucinationModeCollapse.ExponentialIdentifies`
@@ -1108,7 +1110,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( C : ( GenLimit.Generic.LanguageFamily ℕ ) ) , ∀ ( A : GenLimit.HallucinationModeCollapse.StatisticalIdentifier ) , ( ( GenLimit.HallucinationModeCollapse.ExponentialIdentifies C A ) ) ↔ ( ∀ ( i : ℕ ) , ∀ ( p : ( PMF ℕ ) ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.ValidDistribution C i p ) ) , ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.HallucinationModeCollapse.identificationError C A p i n ) ≤ ( D * ( Real.exp ( ( - c ) * ( ↑ n ) ) ) ) ) ) ) ) ) ) )
+∀ ( C : ( GenLimit.Generic.LanguageFamily ℕ ) ) , ∀ ( A : GenLimit.HallucinationModeCollapse.StatisticalIdentifier ) , ( ( GenLimit.HallucinationModeCollapse.ExponentialIdentifies C A ) ) ↔ ( ∀ ( i : ℕ ) , ∀ ( p : ( PMF ℕ ) ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.ValidDistribution C i p ) ) , ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.HallucinationModeCollapse.identificationError C A p i n ) ≤ ( D * ( Real.exp ( ( - c ) * n ) ) ) ) ) ) ) ) ) )
 ```
 
 ### *exponential labeled identifies* · `GenLimit.HallucinationModeCollapse.ExponentialLabeledIdentifies`
@@ -1121,7 +1123,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( C : ( GenLimit.Generic.LanguageFamily ℕ ) ) , ∀ ( A : GenLimit.HallucinationModeCollapse.LabeledIdentifier ) , ( ( GenLimit.HallucinationModeCollapse.ExponentialLabeledIdentifies C A ) ) ↔ ( ∀ ( i : ℕ ) , ∀ ( p : ( PMF GenLimit.HallucinationModeCollapse.LabeledDatum ) ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.ValidLabeledDistribution C i p ) ) , ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.HallucinationModeCollapse.labeledIdentificationError C A p i n ) ≤ ( D * ( Real.exp ( ( - c ) * ( ↑ n ) ) ) ) ) ) ) ) ) ) )
+∀ ( C : ( GenLimit.Generic.LanguageFamily ℕ ) ) , ∀ ( A : GenLimit.HallucinationModeCollapse.LabeledIdentifier ) , ( ( GenLimit.HallucinationModeCollapse.ExponentialLabeledIdentifies C A ) ) ↔ ( ∀ ( i : ℕ ) , ∀ ( p : ( PMF GenLimit.HallucinationModeCollapse.LabeledDatum ) ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.ValidLabeledDistribution C i p ) ) , ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.HallucinationModeCollapse.labeledIdentificationError C A p i n ) ≤ ( D * ( Real.exp ( ( - c ) * n ) ) ) ) ) ) ) ) ) )
 ```
 
 ### *generation error* · `GenLimit.HallucinationModeCollapse.generationError`
@@ -1481,7 +1483,7 @@ Recovered proposition P′:
 
 ## P05
 
-SHA-256 of the checked page: `530420a37db7a57cc0306dede8389ee2106a20e45bf66608292f9ac4fdb4110d`
+SHA-256 of the checked page: `08e6de0c3f5c69336dc2e39f61213cf10c2d02aef6de6e62af7d7446b7997620`
 
 ### *achieves scaled approximate breadth rate* · `GenLimit.HallucinationModeCollapse.AchievesScaledApproximateBreadthRate`
 
@@ -1493,7 +1495,7 @@ SHA-256 of the checked page: `530420a37db7a57cc0306dede8389ee2106a20e45bf6660829
 Recovered proposition P′:
 
 ```lean
-∀ ( C : ( GenLimit.Generic.LanguageFamily ℕ ) ) , ∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , ∀ ( R : ( ℝ → ℝ ) ) , ( ( GenLimit.HallucinationModeCollapse.AchievesScaledApproximateBreadthRate C G R ) ) ↔ ( ∀ ( i : ℕ ) , ∀ ( p : ( PMF ℕ ) ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.ValidDistribution C i p ) ) , ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.HallucinationModeCollapse.approximateBreadthError C G p i n ) ≤ ( D * ( R ( c * ( ↑ n ) ) ) ) ) ) ) ) ) ) )
+∀ ( C : ( GenLimit.Generic.LanguageFamily ℕ ) ) , ∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , ∀ ( R : ( ℝ → ℝ ) ) , ( ( GenLimit.HallucinationModeCollapse.AchievesScaledApproximateBreadthRate C G R ) ) ↔ ( ∀ ( i : ℕ ) , ∀ ( p : ( PMF ℕ ) ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.ValidDistribution C i p ) ) , ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.HallucinationModeCollapse.approximateBreadthError C G p i n ) ≤ ( D * ( R ( c * n ) ) ) ) ) ) ) ) ) )
 ```
 
 ### *approximate breadth at* · `GenLimit.HallucinationModeCollapse.ApproximateBreadthAt`
@@ -1610,7 +1612,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( C : ( GenLimit.Generic.LanguageFamily ℕ ) ) , ∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , ( ( GenLimit.HallucinationModeCollapse.ExponentialBreadth C G ) ) ↔ ( ∀ ( i : ℕ ) , ∀ ( p : ( PMF ℕ ) ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.ValidDistribution C i p ) ) , ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.HallucinationModeCollapse.breadthError C G p i n ) ≤ ( D * ( Real.exp ( ( - c ) * ( ↑ n ) ) ) ) ) ) ) ) ) ) )
+∀ ( C : ( GenLimit.Generic.LanguageFamily ℕ ) ) , ∀ ( G : GenLimit.HallucinationModeCollapse.StatisticalGenerator ) , ( ( GenLimit.HallucinationModeCollapse.ExponentialBreadth C G ) ) ↔ ( ∀ ( i : ℕ ) , ∀ ( p : ( PMF ℕ ) ) , ∀ ( _ : ( GenLimit.HallucinationModeCollapse.ValidDistribution C i p ) ) , ( ∃ c : ℝ , ( ( 0 < c ) ) ∧ ( ( ∃ D : ℝ , ( ( 0 < D ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.HallucinationModeCollapse.breadthError C G p i n ) ≤ ( D * ( Real.exp ( ( - c ) * n ) ) ) ) ) ) ) ) ) )
 ```
 
 ### *generates unambiguously* · `GenLimit.BreadthCharacterizations.GeneratesUnambiguously`
@@ -2061,7 +2063,7 @@ Recovered proposition P′:
 
 ## P07
 
-SHA-256 of the checked page: `8643cf49366ef30ccaafc8b74a8ebf676734110e71286042555976181f8aba1a`
+SHA-256 of the checked page: `e3be1a4e6890178d61bd94382f526e550fcaaee1a7e5a714485c132c1f4dfae2`
 
 ### *accurate at* · `GenLimit.KleinbergWei.DensityMeasures.AccurateAt`
 
@@ -2151,7 +2153,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( X : ( Set GenLimit.Language ) ) , ∀ ( terminal : ( GenLimit.KleinbergWei.TowerTopology.Point X ) ) , ∀ ( ordering : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( bound : ℝ ) , ( ( GenLimit.KleinbergWei.DensityMeasures.HasPerfectTowerBound X terminal ordering bound ) ) ↔ ( ( ( ( GenLimit.KleinbergWei.OrderedLanguage.carrier ordering ) = ( ↑ terminal ) ) ) ∧ ( ( ∃ tower : ( ℕ → ( GenLimit.KleinbergWei.TowerTopology.Point X ) ) , ( ( GenLimit.KleinbergWei.TowerTopology.PerfectTower X tower terminal ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity ordering ( ↑ ( tower n ) ) ) ≤ bound ) ) ) ) ) )
+∀ ( X : ( Set GenLimit.Language ) ) , ∀ ( terminal : ( GenLimit.KleinbergWei.TowerTopology.Point X ) ) , ∀ ( ordering : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( bound : ℝ ) , ( ( GenLimit.KleinbergWei.DensityMeasures.HasPerfectTowerBound X terminal ordering bound ) ) ↔ ( ( ( ( GenLimit.KleinbergWei.OrderedLanguage.carrier ordering ) = terminal ) ) ∧ ( ( ∃ tower : ( ℕ → ( GenLimit.KleinbergWei.TowerTopology.Point X ) ) , ( ( GenLimit.KleinbergWei.TowerTopology.PerfectTower X tower terminal ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity ordering ( tower n ) ) ≤ bound ) ) ) ) ) )
 ```
 
 ### *index breadth* · `GenLimit.KleinbergWei.DensityMeasures.indexBreadth`
@@ -2649,7 +2651,7 @@ Recovered proposition P′:
 
 ## P11
 
-SHA-256 of the checked page: `ddec1e2b0545dbcbf20ca529304d5ccce1520a4173f2d7aa1a061157529060f2`
+SHA-256 of the checked page: `64bd74e88fd6f699d2d5683aead453df569cb193e2583769d63c17ec40d93272`
 
 ### *has mass* · `GenLimit.LearningAlgorithmsLimit.NativeTape.HasMass`
 
@@ -3428,7 +3430,7 @@ Recovered proposition P′:
 
 ## P14
 
-SHA-256 of the checked page: `8c2741885998bbaf674b7bea50629788cbcc97b7cd9373a0482b50c0de69e967`
+SHA-256 of the checked page: `4329fbf736307f1c92de6b59424cad1148d0171468a5c95bbb5298c46f260162`
 
 ### *error* · `GenLimit.ListIdentification.Statistical.error`
 
@@ -3453,7 +3455,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( α : Type _ ) , ∀ ( k : ℕ ) , ∀ ( F : ( GenLimit.Generic.LanguageFamily α ) ) , ∀ ( A : ( GenLimit.ListIdentification.Statistical.Kernel α k ) ) , ( ( GenLimit.ListIdentification.Statistical.Exponential F A ) ) ↔ ( ∀ ( i : ℕ ) , ∀ ( p : ( PMF α ) ) , ∀ ( _ : ( ( PMF.support p ) = ( F i ) ) ) , ( ∃ c : ℝ , ( ( c > 0 ) ) ∧ ( ( ∃ D : ℝ , ( ( D > 0 ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.ListIdentification.Statistical.error F A p ( F i ) n ) ≤ ( D * ( Real.exp ( ( - c ) * ( ↑ n ) ) ) ) ) ) ) ) ) ) )
+∀ ( α : Type _ ) , ∀ ( k : ℕ ) , ∀ ( F : ( GenLimit.Generic.LanguageFamily α ) ) , ∀ ( A : ( GenLimit.ListIdentification.Statistical.Kernel α k ) ) , ( ( GenLimit.ListIdentification.Statistical.Exponential F A ) ) ↔ ( ∀ ( i : ℕ ) , ∀ ( p : ( PMF α ) ) , ∀ ( _ : ( ( PMF.support p ) = ( F i ) ) ) , ( ∃ c : ℝ , ( ( c > 0 ) ) ∧ ( ( ∃ D : ℝ , ( ( D > 0 ) ) ∧ ( ( ∀ n : ℕ , ( ( GenLimit.ListIdentification.Statistical.error F A p ( F i ) n ) ≤ ( D * ( Real.exp ( ( - c ) * n ) ) ) ) ) ) ) ) ) )
 ```
 
 ### *has angluin stratification* · `GenLimit.ListIdentification.HasAngluinStratification`
@@ -3843,7 +3845,7 @@ Recovered proposition P′:
 
 ## P17
 
-SHA-256 of the checked page: `d84e5a1594553ca0f96164447b469f4fbf19c010666a0d0da1952de700c23d2f`
+SHA-256 of the checked page: `7758123aea873a9893e30c062c9cfca94c046429e2812d2822a6b537397237a4`
 
 ### *algorithm five generator* · `GenLimit.InfiniteContamination.algorithmFiveGenerator`
 
@@ -3881,7 +3883,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( K : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( x : ( GenLimit.Generic.Stream ℕ ) ) , ∀ ( L : ( Set ℕ ) ) , ∀ ( M : ℝ ) , ( ( GenLimit.InfiniteContamination.BoundedDisplacement K x L M ) ) ↔ ( depends_only% [ K , x , L , M ] ( ∃ N : ℕ , ( ∀ ( n : ℕ ) , N ≤ n → ( ( ↑ ( GenLimit.InfiniteContamination.canonicalRank K L ( x n ) ) ) ≤ ( M * ( ( ↑ n ) + 1 ) ) ) ) ) )
+∀ ( K : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( x : ( GenLimit.Generic.Stream ℕ ) ) , ∀ ( L : ( Set ℕ ) ) , ∀ ( M : ℝ ) , ( ( GenLimit.InfiniteContamination.BoundedDisplacement K x L M ) ) ↔ ( depends_only% [ K , x , L , M ] ( ∃ N : ℕ , ( ∀ ( n : ℕ ) , N ≤ n → ( ( GenLimit.InfiniteContamination.canonicalRank K L ( x n ) ) ≤ ( M * ( n + 1 ) ) ) ) ) )
 ```
 
 ### *canonical family orders* · `GenLimit.InfiniteContamination.canonicalFamilyOrders`
@@ -5193,7 +5195,7 @@ Recovered proposition P′:
 
 ## P23
 
-SHA-256 of the checked page: `7a793d55e24428e27521b63bd014caefece88aab575db2b466c394ce8aa4d4e2`
+SHA-256 of the checked page: `438a8d32c78c01f8f75e36a4545d3ef16e9dde74d8d2fb4a0e83416016907928`
 
 ### *admissible box* · `GenLimit.KleinbergWei.Banach.admissibleBox`
 
@@ -5205,7 +5207,7 @@ SHA-256 of the checked page: `7a793d55e24428e27521b63bd014caefece88aab575db2b466
 Recovered proposition P′:
 
 ```lean
-∀ ( d : ℕ ) , ∀ ( f : ( ℕ → ℝ ) ) , ∀ ( P : ( Set ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( n : ℕ ) , ∀ ( r : ( ( GenLimit.KleinbergWei.Banach.Lattice d ) × ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ( ( GenLimit.KleinbergWei.Banach.admissibleBox f P n r ) ) ↔ ( let V := ( GenLimit.KleinbergWei.Banach.geometricVolume ( Prod.fst r ) ( Prod.snd r ) ) ; ( ( ∀ j : ( Fin d ) , ( ( Prod.fst r j ) < ( Prod.snd r j ) ) ) ) ∧ ( ( ( 2 ≤ V ) ) ∧ ( ( ( 0 < ( f V ) ) ) ∧ ( ( ( ↑ n ) ≤ ( ( ↑ ( Finset.card ( GenLimit.KleinbergWei.Banach.Rectangles.box P ( Prod.fst r ) ( Prod.snd r ) ) ) ) / ( ( f V ) * ( Real.log ( ↑ V ) ) ) ) ) ) ) ) )
+∀ ( d : ℕ ) , ∀ ( f : ( ℕ → ℝ ) ) , ∀ ( P : ( Set ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ∀ ( n : ℕ ) , ∀ ( r : ( ( GenLimit.KleinbergWei.Banach.Lattice d ) × ( GenLimit.KleinbergWei.Banach.Lattice d ) ) ) , ( ( GenLimit.KleinbergWei.Banach.admissibleBox f P n r ) ) ↔ ( let V := ( GenLimit.KleinbergWei.Banach.geometricVolume ( Prod.fst r ) ( Prod.snd r ) ) ; ( ( ∀ j : ( Fin d ) , ( ( Prod.fst r j ) < ( Prod.snd r j ) ) ) ) ∧ ( ( ( 2 ≤ V ) ) ∧ ( ( ( 0 < ( f V ) ) ) ∧ ( ( n ≤ ( ( Finset.card ( GenLimit.KleinbergWei.Banach.Rectangles.box P ( Prod.fst r ) ( Prod.snd r ) ) ) / ( ( f V ) * ( Real.log V ) ) ) ) ) ) ) )
 ```
 
 ### *cube play* · `GenLimit.KleinbergWei.Banach.cubePlay`
@@ -5283,7 +5285,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( d : ℕ ) , ∀ ( R : ( GenLimit.KleinbergWei.Banach.MovingCubes.Box d ) ) , ( ( GenLimit.KleinbergWei.Banach.MovingCubes.IsCube R ) ) ↔ ( ( ∃ z : ( GenLimit.KleinbergWei.Banach.Lattice d ) , ∃ k : ℕ , ( ( 0 < k ) ) ∧ ( ( ( ∀ i : ( Fin d ) , ( ( Prod.fst R i ) = ( ( z i ) - ( ↑ k ) ) ) ) ) ∧ ( ( ∀ i : ( Fin d ) , ( ( Prod.snd R i ) = ( ( z i ) + ( ↑ k ) ) ) ) ) ) ) )
+∀ ( d : ℕ ) , ∀ ( R : ( GenLimit.KleinbergWei.Banach.MovingCubes.Box d ) ) , ( ( GenLimit.KleinbergWei.Banach.MovingCubes.IsCube R ) ) ↔ ( ( ∃ z : ( GenLimit.KleinbergWei.Banach.Lattice d ) , ∃ k : ℕ , ( ( 0 < k ) ) ∧ ( ( ( ∀ i : ( Fin d ) , ( ( Prod.fst R i ) = ( ( z i ) - k ) ) ) ) ∧ ( ( ∀ i : ( Fin d ) , ( ( Prod.snd R i ) = ( ( z i ) + k ) ) ) ) ) ) )
 ```
 
 ### *lattice* · `GenLimit.KleinbergWei.Banach.Lattice`
@@ -5686,7 +5688,7 @@ Recovered proposition P′:
 
 ## P26
 
-SHA-256 of the checked page: `9593b6db6ff68562bd7d5df677f821d6ecdfa88f16e145feb501403fbb8aa16c`
+SHA-256 of the checked page: `9f95412347e254a63e8cd17e6408dae7b26853c8451f572fb3def64ad48d9c05`
 
 ### *accepts trace* · `GenLimit.ComputationalTrace.Recognizer.AcceptsTrace`
 
@@ -5854,7 +5856,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( α : Type _ ) , ∀ ( rate : ℝ ) , ∀ ( cutoff inputLength : ℕ ) , ∀ ( xs ys : ( List α ) ) , ( ( GenLimit.ComputationalTrace.RateBound rate cutoff inputLength xs ys ) ) ↔ ( ∀ ( _ : ( cutoff ≤ inputLength ) ) , ( ∃ k : ℕ , ( ( GenLimit.ComputationalTrace.EditScript k xs ys ) ∧ ( ( ↑ k ) ≤ ( rate * ( ↑ ( List.length xs ) ) ) ) ) ) )
+∀ ( α : Type _ ) , ∀ ( rate : ℝ ) , ∀ ( cutoff inputLength : ℕ ) , ∀ ( xs ys : ( List α ) ) , ( ( GenLimit.ComputationalTrace.RateBound rate cutoff inputLength xs ys ) ) ↔ ( ∀ ( _ : ( cutoff ≤ inputLength ) ) , ( ∃ k : ℕ , ( ( GenLimit.ComputationalTrace.EditScript k xs ys ) ∧ ( k ≤ ( rate * ( List.length xs ) ) ) ) ) )
 ```
 
 ### *recognizer language* · `GenLimit.ComputationalTrace.Recognizer.language`
@@ -6413,7 +6415,7 @@ Recovered proposition P′:
 
 ## P29
 
-SHA-256 of the checked page: `c4ebc69662a31a9cc18d7a2f01059c9b433bcbabf55ba08b69337fbbbc8f574a`
+SHA-256 of the checked page: `a83c1fdd3b932f802e4cf532ab89f77e3858c7fd5b41ea8f268a781465ff0428`
 
 ### *countable semantic generated* · `GenLimit.MistakeBounded.countableSemanticGenerated`
 
@@ -6504,6 +6506,19 @@ Recovered proposition P′:
 
 ```lean
 ∀ ( α : Type _ ) , ∀ ( G : ( GenLimit.Generic.Generator α ) ) , ∀ ( x : ( GenLimit.Generic.Stream α ) ) , ∀ ( t : ℕ ) , ( ( GenLimit.Generic.output G x t ) = ( G t ( fun i => ( x ( Fin.val i ) ) ) ) )
+```
+
+### *positive run* · `GenLimit.MistakeBounded.PositiveRun`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( K : ( Set α ) ) , ( ( GenLimit.MistakeBounded.PositiveRun K ) = ( ↥ { s : ( ℕ → α ) | ( ( Function.Injective s ) ∧ ( ∀ t : ℕ , ( ( s t ) ∈ K ) ) ) } ) )
 ```
 
 ### *prefix complexity* · `GenLimit.MistakeBounded.prefixComplexity`
@@ -6616,7 +6631,7 @@ Recovered proposition P′:
 
 ## P31
 
-SHA-256 of the checked page: `5dd179f2125d5aee68518aa4add74de5a92fb8374eab17bea861fc071dd2fe0a`
+SHA-256 of the checked page: `56fe19826119394fe9954b0b77d15f45de9144a1557a069fada297fac6c171df`
 
 ### *almost contained* · `GenLimit.BoundedMemory.AlmostContained`
 
@@ -6641,7 +6656,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( α : Type _ ) , ∀ ( H : ( Set ( Set α ) ) ) , ( ( GenLimit.BoundedMemory.ArbitraryMemoryless H ) ) ↔ ( ( ∃ G : ( α → ( GenLimit.BoundedMemory.InfiniteOutput α ) ) , ( GenLimit.BoundedMemory.IsArbitraryPresentationMemorylessGenerator ( fun ( x : α ) => ( ↑ ( G x ) ) ) H ) ) )
+∀ ( α : Type _ ) , ∀ ( H : ( Set ( Set α ) ) ) , ( ( GenLimit.BoundedMemory.ArbitraryMemoryless H ) ) ↔ ( ( ∃ G : ( α → ( GenLimit.BoundedMemory.InfiniteOutput α ) ) , ( GenLimit.BoundedMemory.IsArbitraryPresentationMemorylessGenerator ( fun ( x : α ) => ( G x ) ) H ) ) )
 ```
 
 ### *finitely repeating* · `GenLimit.BoundedMemory.FinitelyRepeating`
@@ -6667,7 +6682,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( α : Type _ ) , ∀ ( H : ( Set ( Set α ) ) ) , ( ( GenLimit.BoundedMemory.FullMemoryAfterOne H ) ) ↔ ( depends_only% [ α , H ] ( ∃ G : ( ( List α ) → ( GenLimit.BoundedMemory.InfiniteOutput α ) ) , ∀ K ∈ H , ∀ ( x : α ) , ∀ ( xs : ( List α ) ) , ∀ ( _ : ( x ∈ K ) ) , ∀ ( _ : ( ∀ y ∈ xs , ( y ∈ K ) ) ) , ( binrel% HasSubset.Subset ( ↑ ( G ( List.cons x xs ) ) ) K ) ) )
+∀ ( α : Type _ ) , ∀ ( H : ( Set ( Set α ) ) ) , ( ( GenLimit.BoundedMemory.FullMemoryAfterOne H ) ) ↔ ( depends_only% [ α , H ] ( ∃ G : ( ( List α ) → ( GenLimit.BoundedMemory.InfiniteOutput α ) ) , ∀ K ∈ H , ∀ ( x : α ) , ∀ ( xs : ( List α ) ) , ∀ ( _ : ( x ∈ K ) ) , ∀ ( _ : ( ∀ y ∈ xs , ( y ∈ K ) ) ) , ( binrel% HasSubset.Subset ( G ( List.cons x xs ) ) K ) ) )
 ```
 
 ### *incrementally approximately identifiable* · `GenLimit.BoundedMemory.IncrementallyApproximatelyIdentifiable`
@@ -6720,6 +6735,19 @@ Recovered proposition P′:
 
 ```lean
 ∀ ( α ι : Type _ ) , ∀ ( langs : ( ι → ( Set α ) ) ) , ( ( GenLimit.BoundedMemory.IncrementallyIndexGenerableOnFinitelyRepeating langs ) ) ↔ ( depends_only% [ α , ι , langs ] ( ∃ generator : ( GenLimit.BoundedMemory.IncrementalLearner α ι ) , ∃ initial : ι , ∀ ( target : ι ) , ∀ ( x : ( GenLimit.Generic.Stream α ) ) , ∀ ( _ : ( GenLimit.Generic.Presents x ( langs target ) ) ) , ∀ ( _ : ( GenLimit.BoundedMemory.FinitelyRepeating x ) ) , ( GenLimit.BoundedMemory.IncrementalIndexGeneratesRun langs generator initial target x ) ) )
+```
+
+### *infinite output* · `GenLimit.BoundedMemory.InfiniteOutput`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ( ( GenLimit.BoundedMemory.InfiniteOutput α ) = ( ↥ { S : ( Set α ) | ( Set.Infinite S ) } ) )
 ```
 
 ### *is finitely repeating element generator on* · `GenLimit.BoundedMemory.IsFinitelyRepeatingElementGeneratorOn`
@@ -6841,7 +6869,7 @@ Recovered proposition P′:
 
 ## P32
 
-SHA-256 of the checked page: `b9e787783a80d14fa8128816dde73877314e434ff0bd54ac582608b090524bc4`
+SHA-256 of the checked page: `d1c5d639dfa18c10e3cad1363571f1465cf81a6cdaa10e84b94fe702a2e46d54`
 
 ### *algorithm 6* · `GenLimit.InfinitelyManyHallucinations.Pods.algorithm6`
 
@@ -6918,7 +6946,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( E : GenLimit.InfinitelyManyHallucinations.ExplorationSet ) , ∀ ( γ : ℝ ) , ( ( GenLimit.InfinitelyManyHallucinations.ExplorationSet.GammaAdmissible E γ ) ) ↔ ( ∀ ( m : ℕ ) , ( ( ↑ ( GenLimit.InfinitelyManyHallucinations.explorationCount ( GenLimit.InfinitelyManyHallucinations.ExplorationSet.carrier E ) m ) ) ≤ ( ( 1 - γ ) * ( ↑ m ) ) ) )
+∀ ( E : GenLimit.InfinitelyManyHallucinations.ExplorationSet ) , ∀ ( γ : ℝ ) , ( ( GenLimit.InfinitelyManyHallucinations.ExplorationSet.GammaAdmissible E γ ) ) ↔ ( ∀ ( m : ℕ ) , ( ( GenLimit.InfinitelyManyHallucinations.explorationCount ( GenLimit.InfinitelyManyHallucinations.ExplorationSet.carrier E ) m ) ≤ ( ( 1 - γ ) * m ) ) )
 ```
 
 ### *gamma novel* · `GenLimit.InfinitelyManyHallucinations.GammaNovel`
@@ -6931,7 +6959,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( γ : ℝ ) , ∀ ( adversary guess : GenLimit.InfinitelyManyHallucinations.Exhaustion ) , ( ( GenLimit.InfinitelyManyHallucinations.GammaNovel γ adversary guess ) ) ↔ ( ∀ ( n : ℕ ) , ∀ ( _ : ( 0 < ( Finset.card ( GenLimit.InfinitelyManyHallucinations.Exhaustion.stage guess n ) ) ) ) , ( γ ≤ ( ( ↑ ( Finset.card ( GenLimit.InfinitelyManyHallucinations.novelHistory adversary guess n ) ) ) / ( ↑ ( Finset.card ( GenLimit.InfinitelyManyHallucinations.Exhaustion.stage guess n ) ) ) ) ) )
+∀ ( γ : ℝ ) , ∀ ( adversary guess : GenLimit.InfinitelyManyHallucinations.Exhaustion ) , ( ( GenLimit.InfinitelyManyHallucinations.GammaNovel γ adversary guess ) ) ↔ ( ∀ ( n : ℕ ) , ∀ ( _ : ( 0 < ( Finset.card ( GenLimit.InfinitelyManyHallucinations.Exhaustion.stage guess n ) ) ) ) , ( γ ≤ ( ( Finset.card ( GenLimit.InfinitelyManyHallucinations.novelHistory adversary guess n ) ) / ( Finset.card ( GenLimit.InfinitelyManyHallucinations.Exhaustion.stage guess n ) ) ) ) )
 ```
 
 ### *generator novel* · `GenLimit.InfinitelyManyHallucinations.GeneratorNovel`
@@ -7103,9 +7131,169 @@ Recovered proposition P′:
 ∀ ( target : GenLimit.KleinbergWei.OrderedLanguage ) , ∀ ( guess : GenLimit.InfinitelyManyHallucinations.Language ) , ( ( GenLimit.InfinitelyManyHallucinations.upperRecall target guess ) = ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity target guess ) )
 ```
 
+## P38
+
+SHA-256 of the checked page: `1e60e009b23e30f7b44bacc959ad24e75c5eedc2aff1923bdc832e31b0000fd0`
+
+### *enumeration* · `GenLimit.HallucinationRates.Enumeration`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( x : ( GenLimit.Generic.Stream α ) ) , ∀ ( K : ( GenLimit.Generic.Language α ) ) , ( ( GenLimit.HallucinationRates.Enumeration x K ) ) ↔ ( ( ( Function.Injective x ) ∧ ( GenLimit.Generic.Presents x K ) ) )
+```
+
+### *finite error generatable* · `GenLimit.HallucinationRates.FiniteErrorGeneratable`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( C : ( GenLimit.Generic.LanguageClass α ) ) , ( ( GenLimit.HallucinationRates.FiniteErrorGeneratable C ) ) ↔ ( ( ∃ G : ( GenLimit.HallucinationRates.FreshGenerator α ) , ( GenLimit.HallucinationRates.FiniteErrorGenerates G C ) ) )
+```
+
+### *finite error generates* · `GenLimit.HallucinationRates.FiniteErrorGenerates`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( G : ( GenLimit.HallucinationRates.FreshGenerator α ) ) , ∀ ( C : ( GenLimit.Generic.LanguageClass α ) ) , ( ( GenLimit.HallucinationRates.FiniteErrorGenerates G C ) ) ↔ ( ∀ K ∈ C , ∀ ( x : ( GenLimit.Generic.Stream α ) ) , ∀ ( _ : ( GenLimit.HallucinationRates.Enumeration x K ) ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( GenLimit.HallucinationRates.prediction G x n ) ∈ K ) ) )
+```
+
+### *language class* · `GenLimit.Generic.LanguageClass`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ( ( GenLimit.Generic.LanguageClass α ) = ( Set ( GenLimit.Generic.Language α ) ) )
+```
+
+### *no output repetitions* · `GenLimit.HallucinationRates.NoOutputRepetitions`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( G : ( GenLimit.HallucinationRates.FreshGenerator α ) ) , ( ( GenLimit.HallucinationRates.NoOutputRepetitions G ) ) ↔ ( ∀ ( x : ( ℕ → α ) ) , ∀ ( _ : ( Function.Injective x ) ) , ( Function.Injective ( GenLimit.HallucinationRates.prediction G x ) ) )
+```
+
+### *nonrepeating rate generatable* · `GenLimit.HallucinationRates.NonrepeatingRateGeneratable`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( C : ( GenLimit.Generic.LanguageClass α ) ) , ∀ ( β : ℝ ) , ( ( GenLimit.HallucinationRates.NonrepeatingRateGeneratable C β ) ) ↔ ( ( ∃ G : ( GenLimit.HallucinationRates.FreshGenerator α ) , ( ( GenLimit.HallucinationRates.NoOutputRepetitions G ) ∧ ( GenLimit.HallucinationRates.RateGenerates G C β ) ) ) )
+```
+
+### *nonrepeating rate with lower breadth generatable in order* · `GenLimit.HallucinationRates.NonrepeatingRateWithLowerBreadthGeneratableInOrder`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( order : ( α ≃ ℕ ) ) , ∀ ( C : ( GenLimit.Generic.LanguageClass α ) ) , ∀ ( β a : ℝ ) , ( ( GenLimit.HallucinationRates.NonrepeatingRateWithLowerBreadthGeneratableInOrder order C β a ) ) ↔ ( ( ∃ G : ( GenLimit.HallucinationRates.FreshGenerator α ) , ( ( GenLimit.HallucinationRates.NoOutputRepetitions G ) ∧ ( ( GenLimit.HallucinationRates.RateGenerates G C β ) ∧ ( GenLimit.HallucinationRates.LowerBreadthGeneratesInOrder order G C a ) ) ) ) )
+```
+
+### *prediction* · `GenLimit.HallucinationRates.prediction`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( G : ( GenLimit.HallucinationRates.FreshGenerator α ) ) , ∀ ( x : ( GenLimit.Generic.Stream α ) ) , ∀ ( n : ℕ ) , ( ( GenLimit.HallucinationRates.prediction G x n ) = ( GenLimit.Generic.output ( GenLimit.HallucinationRates.FreshGenerator.run G ) x ( n + 1 ) ) )
+```
+
+### *rate generatable* · `GenLimit.HallucinationRates.RateGeneratable`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( C : ( GenLimit.Generic.LanguageClass α ) ) , ∀ ( β : ℝ ) , ( ( GenLimit.HallucinationRates.RateGeneratable C β ) ) ↔ ( ( ∃ G : ( GenLimit.HallucinationRates.FreshGenerator α ) , ( GenLimit.HallucinationRates.RateGenerates G C β ) ) )
+```
+
+### *rate with lower breadth generatable in order* · `GenLimit.HallucinationRates.RateWithLowerBreadthGeneratableInOrder`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( order : ( α ≃ ℕ ) ) , ∀ ( C : ( GenLimit.Generic.LanguageClass α ) ) , ∀ ( β a : ℝ ) , ( ( GenLimit.HallucinationRates.RateWithLowerBreadthGeneratableInOrder order C β a ) ) ↔ ( ( ∃ G : ( GenLimit.HallucinationRates.FreshGenerator α ) , ( ( GenLimit.HallucinationRates.RateGenerates G C β ) ∧ ( GenLimit.HallucinationRates.LowerBreadthGeneratesInOrder order G C a ) ) ) )
+```
+
+### *stream* · `GenLimit.Generic.Stream`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ( ( GenLimit.Generic.Stream α ) = ( ℕ → α ) )
+```
+
+### *upper breadth generates in order* · `GenLimit.HallucinationRates.UpperBreadthGeneratesInOrder`
+
+- GF parses of the saved body: 1 complete
+- Parsed tree equals the tree selected from the definition statement: True
+- Saved body is the canonical rendering of the parsed tree: True
+- Lean: accepted
+
+Recovered proposition P′:
+
+```lean
+∀ ( α : Type _ ) , ∀ ( order : ( α ≃ ℕ ) ) , ∀ ( G : ( GenLimit.HallucinationRates.FreshGenerator α ) ) , ∀ ( C : ( GenLimit.Generic.LanguageClass α ) ) , ∀ ( a : ℝ ) , ( ( GenLimit.HallucinationRates.UpperBreadthGeneratesInOrder order G C a ) ) ↔ ( ∀ K ∈ C , ∀ ( _ : ( Set.Infinite K ) ) , ∀ ( x : ( GenLimit.Generic.Stream α ) ) , ∀ ( _ : ( GenLimit.HallucinationRates.Enumeration x K ) ) , ( a ≤ ( GenLimit.HallucinationRates.upperBreadthInOrder (hK := by assumption) order G K x ) ) )
+```
+
 ## P39
 
-SHA-256 of the checked page: `25154a8f08f9167775992aba44ebc6a5ccbb57ec94fe904b5e1b502e5d76ec27`
+SHA-256 of the checked page: `903578e3ab39e9b9920bcda0f62fb344df0b1f0f2d6e635de5238915ad2ce559`
 
 ### *adversary* · `GenLimit.DenseGeneration.Optimality.adversary`
 
@@ -7156,7 +7344,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( m : ℕ ) , ( ( GenLimit.DenseGeneration.Randomized.fixedBlockRatio m ) = ( ( 1 - ( 1 / ( ( ↑ m ) + 1 ) ) ) * ( GenLimit.DenseGeneration.Randomized.rankingRatio ( m + 1 ) ) ) )
+∀ ( m : ℕ ) , ( ( GenLimit.DenseGeneration.Randomized.fixedBlockRatio m ) = ( ( 1 - ( 1 / ( m + 1 ) ) ) * ( GenLimit.DenseGeneration.Randomized.rankingRatio ( m + 1 ) ) ) )
 ```
 
 ### *generator first* · `GenLimit.GeneratorFirst`
@@ -7299,7 +7487,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( q : ℕ ) , ∀ ( a : ( ℕ → ℕ ) ) , ∀ ( s : ℕ ) , ( ( GenLimit.DenseGeneration.Randomized.Batch.presentation q a s ) = ( a ( s / q ) ) )
+∀ ( q : ℕ ) , ∀ ( a : ( ℕ → ℕ ) ) , ∀ ( s : ℕ ) , ( ( GenLimit.DenseGeneration.Randomized.Batch.presentation q a s ) = ( a ( ( s / q ) : ℕ ) ) )
 ```
 
 ### *randomized lower density* · `GenLimit.DenseGeneration.Randomized.lowerDensity`
@@ -7312,7 +7500,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( Ω : Type _ ) , ∀ [ MeasurableSpace Ω ] , ∀ ( a : ( ℕ → ℕ ) ) , ∀ ( out : ( ℕ → ( Ω → ℕ ) ) ) , ∀ ( μ : ( MeasureTheory.Measure Ω ) ) , ∀ ( K : GenLimit.Language ) , ( ( GenLimit.DenseGeneration.Randomized.lowerDensity a out μ K ) = ( Filter.liminf ( fun n => ( ( GenLimit.DenseGeneration.Randomized.expectedCount a out μ ( GenLimit.PatientScope.prefixFinset K n ) ) / ( ↑ ( GenLimit.PatientScope.prefixCount K n ) ) ) ) Filter.atTop ) )
+∀ ( Ω : Type _ ) , ∀ [ MeasurableSpace Ω ] , ∀ ( a : ( ℕ → ℕ ) ) , ∀ ( out : ( ℕ → ( Ω → ℕ ) ) ) , ∀ ( μ : ( MeasureTheory.Measure Ω ) ) , ∀ ( K : GenLimit.Language ) , ( ( GenLimit.DenseGeneration.Randomized.lowerDensity a out μ K ) = ( Filter.liminf ( fun n => ( ( GenLimit.DenseGeneration.Randomized.expectedCount a out μ ( GenLimit.PatientScope.prefixFinset K n ) ) / ( GenLimit.PatientScope.prefixCount K n ) ) ) Filter.atTop ) )
 ```
 
 ### *ratio* · `GenLimit.DenseGeneration.Matching.Batch.ratio`
@@ -7325,7 +7513,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( q : ℕ ) , ( ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) = ( ( ↑ q ) * ( 1 - ( Real.exp ( - ( 1 / ( ↑ q ) ) ) ) ) ) )
+∀ ( q : ℕ ) , ( ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) = ( q * ( 1 - ( Real.exp ( - ( 1 / q ) ) ) ) ) )
 ```
 
 ### *single order guarantee* · `GenLimit.DenseGeneration.Results.SingleOrderGuarantee`
@@ -7379,3 +7567,7 @@ Recovered proposition P′:
 ```lean
 ∀ ( out a : ( ℕ → ℕ ) ) , ∀ ( K : GenLimit.Language ) , ( ( GenLimit.DenseGeneration.MultiOrder.ValidRun out a K ) ) ↔ ( ( ( ∀ᶠ ( t : ℕ ) in Filter.atTop , ( ( out t ) ∈ K ) ) ) ∧ ( ∀ ( t : ℕ ) , ( ∀ ( s : ℕ ) , ∀ ( _ : ( s ≤ t ) ) , ( ( a s ) ≠ ( out t ) ) ) ∧ ( ( ∀ ( s : ℕ ) , s < t → ( ( out s ) ≠ ( out t ) ) ) ) ) )
 ```
+
+## P43
+
+SHA-256 of the checked page: `58d2fad64316773f43c11022cb5f4f169fca5a1954a63dca017c83429156bf23`

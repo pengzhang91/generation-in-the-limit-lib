@@ -7,10 +7,10 @@ IRStatement reads each theorem's full type directly from Lean. A grammar in [GF]
 ```text
 IRStatement/
 ├── Grammar/
-│   ├── IR.gf              The grammar: 170 rules (abstract syntax)
+│   ├── IR.gf              The grammar: 181 rules (abstract syntax)
 │   ├── IREng.gf           English for each rule
 │   └── IRLean.gf          Lean for each rule
-├── Check.lean             #check_statement: the kernel comparison (38 lines)
+├── Check.lean             #check_statement: the kernel comparison (62 lines)
 ├── Export.lean            #ir_export: a declaration's full type as JSON
 ├── Glossary.lean          #ir_glossary: a definition stated as a theorem, proved by Iff.rfl or rfl
 ├── Vocabulary.lean        Three Lean devices for English phrases with no library constant
@@ -26,7 +26,7 @@ IRStatement/
 │   ├── quotes.py          Fetches papers, checks every quotation, renders it with pandoc
 │   └── web.py             Builds Web/ from checked pages, quotations and the Lean source
 ├── Tables/
-│   ├── Frames.tsv         174 sentence frames (“𝒢 *achieves time vector* t on 𝒞”), 5 noun phrases (“the *range* of f”)
+│   ├── Frames.tsv         175 sentence frames (“𝒢 *achieves time vector* t on 𝒞”), 5 noun phrases (“the *range* of f”)
 │   ├── Renaming.tsv       Display names of variables and named terms (180 rows)
 │   ├── Unfold.tsv         10 definitions always shown by their bodies, in every paper
 │   ├── Unfolding.tsv      Per paper and constant: show the body or keep the label (603 rows)
@@ -34,7 +34,7 @@ IRStatement/
 ├── PaperStatements/       Pxx.json: verbatim quotations of each paper, per declaration
 ├── Readings/
 │   ├── README.md          Index of the reading pages
-│   ├── Pxx.md             Readings of P00–P39 (35 papers)
+│   ├── Pxx.md             Readings of P00–P43 (37 papers)
 │   ├── RUN-LOG.md         Check log of all papers, with P01's negative controls
 │   ├── RULE-USAGE.json    Which rules each checked reading uses (for cards.py)
 │   └── Glossary/          Pxx.md definitions of the labels, RUN-LOG.md, RULE-USAGE.json
@@ -99,7 +99,7 @@ There are five ways. Pick the one that gives the effect you want; it is usually 
 2. **Unfold or keep.** The columns are `paper`, `constant`, `decision` (`unfold` or `keep`), `page`, `evidence` and `reason`. A `keep` because “this is the paper's term” must cite the paper: the PDF page and verbatim TeX. `reader.py` checks the citation against the PDF and the source, and stops if it fails. To unfold a definition in every paper, add it to [Unfold.tsv](Tables/Unfold.tsv) (columns `definition`, `local word`, `why`).
 3. **Names.** The columns are `paper`, `Lean name`, `display name` and `why`.
    - A binder name renames that variable in every reading of the paper (P13: F → 𝒞).
-   - A full constant name gives a named term headed by that constant the paper's symbol (P13: m⋆).
+   - A full constant name gives a named term headed by that constant the paper's symbol (P13: m⋆). A constant without arguments that has such a row is named whenever it is repeated (P43: ℋ_pair).
    - A row with an empty `paper` applies to every paper (stream → x).
 4. **Label words.** A label is made from the Lean name by `label_words` in [selector.py](Scripts/selector.py); no table overrides it for one constant. There are three ways:
    - Rename the constant in the Lean library. This is the cleanest, but it changes tracked files.
@@ -120,7 +120,7 @@ After a change, run from the repository root:
 ```sh
 D=GenLimitLean/IRStatement
 python3 $D/Scripts/reader.py --write --papers 13  # try one paper: rewrites and checks P13, writes no log
-python3 $D/Scripts/reader.py --write --all        # every paper, with the log, about 10 min
+python3 $D/Scripts/reader.py --write --all        # every paper, with the log, about 30 min
 python3 $D/Scripts/glossary.py --write            # the glossary
 python3 $D/Scripts/web.py                         # the web pages, about 3 min
 ```

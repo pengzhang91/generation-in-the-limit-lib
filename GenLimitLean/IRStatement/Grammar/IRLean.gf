@@ -126,6 +126,15 @@ concrete IRLean of IR = {
     Pow = op "^" ;
     Neg a = par ("-" ++ a) ;
     Cast a = par ("↑" ++ a) ;
+    -- The ascription makes the division one of natural numbers.
+    NatDiv a b = par (op "/" a b ++ ": ℕ") ;
+    NatSub a b = par (op "-" a b ++ ": ℕ") ;
+    Choose n k = par ("Nat.choose" ++ n ++ k) ;
+    Log2 x = par ("Real.logb 2" ++ x) ;
+    Sqrt x = par ("Real.sqrt" ++ x) ;
+    NatFloor x = par ("Nat.floor" ++ x) ;
+    FinsetRangeUpTo m = par ("Finset.range" ++ par (m ++ "+ 1")) ;
+    SumOver i s b = par ("Finset.sum" ++ s ++ par ("fun" ++ i ++ "=>" ++ b)) ;
     Lam x b = par ("fun" ++ x ++ "=>" ++ b) ;
     LamTy x t b = par ("fun (" ++ x ++ ":" ++ t ++ ") =>" ++ b) ;
     LamP x p = par ("fun" ++ x ++ "=>" ++ p) ;
@@ -166,6 +175,7 @@ concrete IRLean of IR = {
     ValuesIn f a = par ("Set.range" ++ f ++ "⊆" ++ a) ;
     Injective f = par ("Function.Injective" ++ f) ;
     InfiniteType x = par ("Infinite" ++ x) ;
+    CountableMembers k = par ("Countable ( Subtype" ++ k ++ ")") ;
     Confirms f x i = par (field f ".query" ++ i ++ x ++ "= true") ;
     Holds x a = par (a ++ x) ;
     IsLbl x l = par (l ++ x) ;
@@ -193,6 +203,11 @@ concrete IRLean of IR = {
     ExistsBelow x hi p = par ("∃ (" ++ x ++ ": ℕ ) ," ++ x ++ "<" ++ hi ++ "∧" ++ p) ;
     Frequently x p = par ("∃ᶠ (" ++ x ++ ": ℕ ) in Filter.atTop ," ++ p) ;
     Eventually x p = par ("∀ᶠ (" ++ x ++ ": ℕ ) in Filter.atTop ," ++ p) ;
+    -- Both sides are real-valued functions of n ∈ ℕ; a natural number or integer is cast to ℝ by the ascription.
+    LittleO x a b = par ("Asymptotics.IsLittleO Filter.atTop ( fun (" ++ x ++ ": ℕ ) => (" ++ a ++ ": ℝ ) )"
+                         ++ "( fun (" ++ x ++ ": ℕ ) => (" ++ b ++ ": ℝ ) )") ;
+    BigTheta x a b = par ("Asymptotics.IsTheta Filter.atTop ( fun (" ++ x ++ ": ℕ ) => (" ++ a ++ ": ℝ ) )"
+                          ++ "( fun (" ++ x ++ ": ℕ ) => (" ++ b ++ ": ℝ ) )") ;
 
     LongExtensions f = "∀ ( i n : ℕ ) , ∃ c , n ≤ List.length c ∧ ( subject ++ c ) ∈" ++ field f ".language" ++ "i" ;
 }

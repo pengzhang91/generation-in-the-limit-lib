@@ -44,12 +44,15 @@ FRAME_STOP = {"and", "or", "not", "if", "then", "iff", "only", "every", "some", 
 
 
 def frame_arity(frame):
-    """The number of arguments of a frame; raises unless {label} and each {k} occur exactly once."""
+    """The number of arguments of a frame; raises unless {label} and each {k} occur exactly once. A frame of one
+    argument may not use "is" or "are": "X is *label*" is the reading of every such label without a frame."""
     words = frame.split()
     slots = [int(w[1:-1]) for w in words if re.fullmatch(r"\{[1-9]\}", w)]
     bad = [w for w in words if w != "{label}" and not re.fullmatch(r"\{[1-9]\}", w)
            and (not FRAME_WORD.fullmatch(w) or w in FRAME_STOP)]
-    if words.count("{label}") != 1 or sorted(slots) != list(range(1, len(slots) + 1)) or len(slots) < 2 or bad:
+    if len(slots) == 1 and ({"is", "are"} & set(words)):
+        bad.append("is")
+    if words.count("{label}") != 1 or sorted(slots) != list(range(1, len(slots) + 1)) or not slots or bad:
         raise ValueError(f"Malformed frame {frame!r}")
     return len(slots)
 
@@ -310,15 +313,47 @@ def introduces(n):
         return introduces(n[1])
     if t == "let":
         return introduces(n[4])
-    return t == "const" and n[1] in ("Filter.Frequently", "Filter.Eventually")
+    return t == "const" and n[1] in ("Filter.Frequently", "Filter.Eventually", *ASYMPTOTIC)
+
+
+# f = o(g) and f = Θ(g) as n → ∞, for functions of n ∈ ℕ.
+ASYMPTOTIC = {"Asymptotics.IsLittleO": "LittleO", "Asymptotics.IsTheta": "BigTheta"}
+
+
+# Type conversions: ℕ and ℤ to a larger number type, and a member of a subtype to its type.
+CASTS = ("Nat.cast", "Int.cast", "Subtype.val")
+
+
+def uncast(n):
+    """The term under a cast to the reals at the top of n: the o and Θ rules cast both sides to ℝ themselves."""
+    return core(n)[2][0] if is_const(n, "Nat.cast", "Int.cast") and len(core(n)[2]) == 1 else n
+
+
+# Functions written as in mathematics ((n choose k), √(x), ⌊x⌋₊), with their number of explicit arguments.
+FUNCTIONS = {"Nat.choose": ("Choose", 2), "Real.sqrt": ("Sqrt", 1), "Nat.floor": ("NatFloor", 1)}
+
+
+def members_of(n):
+    """K for the type Subtype K or {h // K h}, where K is a class (a predicate) that does not use h; else None."""
+    if not is_const(n, "Subtype") or len(core(n)[2]) != 1:
+        return None
+    k = core(core(n)[2][0])
+    if k[0] != "lam":
+        return k
+    _, h, _, body = k[:4]
+    b = core(body)
+    if b[0] in ("const", "var") and b[2] and core(b[2][-1]) == ["var", h, []] \
+            and h not in free_vars(["const", "_", b[2][:-1]]) and (b[0] == "const" or b[1] != h):
+        return [b[0], b[1], b[2][:-1]]
+    return None
 
 
 # Constants that the selector shows by a construction of its own; only label applications are named.
 SPECIAL = (LANGUAGE | QUERY | SAMPLES | set(GENERATORS) | set(ENUMERATIONS) | set(COMPREHENSIONS) | SYMBOLIC
-           | set(RELATIONS) | set(OPERATORS) | {"Nat.cast", "Neg.neg", "Finset.toSet", "Set.range", "Finset.card",
+           | set(RELATIONS) | set(OPERATORS) | set(CASTS) | {"Neg.neg", "Finset.toSet", "Set.range", "Finset.card",
               "List.length", "List.IsPrefix", "Set.univ", "Function.Injective", "Set.Infinite", "Prod.mk", "Subtype.mk",
-              "Subtype.val", "List.cons", "List.nil", "Unit.unit", "PUnit.unit", "Filter.Frequently",
-              "Filter.Eventually", "Filter.atTop", "Bool.true", "Bool.false", "Option.some", "Option.none",
+              "List.cons", "List.nil", "Unit.unit", "PUnit.unit", "Filter.Frequently",
+              "Filter.Eventually", "Filter.atTop", *ASYMPTOTIC, *FUNCTIONS, "Real.logb", "Finset.sum", "Bool.true", "Bool.false", "Option.some", "Option.none",
               "List", "Set", "Finset", "Option", "Prod", "Sum", "Fin", "Multiset"})
 
 
@@ -329,7 +364,7 @@ def only_coerced(x, n):
             return 0, 0
         if m[0] == "var" and m[1] == x and not m[2]:
             return 1, int(under)
-        coercion = m[0] == "const" and m[1] in ("Subtype.val", "Nat.cast")
+        coercion = m[0] == "const" and m[1] in CASTS
         total = hidden = 0
         for c in children_of(m):
             a, b = uses(c, under or coercion)
@@ -369,8 +404,11 @@ def binder_counts(n, out=None):
 def nameable(a):
     """A label application worth naming when repeated: plain arguments, not shown by a construction
     of its own. An unfolded one (a definition the reading shows by its body) counts too."""
-    if not is_node(a) or a[0] not in ("const", "unfolded") or a[1] in SPECIAL or a[1] in WORDS or not a[2]:
+    if not is_node(a) or a[0] not in ("const", "unfolded") or a[1] in SPECIAL or a[1] in WORDS:
         return False
+    if not a[2]:
+        # A constant that has the paper's own name (Renaming.tsv) is worth naming alone: "Let 𝓗_pair = …".
+        return a[0] == "const" and any(a[1] in names for names in PREFERRED.values())
     return all(plain(x) for x in a[2])
 
 
@@ -461,7 +499,9 @@ def candidates(root, lifted):
     bound = binder_counts(root)
     names = {d["name"] for d in lifted}
     out = [(a, k) for a, k in counts.values()
-           if k >= 2 and (k - 1) * width(a) >= 20 and all(bound.get(v, 0) == 1 or v in names for v in free_vars(a))]
+           # A constant alone is nameable only for the paper's own name; it is named whenever it is repeated.
+           if k >= 2 and ((k - 1) * width(a) >= 20 or not a[2])
+           and all(bound.get(v, 0) == 1 or v in names for v in free_vars(a))]
     return [a for a, _ in sorted(out, key=lambda x: -width(x[0]))]
 
 
@@ -470,6 +510,8 @@ class Selector:
         self.vars, self.fams, self.consts, self.numerals = {}, {}, set(), set()
         self.frames = set()       # constants read as a sentence (FRAMES)
         self.negated = set()      # constants whose negated frame is used
+        self.casts = False        # show type conversions (↑X); see CASTS
+        self.dropped_casts = 0    # type conversions left to Lean
         self.definitions = []     # pending definitions, in the order they were found
         self.meaning = {}         # set name -> the node it abbreviates
         self.adjectives = set()
@@ -914,6 +956,9 @@ class Selector:
             if is_const(body, "Membership.mem") and body[2][1] == ["var", lam[1], []] \
                     and lam[1] not in free_vars(body[2][0]):
                 return node("TMember", self.term(body[2][0], []))
+            if lam[1] in free_vars(body):  # {h // P h}: the members of {h ∈ T : P h}
+                return node("TMember", node("SetOfTy", self.var(lam[1]), self.ty(lam[2]),
+                                            self.prop(body, [(lam[1], "var")])))
         if n[0] == "const" and n[1] == "Fin" and len(n[2]) == 1:
             k = core(n[2][0])
             if k[0] == "nat" and k[1] >= 1:  # Fin 3 reads {0, …, 2}
@@ -1020,7 +1065,8 @@ class Selector:
                 return node("NotMem", self.term(m[2][1], scope), self.term(m[2][0], scope))
             if m[0] == "exists" and not m[2]:
                 return node("NoneSuch", self.var(m[1]), self.ty(m[3]), self.prop(m[4], scope + [(m[1], "var")]))
-            if m[0] == "const" and len(m[2]) == 1 and m[1] not in RELATIONS and not self.special(m):
+            if m[0] == "const" and len(m[2]) == 1 and m[1] not in RELATIONS and not self.special(m) \
+                    and not (FRAMES.get(m[1], OF_FRAME) != OF_FRAME and frame_arity(FRAMES[m[1]]) == 1):
                 return node("IsNotLbl", self.term(m[2][0], scope), self.lbl(m[1]))
             inner = self.prop(m, scope)
             # "X is not *label* for Y" when the label has a frame with a copula.
@@ -1052,6 +1098,8 @@ class Selector:
                 return node("Injective", self.var(var_name(args[0])))
             if c == "Infinite" and len(args) == 1:
                 return node("InfiniteType", self.term(args[0], scope))
+            if c == "Countable" and len(args) == 1 and members_of(args[0]) is not None:
+                return node("CountableMembers", self.term(members_of(args[0]), scope))
             if c == "LE.le" and is_const(args[1], "Finset.card"):
                 return node("CardAtLeast", self.term(core(args[1])[2][0], scope), self.term(args[0], scope))
             if c == "LE.le" and is_const(args[1], "List.length"):
@@ -1067,6 +1115,13 @@ class Selector:
                 return node("Confirms", self.fam(var_name(o)), self.term(x, scope), self.var(var_name(i)))
             if c in RELATIONS and len(args) == 2:
                 return node(RELATIONS[c], self.term(args[0], scope), self.term(args[1], scope))
+            if c in ASYMPTOTIC and len(args) == 3 and is_const(args[0], "Filter.atTop") \
+                    and all(core(a)[0] == "lam" and core(a)[2] == NAT for a in args[1:]) \
+                    and core(args[1])[1] == core(args[2])[1]:
+                f, g = core(args[1]), core(args[2])
+                inner = scope + [(f[1], "var")]
+                return node(ASYMPTOTIC[c], self.var(f[1]), self.term(uncast(f[3]), inner),
+                            self.term(uncast(g[3]), inner))
             if c in ("Filter.Frequently", "Filter.Eventually") and len(args) == 2 \
                     and is_const(args[1], "Filter.atTop") and core(args[0])[0] == "lam" and core(args[0])[2] == NAT:
                 lam = core(args[0])
@@ -1074,13 +1129,13 @@ class Selector:
                             self.prop(lam[3], scope + [(lam[1], "var")]))
             if not args:
                 return node("LblProp", self.lbl(c))
-            if len(args) == 1:
-                return node("IsLbl", self.term(args[0], scope), self.lbl(c))
             frame = FRAMES.get(label_constant(c)[0])
             if frame and frame != OF_FRAME and frame_arity(frame) == len(args):
                 self.lbl(c)
                 self.frames.add(c)
                 return node(tag("s_", c), *self.arg_terms(args, scope))
+            if len(args) == 1:
+                return node("IsLbl", self.term(args[0], scope), self.lbl(c))
             return node("LblHolds", self.lbl(c), self.args(args, scope))
         raise NotInline(f"No inline construction for {n}")
 
@@ -1128,6 +1183,20 @@ class Selector:
                 return node("Lang", self.fam(var_name(args[0])), self.var(var_name(args[1])))
             if c in LANGUAGE and len(args) == 1 and dict(scope).get(var_name(args[0])) in ("fam", "letfam"):
                 return node("LangFamily", self.fam(var_name(args[0])))
+            if c in ("HDiv.hDiv", "HSub.hSub") and len(args) == 2 and n[3:] == ["Nat"]:
+                return node("NatDiv" if c == "HDiv.hDiv" else "NatSub", self.term(args[0], scope),
+                            self.term(args[1], scope))
+            if c in FUNCTIONS and len(args) == FUNCTIONS[c][1]:
+                return node(FUNCTIONS[c][0], *(self.term(a, scope) for a in args))
+            if c == "Real.logb" and len(args) == 2 and core(args[0]) == ["nat", 2]:
+                return node("Log2", self.term(args[1], scope))
+            if c == "Finset.sum" and len(args) == 2 and core(args[1])[0] == "lam" and not core(args[1])[4]:
+                _, i, _, body = core(args[1])[:4]
+                return node("SumOver", self.var(i), self.term(args[0], scope),
+                            self.term(body, scope + [(i, "var")]))
+            if c == "Finset.range" and len(args) == 1 and is_const(args[0], "HAdd.hAdd") \
+                    and len(core(args[0])[2]) == 2 and core(core(args[0])[2][1]) == ["nat", 1]:
+                return node("FinsetRangeUpTo", self.term(core(args[0])[2][0], scope))
             if c in OPERATORS and len(args) == 2:
                 # A finite set on the left of ∪, ∩ or ∖ keeps its coercion: Lean elaborates that side first.
                 left = (node("FinsetSet", self.term(core(args[0])[2][0], scope))
@@ -1135,8 +1204,14 @@ class Selector:
                 return node(OPERATORS[c], left, self.term(args[1], scope))
             if c == "Neg.neg" and len(args) == 1:
                 return node("Neg", self.term(args[0], scope))
-            if c == "Nat.cast" and len(args) == 1:
-                return node("Cast", self.term(args[0], scope))
+            if c in CASTS and len(args) == 1:
+                # A type conversion is not written, as in exact arithmetic: it changes no value, and the two
+                # operations of ℕ that differ are written ⌊a / b⌋ and (a − b)₊. Lean places it again. Where
+                # Lean cannot, the reading is selected once more with `casts` and shows ↑X.
+                if self.casts:
+                    return node("Cast", self.term(args[0], scope))
+                self.dropped_casts += 1
+                return self.term(args[0], scope)
             if c == "Finset.toSet":
                 return self.term(args[0], scope)
             if c == "Prod.mk" and len(args) == 2:
@@ -1156,8 +1231,6 @@ class Selector:
                     return node("ListOf", self.args(items, scope))
             if c == "Subtype.mk" and len(args) == 2:
                 return node("Elem", self.term(args[0], scope))
-            if c == "Subtype.val" and len(args) == 1:
-                return node("Cast", self.term(args[0], scope))
             if c in SAMPLES:
                 dummy = next(d for d in "nmk" if d not in names)
                 return node("FirstTerms", self.var(dummy), self.var(var_name(args[0])), self.var(var_name(args[1])))
@@ -1240,7 +1313,7 @@ def paper_names(exports, paper=None):
     return out | {new for old, new in renaming.items() if old in out} | set(PREFERRED.get(paper, {}).values())
 
 
-def select(exported, avoid=frozenset(), defines=None, paper=None):
+def select(exported, avoid=frozenset(), defines=None, paper=None, casts=False):
     exported = hide_proofs(exported)
     prefer = PREFERRED.get(paper, {})
     names = visible_names(exported) | free_vars(exported)
@@ -1259,22 +1332,22 @@ def select(exported, avoid=frozenset(), defines=None, paper=None):
         root, lifted = name_terms(exported, named, avoid, prefer)
         for a in candidates(root, lifted):
             try:
-                attempt(exported, named + [a], avoid, defines, prefer)
+                attempt(exported, named + [a], avoid, defines, prefer, casts)
             except Exception:
                 continue
             named.append(a)
             break
         else:
-            return attempt(exported, named, avoid, defines, prefer)
+            return attempt(exported, named, avoid, defines, prefer, casts)
 
 
-def attempt(exported, named, avoid, defines=None, prefer={}):
+def attempt(exported, named, avoid, defines=None, prefer={}, casts=False):
     """Select a tree with the named terms. A named term used as a family of languages is
     introduced as a family, so that no name is both a variable and a family."""
-    tree, s = attempt_once(exported, named, avoid, defines, frozenset(), prefer)
+    tree, s = attempt_once(exported, named, avoid, defines, frozenset(), prefer, casts)
     both = set(s.vars) & set(s.fams)
     if both:
-        tree, s = attempt_once(exported, named, avoid, defines, frozenset(both), prefer)
+        tree, s = attempt_once(exported, named, avoid, defines, frozenset(both), prefer, casts)
         if set(s.vars) & set(s.fams):
             raise ValueError(f"Names used both as variables and as families: {sorted(set(s.vars) & set(s.fams))}")
     return tree, s
@@ -1306,9 +1379,10 @@ def name_terms(exported, named, avoid, prefer={}):
     return root, lifted
 
 
-def attempt_once(exported, named, avoid, defines, families, prefer={}):
+def attempt_once(exported, named, avoid, defines, families, prefer={}, casts=False):
     """Select a tree, introducing each named term by "Let K = …" as soon as its variables are in scope."""
     s = Selector()
+    s.casts = casts
     s.defines = defines
     root, s.definitions = name_terms(exported, named, avoid, prefer)
     for d in s.definitions:

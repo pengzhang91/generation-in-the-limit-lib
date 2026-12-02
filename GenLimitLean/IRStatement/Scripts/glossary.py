@@ -149,18 +149,22 @@ def verify(work, key, path, readings, modules):
         if unique:
             checks.append((c, lean_text(r["g"].render(trees, r["gname"], r["gname"] + "Lean")[0])))
     if checks:
-        imports = ["IRStatement.Check", VOCABULARY, MODULE, *modules]
-        lines = [f"#ir_glossary {c}" for c, _ in checks] + \
-                [f"#check_statement IRGlossary.{c} against ({p})" for c, p in checks]
-        result = lean_file(work, f"GlossaryChecked{key}.lean", lines, imports)
-        errors = [[] for _ in lines]
-        for m in messages(result):
-            if m["severity"] == "error":
-                errors[command_index(m, len(imports) + 1, len(lines))].append(m["data"])
-        for k, (c, term) in enumerate(checks):
-            errs = errors[k] + errors[len(checks) + k]
+        for (c, term), errs in zip(checks, lean_checks(work, f"GlossaryChecked{key}.lean", checks, modules)):
             status[c].update(lean=stage(f"IRGlossary.{c}", errs), errors=errs, term=term)
     return status
+
+
+def lean_checks(work, name, checks, modules):
+    """State each definition (#ir_glossary) and check its proposition against it; the errors of each."""
+    imports = ["IRStatement.Check", VOCABULARY, MODULE, *modules]
+    lines = [f"#ir_glossary {c}" for c, _ in checks] + \
+            [f"#check_statement IRGlossary.{c} against ({p})" for c, p in checks]
+    result = lean_file(work, name, lines, imports)
+    errors = [[] for _ in lines]
+    for m in messages(result):
+        if m["severity"] == "error":
+            errors[command_index(m, len(imports) + 1, len(lines))].append(m["data"])
+    return [errors[k] + errors[len(checks) + k] for k in range(len(checks))]
 
 
 def one_paper(work, key, write, log):
@@ -188,6 +192,17 @@ def one_paper(work, key, write, log):
     for k, (c, tree, sel) in enumerate(chosen):
         gname = f"G{key}x{k}"
         readings[c] = {"tree": tree, "gname": gname, "g": compile_grammar(folder, gname, [sel], names)}
+    # As for the readings (reader.keep_casts): a definition whose reading the kernel rejects without type
+    # conversions is selected once more with them shown (↑X).
+    left = [c for c, _, sel in chosen if sel.dropped_casts]
+    if left:
+        checks = [(c, lean_text(readings[c]["g"].render([readings[c]["tree"]], readings[c]["gname"],
+                                                         readings[c]["gname"] + "Lean")[0])) for c in left]
+        for c, errs in zip(left, lean_checks(work, f"GlossaryCasts{key}.lean", checks, modules)):
+            if errs:
+                tree, sel = select(found[c]["tree"], avoid, defines=(c, found[c]["kind"]), casts=True)
+                gname = readings[c]["gname"] + "c"
+                readings[c] = {"tree": tree, "gname": gname, "g": compile_grammar(folder, gname, [sel], names)}
     path = GLOSSARY / f"P{key}.md"
     if write:
         entries = [{"const": c, "body": display(r["g"].render([r["tree"]], r["gname"], r["gname"] + "Eng")[0]),

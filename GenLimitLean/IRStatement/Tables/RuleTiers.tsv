@@ -20,6 +20,7 @@ LengthAtLeast	notation	“has length at least n” means n ≤ length.
 HasLength	notation	“X has length n” means length X = n.	PZ 2026-11-29
 FinsetRange	notation	{0, 1, …, n − 1} is Finset.range n, the finite set of the natural numbers below n. The type Fin n is written {0, …, n − 1}, without the 1.	PZ 2026-11-29
 InfiniteType	structure	“X is an infinite type” is the class Infinite X as a claim: X has infinitely many elements.	PZ 2026-11-29
+CountableMembers	structure	“K has at most countably many members” is Countable {h // K h}: the class K (a predicate) holds of at most countably many objects. Countable includes the finite case.	
 IsPrefix	notation	“p is a prefix of w” is List.IsPrefix p w.	PZ 2026-11-29
 ValuesExactly	notation	“the set of values of f is exactly X” is range f = X: every value lies in X and every element of X occurs.	PZ 2026-11-29
 ValuesIn	notation	“every value of f lies in X” is range f ⊆ X.	PZ 2026-11-29
@@ -108,6 +109,14 @@ Div	notation	/ is Lean's division of the type at hand.	PZ 2026-11-29
 Pow	notation	^.	PZ 2026-11-29
 Neg	notation	Negation.	PZ 2026-11-29
 Cast	notation	↑X is the cast of X to the type required by its context.	PZ 2026-11-29
+NatDiv	notation	⌊a / b⌋ is the division a / b of natural numbers, which Lean rounds down. Plain / is any other division.	
+NatSub	notation	(a − b)₊ is the subtraction a − b of natural numbers, which Lean stops at 0: (a − b)₊ = max(a − b, 0). Plain − is any other subtraction.	
+Choose	notation	(n choose k) is the binomial coefficient Nat.choose n k.	
+Log2	notation	log₂(x) is Real.logb 2 x, the real logarithm to base 2.	
+Sqrt	notation	√(x) is Real.sqrt x, the square root of the real number x (0 when x < 0).	
+NatFloor	notation	⌊x⌋₊ is Nat.floor x (Mathlib's ⌊x⌋₊): the greatest natural number at most x, and 0 when x < 0.	
+FinsetRangeUpTo	notation	{0, 1, …, m} is Finset.range (m + 1), the finite set of the natural numbers up to m. A compound m is bracketed.	
+SumOver	notation	“the sum of b over i ∈ S” is Finset.sum S (fun i => b), the sum of b over the elements i of the finite set S.	
 Eq	notation	=	PZ 2026-11-29
 Ne	notation	≠	PZ 2026-11-29
 Le	notation	≤	PZ 2026-11-29
@@ -134,6 +143,8 @@ ExistsIn	structure	“there is x ∈ X such that P” is ∃ x ∈ X, P.	PZ 2026
 ExistsGe	structure	“there is x ≥ y such that P” is ∃ x ≥ y, P, with x a natural number.	PZ 2026-11-29
 Frequently	structure	“for infinitely many n ∈ ℕ” is ∃ᶠ n in atTop.	PZ 2026-11-29
 Eventually	structure	“for all sufficiently large n ∈ ℕ” is ∀ᶠ n in atTop.	PZ 2026-11-29
+LittleO	notation	“a = o(b) as n → ∞” is Asymptotics.IsLittleO atTop (fun n : ℕ => (a : ℝ)) (fun n : ℕ => (b : ℝ)): both sides are real-valued functions of n ∈ ℕ, and a natural number or integer is cast to ℝ. The display drops that cast.	
+BigTheta	notation	“a = Θ(b) as n → ∞” is Asymptotics.IsTheta atTop (fun n : ℕ => (a : ℝ)) (fun n : ℕ => (b : ℝ)), with the same reading of a and b as for o.	
 TSeq	type	A sequence is a function on ℕ; its symbol is T^ℕ.	PZ 2026-11-29
 TType	type	“a type” is Type u for some universe u.	PZ 2026-11-29
 TType0	type	“a type in the lowest universe” is Type 0.	PZ 2026-11-29

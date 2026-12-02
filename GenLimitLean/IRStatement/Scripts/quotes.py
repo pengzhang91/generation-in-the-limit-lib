@@ -298,7 +298,11 @@ def pandoc(paper, tex):
     html = re.sub(r"ITEMLABEL(.*?)ENDLABEL", r'<span class="item-label">\1</span>', html, flags=re.S)
     if "ITEMLABEL" in html or "ENDLABEL" in html:
         problems.append("an item label did not survive pandoc")
+    # Drop the MathML a browser does not need: the TeX annotation, the <semantics> wrapper that only held it,
+    # the namespace (HTML gives <math> its namespace itself) and display="inline" (the default).
     html = re.sub(r"<annotation encoding=\"application/x-tex\">.*?</annotation>", "", html, flags=re.S)
+    html = re.sub(r"<semantics>(.*?)</semantics>", r"\1", html, flags=re.S)
+    html = html.replace(' xmlns="http://www.w3.org/1998/Math/MathML"', "").replace('<math display="inline">', "<math>")
     return html.strip(), problems
 
 

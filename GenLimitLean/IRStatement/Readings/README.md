@@ -1,6 +1,6 @@
-# IR statements of P00–P39
+# IR statements of P00–P43
 
-Controlled-English readings of the theorem, lemma and alias declarations in each paper's `Results/Overview.lean`, in file order. Every reading listed here was parsed back from the saved page and accepted by the Lean kernel as definitionally equal to its declaration's entire type. [Rules](../RULES.md) · [Rule cards](../RULE-CARDS.md) · [Check log](RUN-LOG.md)
+Controlled-English readings of the theorem, lemma and alias declarations in each paper's `Results/Overview.lean`, in file order. Every reading listed here was parsed back from the saved page and accepted by the Lean kernel as definitionally equal to its declaration's entire type, or equivalent to it by a kernel-checked `push_cast` proof that only moves type conversions. [Rules](../RULES.md) · [Rule cards](../RULE-CARDS.md) · [Check log](RUN-LOG.md)
 
 | Paper | Title | Checked readings |
 |---|---|---:|
@@ -38,5 +38,7 @@ Controlled-English readings of the theorem, lemma and alias declarations in each
 | [P30](P30.md) | A Theory of Time-Sensitive Language Generation: Sparse Hallucination Beats Mode Collapse | 4 / 4 |
 | [P31](P31.md) | On Language Generation in the Limit with Bounded Memory | 13 / 13 |
 | [P32](P32.md) | Generating in the Limit with Infinitely Many Hallucinations | 11 / 11 |
+| [P38](P38.md) | Hallucination Rates in Language Generation | 7 / 7 |
 | [P39](P39.md) | Dense Language Generation Made Simple: Deterministic, Randomized, and Multi-Order Algorithms | 10 / 10 |
-| **Total** | | **328 / 329** |
+| [P43](P43.md) | No-Regret Language Generation | 15 / 15 |
+| **Total** | | **350 / 351** |

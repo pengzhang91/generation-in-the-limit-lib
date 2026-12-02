@@ -1,5 +1,5 @@
 {
- "grammar_sha256": "ad3c3fa88674f46ac4ab97f845dc88efbcd24b679b7799925f1a3ba6c8637cb6",
+ "grammar_sha256": "1194244ab704494d9051356a406605e6d0539014a9ab992aae7f9d8560f1d4a5",
  "texts": [
   {
    "paper": "00",
@@ -1964,7 +1964,6 @@
    "rules": [
     "AllHold",
     "ByDefinitionThen",
-    "Cast",
     "Claim",
     "ForallOne",
     "LblApp",
@@ -1997,7 +1996,6 @@
    "rules": [
     "AllHold",
     "ByDefinitionThen",
-    "Cast",
     "Claim",
     "ForallOne",
     "LblApp",
@@ -2030,7 +2028,6 @@
    "rules": [
     "AllHold",
     "ByDefinitionThen",
-    "Cast",
     "Claim",
     "ForallOne",
     "LblApp",
@@ -2720,7 +2717,6 @@
     "AllHold",
     "ByDefinitionThen",
     "Call",
-    "Cast",
     "Claim",
     "ForallOne",
     "LblApp",
@@ -2957,7 +2953,6 @@
    "rules": [
     "AllHold",
     "ByDefinitionThen",
-    "Cast",
     "Claim",
     "ForallOne",
     "LblApp",
@@ -4000,7 +3995,6 @@
     "AllHold",
     "ByDefinitionThen",
     "Call",
-    "Cast",
     "Claim",
     "Eq",
     "ForallOne",
@@ -4971,8 +4965,6 @@
     "ExistsSuch",
     "Finally",
     "FinsetSet",
-    "Lam",
-    "LblApp",
     "LblHolds",
     "Le",
     "LetMany",
@@ -4984,6 +4976,7 @@
     "OneTy",
     "RVar",
     "Reading",
+    "SumOver",
     "Suppose",
     "TEmbed",
     "TFinset",
@@ -6517,7 +6510,6 @@
     "AllHold",
     "ByDefinitionThen",
     "Call",
-    "Cast",
     "Claim",
     "Eq",
     "ForallOne",
@@ -7307,7 +7299,6 @@
     "Add",
     "ByDefinitionThen",
     "Call",
-    "Cast",
     "Claim",
     "ForallAtLeast",
     "LblApp",
@@ -9643,7 +9634,6 @@
     "AllHold",
     "ByDefinitionThen",
     "Call",
-    "Cast",
     "Claim",
     "Define",
     "Div",
@@ -9830,7 +9820,6 @@
     "AllHold",
     "ByDefinitionThen",
     "Call",
-    "Cast",
     "Claim",
     "Eq",
     "ForallOne",
@@ -10919,7 +10908,6 @@
    "rules": [
     "And",
     "ByDefinitionThen",
-    "Cast",
     "ExistsSuch",
     "Finally",
     "LblHolds",
@@ -12078,6 +12066,33 @@
   },
   {
    "paper": "29",
+   "heading": "glossary *positive run*",
+   "name": "GenLimit.MistakeBounded.PositiveRun",
+   "part": "glossary",
+   "rules": [
+    "And",
+    "Call",
+    "DefinedType",
+    "ForallOne",
+    "Injective",
+    "LetTy",
+    "Mem",
+    "OneArg",
+    "OneTy",
+    "Reading",
+    "SetOfTy",
+    "TLblOver",
+    "TMember",
+    "TNat",
+    "TSeq",
+    "TSet",
+    "TType",
+    "TVar",
+    "V"
+   ]
+  },
+  {
+   "paper": "29",
    "heading": "glossary *prefix complexity*",
    "name": "GenLimit.MistakeBounded.prefixComplexity",
    "part": "glossary",
@@ -12275,7 +12290,6 @@
    "rules": [
     "ByDefinitionThen",
     "Call",
-    "Cast",
     "Claim",
     "ExistsSuch",
     "IsLbl",
@@ -12325,7 +12339,6 @@
    "rules": [
     "ByDefinitionThen",
     "Call",
-    "Cast",
     "Finally",
     "ForallIn",
     "IsLbl",
@@ -12488,6 +12501,26 @@
     "TVar",
     "Then",
     "ThereAre",
+    "V"
+   ]
+  },
+  {
+   "paper": "31",
+   "heading": "glossary *infinite output*",
+   "name": "GenLimit.BoundedMemory.InfiniteOutput",
+   "part": "glossary",
+   "rules": [
+    "DefinedType",
+    "IsLbl",
+    "LetTy",
+    "OneTy",
+    "Reading",
+    "SetOfTy",
+    "TLblOver",
+    "TMember",
+    "TSet",
+    "TType",
+    "TVar",
     "V"
    ]
   },
@@ -12837,7 +12870,6 @@
    "part": "glossary",
    "rules": [
     "ByDefinitionThen",
-    "Cast",
     "Finally",
     "LblApp",
     "Le",
@@ -12862,7 +12894,6 @@
    "part": "glossary",
    "rules": [
     "ByDefinitionThen",
-    "Cast",
     "Div",
     "Finally",
     "LblApp",
@@ -13124,6 +13155,287 @@
    ]
   },
   {
+   "paper": "38",
+   "heading": "glossary *enumeration*",
+   "name": "GenLimit.HallucinationRates.Enumeration",
+   "part": "glossary",
+   "rules": [
+    "And",
+    "ByDefinitionThen",
+    "Claim",
+    "Injective",
+    "LblHolds",
+    "LetTy",
+    "MoreArgs",
+    "OneArg",
+    "OneTy",
+    "Reading",
+    "TLblOver",
+    "TType",
+    "TVar",
+    "V"
+   ]
+  },
+  {
+   "paper": "38",
+   "heading": "glossary *finite error generatable*",
+   "name": "GenLimit.HallucinationRates.FiniteErrorGeneratable",
+   "part": "glossary",
+   "rules": [
+    "ByDefinitionThen",
+    "Claim",
+    "ExistsSuch",
+    "IsLbl",
+    "LblHolds",
+    "LetTy",
+    "MoreArgs",
+    "OneArg",
+    "OneTy",
+    "Reading",
+    "TLblOver",
+    "TType",
+    "TVar",
+    "V"
+   ]
+  },
+  {
+   "paper": "38",
+   "heading": "glossary *finite error generates*",
+   "name": "GenLimit.HallucinationRates.FiniteErrorGenerates",
+   "part": "glossary",
+   "rules": [
+    "ByDefinitionThen",
+    "Eventually",
+    "Finally",
+    "LblApp",
+    "LblHolds",
+    "LetIn",
+    "LetTy",
+    "Mem",
+    "MoreArgs",
+    "OneArg",
+    "OneTy",
+    "Reading",
+    "Suppose",
+    "TLblOver",
+    "TType",
+    "TVar",
+    "Then",
+    "V"
+   ]
+  },
+  {
+   "paper": "38",
+   "heading": "glossary *language class*",
+   "name": "GenLimit.Generic.LanguageClass",
+   "part": "glossary",
+   "rules": [
+    "DefinedType",
+    "LetTy",
+    "OneTy",
+    "Reading",
+    "TLblOver",
+    "TSet",
+    "TType",
+    "TVar"
+   ]
+  },
+  {
+   "paper": "38",
+   "heading": "glossary *no output repetitions*",
+   "name": "GenLimit.HallucinationRates.NoOutputRepetitions",
+   "part": "glossary",
+   "rules": [
+    "ByDefinitionThen",
+    "Finally",
+    "Injective",
+    "IsLbl",
+    "LblApp",
+    "LetTy",
+    "MoreArgs",
+    "OneArg",
+    "OneTy",
+    "Reading",
+    "Suppose",
+    "TLblOver",
+    "TSeq",
+    "TType",
+    "TVar",
+    "Then",
+    "V"
+   ]
+  },
+  {
+   "paper": "38",
+   "heading": "glossary *nonrepeating rate generatable*",
+   "name": "GenLimit.HallucinationRates.NonrepeatingRateGeneratable",
+   "part": "glossary",
+   "rules": [
+    "And",
+    "ByDefinitionThen",
+    "Claim",
+    "ExistsSuch",
+    "LblHolds",
+    "LetTy",
+    "MoreArgs",
+    "OneArg",
+    "OneTy",
+    "Reading",
+    "TLblOver",
+    "TReal",
+    "TType",
+    "TVar",
+    "V"
+   ]
+  },
+  {
+   "paper": "38",
+   "heading": "glossary *nonrepeating rate with lower breadth generatable in order*",
+   "name": "GenLimit.HallucinationRates.NonrepeatingRateWithLowerBreadthGeneratableInOrder",
+   "part": "glossary",
+   "rules": [
+    "And",
+    "ByDefinitionThen",
+    "Claim",
+    "ExistsSuch",
+    "LblHolds",
+    "LetMany",
+    "LetTy",
+    "MoreArgs",
+    "MoreNames",
+    "OneArg",
+    "OneName",
+    "OneTy",
+    "RVar",
+    "Reading",
+    "TEquiv",
+    "TLblOver",
+    "TNat",
+    "TReal",
+    "TType",
+    "TVar",
+    "V"
+   ]
+  },
+  {
+   "paper": "38",
+   "heading": "glossary *prediction*",
+   "name": "GenLimit.HallucinationRates.prediction",
+   "part": "glossary",
+   "rules": [
+    "Add",
+    "DefinedAs",
+    "LblApp",
+    "LetTy",
+    "MoreArgs",
+    "NumT",
+    "OneArg",
+    "OneTy",
+    "Reading",
+    "TLblOver",
+    "TNat",
+    "TType",
+    "TVar",
+    "V"
+   ]
+  },
+  {
+   "paper": "38",
+   "heading": "glossary *rate generatable*",
+   "name": "GenLimit.HallucinationRates.RateGeneratable",
+   "part": "glossary",
+   "rules": [
+    "ByDefinitionThen",
+    "Claim",
+    "ExistsSuch",
+    "LblHolds",
+    "LetTy",
+    "MoreArgs",
+    "OneArg",
+    "OneTy",
+    "Reading",
+    "TLblOver",
+    "TReal",
+    "TType",
+    "TVar",
+    "V"
+   ]
+  },
+  {
+   "paper": "38",
+   "heading": "glossary *rate with lower breadth generatable in order*",
+   "name": "GenLimit.HallucinationRates.RateWithLowerBreadthGeneratableInOrder",
+   "part": "glossary",
+   "rules": [
+    "And",
+    "ByDefinitionThen",
+    "Claim",
+    "ExistsSuch",
+    "LblHolds",
+    "LetMany",
+    "LetTy",
+    "MoreArgs",
+    "MoreNames",
+    "OneArg",
+    "OneName",
+    "OneTy",
+    "RVar",
+    "Reading",
+    "TEquiv",
+    "TLblOver",
+    "TNat",
+    "TReal",
+    "TType",
+    "TVar",
+    "V"
+   ]
+  },
+  {
+   "paper": "38",
+   "heading": "glossary *stream*",
+   "name": "GenLimit.Generic.Stream",
+   "part": "glossary",
+   "rules": [
+    "DefinedType",
+    "LetTy",
+    "OneTy",
+    "Reading",
+    "TLblOver",
+    "TSeq",
+    "TType",
+    "TVar"
+   ]
+  },
+  {
+   "paper": "38",
+   "heading": "glossary *upper breadth generates in order*",
+   "name": "GenLimit.HallucinationRates.UpperBreadthGeneratesInOrder",
+   "part": "glossary",
+   "rules": [
+    "ByDefinitionThen",
+    "Finally",
+    "IsLbl",
+    "LblApp",
+    "LblHolds",
+    "Le",
+    "LetIn",
+    "LetTy",
+    "MoreArgs",
+    "OneArg",
+    "OneTy",
+    "Reading",
+    "Suppose",
+    "TEquiv",
+    "TLblOver",
+    "TNat",
+    "TReal",
+    "TType",
+    "TVar",
+    "Then",
+    "V"
+   ]
+  },
+  {
    "paper": "39",
    "heading": "glossary *adversary*",
    "name": "GenLimit.DenseGeneration.Optimality.adversary",
@@ -13197,7 +13509,6 @@
    "part": "glossary",
    "rules": [
     "Add",
-    "Cast",
     "DefinedAs",
     "Div",
     "LblApp",
@@ -13416,10 +13727,10 @@
    "rules": [
     "Call",
     "DefinedAs",
-    "Div",
     "LblApp",
     "LetTy",
     "MoreArgs",
+    "NatDiv",
     "OneArg",
     "Reading",
     "TNat",
@@ -13434,7 +13745,6 @@
    "part": "glossary",
    "rules": [
     "AssumeClass",
-    "Cast",
     "DefinedAs",
     "Div",
     "Lam",
@@ -13461,7 +13771,6 @@
    "name": "GenLimit.DenseGeneration.Matching.Batch.ratio",
    "part": "glossary",
    "rules": [
-    "Cast",
     "DefinedAs",
     "Div",
     "LblApp",
@@ -14213,6 +14522,16 @@
   ],
   "ByDefinitionThen": [
    {
+    "size": 5,
+    "paper": "38",
+    "part": "glossary",
+    "heading": "glossary *no output repetitions*",
+    "name": "GenLimit.HallucinationRates.NoOutputRepetitions",
+    "tree": "(ByDefinitionThen (s_b3bccc48197c (V v_333e0a1e2781)) SO)",
+    "eng": "By definition, G has *no output repetitions* if and only if the following holds. ¶ …",
+    "lean": "( ( GenLimit.HallucinationRates.NoOutputRepetitions G ) ) ↔ ( … )"
+   },
+   {
     "size": 6,
     "paper": "00",
     "part": "glossary",
@@ -14261,16 +14580,6 @@
     "tree": "(ByDefinitionThen (IsLbl (V v_44bd7ae60f47) l_e342ebf450aa) SO)",
     "eng": "By definition, H is *PAC learnable* if and only if the following holds. ¶ …",
     "lean": "( ( GenLimit.LiRamanTewari.PACLearnable H ) ) ↔ ( … )"
-   },
-   {
-    "size": 6,
-    "paper": "02",
-    "part": "glossary",
-    "heading": "glossary *PUUS*",
-    "name": "GenLimit.LiRamanTewari.PUUS",
-    "tree": "(ByDefinitionThen (IsLbl (V v_44bd7ae60f47) l_0b2cb9b94c33) SO)",
-    "eng": "By definition, H is *PUUS* if and only if the following holds. ¶ …",
-    "lean": "( ( GenLimit.LiRamanTewari.PUUS H ) ) ↔ ( … )"
    }
   ],
   "LblHolds": [
@@ -15173,6 +15482,16 @@
     "lean": "( Set.Finite { t : ℕ \\| ( ( stream t ) = x ) } )"
    },
    {
+    "size": 16,
+    "paper": "31",
+    "part": "glossary",
+    "heading": "glossary *infinite output*",
+    "name": "GenLimit.BoundedMemory.InfiniteOutput",
+    "tree": "(DefinedType (TLblOver l_4be0dd2069a8 (OneTy (TVar v_3e32da9648c7))) (TMember (SetOfTy v_8de0b3c47f11 (TSet (TVar v_3e32da9648c7)) (IsLbl (V v_8de0b3c47f11) l_87d43f155bb1))))",
+    "eng": "By definition, an *infinite output* over α is a member of {S ⊆ α : S is *infinite*}.",
+    "lean": "( ( GenLimit.BoundedMemory.InfiniteOutput α ) = ( ↥ { S : ( Set α ) \\| ( Set.Infinite S ) } ) )"
+   },
+   {
     "size": 18,
     "paper": "03",
     "part": "glossary",
@@ -15191,16 +15510,6 @@
     "tree": "(Claim (ForallIn v_aaa9402664f1 (V v_0dd8fd4b4a34) (IsLbl (SetOfTy v_62c66a7a5dd7 TNat (NotMem (Call v_0d45f5fd462b (OneArg (V v_62c66a7a5dd7))) (V v_aaa9402664f1))) l_e7c398120c5e)))",
     "eng": "{m ∈ ℕ : core(m) ∉ h} is *finite* for every h ∈ 𝓗.",
     "lean": "( ∀ h ∈ «𝓗» , ( Set.Finite { m : ℕ \\| ( ( core m ) ∉ h ) } ) )"
-   },
-   {
-    "size": 21,
-    "paper": "00A",
-    "part": "glossary",
-    "heading": "glossary *condition three*",
-    "name": "GenLimit.Angluin.ConditionThree",
-    "tree": "(Then (Finally (IsLbl (SetOfTy v_72dfcfb0c470 (TSet TNat) (And (Mem (V v_72dfcfb0c470) (LblOf l_c8d50e34ef36 (V v_6b23c0d5f35d))) (Sub (V v_8de0b3c47f11) (V v_72dfcfb0c470)))) l_e7c398120c5e)))",
-    "eng": "Then {L ⊆ ℕ : L ∈ the *range* of C and S ⊆ L} is *finite*.",
-    "lean": "( Set.Finite { L : ( Set ℕ ) \\| ( ( L ∈ ( Set.range C ) ) ∧ ( binrel% HasSubset.Subset S L ) ) } )"
    }
   ],
   "TNat": [
@@ -16205,7 +16514,7 @@
     "heading": "glossary *deterministic labeled identifier*",
     "name": "GenLimit.HallucinationModeCollapse.deterministicLabeledIdentifier",
     "tree": "(LetTy v_a159eaf43ba2 (TList (TLbl l_32d0f4de72ee)) SO)",
-    "eng": "Let xs be a list of *labeled datums*. …",
+    "eng": "Let xs be a list of *labeled data*. …",
     "lean": "∀ ( xs : ( List GenLimit.HallucinationModeCollapse.LabeledDatum ) ) , …"
    },
    {
@@ -16251,6 +16560,16 @@
     "lean": "( ( ¬ ( binrel% HasSubset.Subset h g ) ) ∧ ( ¬ ( binrel% HasSubset.Subset g h ) ) )"
    },
    {
+    "size": 12,
+    "paper": "38",
+    "part": "glossary",
+    "heading": "glossary *enumeration*",
+    "name": "GenLimit.HallucinationRates.Enumeration",
+    "tree": "(Claim (And (Injective v_2d711642b726) (LblHolds l_ccbc209e2301 (MoreArgs (V v_2d711642b726) (OneArg (V v_86be9a55762d))))))",
+    "eng": "x is injective and *presents*(x, K).",
+    "lean": "( ( Function.Injective x ) ∧ ( GenLimit.Generic.Presents x K ) )"
+   },
+   {
     "size": 13,
     "paper": "28",
     "part": "glossary",
@@ -16279,16 +16598,6 @@
     "tree": "(Claim (And (Sub (V v_8ce86a6ae65d) (V v_86be9a55762d)) (IsLbl (Diff (V v_86be9a55762d) (V v_8ce86a6ae65d)) l_e7c398120c5e)))",
     "eng": "N ⊆ K and K ∖ N is *finite*.",
     "lean": "( ( binrel% HasSubset.Subset N K ) ∧ ( Set.Finite ( K \\ N ) ) )"
-   },
-   {
-    "size": 15,
-    "paper": "14",
-    "part": "glossary",
-    "heading": "glossary *nontrivial for*",
-    "name": "GenLimit.ListIdentification.Statistical.NontrivialFor",
-    "tree": "(Then (Finally (And (Mem (V v_86be9a55762d) (LblOf l_c8d50e34ef36 (V v_f67ab10ad4e4))) (Mem (V v_2d711642b726) (V v_86be9a55762d)))))",
-    "eng": "Then K ∈ the *range* of F and x ∈ K.",
-    "lean": "( ( K ∈ ( Set.range F ) ) ∧ ( x ∈ K ) )"
    }
   ],
   "LblT": [
@@ -17755,14 +18064,14 @@
   ],
   "LblOf": [
    {
-    "size": 9,
+    "size": 8,
     "paper": "07",
     "part": "glossary",
     "heading": "glossary *has perfect tower bound*",
     "name": "GenLimit.KleinbergWei.DensityMeasures.HasPerfectTowerBound",
-    "tree": "(Claim (Eq (LblOf l_87512f60bb86 (V v_eee949668040)) (Cast (V v_4e686af7bdcc))))",
-    "eng": "the *carrier* of ordering = ↑terminal.",
-    "lean": "( ( GenLimit.KleinbergWei.OrderedLanguage.carrier ordering ) = ( ↑ terminal ) )"
+    "tree": "(Claim (Eq (LblOf l_87512f60bb86 (V v_eee949668040)) (V v_4e686af7bdcc)))",
+    "eng": "the *carrier* of ordering = terminal.",
+    "lean": "( ( GenLimit.KleinbergWei.OrderedLanguage.carrier ordering ) = terminal )"
    },
    {
     "size": 12,
@@ -18273,54 +18582,54 @@
     "lean": "( ( k * ( R t ) ) ≤ t )"
    },
    {
-    "size": 23,
+    "size": 21,
     "paper": "39",
     "part": "glossary",
     "heading": "glossary *ratio*",
     "name": "GenLimit.DenseGeneration.Matching.Batch.ratio",
-    "tree": "(DefinedAs (LblApp l_cbb211111332 (OneArg (V v_8e35c2cd3bf6))) (Mul (Cast (V v_8e35c2cd3bf6)) (Minus (NumT n_6b86b273ff34) (LblApp l_c2c868ff2522 (OneArg (Neg (Div (NumT n_6b86b273ff34) (Cast (V v_8e35c2cd3bf6)))))))))",
-    "eng": "By definition, *ratio*(q) = ↑q · (1 − *exp*(−(1 / ↑q))).",
-    "lean": "( ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) = ( ( ↑ q ) * ( 1 - ( Real.exp ( - ( 1 / ( ↑ q ) ) ) ) ) ) )"
+    "tree": "(DefinedAs (LblApp l_cbb211111332 (OneArg (V v_8e35c2cd3bf6))) (Mul (V v_8e35c2cd3bf6) (Minus (NumT n_6b86b273ff34) (LblApp l_c2c868ff2522 (OneArg (Neg (Div (NumT n_6b86b273ff34) (V v_8e35c2cd3bf6))))))))",
+    "eng": "By definition, *ratio*(q) = q · (1 − *exp*(−(1 / q))).",
+    "lean": "( ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) = ( q * ( 1 - ( Real.exp ( - ( 1 / q ) ) ) ) ) )"
    },
    {
-    "size": 24,
+    "size": 22,
     "paper": "32",
     "part": "glossary",
     "heading": "glossary *gamma admissible*",
     "name": "GenLimit.InfinitelyManyHallucinations.ExplorationSet.GammaAdmissible",
-    "tree": "(Then (Finally (Le (Cast (LblApp l_70e836517058 (MoreArgs (LblApp l_9e5ddd624cc7 (OneArg (V v_a9f51566bd67))) (OneArg (V v_62c66a7a5dd7))))) (Mul (Minus (NumT n_6b86b273ff34) (V v_adbccba1f4f9)) (Cast (V v_62c66a7a5dd7))))))",
-    "eng": "Then ↑*exploration count*(*exploration set carrier*(E), m) ≤ (1 − γ) · ↑m.",
-    "lean": "( ( ↑ ( GenLimit.InfinitelyManyHallucinations.explorationCount ( GenLimit.InfinitelyManyHallucinations.ExplorationSet.carrier E ) m ) ) ≤ ( ( 1 - γ ) * ( ↑ m ) ) )"
+    "tree": "(Then (Finally (Le (LblApp l_70e836517058 (MoreArgs (LblApp l_9e5ddd624cc7 (OneArg (V v_a9f51566bd67))) (OneArg (V v_62c66a7a5dd7)))) (Mul (Minus (NumT n_6b86b273ff34) (V v_adbccba1f4f9)) (V v_62c66a7a5dd7)))))",
+    "eng": "Then *exploration count*(*exploration set carrier*(E), m) ≤ (1 − γ) · m.",
+    "lean": "( ( GenLimit.InfinitelyManyHallucinations.explorationCount ( GenLimit.InfinitelyManyHallucinations.ExplorationSet.carrier E ) m ) ≤ ( ( 1 - γ ) * m ) )"
    },
    {
-    "size": 27,
+    "size": 26,
     "paper": "39",
     "part": "glossary",
     "heading": "glossary *fixed block ratio*",
     "name": "GenLimit.DenseGeneration.Randomized.fixedBlockRatio",
-    "tree": "(DefinedAs (LblApp l_eedd8524d729 (OneArg (V v_62c66a7a5dd7))) (Mul (Minus (NumT n_6b86b273ff34) (Div (NumT n_6b86b273ff34) (Add (Cast (V v_62c66a7a5dd7)) (NumT n_6b86b273ff34)))) (LblApp l_cfc5e14ffdb2 (OneArg (Add (V v_62c66a7a5dd7) (NumT n_6b86b273ff34))))))",
-    "eng": "By definition, *fixed block ratio*(m) = (1 − (1 / (↑m + 1))) · *ranking ratio*(m + 1).",
-    "lean": "( ( GenLimit.DenseGeneration.Randomized.fixedBlockRatio m ) = ( ( 1 - ( 1 / ( ( ↑ m ) + 1 ) ) ) * ( GenLimit.DenseGeneration.Randomized.rankingRatio ( m + 1 ) ) ) )"
+    "tree": "(DefinedAs (LblApp l_eedd8524d729 (OneArg (V v_62c66a7a5dd7))) (Mul (Minus (NumT n_6b86b273ff34) (Div (NumT n_6b86b273ff34) (Add (V v_62c66a7a5dd7) (NumT n_6b86b273ff34)))) (LblApp l_cfc5e14ffdb2 (OneArg (Add (V v_62c66a7a5dd7) (NumT n_6b86b273ff34))))))",
+    "eng": "By definition, *fixed block ratio*(m) = (1 − (1 / (m + 1))) · *ranking ratio*(m + 1).",
+    "lean": "( ( GenLimit.DenseGeneration.Randomized.fixedBlockRatio m ) = ( ( 1 - ( 1 / ( m + 1 ) ) ) * ( GenLimit.DenseGeneration.Randomized.rankingRatio ( m + 1 ) ) ) )"
    },
    {
-    "size": 29,
+    "size": 27,
     "paper": "26",
     "part": "glossary",
     "heading": "glossary *rate bound*",
     "name": "GenLimit.ComputationalTrace.RateBound",
-    "tree": "(Then (Finally (ExistsSuch v_8254c329a928 TNat (And (LblHolds l_775d242c0fdd (MoreArgs (V v_8254c329a928) (MoreArgs (V v_a159eaf43ba2) (OneArg (V v_4bfc28283b1b))))) (Le (Cast (V v_8254c329a928)) (Mul (V v_c549779d79e5) (Cast (LblOf l_553449747e14 (V v_a159eaf43ba2)))))))))",
-    "eng": "Then there is k ∈ ℕ such that *edit script*(k, xs, ys) and ↑k ≤ rate · ↑(the *length* of xs).",
-    "lean": "( ∃ k : ℕ , ( ( GenLimit.ComputationalTrace.EditScript k xs ys ) ∧ ( ( ↑ k ) ≤ ( rate * ( ↑ ( List.length xs ) ) ) ) ) )"
+    "tree": "(Then (Finally (ExistsSuch v_8254c329a928 TNat (And (LblHolds l_775d242c0fdd (MoreArgs (V v_8254c329a928) (MoreArgs (V v_a159eaf43ba2) (OneArg (V v_4bfc28283b1b))))) (Le (V v_8254c329a928) (Mul (V v_c549779d79e5) (LblOf l_553449747e14 (V v_a159eaf43ba2))))))))",
+    "eng": "Then there is k ∈ ℕ such that *edit script*(k, xs, ys) and k ≤ rate · (the *length* of xs).",
+    "lean": "( ∃ k : ℕ , ( ( GenLimit.ComputationalTrace.EditScript k xs ys ) ∧ ( k ≤ ( rate * ( List.length xs ) ) ) ) )"
    },
    {
-    "size": 30,
+    "size": 28,
     "paper": "17",
     "part": "glossary",
     "heading": "glossary *bounded displacement*",
     "name": "GenLimit.InfiniteContamination.BoundedDisplacement",
-    "tree": "(Claim (ForallAtLeast v_1b16b1df538b (V v_8ce86a6ae65d) (Le (Cast (LblApp l_8904f42d55f3 (MoreArgs (V v_86be9a55762d) (MoreArgs (V v_72dfcfb0c470) (OneArg (Call v_2d711642b726 (OneArg (V v_1b16b1df538b)))))))) (Mul (V v_08f271887ce9) (Add (Cast (V v_1b16b1df538b)) (NumT n_6b86b273ff34))))))",
-    "eng": "For every n ≥ N, ↑*canonical rank*(K, L, x(n)) ≤ M · (↑n + 1).",
-    "lean": "( ∀ ( n : ℕ ) , N ≤ n → ( ( ↑ ( GenLimit.InfiniteContamination.canonicalRank K L ( x n ) ) ) ≤ ( M * ( ( ↑ n ) + 1 ) ) ) )"
+    "tree": "(Claim (ForallAtLeast v_1b16b1df538b (V v_8ce86a6ae65d) (Le (LblApp l_8904f42d55f3 (MoreArgs (V v_86be9a55762d) (MoreArgs (V v_72dfcfb0c470) (OneArg (Call v_2d711642b726 (OneArg (V v_1b16b1df538b))))))) (Mul (V v_08f271887ce9) (Add (V v_1b16b1df538b) (NumT n_6b86b273ff34))))))",
+    "eng": "For every n ≥ N, *canonical rank*(K, L, x(n)) ≤ M · (n + 1).",
+    "lean": "( ∀ ( n : ℕ ) , N ≤ n → ( ( GenLimit.InfiniteContamination.canonicalRank K L ( x n ) ) ≤ ( M * ( n + 1 ) ) ) )"
    }
   ],
   "ListNil": [
@@ -18419,6 +18728,16 @@
   ],
   "Neg": [
    {
+    "size": 21,
+    "paper": "39",
+    "part": "glossary",
+    "heading": "glossary *ratio*",
+    "name": "GenLimit.DenseGeneration.Matching.Batch.ratio",
+    "tree": "(DefinedAs (LblApp l_cbb211111332 (OneArg (V v_8e35c2cd3bf6))) (Mul (V v_8e35c2cd3bf6) (Minus (NumT n_6b86b273ff34) (LblApp l_c2c868ff2522 (OneArg (Neg (Div (NumT n_6b86b273ff34) (V v_8e35c2cd3bf6))))))))",
+    "eng": "By definition, *ratio*(q) = q · (1 − *exp*(−(1 / q))).",
+    "lean": "( ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) = ( q * ( 1 - ( Real.exp ( - ( 1 / q ) ) ) ) ) )"
+   },
+   {
     "size": 22,
     "paper": "03",
     "part": "glossary",
@@ -18427,16 +18746,6 @@
     "tree": "(Then (Finally (LblHolds l_f24cd94ae3ae (MoreArgs (LangFamily f_c4694f2e93d5) (MoreArgs (V v_86be9a55762d) (OneArg (Lam v_1b16b1df538b (LblApp l_c2c868ff2522 (OneArg (Neg (Call v_cd0aa9856147 (OneArg (V v_1b16b1df538b)))))))))))))",
     "eng": "Then *achieves breadth rate*((L_i), K, (n ↦ *exp*(−g(n)))).",
     "lean": "( GenLimit.HallucinationModeCollapse.AchievesBreadthRate ( O.language ) K ( fun n => ( Real.exp ( - ( g n ) ) ) ) )"
-   },
-   {
-    "size": 23,
-    "paper": "39",
-    "part": "glossary",
-    "heading": "glossary *ratio*",
-    "name": "GenLimit.DenseGeneration.Matching.Batch.ratio",
-    "tree": "(DefinedAs (LblApp l_cbb211111332 (OneArg (V v_8e35c2cd3bf6))) (Mul (Cast (V v_8e35c2cd3bf6)) (Minus (NumT n_6b86b273ff34) (LblApp l_c2c868ff2522 (OneArg (Neg (Div (NumT n_6b86b273ff34) (Cast (V v_8e35c2cd3bf6)))))))))",
-    "eng": "By definition, *ratio*(q) = ↑q · (1 − *exp*(−(1 / ↑q))).",
-    "lean": "( ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) = ( ( ↑ q ) * ( 1 - ( Real.exp ( - ( 1 / ( ↑ q ) ) ) ) ) ) )"
    },
    {
     "size": 24,
@@ -18469,14 +18778,14 @@
     "lean": "( ∃ A : ( GenLimit.Learner ℕ ℕ ) , ( GenLimit.HallucinationModeCollapse.AchievesIdentificationRate C ( GenLimit.HallucinationModeCollapse.deterministicIdentifier A ) ( fun n => ( Real.exp ( - ( g n ) ) ) ) ) )"
    },
    {
-    "size": 35,
+    "size": 34,
     "paper": "05",
     "part": "glossary",
     "heading": "glossary *exponential breadth*",
     "name": "GenLimit.HallucinationModeCollapse.ExponentialBreadth",
-    "tree": "(Claim (ForallOne v_1b16b1df538b TNat (Le (LblApp l_dd7226c42de3 (MoreArgs (V v_6b23c0d5f35d) (MoreArgs (V v_333e0a1e2781) (MoreArgs (V v_148de9c5a7a4) (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_1b16b1df538b))))))) (Mul (V v_3f39d5c348e5) (LblApp l_c2c868ff2522 (OneArg (Mul (Neg (V v_2e7d2c03a950)) (Cast (V v_1b16b1df538b)))))))))",
-    "eng": "*breadth error*(C, G, p, i, n) ≤ D · *exp*(−c · ↑n) for every n ∈ ℕ.",
-    "lean": "( ∀ n : ℕ , ( ( GenLimit.HallucinationModeCollapse.breadthError C G p i n ) ≤ ( D * ( Real.exp ( ( - c ) * ( ↑ n ) ) ) ) ) )"
+    "tree": "(Claim (ForallOne v_1b16b1df538b TNat (Le (LblApp l_dd7226c42de3 (MoreArgs (V v_6b23c0d5f35d) (MoreArgs (V v_333e0a1e2781) (MoreArgs (V v_148de9c5a7a4) (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_1b16b1df538b))))))) (Mul (V v_3f39d5c348e5) (LblApp l_c2c868ff2522 (OneArg (Mul (Neg (V v_2e7d2c03a950)) (V v_1b16b1df538b))))))))",
+    "eng": "*breadth error*(C, G, p, i, n) ≤ D · *exp*(−c · n) for every n ∈ ℕ.",
+    "lean": "( ∀ n : ℕ , ( ( GenLimit.HallucinationModeCollapse.breadthError C G p i n ) ≤ ( D * ( Real.exp ( ( - c ) * n ) ) ) ) )"
    }
   ],
   "LetFamily": [
@@ -18585,68 +18894,6 @@
     "tree": "(Claim (ForallOne v_de7d1b721a1e TNat (LblHolds l_eb8aa7e2e253 (MoreArgs (LangFamily f_c4694f2e93d5) (MoreArgs (V v_de7d1b721a1e) (OneArg (LblApp l_d0f5f8c5a582 (MoreArgs (V v_967dd4a091e2) (OneArg (V v_de7d1b721a1e))))))))))",
     "eng": "*is enumerated tell tale*((L_i), i, *enumerated set*(emit, i)) for every i ∈ ℕ.",
     "lean": "( ∀ i : ℕ , ( GenLimit.Angluin.IsEnumeratedTellTale ( O.language ) i ( GenLimit.Angluin.enumeratedSet emit i ) ) )"
-   }
-  ],
-  "Cast": [
-   {
-    "size": 9,
-    "paper": "07",
-    "part": "glossary",
-    "heading": "glossary *has perfect tower bound*",
-    "name": "GenLimit.KleinbergWei.DensityMeasures.HasPerfectTowerBound",
-    "tree": "(Claim (Eq (LblOf l_87512f60bb86 (V v_eee949668040)) (Cast (V v_4e686af7bdcc))))",
-    "eng": "the *carrier* of ordering = ↑terminal.",
-    "lean": "( ( GenLimit.KleinbergWei.OrderedLanguage.carrier ordering ) = ( ↑ terminal ) )"
-   },
-   {
-    "size": 17,
-    "paper": "31",
-    "part": "glossary",
-    "heading": "glossary *full memory after one*",
-    "name": "GenLimit.BoundedMemory.FullMemoryAfterOne",
-    "tree": "(Then (Finally (Sub (Cast (Call v_333e0a1e2781 (OneArg (LblApp l_020e53d49067 (MoreArgs (V v_2d711642b726) (OneArg (V v_a159eaf43ba2))))))) (V v_86be9a55762d))))",
-    "eng": "Then ↑G(*cons*(x, xs)) ⊆ K.",
-    "lean": "( binrel% HasSubset.Subset ( ↑ ( G ( List.cons x xs ) ) ) K )"
-   },
-   {
-    "size": 19,
-    "paper": "07",
-    "part": "glossary",
-    "heading": "glossary *has perfect tower bound*",
-    "name": "GenLimit.KleinbergWei.DensityMeasures.HasPerfectTowerBound",
-    "tree": "(Claim (ForallOne v_1b16b1df538b TNat (Le (LblApp l_b71aca7d3d51 (MoreArgs (V v_eee949668040) (OneArg (Cast (Call v_ad2015263f33 (OneArg (V v_1b16b1df538b))))))) (V v_5e1cf42878df))))",
-    "eng": "*upper density*(ordering, ↑tower(n)) ≤ bound for every n ∈ ℕ.",
-    "lean": "( ∀ n : ℕ , ( ( GenLimit.KleinbergWei.OrderedLanguage.upperDensity ordering ( ↑ ( tower n ) ) ) ≤ bound ) )"
-   },
-   {
-    "size": 23,
-    "paper": "39",
-    "part": "glossary",
-    "heading": "glossary *ratio*",
-    "name": "GenLimit.DenseGeneration.Matching.Batch.ratio",
-    "tree": "(DefinedAs (LblApp l_cbb211111332 (OneArg (V v_8e35c2cd3bf6))) (Mul (Cast (V v_8e35c2cd3bf6)) (Minus (NumT n_6b86b273ff34) (LblApp l_c2c868ff2522 (OneArg (Neg (Div (NumT n_6b86b273ff34) (Cast (V v_8e35c2cd3bf6)))))))))",
-    "eng": "By definition, *ratio*(q) = ↑q · (1 − *exp*(−(1 / ↑q))).",
-    "lean": "( ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) = ( ( ↑ q ) * ( 1 - ( Real.exp ( - ( 1 / ( ↑ q ) ) ) ) ) ) )"
-   },
-   {
-    "size": 24,
-    "paper": "23",
-    "part": "glossary",
-    "heading": "glossary *is cube*",
-    "name": "GenLimit.KleinbergWei.Banach.MovingCubes.IsCube",
-    "tree": "(Claim (ForallOne v_de7d1b721a1e (TFin (V v_18ac3e7343f0)) (Eq (LblApp l_b1c3572932f3 (MoreArgs (V v_8c2574892063) (OneArg (V v_de7d1b721a1e)))) (Minus (Call v_594e519ae499 (OneArg (V v_de7d1b721a1e))) (Cast (V v_8254c329a928))))))",
-    "eng": "*fst*(R, i) = z(i) − ↑k for every i ∈ {0, …, d − 1}.",
-    "lean": "( ∀ i : ( Fin d ) , ( ( Prod.fst R i ) = ( ( z i ) - ( ↑ k ) ) ) )"
-   },
-   {
-    "size": 24,
-    "paper": "23",
-    "part": "glossary",
-    "heading": "glossary *is cube*",
-    "name": "GenLimit.KleinbergWei.Banach.MovingCubes.IsCube",
-    "tree": "(Claim (ForallOne v_de7d1b721a1e (TFin (V v_18ac3e7343f0)) (Eq (LblApp l_b35654fba34f (MoreArgs (V v_8c2574892063) (OneArg (V v_de7d1b721a1e)))) (Add (Call v_594e519ae499 (OneArg (V v_de7d1b721a1e))) (Cast (V v_8254c329a928))))))",
-    "eng": "*snd*(R, i) = z(i) + ↑k for every i ∈ {0, …, d − 1}.",
-    "lean": "( ∀ i : ( Fin d ) , ( ( Prod.snd R i ) = ( ( z i ) + ( ↑ k ) ) ) )"
    }
   ],
   "Or": [
@@ -18913,13 +19160,13 @@
     "lean": "( ∃ t : ℕ , ( GenLimit.MetricSpaces.CoveringNumberAtLeast ρ r ( Finset.toSet ( IRStatement.FirstTerms.firstTerms x t ) ) d ) )"
    },
    {
-    "size": 52,
+    "size": 48,
     "paper": "11",
     "part": "glossary",
     "heading": "glossary *has mass*",
     "name": "GenLimit.LearningAlgorithmsLimit.NativeTape.HasMass",
-    "tree": "(Then (Finally (ExistsSuch v_8de0b3c47f11 (TFinset (TList (TVar v_3e32da9648c7))) (And (LblHolds l_7fdf7bc10435 (MoreArgs (V v_706ce009dd1f) (MoreArgs (V v_559aead08264) (MoreArgs (V v_ca27e538f3b1) (MoreArgs (V v_d39ed8b3cea6) (MoreArgs (V v_5c62e091b8c0) (OneArg (FinsetSet (V v_8de0b3c47f11))))))))) (Le (LblApp l_e552c3128610 (MoreArgs (V v_8de0b3c47f11) (OneArg (Lam v_67bad659e385 (Call v_9f82f7b375f4 (MoreArgs (V v_5c62e091b8c0) (OneArg (V v_67bad659e385)))))))) (Call v_2245c1c8daf7 (OneArg (V v_5c62e091b8c0))))))))",
-    "eng": "Then there is a finite set S of words over α such that *characteristic*(ι, A, rep, obs, P, (the set S)) and *sum*(S, (x_3 ↦ cost(P, x_3))) ≤ β(P).",
+    "tree": "(Then (Finally (ExistsSuch v_8de0b3c47f11 (TFinset (TList (TVar v_3e32da9648c7))) (And (LblHolds l_7fdf7bc10435 (MoreArgs (V v_706ce009dd1f) (MoreArgs (V v_559aead08264) (MoreArgs (V v_ca27e538f3b1) (MoreArgs (V v_d39ed8b3cea6) (MoreArgs (V v_5c62e091b8c0) (OneArg (FinsetSet (V v_8de0b3c47f11))))))))) (Le (SumOver v_67bad659e385 (V v_8de0b3c47f11) (Call v_9f82f7b375f4 (MoreArgs (V v_5c62e091b8c0) (OneArg (V v_67bad659e385))))) (Call v_2245c1c8daf7 (OneArg (V v_5c62e091b8c0))))))))",
+    "eng": "Then there is a finite set S of words over α such that *characteristic*(ι, A, rep, obs, P, (the set S)) and (the sum of cost(P, x_3) over x_3 ∈ S) ≤ β(P).",
     "lean": "( ∃ S : ( Finset ( List α ) ) , ( ( GenLimit.LearningAlgorithmsLimit.NativeTape.Characteristic ι A rep obs P ( Finset.toSet S ) ) ∧ ( ( Finset.sum S ( fun x_3 => ( cost P x_3 ) ) ) ≤ ( β P ) ) ) )"
    },
    {
@@ -19111,14 +19358,14 @@
     "lean": "∀ ( _ : ( Function.Injective a ) ) , …"
    },
    {
-    "size": 18,
-    "paper": "17",
+    "size": 12,
+    "paper": "38",
     "part": "glossary",
-    "heading": "glossary *finite noise finite omission enumeration*",
-    "name": "GenLimit.InfiniteContamination.FiniteNoiseFiniteOmissionEnumeration",
-    "tree": "(Claim (And (Injective v_2d711642b726) (And (s_162dda20a5d3 (V v_2d711642b726) (V v_72dfcfb0c470)) (LblHolds l_83ef6ceb5157 (MoreArgs (V v_2d711642b726) (OneArg (V v_72dfcfb0c470)))))))",
-    "eng": "x is injective and x has *finite noise* for L and *finite omissions*(x, L).",
-    "lean": "( ( Function.Injective x ) ∧ ( ( GenLimit.InfiniteContamination.FiniteNoise x L ) ∧ ( GenLimit.InfiniteContamination.FiniteOmissions x L ) ) )"
+    "heading": "glossary *enumeration*",
+    "name": "GenLimit.HallucinationRates.Enumeration",
+    "tree": "(Claim (And (Injective v_2d711642b726) (LblHolds l_ccbc209e2301 (MoreArgs (V v_2d711642b726) (OneArg (V v_86be9a55762d))))))",
+    "eng": "x is injective and *presents*(x, K).",
+    "lean": "( ( Function.Injective x ) ∧ ( GenLimit.Generic.Presents x K ) )"
    }
   ],
   "Eventually": [
@@ -19131,6 +19378,16 @@
     "tree": "(Claim (Eventually v_e3b98a4da31a (Mem (Call v_762069bc07a6 (OneArg (V v_e3b98a4da31a))) (V v_86be9a55762d))))",
     "eng": "For all sufficiently large t ∈ ℕ, out(t) ∈ K.",
     "lean": "( ∀ᶠ ( t : ℕ ) in Filter.atTop , ( ( out t ) ∈ K ) )"
+   },
+   {
+    "size": 18,
+    "paper": "38",
+    "part": "glossary",
+    "heading": "glossary *finite error generates*",
+    "name": "GenLimit.HallucinationRates.FiniteErrorGenerates",
+    "tree": "(Then (Finally (Eventually v_1b16b1df538b (Mem (LblApp l_7eea724b6378 (MoreArgs (V v_333e0a1e2781) (MoreArgs (V v_2d711642b726) (OneArg (V v_1b16b1df538b))))) (V v_86be9a55762d)))))",
+    "eng": "Then for all sufficiently large n ∈ ℕ, *prediction*(G, x, n) ∈ K.",
+    "lean": "( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( GenLimit.HallucinationRates.prediction G x n ) ∈ K ) )"
    },
    {
     "size": 20,
@@ -19457,6 +19714,18 @@
     "lean": "∀ ( ι : ( α ↪ Γ ) ) , …"
    }
   ],
+  "SumOver": [
+   {
+    "size": 48,
+    "paper": "11",
+    "part": "glossary",
+    "heading": "glossary *has mass*",
+    "name": "GenLimit.LearningAlgorithmsLimit.NativeTape.HasMass",
+    "tree": "(Then (Finally (ExistsSuch v_8de0b3c47f11 (TFinset (TList (TVar v_3e32da9648c7))) (And (LblHolds l_7fdf7bc10435 (MoreArgs (V v_706ce009dd1f) (MoreArgs (V v_559aead08264) (MoreArgs (V v_ca27e538f3b1) (MoreArgs (V v_d39ed8b3cea6) (MoreArgs (V v_5c62e091b8c0) (OneArg (FinsetSet (V v_8de0b3c47f11))))))))) (Le (SumOver v_67bad659e385 (V v_8de0b3c47f11) (Call v_9f82f7b375f4 (MoreArgs (V v_5c62e091b8c0) (OneArg (V v_67bad659e385))))) (Call v_2245c1c8daf7 (OneArg (V v_5c62e091b8c0))))))))",
+    "eng": "Then there is a finite set S of words over α such that *characteristic*(ι, A, rep, obs, P, (the set S)) and (the sum of cost(P, x_3) over x_3 ∈ S) ≤ β(P).",
+    "lean": "( ∃ S : ( Finset ( List α ) ) , ( ( GenLimit.LearningAlgorithmsLimit.NativeTape.Characteristic ι A rep obs P ( Finset.toSet S ) ) ∧ ( ( Finset.sum S ( fun x_3 => ( cost P x_3 ) ) ) ≤ ( β P ) ) ) )"
+   }
+  ],
   "AssumeIsTwo": [
    {
     "size": 7,
@@ -19575,14 +19844,14 @@
     "lean": "( ( GenLimit.DenseGeneration.Randomized.PriorityLaw.law size ) = ( MeasureTheory.Measure.infinitePi ( fun ( x : ℕ ) => ( GenLimit.DenseGeneration.Randomized.PriorityLaw.rowLaw size ) ) ) )"
    },
    {
-    "size": 27,
+    "size": 26,
     "paper": "31",
     "part": "glossary",
     "heading": "glossary *arbitrary memoryless*",
     "name": "GenLimit.BoundedMemory.ArbitraryMemoryless",
-    "tree": "(Claim (ExistsSuch v_333e0a1e2781 (TFun (TVar v_3e32da9648c7) (TLblOver l_4be0dd2069a8 (OneTy (TVar v_3e32da9648c7)))) (LblHolds l_90a3d2cf1600 (MoreArgs (LamTy v_2d711642b726 (TVar v_3e32da9648c7) (Cast (Call v_333e0a1e2781 (OneArg (V v_2d711642b726))))) (OneArg (V v_44bd7ae60f47))))))",
-    "eng": "There is a function G from α to *infinite output*(α) such that *is arbitrary presentation memoryless generator*((x ∈ α ↦ ↑G(x)), H).",
-    "lean": "( ∃ G : ( α → ( GenLimit.BoundedMemory.InfiniteOutput α ) ) , ( GenLimit.BoundedMemory.IsArbitraryPresentationMemorylessGenerator ( fun ( x : α ) => ( ↑ ( G x ) ) ) H ) )"
+    "tree": "(Claim (ExistsSuch v_333e0a1e2781 (TFun (TVar v_3e32da9648c7) (TLblOver l_4be0dd2069a8 (OneTy (TVar v_3e32da9648c7)))) (LblHolds l_90a3d2cf1600 (MoreArgs (LamTy v_2d711642b726 (TVar v_3e32da9648c7) (Call v_333e0a1e2781 (OneArg (V v_2d711642b726)))) (OneArg (V v_44bd7ae60f47))))))",
+    "eng": "There is a function G from α to *infinite output*(α) such that *is arbitrary presentation memoryless generator*((x ∈ α ↦ G(x)), H).",
+    "lean": "( ∃ G : ( α → ( GenLimit.BoundedMemory.InfiniteOutput α ) ) , ( GenLimit.BoundedMemory.IsArbitraryPresentationMemorylessGenerator ( fun ( x : α ) => ( G x ) ) H ) )"
    },
    {
     "size": 31,
@@ -19755,6 +20024,16 @@
     "tree": "(LetTy v_0bfe935e70c3 (TEquiv TNat (TVar v_4b68ab3847fe)) SO)",
     "eng": "Let u be a bijection from natural numbers to elements of X. …",
     "lean": "∀ ( u : ( ℕ ≃ X ) ) , …"
+   },
+   {
+    "size": 7,
+    "paper": "38",
+    "part": "glossary",
+    "heading": "glossary *nonrepeating rate with lower breadth generatable in order*",
+    "name": "GenLimit.HallucinationRates.NonrepeatingRateWithLowerBreadthGeneratableInOrder",
+    "tree": "(LetTy v_3eeb7e96e59c (TEquiv (TVar v_3e32da9648c7) TNat) SO)",
+    "eng": "Let order be a bijection from elements of α to ℕ. …",
+    "lean": "∀ ( order : ( α ≃ ℕ ) ) , …"
    }
   ],
   "Minus": [
@@ -19779,34 +20058,34 @@
     "lean": "( ( GenLimit.MetricSpaces.RealLineThreshold.realDistance x y ) = ( abs ( x - y ) ) )"
    },
    {
-    "size": 23,
+    "size": 21,
     "paper": "39",
     "part": "glossary",
     "heading": "glossary *ratio*",
     "name": "GenLimit.DenseGeneration.Matching.Batch.ratio",
-    "tree": "(DefinedAs (LblApp l_cbb211111332 (OneArg (V v_8e35c2cd3bf6))) (Mul (Cast (V v_8e35c2cd3bf6)) (Minus (NumT n_6b86b273ff34) (LblApp l_c2c868ff2522 (OneArg (Neg (Div (NumT n_6b86b273ff34) (Cast (V v_8e35c2cd3bf6)))))))))",
-    "eng": "By definition, *ratio*(q) = ↑q · (1 − *exp*(−(1 / ↑q))).",
-    "lean": "( ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) = ( ( ↑ q ) * ( 1 - ( Real.exp ( - ( 1 / ( ↑ q ) ) ) ) ) ) )"
+    "tree": "(DefinedAs (LblApp l_cbb211111332 (OneArg (V v_8e35c2cd3bf6))) (Mul (V v_8e35c2cd3bf6) (Minus (NumT n_6b86b273ff34) (LblApp l_c2c868ff2522 (OneArg (Neg (Div (NumT n_6b86b273ff34) (V v_8e35c2cd3bf6))))))))",
+    "eng": "By definition, *ratio*(q) = q · (1 − *exp*(−(1 / q))).",
+    "lean": "( ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) = ( q * ( 1 - ( Real.exp ( - ( 1 / q ) ) ) ) ) )"
    },
    {
-    "size": 24,
-    "paper": "23",
-    "part": "glossary",
-    "heading": "glossary *is cube*",
-    "name": "GenLimit.KleinbergWei.Banach.MovingCubes.IsCube",
-    "tree": "(Claim (ForallOne v_de7d1b721a1e (TFin (V v_18ac3e7343f0)) (Eq (LblApp l_b1c3572932f3 (MoreArgs (V v_8c2574892063) (OneArg (V v_de7d1b721a1e)))) (Minus (Call v_594e519ae499 (OneArg (V v_de7d1b721a1e))) (Cast (V v_8254c329a928))))))",
-    "eng": "*fst*(R, i) = z(i) − ↑k for every i ∈ {0, …, d − 1}.",
-    "lean": "( ∀ i : ( Fin d ) , ( ( Prod.fst R i ) = ( ( z i ) - ( ↑ k ) ) ) )"
-   },
-   {
-    "size": 24,
+    "size": 22,
     "paper": "32",
     "part": "glossary",
     "heading": "glossary *gamma admissible*",
     "name": "GenLimit.InfinitelyManyHallucinations.ExplorationSet.GammaAdmissible",
-    "tree": "(Then (Finally (Le (Cast (LblApp l_70e836517058 (MoreArgs (LblApp l_9e5ddd624cc7 (OneArg (V v_a9f51566bd67))) (OneArg (V v_62c66a7a5dd7))))) (Mul (Minus (NumT n_6b86b273ff34) (V v_adbccba1f4f9)) (Cast (V v_62c66a7a5dd7))))))",
-    "eng": "Then ↑*exploration count*(*exploration set carrier*(E), m) ≤ (1 − γ) · ↑m.",
-    "lean": "( ( ↑ ( GenLimit.InfinitelyManyHallucinations.explorationCount ( GenLimit.InfinitelyManyHallucinations.ExplorationSet.carrier E ) m ) ) ≤ ( ( 1 - γ ) * ( ↑ m ) ) )"
+    "tree": "(Then (Finally (Le (LblApp l_70e836517058 (MoreArgs (LblApp l_9e5ddd624cc7 (OneArg (V v_a9f51566bd67))) (OneArg (V v_62c66a7a5dd7)))) (Mul (Minus (NumT n_6b86b273ff34) (V v_adbccba1f4f9)) (V v_62c66a7a5dd7)))))",
+    "eng": "Then *exploration count*(*exploration set carrier*(E), m) ≤ (1 − γ) · m.",
+    "lean": "( ( GenLimit.InfinitelyManyHallucinations.explorationCount ( GenLimit.InfinitelyManyHallucinations.ExplorationSet.carrier E ) m ) ≤ ( ( 1 - γ ) * m ) )"
+   },
+   {
+    "size": 23,
+    "paper": "23",
+    "part": "glossary",
+    "heading": "glossary *is cube*",
+    "name": "GenLimit.KleinbergWei.Banach.MovingCubes.IsCube",
+    "tree": "(Claim (ForallOne v_de7d1b721a1e (TFin (V v_18ac3e7343f0)) (Eq (LblApp l_b1c3572932f3 (MoreArgs (V v_8c2574892063) (OneArg (V v_de7d1b721a1e)))) (Minus (Call v_594e519ae499 (OneArg (V v_de7d1b721a1e))) (V v_8254c329a928)))))",
+    "eng": "*fst*(R, i) = z(i) − k for every i ∈ {0, …, d − 1}.",
+    "lean": "( ∀ i : ( Fin d ) , ( ( Prod.fst R i ) = ( ( z i ) - k ) ) )"
    },
    {
     "size": 31,
@@ -19820,6 +20099,26 @@
    }
   ],
   "TMember": [
+   {
+    "size": 16,
+    "paper": "31",
+    "part": "glossary",
+    "heading": "glossary *infinite output*",
+    "name": "GenLimit.BoundedMemory.InfiniteOutput",
+    "tree": "(DefinedType (TLblOver l_4be0dd2069a8 (OneTy (TVar v_3e32da9648c7))) (TMember (SetOfTy v_8de0b3c47f11 (TSet (TVar v_3e32da9648c7)) (IsLbl (V v_8de0b3c47f11) l_87d43f155bb1))))",
+    "eng": "By definition, an *infinite output* over α is a member of {S ⊆ α : S is *infinite*}.",
+    "lean": "( ( GenLimit.BoundedMemory.InfiniteOutput α ) = ( ↥ { S : ( Set α ) \\| ( Set.Infinite S ) } ) )"
+   },
+   {
+    "size": 26,
+    "paper": "29",
+    "part": "glossary",
+    "heading": "glossary *positive run*",
+    "name": "GenLimit.MistakeBounded.PositiveRun",
+    "tree": "(DefinedType (TLblOver l_0e877b7f052a (OneTy (TVar v_86be9a55762d))) (TMember (SetOfTy v_043a718774c5 (TSeq (TVar v_3e32da9648c7)) (And (Injective v_043a718774c5) (ForallOne v_e3b98a4da31a TNat (Mem (Call v_043a718774c5 (OneArg (V v_e3b98a4da31a))) (V v_86be9a55762d)))))))",
+    "eng": "By definition, a *positive run* over K is a member of (the set of sequences s of elements of α such that s is injective and s(t) ∈ K for every t ∈ ℕ).",
+    "lean": "( ( GenLimit.MistakeBounded.PositiveRun K ) = ( ↥ { s : ( ℕ → α ) \\| ( ( Function.Injective s ) ∧ ( ∀ t : ℕ , ( ( s t ) ∈ K ) ) ) } ) )"
+   },
    {
     "size": 100,
     "paper": "21",
@@ -19879,34 +20178,34 @@
     "lean": "( GenLimit.DenseGeneration.Randomized.optimalRatio = ( 1 - ( 1 / ( Real.exp 1 ) ) ) )"
    },
    {
-    "size": 20,
+    "size": 21,
     "paper": "39",
     "part": "glossary",
-    "heading": "glossary *presentation*",
-    "name": "GenLimit.DenseGeneration.Randomized.Batch.presentation",
-    "tree": "(DefinedAs (LblApp l_b5f4794680a3 (MoreArgs (V v_8e35c2cd3bf6) (MoreArgs (V v_ca978112ca1b) (OneArg (V v_043a718774c5))))) (Call v_ca978112ca1b (OneArg (Div (V v_043a718774c5) (V v_8e35c2cd3bf6)))))",
-    "eng": "By definition, *presentation*(q, a, s) = a(s / q).",
-    "lean": "( ( GenLimit.DenseGeneration.Randomized.Batch.presentation q a s ) = ( a ( s / q ) ) )"
+    "heading": "glossary *ratio*",
+    "name": "GenLimit.DenseGeneration.Matching.Batch.ratio",
+    "tree": "(DefinedAs (LblApp l_cbb211111332 (OneArg (V v_8e35c2cd3bf6))) (Mul (V v_8e35c2cd3bf6) (Minus (NumT n_6b86b273ff34) (LblApp l_c2c868ff2522 (OneArg (Neg (Div (NumT n_6b86b273ff34) (V v_8e35c2cd3bf6))))))))",
+    "eng": "By definition, *ratio*(q) = q · (1 − *exp*(−(1 / q))).",
+    "lean": "( ( GenLimit.DenseGeneration.Matching.Batch.ratio q ) = ( q * ( 1 - ( Real.exp ( - ( 1 / q ) ) ) ) ) )"
    },
    {
-    "size": 33,
+    "size": 31,
     "paper": "32",
     "part": "glossary",
     "heading": "glossary *gamma novel*",
     "name": "GenLimit.InfinitelyManyHallucinations.GammaNovel",
-    "tree": "(Then (Finally (Le (V v_adbccba1f4f9) (Div (Cast (LblApp l_4a4221bb48be (OneArg (LblApp l_7aa24335a972 (MoreArgs (V v_f646c68f7ff3) (MoreArgs (V v_f1abe1b083d1) (OneArg (V v_1b16b1df538b)))))))) (Cast (LblApp l_4a4221bb48be (OneArg (LblApp l_b3cfc3490b92 (MoreArgs (V v_f1abe1b083d1) (OneArg (V v_1b16b1df538b)))))))))))",
-    "eng": "Then γ ≤ ↑*card*(*novel history*(adversary, guess, n)) / ↑*card*(*stage*(guess, n)).",
-    "lean": "( γ ≤ ( ( ↑ ( Finset.card ( GenLimit.InfinitelyManyHallucinations.novelHistory adversary guess n ) ) ) / ( ↑ ( Finset.card ( GenLimit.InfinitelyManyHallucinations.Exhaustion.stage guess n ) ) ) ) )"
+    "tree": "(Then (Finally (Le (V v_adbccba1f4f9) (Div (LblApp l_4a4221bb48be (OneArg (LblApp l_7aa24335a972 (MoreArgs (V v_f646c68f7ff3) (MoreArgs (V v_f1abe1b083d1) (OneArg (V v_1b16b1df538b))))))) (LblApp l_4a4221bb48be (OneArg (LblApp l_b3cfc3490b92 (MoreArgs (V v_f1abe1b083d1) (OneArg (V v_1b16b1df538b))))))))))",
+    "eng": "Then γ ≤ *card*(*novel history*(adversary, guess, n)) / *card*(*stage*(guess, n)).",
+    "lean": "( γ ≤ ( ( Finset.card ( GenLimit.InfinitelyManyHallucinations.novelHistory adversary guess n ) ) / ( Finset.card ( GenLimit.InfinitelyManyHallucinations.Exhaustion.stage guess n ) ) ) )"
    },
    {
-    "size": 39,
+    "size": 36,
     "paper": "23",
     "part": "glossary",
     "heading": "glossary *admissible box*",
     "name": "GenLimit.KleinbergWei.Banach.admissibleBox",
-    "tree": "(Claim (Le (Cast (V v_1b16b1df538b)) (Div (Cast (LblApp l_4a4221bb48be (OneArg (LblApp l_e1ff5df190ac (MoreArgs (V v_5c62e091b8c0) (MoreArgs (LblApp l_b1c3572932f3 (OneArg (V v_454349e422f0))) (OneArg (LblApp l_b35654fba34f (OneArg (V v_454349e422f0)))))))))) (Mul (Call v_252f10c83610 (OneArg (V v_de5a6f78116e))) (LblApp l_170d95c6ce02 (OneArg (Cast (V v_de5a6f78116e))))))))",
-    "eng": "↑n ≤ ↑*card*(*box*(P, *fst*(r), *snd*(r))) / (f(V) · *log*(↑V)).",
-    "lean": "( ( ↑ n ) ≤ ( ( ↑ ( Finset.card ( GenLimit.KleinbergWei.Banach.Rectangles.box P ( Prod.fst r ) ( Prod.snd r ) ) ) ) / ( ( f V ) * ( Real.log ( ↑ V ) ) ) ) )"
+    "tree": "(Claim (Le (V v_1b16b1df538b) (Div (LblApp l_4a4221bb48be (OneArg (LblApp l_e1ff5df190ac (MoreArgs (V v_5c62e091b8c0) (MoreArgs (LblApp l_b1c3572932f3 (OneArg (V v_454349e422f0))) (OneArg (LblApp l_b35654fba34f (OneArg (V v_454349e422f0))))))))) (Mul (Call v_252f10c83610 (OneArg (V v_de5a6f78116e))) (LblApp l_170d95c6ce02 (OneArg (V v_de5a6f78116e)))))))",
+    "eng": "n ≤ *card*(*box*(P, *fst*(r), *snd*(r))) / (f(V) · *log*(V)).",
+    "lean": "( n ≤ ( ( Finset.card ( GenLimit.KleinbergWei.Banach.Rectangles.box P ( Prod.fst r ) ( Prod.snd r ) ) ) / ( ( f V ) * ( Real.log V ) ) ) )"
    }
   ],
   "ValuesExactly": [
@@ -19975,6 +20274,30 @@
     "tree": "(DefinedAs (LblApp l_fb7c47b5732d (MoreArgs (V v_ef881db5a802) (MoreArgs (V v_e6b1c577942e) (MoreArgs (V v_a4ef304ba42a) (MoreArgs (V v_604cee807f64) (OneArg (V v_e3b98a4da31a))))))) (LblApp l_237ed2aa9eef (MoreArgs (FinsetRange (Call v_ef881db5a802 (OneArg (V v_e3b98a4da31a)))) (MoreArgs (LblApp l_bd860bf8a9b9 (MoreArgs (V v_ef881db5a802) (MoreArgs (V v_e6b1c577942e) (MoreArgs (V v_a4ef304ba42a) (MoreArgs (V v_604cee807f64) (OneArg (V v_e3b98a4da31a))))))) (MoreArgs (V v_a4ef304ba42a) (OneArg (FirstTerms v_1b16b1df538b v_604cee807f64 v_e3b98a4da31a)))))))",
     "eng": "By definition, *countable semantic generated*(activeCount, initialWeight, language, observed, t) = *infinite fresh weighted maximizer*({0, 1, …, activeCount(t) − 1}, *countable semantic weight*(activeCount, initialWeight, language, observed, t), language, {observed(n) : n < t}).",
     "lean": "( ( GenLimit.MistakeBounded.countableSemanticGenerated activeCount initialWeight language observed t ) = ( GenLimit.MistakeBounded.infiniteFreshWeightedMaximizer ( Finset.range ( activeCount t ) ) ( GenLimit.MistakeBounded.countableSemanticWeight activeCount initialWeight language observed t ) language ( IRStatement.FirstTerms.firstTerms observed t ) ) )"
+   }
+  ],
+  "Cast": [
+   {
+    "size": 31,
+    "paper": "29",
+    "part": "glossary",
+    "heading": "glossary *worst case mistakes*",
+    "name": "GenLimit.MistakeBounded.worstCaseMistakes",
+    "tree": "(DefinedAs (LblApp l_b1a51e31c24d (OneArg (V v_eafe895eb811))) (LblApp l_e76388137d0a (OneArg (LamTy v_acba25512100 (TVar v_00d60e31a4e6) (LblApp l_e76388137d0a (OneArg (LamTy v_e3b98a4da31a TNat (Cast (LblApp l_3c6358f62a47 (MoreArgs (Call v_eafe895eb811 (OneArg (V v_acba25512100))) (OneArg (V v_e3b98a4da31a))))))))))))",
+    "eng": "By definition, *worst case mistakes*(trace) = *i sup*((run ∈ Run ↦ *i sup*((t ∈ ℕ ↦ ↑*mistake count*(trace(run), t))))).",
+    "lean": "( ( GenLimit.MistakeBounded.worstCaseMistakes trace ) = ( iSup ( fun ( run : Run ) => ( iSup ( fun ( t : ℕ ) => ( ↑ ( GenLimit.MistakeBounded.mistakeCount ( trace run ) t ) ) ) ) ) ) )"
+   }
+  ],
+  "NatDiv": [
+   {
+    "size": 20,
+    "paper": "39",
+    "part": "glossary",
+    "heading": "glossary *presentation*",
+    "name": "GenLimit.DenseGeneration.Randomized.Batch.presentation",
+    "tree": "(DefinedAs (LblApp l_b5f4794680a3 (MoreArgs (V v_8e35c2cd3bf6) (MoreArgs (V v_ca978112ca1b) (OneArg (V v_043a718774c5))))) (Call v_ca978112ca1b (OneArg (NatDiv (V v_043a718774c5) (V v_8e35c2cd3bf6)))))",
+    "eng": "By definition, *presentation*(q, a, s) = a(⌊s / q⌋).",
+    "lean": "( ( GenLimit.DenseGeneration.Randomized.Batch.presentation q a s ) = ( a ( ( s / q ) : ℕ ) ) )"
    }
   ],
   "RFam": [

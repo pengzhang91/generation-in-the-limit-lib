@@ -211,11 +211,13 @@ def repository_link(path):
 
 
 def source_url(path, source):
-    """The Lean source at the current commit, or on main if the file has changed since."""
+    """The Lean source at the last commit that changed it, or on main if it has changed since.
+
+    Pinning the last change, not the current commit, leaves a page as it is until its Lean source changes."""
     relative = path.relative_to(ROOT).as_posix()
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    revision = subprocess.check_output(["git", "log", "-1", "--format=%H", "--", relative], cwd=ROOT, text=True).strip()
     committed = subprocess.run(["git", "show", f"{revision}:{relative}"], cwd=ROOT, capture_output=True).stdout
-    if committed != source:
+    if not revision or committed != source:
         return repository_link(path)
     return f"{REPOSITORY_URL}/blob/{revision}/{relative}"
 
@@ -337,7 +339,7 @@ def article(r, paper, entry, why_missing):
              f'<ul>{notes}</ul></details>') if notes else ""
     doc = f'<p class="doc"><span>Docstring.</span> {code(r["doc"])}</p>' if r["doc"] else ""
     toc = f'<a href="#{anchor}"><span>{escape(number[1]) if number else "·"}</span>{escape(title)}</a>'
-    # The same text has the same unique parse, hence the same P′; both types are definitionally equal to it.
+    # The same text has the same unique parse, hence the same P′; the kernel accepted it for both types.
     same = "".join(f'<a href="#{o["short"].replace("_", "-")}">{escape(o["title"] or o["heading"])}</a>'
                    for o in r["same_as"])
     same = (f'<p class="same">Word for word the same as {same}.</p>') if same else ""
@@ -353,7 +355,7 @@ def article(r, paper, entry, why_missing):
     <summary><span class="form-label">Lean statement</span> <code class="name">{escape(r["short"])}</code></summary>
     <div class="source"><code class="name">{escape(r["name"])}</code>{doc}<pre><code>{escape(r["signature"])}</code></pre>
       <a href="{escape(r["url"])}#L{r["line"]}">Overview.lean, line {r["line"]}</a>
-      <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions.</p>
+      <p class="hint">The IR statement in Lean. The kernel checked that it equals the declaration above, up to unfolding definitions and moving type conversions.</p>
       <pre><code>{escape(r["term"])}</code></pre></div>
   </details>
   {notes}

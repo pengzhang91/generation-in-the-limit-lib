@@ -16,7 +16,8 @@ Node shapes (all JSON arrays):
 * `["let", name, type, value, body]`, `["lam", name, dom, body, bodyIsProp]`
 * `["var", name, [explicit args]]` — a local, possibly applied
 * `["const", name, [explicit args]]` — a constant, possibly applied; a membership `Membership.mem` adds
-  the head constant of its collection type as a fourth element. An argument of a constant that is a
+  the head constant of its collection type as a fourth element, and a division `HDiv.hDiv` or a subtraction
+  `HSub.hSub` the head constant of its type. An argument of a constant that is a
   proof is `["proof", parameter name, tree, provable]`, where `provable` says whether `hiddenTactic`
   proves the argument's type in its local context, so that a reading may leave the proof to Lean
 * `["nat", n]`, `["sort", text]`, `["unfolded", const, [explicit args], body]`
@@ -132,6 +133,11 @@ partial def tree (unfold : Array Name) (e : Expr) : TermElabM Json := do
       -- so that the selector combines `x ∈ A ∧ x ∉ B` into `x ∈ A ∖ B` only for sets.
       if c == ``Membership.mem && args.size ≥ 2 then
         let head := (← whnfR args[1]!).getAppFn.constName?.map toString |>.getD ""
+        return arr [toJson "const", toJson c.toString, Json.arr shown, toJson head]
+      -- A division or subtraction also records the head of its type (Nat, Real, …): on natural numbers a
+      -- division rounds down and a subtraction stops at 0.
+      if (c == ``HDiv.hDiv || c == ``HSub.hSub) && args.size == 6 then
+        let head := (← whnfR args[2]!).getAppFn.constName?.map toString |>.getD ""
         return arr [toJson "const", toJson c.toString, Json.arr shown, toJson head]
       if unfold.contains c then
         if let some body ← delta? e (· == c) then
