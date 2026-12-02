@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cards
 import reader
 from reader import (KEYS, LATER, LAKE, LEAN, READINGS, EXPORTER, VOCABULARY, compile_grammar, complete, display, inventory,
-                   lean_file, lean_text, messages, page_path, parse, roundtrip, run, stage, OWN)
+                   command_index, lean_file, lean_text, messages, page_path, parse, roundtrip, run, stage, OWN)
 from selector import label_words, paper_names, select
 
 GLOSSARY = READINGS / "Glossary"
@@ -76,7 +76,7 @@ def export(work, key, consts, modules):
     first = len(imports) + 1
     found, why = {}, {}
     for m in msgs:
-        k = (m["pos"]["line"] - first) // 2
+        k = command_index(m, first, len(lines)) // 2
         c = consts[k]
         if m["severity"] == "error":
             why.setdefault(c, m["data"].splitlines()[0][:160])
@@ -156,7 +156,7 @@ def verify(work, key, path, readings, modules):
         errors = [[] for _ in lines]
         for m in messages(result):
             if m["severity"] == "error":
-                errors[m["pos"]["line"] - len(imports) - 1].append(m["data"])
+                errors[command_index(m, len(imports) + 1, len(lines))].append(m["data"])
         for k, (c, term) in enumerate(checks):
             errs = errors[k] + errors[len(checks) + k]
             status[c].update(lean=stage(f"IRGlossary.{c}", errs), errors=errs, term=term)

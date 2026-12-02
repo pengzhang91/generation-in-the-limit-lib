@@ -52,10 +52,38 @@ MARKS = {"GLUE", "PARA", "INMARK", "NEXTMARK", "OUTMARK"}
 
 # ---------- Lean ----------
 
+# The last line of every file the reader gives Lean. A check that Lean accepts prints nothing, so a run that stops
+# early would leave the later checks silent, as if accepted. Lean stops after `maxErrors` errors (100 by default;
+# only the command line sets it) with the same exit code as for any error, so the run sets no limit; and a run
+# counts only if Lean printed this line, which it reaches only at the end of the file.
+END = "IR: Lean read this file to the end"
+
+
 def lean_file(work, name, lines, imports):
     path = work / name
-    path.write_text("".join(f"import {m}\n" for m in imports) + "".join(s + "\n" for s in lines))
-    return run([*LAKE, "env", "lean", "--json", str(path)], cwd=LEAN, check=False)
+    path.write_text("".join(f"import {m}\n" for m in imports) + "".join(s + "\n" for s in lines)
+                    + f'#print "{END}"\n')
+    result = run([*LAKE, "env", "lean", "-DmaxErrors=0", "--json", str(path)], cwd=LEAN, check=False)
+    if result.returncode not in (0, 1):  # 1: some command failed; anything else: Lean did not finish normally
+        raise ValueError(f"{name}: Lean ended with code {result.returncode}\n{result.stderr[-2000:]}")
+    kept, ended = [], False
+    for s in result.stdout.splitlines():
+        if s.startswith("{") and json.loads(s).get("data", "").strip() == END:
+            ended = True
+        else:
+            kept.append(s)
+    if not ended:
+        raise ValueError(f"{name}: Lean stopped before the end of the file\n{result.stdout[-2000:]}")
+    result.stdout = "\n".join(kept)
+    return result
+
+
+def command_index(message, first, count):
+    """The index of the command a Lean message belongs to, where the commands start on line `first`, one per line."""
+    k = message["pos"]["line"] - first
+    if not 0 <= k < count:
+        raise ValueError(f"Lean message outside the checked commands: {message}")
+    return k
 
 
 def messages(result):
@@ -88,7 +116,7 @@ def kernel(work, name, checks, modules):
     first = len(imports) + 1
     for m in messages(result):
         if m["severity"] == "error":
-            found[m["pos"]["line"] - first].append(m["data"])
+            found[command_index(m, first, len(checks))].append(m["data"])
     return found
 
 
@@ -689,8 +717,9 @@ def main():
                 [r22] = [r for r in readings if r["entry"].name.endswith(".theorem_2_2")]
                 body22 = dict((s[0], s[1]) for s in saved_sections(path))[r22["entry"].name]
                 outcomes = control(work, r22["gname"], r22["g"], r22["entry"], body22, [r22["entry"].module], log)
-                ok &= outcomes[0] == "kernel: statement mismatch"
-                line += "; control A rejected by the kernel"
+                rejected = outcomes[0] == "kernel: statement mismatch"
+                ok &= rejected
+                line += "; control A rejected by the kernel" if rejected else f"; control A: {outcomes[0]}"
             line += f"; {recovered}/{total} random trees recovered"
             log.append(f"Grammar regression for P{key}: {recovered}/{total} random trees of the readings' "
                        "grammars (fixed seed) came back as the unique parse of their own English.\n")

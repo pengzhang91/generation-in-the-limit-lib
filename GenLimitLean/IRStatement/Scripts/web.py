@@ -2,7 +2,8 @@
 
 Every page is built from files on disk:
 - the saved readings (Readings/Pxx.md). The check log Readings/RUN-LOG.md
-  must record a pass for exactly that file (its SHA-256), so no unchecked reading is shown;
+  must record a pass for exactly that file (its SHA-256), so no unchecked reading is shown. A page
+  without such a pass is not published, and an old copy of it is removed;
 - PaperStatements/Pxx.json, verbatim quotations from the paper. They are checked against the
   downloaded PDF and LaTeX source on every build (see quotes.py), so no unchecked quotation is shown;
 - Results/Overview.lean for the Lean statements and docstrings, and the registry for titles.
@@ -136,11 +137,12 @@ def link_labels(html, labels, defined, skip=None):
 
 
 def status(summary):
-    """The log's summary line, split into the sidebar's count and the footer's tests."""
-    m = re.fullmatch(r"P\w+: (\d+)/(\d+) readings checked(; control A rejected by the kernel)?"
-                     r"(?:; \d+ without a reading)?; (\d+)/(\d+) random trees recovered", summary)
-    if not m:
-        raise ValueError(f"Unexpected summary line in the check log: {summary}")
+    """The log's summary line, split into the sidebar's count and the footer's tests. Only a line that
+    records a pass is accepted: a failed negative control or ambiguity test stops the page."""
+    m = re.fullmatch(r"P\w+: (\d+)/(\d+) readings checked(?:; \d+ without a reading)?"
+                     r"(; control A rejected by the kernel)?; (\d+)/(\d+) random trees recovered", summary)
+    if not m or m[4] != m[5]:
+        raise ValueError(f"The check log does not record a pass: {summary}")
     side = f"{m[1]} of {m[2]} statements checked by Lean"
     foot = (f"Ambiguity test: {m[4]} of {m[5]} random sentences made from the same rules parse back to their own "
             f"tree and to no other.")
@@ -421,11 +423,6 @@ def build_paper(key, cache, fetch):
     for r in rows:
         r["same_as"] = [o for o in rows if o is not r and o["body"] == r["body"]]
         r["defined"] = defined
-    order = keys()
-    k = order.index(key)
-    pager = "".join([f'<a href="P{order[k - 1]}.html">← P{order[k - 1]}</a>' if k else "<span></span>",
-                     '<a href="index.html">All papers</a>',
-                     f'<a href="P{order[k + 1]}.html">P{order[k + 1]} →</a>' if k + 1 < len(order) else "<span></span>"])
     nav, articles = [], []
     if quoted and quoted.get("setting"):
         nav.append('<a href="#setting"><span>§</span>The paper’s setting</a>')
@@ -515,12 +512,22 @@ def build_paper(key, cache, fetch):
         overview_url=escape(rows[0]["url"]), nav="\n".join(nav), setting=setting,
         articles="\n".join(articles), summary=escape(side), tests=escape(tests), count=len(rows),
         page_link=escape(repository_link(page)), page_sha=hashlib.sha256(page_bytes).hexdigest()[:12],
-        footer_pdf=footer_pdf, pager=pager, **project_links())
-    (WEB / f"P{key}.html").write_text(html)
+        footer_pdf=footer_pdf, pager=PAGER, **project_links())
     quoted_count = sum(1 for r in rows if quoted and quoted["declarations"].get(r["name"], {}).get("quotes"))
     return {"key": key, "title": paper_meta["title"], "authors": paper_meta["authors"],
             "year": paper_meta.get("year"), "venue": edition["label"], "count": len(rows), "unread": len(unread),
-            "quoted": quoted_count, "why": why if not quoted else ""}
+            "quoted": quoted_count, "why": why if not quoted else ""}, html
+
+
+PAGER = "<!-- pager -->"
+
+
+def pager(key, order):
+    """Links to the neighbouring published pages."""
+    k = order.index(key)
+    return "".join([f'<a href="P{order[k - 1]}.html">← P{order[k - 1]}</a>' if k else "<span></span>",
+                    '<a href="index.html">All papers</a>',
+                    f'<a href="P{order[k + 1]}.html">P{order[k + 1]} →</a>' if k + 1 < len(order) else "<span></span>"])
 
 
 def project_links():
@@ -532,13 +539,14 @@ def project_links():
 def build_index(results):
     rows = []
     for r in results:
-        short = ("out of date: the Lean source changed after the check" if r.get("stale") else
+        short = ("not published: the page has no passing check" if r.get("stale") else
                  "not quoted: the publisher restricts downloads" if "Elsevier" in r["why"] else
                  "not quoted: the download was refused" if "refused" in r["why"] else
                  "written, not yet checked" if "not yet checked" in r["why"] else "not quoted yet")
         status = (f"{r['quoted']} / {r['count']}" if not r["why"] else f'<span title="{escape(r["why"])}">{short}</span>')
-        rows.append(f'''<tr><th scope="row"><a href="P{r["key"]}.html">P{r["key"]}</a></th>
-  <td><a href="P{r["key"]}.html">{escape(r["title"])}</a><span class="by">{escape(", ".join(r["authors"]))} · {escape(r["venue"])}</span></td>
+        link = (lambda text: text) if r.get("stale") else (lambda text: f'<a href="P{r["key"]}.html">{text}</a>')
+        rows.append(f'''<tr><th scope="row">{link(f'P{r["key"]}')}</th>
+  <td>{link(escape(r["title"]))}<span class="by">{escape(", ".join(r["authors"]))} · {escape(r["venue"])}</span></td>
   <td class="num">{r["count"]}{f' <span class="by">+{r["unread"]} unread</span>' if r["unread"] else ""}</td><td class="num">{status}</td></tr>''')
     html = Template((WEB / "index-template.html").read_text()).substitute(
         rows="\n".join(rows), papers=len(results),
@@ -553,26 +561,37 @@ def main():
     cli.add_argument("--cache", type=Path, default=quotes.CACHE, help="where downloaded papers live")
     args = cli.parse_args()
     selected = args.papers or keys()
-    results = []
+    results, built = [], {}
     for key in selected:
         try:
-            results.append(build_paper(key, args.cache.resolve(), args.fetch))
+            r, built[key] = build_paper(key, args.cache.resolve(), args.fetch)
         except ValueError as error:
-            # Typically Overview.lean changed after the readings were checked. The page is not rebuilt;
-            # the index says so, and the previous page (checked against the previous source) stays.
+            # Typically Overview.lean changed after the readings were checked. Only pages with a passing
+            # check are published: the old page is removed, and the index says why.
             registry = json.loads((ROOT / "registry" / "papers" / f"P{key}.json").read_text())
             meta = registry["paper"]
             results.append({"key": key, "title": meta["title"], "authors": meta["authors"], "year": meta.get("year"),
                             "venue": registry["source_editions"][0]["label"], "count": "—", "unread": 0, "quoted": 0,
-                            "why": f"Not rebuilt: {error}. Run reader.py again.", "stale": True})
-            print(f"P{key}: NOT REBUILT ({error})", flush=True)
+                            "why": f"Not published: {error}. Run reader.py again.", "stale": True})
+            print(f"P{key}: NOT PUBLISHED ({error})", flush=True)
             continue
-        r = results[-1]
+        results.append(r)
         print(f"P{key}: {r['count']} statements, {r['quoted']} quoted from the paper"
               + (f" ({r['why']})" if r["why"] else ""), flush=True)
+    failed = [r["key"] for r in results if r.get("stale")]
+    on_disk = {p.stem[1:] for p in WEB.glob("P*.html")}
+    order = [k for k in keys() if k in built or (args.papers and k in on_disk and k not in failed)]
+    for key, html in built.items():
+        (WEB / f"P{key}.html").write_text(html.replace(PAGER, pager(key, order)))
+    for key in sorted(on_disk - set(order)):
+        (WEB / f"P{key}.html").unlink()
+        print(f"Removed Web/P{key}.html", flush=True)
     if not args.papers:
         build_index(results)
-        print(f"Built {len(results)} pages and the index in {WEB}")
+        print(f"Built {len(built)} pages and the index in {WEB}")
+    if failed:
+        raise SystemExit(f"Not published: {', '.join('P' + k for k in failed)}"
+                         + ("; run web.py without --papers to update the index and the links" if args.papers else ""))
 
 
 if __name__ == "__main__":
