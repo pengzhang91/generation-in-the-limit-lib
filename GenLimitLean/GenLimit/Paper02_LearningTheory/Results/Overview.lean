@@ -56,7 +56,12 @@ namespace GenLimit.LiRamanTewari
 
 namespace Results
 
-/-- Proposition 2.1: both generation-hierarchy reverse implications fail. -/
+/-- Proposition 2.1. The paper starts with a given countable space `X` and asks
+for two language classes on that `X`, one for each separation. This needs an
+infinite `X` because each class must contain a language with infinite support.
+The Lean proof chooses `BlockUniverse` and constructs both classes there. To
+obtain the two classes on `ℕ`, for example, one can relabel
+the elements of `BlockUniverse` using a bijection with `ℕ`. -/
 theorem proposition_2_1 :
     ∃ α : Type, Countable α ∧ Infinite α ∧ GenerationHierarchyStrictOn α :=
   GenLimit.LiRamanTewari.proposition_2_1
