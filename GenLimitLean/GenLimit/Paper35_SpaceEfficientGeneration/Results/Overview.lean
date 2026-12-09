@@ -40,8 +40,8 @@ theorem theorem_3 :
     ∃ c C : ℕ, ∀ (σ : Type u) [Fintype σ] [DecidableEq σ] [Nonempty σ] (s : ℕ), 1 ≤ s →
       ∃ (Mem : Type) (_ : Fintype Mem) (A : StreamingLearner σ Mem),
         A.UsesAtMostBits (c * (s * (Fintype.card σ + 1)) ^ c) ∧
-          A.GeneratesWithGap (dfaClass σ s) (C * Fintype.card σ ^ (2 * s - 2)) := by
-  sorry
+          A.GeneratesWithGap (dfaClass σ s) (C * Fintype.card σ ^ (2 * s - 2)) :=
+  Proofs.theorem_3
 
 /-- Theorem 10 (p. 10, proof pp. 23–24), with the remark after it. The learner
 runs the traversal on a `≺₂`-sorted list of all automata with `s` states and
@@ -56,18 +56,20 @@ theorem theorem_10 :
           (∀ m, (A.hypothesis m).size ≤ 2 * s ^ 2) ∧
           A.GeneratesOmittingOnlyShort (dfaClass σ s) (2 * s - 2) ∧
           A.GeneratesWithGap (dfaClass σ s)
-            (∑ i ∈ Finset.range (2 * s - 1), Fintype.card σ ^ i) := by
-  sorry
+            (∑ i ∈ Finset.range (2 * s - 1), Fintype.card σ ^ i) :=
+  Proofs.theorem_10
 
 /-- Exponential-space identification (abstract; pp. 10, 24): storing the
 inputs of length at most `2s - 2` on top of the traversal identifies `C_{s,k}`
-in the limit with `exp(s, k)` bits. -/
+in the limit with `exp(s, k)` bits, namely `(k + 1)^{c s}` (about
+`1 + k + ⋯ + k^{2s-2}` bits for the stored short strings, plus `O(s log (k+1))`
+for the current string, plus `O(k s log s)` for the traversal). -/
 theorem exponential_space_identification :
     ∃ c : ℕ, ∀ (σ : Type u) [Fintype σ] [DecidableEq σ] [Nonempty σ] (s : ℕ), 1 ≤ s →
       ∃ (Mem : Type) (_ : Fintype Mem) (A : StreamingLearner σ Mem),
-        A.UsesAtMostBits (2 ^ (c * s * (Fintype.card σ + 1))) ∧
-          A.IdentifiesInLimit (dfaClass σ s) := by
-  sorry
+        A.UsesAtMostBits ((Fintype.card σ + 1) ^ (c * s)) ∧
+          A.IdentifiesInLimit (dfaClass σ s) :=
+  Proofs.exponential_space_identification
 
 /-! ## Lower bounds (Section 4, Appendix D) -/
 
@@ -81,8 +83,8 @@ theorem lemma_12 (σ : Type u) [Fintype σ] [DecidableEq σ] (hk : 2 ≤ Fintype
     (hs : 2 * p + ℓ + 5 ≤ s) (hm : 2 ^ m < Fintype.card σ ^ n)
     {Mem : Type v} [Fintype Mem] (A : StreamingLearner σ Mem) (hA : A.UsesAtMostBits m)
     {Δ : ℕ} (hgen : A.GeneratesWithGap (dfaClass σ s) Δ) :
-    Fintype.card σ ^ ℓ ≤ Δ := by
-  sorry
+    Fintype.card σ ^ ℓ ≤ Δ :=
+  Proofs.lemma_12 σ hk hp hnp hs hm A hA hgen
 
 /-- Theorem 4, first part (p. 4). There is an absolute `c > 0` such that for
 every `ε ∈ (0, 1]` and all large `s`, a learner over an alphabet of size
@@ -94,8 +96,8 @@ theorem theorem_4 :
         ∀ s : ℕ, s₀ ≤ s → ∀ (Mem : Type v) [Fintype Mem] (A : StreamingLearner σ Mem)
           (m Δ : ℕ), A.UsesAtMostBits m → A.GeneratesWithGap (dfaClass σ s) Δ →
             (Δ : ℝ) ≤ (Fintype.card σ : ℝ) ^ ((1 - ε) * s) →
-              (Fintype.card σ : ℝ) ^ (c * ε * s) ≤ m := by
-  sorry
+              (Fintype.card σ : ℝ) ^ (c * ε * s) ≤ m :=
+  Proofs.theorem_4
 
 /-- Theorem 4, second part (p. 4, Appendix D): the same bound for the relaxed
 objective `|L(A(t)) △ K| ≤ Δ`. -/
@@ -105,7 +107,7 @@ theorem theorem_4_symmDiff :
         ∀ s : ℕ, s₀ ≤ s → ∀ (Mem : Type v) [Fintype Mem] (A : StreamingLearner σ Mem)
           (m Δ : ℕ), A.UsesAtMostBits m → A.GeneratesWithSymmDiff (dfaClass σ s) Δ →
             (Δ : ℝ) ≤ (Fintype.card σ : ℝ) ^ ((1 - ε) * s) →
-              (Fintype.card σ : ℝ) ^ (c * ε * s) ≤ m := by
-  sorry
+              (Fintype.card σ : ℝ) ^ (c * ε * s) ≤ m :=
+  Proofs.theorem_4_symmDiff
 
 end GenLimit.SpaceEfficientGeneration.Results

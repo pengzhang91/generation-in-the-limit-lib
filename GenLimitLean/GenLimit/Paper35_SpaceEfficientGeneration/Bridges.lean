@@ -160,19 +160,8 @@ theorem traversalLearner_memoryAt {σ : Type u} (dfas out : Fin (N + 1) → FinD
     (traversalLearner dfas out).memoryAt stream t =
       ⟨incrementalRun (orderedIncrementalLearner fun i => (dfas i).lang) 0 stream t,
         (dfas (incrementalRun (orderedIncrementalLearner fun i => (dfas i).lang) 0
-          stream t)).dfa.start⟩ := by
-  have hfold : ∀ (i : Fin (N + 1)) (q : Fin (dfas i).size) (x : List σ),
-      x.foldl (traversalLearner dfas out).readSymbol ⟨i, q⟩ = ⟨i, (dfas i).dfa.evalFrom q x⟩ := by
-    intro i q x
-    induction x generalizing q with
-    | nil => rfl
-    | cons a x ih => exact ih _
-  induction t with
-  | zero => rfl
-  | succ t ih =>
-    rw [StreamingLearner.memoryAt, ih]
-    simp only [StreamingLearner.readString, hfold]
-    rfl
+          stream t)).dfa.start⟩ :=
+  Proofs.traversalLearner_memoryAt dfas out stream t
 
 end P31
 

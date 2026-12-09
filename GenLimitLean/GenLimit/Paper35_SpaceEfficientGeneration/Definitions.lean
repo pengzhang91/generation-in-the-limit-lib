@@ -127,7 +127,14 @@ def hypothesisAt (stream : ℕ → List σ) (t : ℕ) : FinDFA σ :=
 def hypLang (stream : ℕ → List σ) (t : ℕ) : Set (List σ) :=
   (A.hypothesisAt stream t).lang
 
-/-- The learner uses at most `m` bits of persistent memory. -/
+/-- The learner uses at most `m` bits of persistent memory.
+
+Memory model (approved at the Level-1 check, 9 Dec 2026): "`m` bits" means
+`Fintype.card Mem ≤ 2 ^ m`, i.e. at most `2^m` persistent memory states between
+two symbols. Transitions, the scratch space used inside one transition, and
+computability are free. Lower bounds stated with this model are at least as
+strong as the paper's; upper bounds are weaker, and Proposition 6 appears only
+as correctness of Algorithm 1 plus the bound `pathFrames ℓ ≤ ⌈log₂ ℓ⌉ + 1`. -/
 def UsesAtMostBits [Fintype Mem] (_A : StreamingLearner σ Mem) (m : ℕ) : Prop :=
   Fintype.card Mem ≤ 2 ^ m
 
