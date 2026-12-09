@@ -192,6 +192,55 @@ theorem queryAll_run {β : Type*} (qs : List (SQuery β)) (τ : ℝ) (cont : Lis
     simp only [SQProgram.queryAll, SQProgram.run, List.map_cons]
     exact ih (fun vs => cont (O q τ :: vs))
 
+theorem abs_ind_le (b : Bool) : |ind b| ≤ 1 := by
+  cases b <;> simp [ind]
+
+theorem expect_ind {β : Type*} (D : PMF β) (P : β → Bool) :
+    expect D (fun x => ind (P x)) = probability D {x | P x = true} := by
+  unfold expect
+  rw [probability_eq_tsum]
+  apply tsum_congr
+  intro x
+  cases h : P x <;> simp [ind, Set.indicator, h]
+
+theorem expect_mul_const {β : Type*} (D : PMF β) (g h : β → ℝ) (c : ℝ)
+    (hg : ∀ x, g x = h x * c) : expect D g = expect D h * c := by
+  unfold expect
+  simp_rw [hg, ← mul_assoc]
+  exact tsum_mul_right
+
+theorem sig_pos_fst (S : UniqueSignatureScheme k ℓ d r) (p : Bits k) (s : Bits r)
+    (x : SigPoint k ℓ d r) (hx : sigConcept S p s x = true) : x.1 = p := by
+  simp only [sigConcept, decide_eq_true_eq] at hx
+  rcases hx with h | h
+  · exact h.1
+  · exact h.2.1
+
+theorem sig_tag (S : UniqueSignatureScheme k ℓ d r) (p : Bits k) (s : Bits r)
+    (x : SigPoint k ℓ d r) : (sigConcept S p s x && x.2.2.2 0) = decide (inW S p s x) := by
+  by_cases hV : inV S p x
+  · have hW : ¬ inW S p s x := by
+      intro hW
+      have h1 := hV.2.1
+      have h2 := hW.2.2.1
+      rw [h1] at h2
+      exact Bool.noConfusion h2
+    have hf : sigConcept S p s x = true := by
+      simp only [sigConcept, decide_eq_true_eq]; exact Or.inl hV
+    have ht : x.2.2.2 0 = false := by rw [hV.2.2]; rfl
+    rw [hf, ht, Bool.true_and]
+    exact (decide_eq_false hW).symm
+  · by_cases hW : inW S p s x
+    · have hf : sigConcept S p s x = true := by
+        simp only [sigConcept, decide_eq_true_eq]; exact Or.inr hW
+      have ht : x.2.2.2 0 = true := by rw [hW.2.2.2]; simp [oneTag]
+      rw [hf, ht, Bool.true_and]
+      exact (decide_eq_true hW).symm
+    · have hf : sigConcept S p s x = false := by
+        simp only [sigConcept, decide_eq_false_iff_not, not_or]; exact ⟨hV, hW⟩
+      rw [hf, Bool.false_and]
+      exact (decide_eq_false hW).symm
+
 /-- SG10: the expectations of the queries under a target `f_{p,s}`. -/
 theorem expect_sq_queries (S : UniqueSignatureScheme k ℓ d r) (D : PMF (SigPoint k ℓ d r))
     (p : Bits k) (s : Bits r) :
@@ -203,7 +252,72 @@ theorem expect_sq_queries (S : UniqueSignatureScheme k ℓ d r) (D : PMF (SigPoi
         LiRamanTewari.predictionRisk D (sigConcept S p s) (vConcept S p) ∧
       ∀ j : Fin r, expect D (fun x => sqQ' j x (sigConcept S p s x)) =
         expect D (fun x => sqQ0' x (sigConcept S p s x)) * ind (s j) := by
-  sorry
+  refine ⟨fun j => ?_, ?_, ?_, fun j => ?_⟩
+  · apply expect_mul_const
+    intro x
+    unfold sqQ sqQ0
+    cases hf : sigConcept S p s x
+    · simp [ind]
+    · rw [sig_pos_fst S p s x hf]
+      cases p j <;> simp [ind]
+  · unfold sqQ0 LiRamanTewari.predictionRisk
+    rw [expect_ind]
+    congr 1
+    ext x
+    simp
+  · unfold sqQ0' LiRamanTewari.predictionRisk
+    rw [expect_ind]
+    congr 1
+    ext x
+    simp only [Set.mem_setOf_eq]
+    rw [sig_tag]
+    simp only [decide_eq_true_eq, vConcept, sigConcept]
+    constructor
+    · intro hW hEq
+      have hV : inV S p x := by
+        have := hEq
+        simp only [decide_eq_decide] at this
+        exact this.mp (Or.inr hW)
+      exact Bool.noConfusion (hV.2.1.symm.trans hW.2.2.1)
+    · intro hne
+      by_contra hW
+      apply hne
+      simp only [decide_eq_decide]
+      constructor
+      · rintro (h | h)
+        · exact h
+        · exact absurd h hW
+      · exact Or.inl
+  · apply expect_mul_const
+    intro x
+    unfold sqQ' sqQ0'
+    have ht := sig_tag S p s x
+    cases hfx : (sigConcept S p s x && x.2.2.2 0)
+    · simp [ind]
+    · rw [hfx] at ht
+      have hW : inW S p s x := of_decide_eq_true ht.symm
+      have hts : x.2.2.2 j.succ = s j := by rw [hW.2.2.2]; simp [oneTag]
+      rw [hts]
+      cases s j <;> simp [ind]
+
+/-- Reading one bit from a tolerance-`ε/10` answer. -/
+theorem read_bit (E v ε P : ℝ) (b : Bool) (hε : 0 < ε) (hE : E = P * ind b)
+    (hP : 2 * ε / 5 < P) (hv : |E - v| ≤ ε / 10) : decide (ε / 5 ≤ v) = b := by
+  have hv' := abs_le.mp hv
+  cases b
+  · simp [ind] at hE
+    rw [hE] at hv'
+    simp only [decide_eq_false_iff_not, not_le]
+    linarith [hv'.1]
+  · simp [ind] at hE
+    rw [hE] at hv'
+    simp only [decide_eq_true_eq]
+    linarith [hv'.2]
+
+theorem bitsOfAnswers_map (m : ℕ) (ε : ℝ) (g : Fin m → ℝ) :
+    bitsOfAnswers m ε ((List.finRange m).map g) = fun j => decide (ε / 5 ≤ g j) := by
+  funext j
+  simp [bitsOfAnswers]
 
 /-- SG11 (`theorem_6_20_sq_core`). -/
 theorem theorem_6_20_sq_core' (S : UniqueSignatureScheme k ℓ d r) (ε : ℝ) (hε : 0 < ε) :
@@ -211,7 +325,77 @@ theorem theorem_6_20_sq_core' (S : UniqueSignatureScheme k ℓ d r) (ε : ℝ) (
       ∀ (D : PMF (SigPoint k ℓ d r)) (p : Bits k) (s : Bits r)
         (O : SQuery (SigPoint k ℓ d r) → ℝ → ℝ), IsSTATOracle D (sigConcept S p s) O →
           LiRamanTewari.predictionRisk D (sigConcept S p s) ((sigSQProgram S ε).run O) ≤ ε := by
-  sorry
+  have hτ : (0 : ℝ) < ε / 10 := by positivity
+  refine ⟨?_, ?_⟩
+  · -- query bounds: 1 + k + 1 + r
+    unfold sigSQProgram
+    refine ⟨by omega, le_rfl, fun x b => abs_ind_le _, fun v => ?_⟩
+    dsimp only
+    split_ifs
+    · trivial
+    · apply queryAll_uses _ _ _ le_rfl (by
+        intro q hq x b
+        simp only [List.mem_map, List.mem_finRange, true_and] at hq
+        obtain ⟨j, rfl⟩ := hq
+        exact abs_ind_le _) (k + r + 2 - 1) (by simp; omega)
+      intro vs
+      simp only [List.length_map, List.length_finRange]
+      refine ⟨by omega, le_rfl, fun x b => abs_ind_le _, fun v' => ?_⟩
+      dsimp only
+      split_ifs
+      · trivial
+      · apply queryAll_uses _ _ _ le_rfl (by
+          intro q hq x b
+          simp only [List.mem_map, List.mem_finRange, true_and] at hq
+          obtain ⟨j, rfl⟩ := hq
+          exact abs_ind_le _) (k + r + 2 - 1 - k - 1) (by simp; omega)
+        intro ws
+        trivial
+  · intro D p s O hO
+    obtain ⟨hq, h0, h0', hq'⟩ := expect_sq_queries S D p s
+    have hO0 := hO sqQ0 (ε / 10) (fun x b => abs_ind_le _) hτ
+    unfold sigSQProgram
+    simp only [SQProgram.run]
+    split_ifs with hv0
+    · -- small positive mass: output `−1`
+      simp only [SQProgram.run]
+      rw [← h0]
+      linarith [(abs_le.mp hO0).2]
+    · push_neg at hv0
+      have hP1 : 2 * ε / 5 < expect D (fun x => sqQ0 x (sigConcept S p s x)) := by
+        linarith [(abs_le.mp hO0).1]
+      rw [queryAll_run, List.map_map]
+      have hp : bitsOfAnswers k ε ((List.finRange k).map ((fun q => O q (ε / 10)) ∘ sqQ)) = p := by
+        rw [bitsOfAnswers_map]
+        funext j
+        exact read_bit _ _ ε _ (p j) hε (hq j) hP1
+          (hO (sqQ j) (ε / 10) (fun x b => abs_ind_le _) hτ)
+      simp only [SQProgram.run]
+      rw [hp]
+      have hO0' := hO sqQ0' (ε / 10) (fun x b => abs_ind_le _) hτ
+      split_ifs with hv0'
+      · simp only [SQProgram.run]
+        rw [← h0']
+        linarith [(abs_le.mp hO0').2]
+      · push_neg at hv0'
+        have hP2 : 2 * ε / 5 < expect D (fun x => sqQ0' x (sigConcept S p s x)) := by
+          linarith [(abs_le.mp hO0').1]
+        rw [queryAll_run, List.map_map]
+        have hs : bitsOfAnswers r ε ((List.finRange r).map ((fun q => O q (ε / 10)) ∘ sqQ')) =
+            s := by
+          rw [bitsOfAnswers_map]
+          funext j
+          exact read_bit _ _ ε _ (s j) hε (hq' j) hP2
+            (hO (sqQ' j) (ε / 10) (fun x b => abs_ind_le _) hτ)
+        simp only [SQProgram.run]
+        rw [hs]
+        unfold LiRamanTewari.predictionRisk
+        have : {x | sigConcept S p s x ≠ sigConcept S p s x} = (∅ : Set (SigPoint k ℓ d r)) := by
+          ext x; simp
+        rw [this]
+        unfold probability
+        simp
+        exact hε.le
 
 /-- SG12 (`theorem_6_20_forger_core`). -/
 theorem theorem_6_20_forger_core' (S : UniqueSignatureScheme k ℓ d r) (s : Bits r)
