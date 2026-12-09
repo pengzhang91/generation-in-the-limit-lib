@@ -267,7 +267,9 @@ theorem theorem_7_witness (s : ℕ) (hs : 2 ≤ s) :
       (countNFA b s).accepts = countAtMost b s ∧ (countAtMost b s).Infinite) ∧
     (countAtMost true s ∩ countAtMost false s).Finite ∧
     (countAtMost true s ∩ countAtMost false s).ncard = Nat.choose (2 * s) s - 1 := by
-  sorry
+  exact ⟨fun b => ⟨Proofs.countNFA_isPartiallyOrdered' b s, Proofs.countNFA_accepts b s (by omega),
+    Proofs.countAtMost_infinite' b s⟩, Proofs.countAtMost_inter_finite s,
+    Proofs.countAtMost_inter_ncard s (by omega)⟩
 
 /-- Theorem 6 (p. 25), the construction: the `n` profiles
 `(ε, ε, {(j, = 1) : j ≠ i})` define `n` distinct infinite languages; any
