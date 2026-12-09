@@ -1,6 +1,7 @@
 import GenLimit.Paper45_PrivateUniformGeneration.Results.Supporting
 import GenLimit.Paper45_PrivateUniformGeneration.Proofs.Exclusion
 import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # The upper bound (Theorems 5.16, 1.2 and 1.1 (⇐))
@@ -277,7 +278,65 @@ theorem threshold_of_theorem_1_2 : ∃ K : ℝ, 0 < K ∧
       (c : ℝ) + K * ((D : ℝ) * 2 ^ D / ε) * ((D : ℝ) + Real.logb 2 (1 / (ε * δ))) ≤ n →
       (c' : ℝ) + 8 * h * (2 ^ D + 1) / ε *
           max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / (δ / 2)) + ε / 4) ≤ n := by
-  sorry
+  refine ⟨96, by norm_num, ?_⟩
+  intro c c' h D hcc hD hhD ε δ hε hε1 hδ hδ1 n hn
+  have hP : (1 : ℝ) ≤ 2 ^ D := one_le_pow₀ (by norm_num)
+  have hDr : (1 : ℝ) ≤ D := by exact_mod_cast hD
+  have hl7 : Real.log 2 ≤ 0.7 := by have := Real.log_two_lt_d9; linarith
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hDl : (D : ℝ) * Real.log 2 ≤ 0.7 * D := by nlinarith
+  have hεδ : 0 < ε * δ := mul_pos hε hδ
+  have hεδε : ε * δ ≤ ε := mul_le_of_le_one_right hε.le hδ1.le
+  have hεδδ : ε * δ ≤ δ := mul_le_of_le_one_left hδ.le hε1.le
+  have h1e : 1 ≤ 1 / ε := by rw [le_div_iff₀ hε]; linarith
+  have h1d : 1 ≤ 1 / δ := by rw [le_div_iff₀ hδ]; linarith
+  have h1ed : 1 ≤ 1 / (ε * δ) := by rw [le_div_iff₀ hεδ]; nlinarith
+  have hL : 0 ≤ Real.logb 2 (1 / (ε * δ)) := Real.logb_nonneg (by norm_num) h1ed
+  have hLe : Real.log (1 / ε) ≤ Real.logb 2 (1 / (ε * δ)) :=
+    (log_le_logb_two h1e).trans (Real.logb_le_logb_of_le (by norm_num) (by linarith)
+      (one_div_le_one_div_of_le hεδ hεδε))
+  have hLd : Real.log (1 / δ) ≤ Real.logb 2 (1 / (ε * δ)) :=
+    (log_le_logb_two h1d).trans (Real.logb_le_logb_of_le (by norm_num) (by linarith)
+      (one_div_le_one_div_of_le hεδ hεδδ))
+  have hlogP : Real.log (2 ^ D) = D * Real.log 2 := Real.log_pow 2 D
+  have h4 : Real.log 4 = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+    norm_num
+  have e2 : Real.log (2 * (2 ^ D + 1)) ≤ Real.log (4 * 2 ^ D) :=
+    Real.log_le_log (by positivity) (by linarith)
+  have e3 : Real.log (4 * 2 ^ D) = 2 * Real.log 2 + D * Real.log 2 := by
+    rw [Real.log_mul (by norm_num) (by positivity), h4, hlogP]
+  have hM1 : Real.log (2 * (2 ^ D + 1) / ε) ≤
+      3 * ((D : ℝ) + Real.logb 2 (1 / (ε * δ))) := by
+    have e1 : Real.log (2 * (2 ^ D + 1) / ε) =
+        Real.log (2 * (2 ^ D + 1)) + Real.log (1 / ε) := by
+      rw [div_eq_mul_one_div, Real.log_mul (by positivity) (one_div_pos.2 hε).ne']
+    linarith
+  have hM2 : Real.log ((2 ^ D + 1) / (δ / 2)) + ε / 4 ≤
+      3 * ((D : ℝ) + Real.logb 2 (1 / (ε * δ))) := by
+    have e1 : Real.log ((2 ^ D + 1) / (δ / 2)) =
+        Real.log (2 * (2 ^ D + 1)) + Real.log (1 / δ) := by
+      rw [show ((2 : ℝ) ^ D + 1) / (δ / 2) = 2 * (2 ^ D + 1) * (1 / δ) by
+        rw [div_div_eq_mul_div]; ring]
+      rw [Real.log_mul (by positivity) (one_div_pos.2 hδ).ne']
+    linarith
+  have hM := max_le hM1 hM2
+  have hMnn : 0 ≤ max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / (δ / 2)) + ε / 4) :=
+    le_max_of_le_left (Real.log_nonneg (by rw [le_div_iff₀ hε]; linarith))
+  have hA : 8 * (h : ℝ) * (2 ^ D + 1) / ε ≤ 32 * ((D : ℝ) * 2 ^ D / ε) := by
+    have hh2 : (h : ℝ) ≤ 2 * D := by
+      have : (h : ℝ) ≤ D + 1 := by exact_mod_cast hhD
+      linarith
+    have hp2 : (2 : ℝ) ^ D + 1 ≤ 2 * 2 ^ D := by linarith
+    have hmul : (h : ℝ) * (2 ^ D + 1) ≤ (2 * D) * (2 * 2 ^ D) :=
+      mul_le_mul hh2 hp2 (by positivity) (by positivity)
+    have : 8 * (h : ℝ) * (2 ^ D + 1) ≤ 32 * ((D : ℝ) * 2 ^ D) := by linarith
+    calc 8 * (h : ℝ) * (2 ^ D + 1) / ε ≤ 32 * ((D : ℝ) * 2 ^ D) / ε :=
+          (div_le_div_iff_of_pos_right hε).2 this
+      _ = 32 * ((D : ℝ) * 2 ^ D / ε) := by ring
+  have hprod := mul_le_mul hA hM hMnn (by positivity)
+  have hc' : (c' : ℝ) ≤ c := by exact_mod_cast hcc
+  linarith
 
 /-- UB13 (Theorem 1.2). -/
 theorem private_generator_exists : ∃ K : ℝ, 0 < K ∧
