@@ -16,7 +16,7 @@
     ],
     "year": 2026,
     "citation_key": "CKP26SuccinctTraces",
-    "summary": "Studies identification in the limit when every example carries a color trace, one color per prefix, from a coloring that depends only on the language. Over a k-letter alphabet, k + 1 colors make every countable collection identifiable (tight, also for state colorings of DFAs), two colors suffice for infinite regular languages, and max(8ℓ + 4, 8k^{2ℓ+1}) colors give robustness to ℓ corrupted colors per trace, with a k^{2ℓ−1} lower bound for state colorings.",
+    "summary": "Studies identification in the limit when every example carries a color trace, one color per prefix, from a coloring that depends only on the language. Over a k-letter alphabet, k + 1 colors make every countable collection identifiable (with one collection-independent coloring; k + 1 is tight for the distinguishable coloring condition, for k = 2 with trace colorings and for every k with state colorings), two colors suffice for infinite regular languages (trivially: a collection-dependent length code identifies every countable collection with two colors), and max(8ℓ + 4, 8k^{2ℓ+1}) colors give robustness to ℓ corrupted colors per trace, with a k^{2ℓ−1} lower bound for state colorings.",
     "topics": [
       "identification",
       "trace-coloring",
@@ -318,8 +318,8 @@
         }
       ],
       "source_assessment": {
-        "status": "no-known-issue",
-        "notes": "Lemma 2 plus Theorem 1 with empty tell-tales."
+        "status": "accepted-with-qualification",
+        "notes": "Lemma 2 plus Theorem 1 with empty tell-tales. Trivial as printed (forall C exists c): a two-valued length code with finite tell-tales identifies every countable collection over a finite alphabet (audit Probe 2). The content is collection-independence, theorem_3_uniform."
       },
       "result_kinds": [
         "identifiability",
@@ -353,7 +353,23 @@
           ],
           "source_relationship": "faithful-generalization",
           "covers_components": [],
-          "notes": "No nonemptiness hypothesis: empty languages are never presented and are excluded by a one-element tell-tale.",
+          "notes": "No nonemptiness hypothesis: empty languages are never presented and are excluded by a one-element tell-tale. The printed form (forall C exists c) is trivial; see the source assessment.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.theorem_3_uniform",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "The collection-independent form (exists c forall C), which carries the content of Theorem 3.",
           "interface": {
             "universe": "finite-alphabet-strings",
             "presentation": "exact-enumeration-with-repetitions",
@@ -591,7 +607,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "True but trivial as printed (Level 1 decision, 9 December 2026): the length code c_L(w) = [|w| = m(L)], with m(L) the least index of L, identifies every countable collection of infinite languages over a finite alphabet, and regularity is never used. The paper's proof (Lemma 14 and state colorings) is not needed."
+        "notes": "True but trivial as printed (Level 1 decision, 9 December 2026): the length code c_L(w) = [|w| = m(L)], with m(L) the least index of L, identifies every countable collection of infinite languages over a finite alphabet, and regularity is never used. With finite tell-tales it identifies every countable collection over a finite alphabet, and the length code is a two-color state coloring of a DFA for each language (a product with a saturating length counter), so the state-coloring reading is trivial too (audit Probes 2 and 4). The paper's proof (Lemma 14 and state colorings) is not needed."
       },
       "result_kinds": [
         "identifiability",

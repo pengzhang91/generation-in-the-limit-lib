@@ -48,7 +48,12 @@ theorem lemma_2 [Fintype σ] (C : Set (Set (List σ))) (hC : ∀ L ∈ C, L.None
 
 /-- Theorem 3 (p. 4). Every countable collection over an alphabet of size `k` is
 identifiable in the limit with trace colorings into a palette of size
-`k + 1`. -/
+`k + 1`.
+
+Note (audit, 9 Dec 2026). Trivial as printed (`∀ C ∃ c`): a two-valued length
+code with finite tell-tales identifies every countable collection over a finite
+alphabet (audit Probe 2). The content is collection-independence, which is
+`theorem_3_uniform`. -/
 theorem theorem_3 [Fintype σ] (F : Generic.LanguageFamily (List σ)) :
     ∃ c : ColoringScheme σ (Fin (Fintype.card σ + 1)), IdentifiableWithTraces F c :=
   ⟨paperColoring, theorem_3_uniform F⟩
@@ -74,7 +79,11 @@ regular languages is identifiable in the limit with two-color traces.
 Note (Level 1, 9 Dec 2026). As printed, the theorem is trivial: the length code
 `c_L(w) = [|w| = m(L)]`, where `m(L)` is the least index of `L` in the family,
 already identifies every countable collection of infinite languages over a
-finite alphabet, and regularity is never used. The proof below is that length
+finite alphabet, and regularity is never used. With finite tell-tales it
+identifies every countable collection over a finite alphabet, and the length
+code is a two-color state coloring of a DFA for each language (a product with a
+saturating length counter), so the state-coloring reading is trivial too (audit
+Probes 2 and 4). The proof below is that length
 code (`lengthCode_identifiable`); the hypothesis `hreg` is kept only because
 the statement is the printed one. The paper's own proof (Lemma 14 and state
 colorings) is not needed. -/
