@@ -321,6 +321,11 @@ theorem two_le_hfin {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
     rw [this]
   exact hU L (hGC hLG) (hGfin.subset hsub)
 
+/-- `⟨T⟩_C` is monotone in `T`. -/
+theorem commonCore_anti {C : LanguageClass X} {T T' : Finset X} (h : T' ⊆ T) :
+    commonCore C T' ⊆ commonCore C T :=
+  fun _ hx L hL => hx L ⟨hL.1, (Finset.coe_subset.2 h).trans hL.2⟩
+
 /-- Lemma 5.10: in the second case of Definition 5.9 the robust closure is in
 `C∞∩`. -/
 theorem lemma_5_10 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h : ℕ}
@@ -328,7 +333,85 @@ theorem lemma_5_10 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h : 
     {Shat : Finset X} {t : ℕ} (hsize : c + h * t < Shat.card)
     (hR : (robustFamily C Shat t).Nonempty) :
     robustClosure C c h Shat t ∈ infClosure C := by
-  sorry
+  classical
+  have h1 : 1 ≤ h := by
+    have : (1 : ℕ∞) ≤ hfin C := le_iInf₂ fun h' hP => by exact_mod_cast hP.1
+    rw [hh] at this
+    exact_mod_cast this
+  have hnot : ¬ Shat.card ≤ c + h * t := not_le.2 hsize
+  have hcardT : ∀ T ∈ robustFamily C Shat t, c < T.card := by
+    intro T hT
+    have := hT.2.1
+    have : t ≤ h * t := Nat.le_mul_of_pos_left t h1
+    omega
+  have hcoreinf : ∀ T ∈ robustFamily C Shat t, (commonCore C T).Infinite := by
+    intro T hT
+    obtain ⟨L, hL, hTL⟩ := hT.2.2
+    exact hc.1 T (hcardT T hT) ⟨L, hL, hTL⟩
+  set F : Set (Set X) := (fun T => commonCore C T) '' robustFamily C Shat t with hFdef
+  have hF : F ⊆ infClosure C := by
+    rintro _ ⟨T, hT, rfl⟩
+    obtain ⟨L, hL, hTL⟩ := hT.2.2
+    exact commonCore_mem_infClosure' ⟨L, hL, hTL⟩ (hcoreinf T hT)
+  have hFne : F.Nonempty := hR.image _
+  have hinf : (⋂₀ F).Infinite := by
+    intro hfinF
+    obtain ⟨-, hH⟩ := hellyAtMost_of_hfin_eq hh
+    obtain ⟨G, hGF, hGne, hGc, hGfin⟩ := hellyAtMost_infClosure hH F hF hFne hfinF
+    have hGfinite : G.Finite := Set.finite_of_encard_le_coe hGc
+    have hpick : ∀ K ∈ G, ∃ T ∈ robustFamily C Shat t, commonCore C T = K :=
+      fun K hK => hGF hK
+    choose τ hτR hτK using hpick
+    set Tstar : Finset X := Shat.filter (fun x => ∀ K (hK : K ∈ G), x ∈ τ K hK) with hTs
+    have hsd : Shat \ Tstar ⊆ hGfinite.toFinset.biUnion
+        (fun K => if hK : K ∈ G then Shat \ τ K hK else ∅) := by
+      intro x hx
+      rw [Finset.mem_sdiff, hTs, Finset.mem_filter] at hx
+      push_neg at hx
+      obtain ⟨K, hK, hxK⟩ := hx.2 hx.1
+      rw [Finset.mem_biUnion]
+      refine ⟨K, hGfinite.mem_toFinset.2 hK, ?_⟩
+      rw [dif_pos hK, Finset.mem_sdiff]
+      exact ⟨hx.1, hxK⟩
+    have hcard1 : (Shat \ Tstar).card ≤ h * t := by
+      refine (Finset.card_le_card hsd).trans (Finset.card_biUnion_le.trans ?_)
+      have hle : ∀ K ∈ hGfinite.toFinset,
+          (if hK : K ∈ G then Shat \ τ K hK else ∅).card ≤ t := by
+        intro K hK
+        rw [dif_pos (hGfinite.mem_toFinset.1 hK)]
+        have hR' := hτR K (hGfinite.mem_toFinset.1 hK)
+        rw [Finset.card_sdiff_of_subset hR'.1]
+        have := hR'.2.1
+        omega
+      calc ∑ K ∈ hGfinite.toFinset, (if hK : K ∈ G then Shat \ τ K hK else ∅).card
+          ≤ ∑ K ∈ hGfinite.toFinset, t := Finset.sum_le_sum hle
+        _ = hGfinite.toFinset.card * t := by rw [Finset.sum_const, smul_eq_mul]
+        _ ≤ h * t := by
+          apply Nat.mul_le_mul_right
+          have : (hGfinite.toFinset.card : ℕ∞) ≤ h := by
+            rw [← Set.encard_coe_eq_coe_finsetCard, Set.Finite.coe_toFinset]
+            exact hGc
+          exact_mod_cast this
+    have hTsub : Tstar ⊆ Shat := Finset.filter_subset _ _
+    have hcardTs : c < Tstar.card := by
+      have := Finset.card_sdiff_of_subset hTsub
+      have := Finset.card_le_card hTsub
+      omega
+    obtain ⟨K0, hK0⟩ := hGne
+    have hTsK0 : Tstar ⊆ τ K0 hK0 := fun x hx => (Finset.mem_filter.1 hx).2 K0 hK0
+    obtain ⟨L, hL, hTL⟩ := (hτR K0 hK0).2.2
+    have hcons : (versionSpace C Tstar).Nonempty :=
+      ⟨L, hL, (Finset.coe_subset.2 hTsK0).trans hTL⟩
+    apply hc.1 Tstar hcardTs hcons
+    refine hGfin.subset (Set.subset_sInter fun K hK => ?_)
+    rw [← hτK K hK]
+    exact commonCore_anti (fun x hx => (Finset.mem_filter.1 hx).2 K hK)
+  unfold robustClosure
+  rw [if_neg hnot, if_pos hR]
+  have : (⋂ T ∈ robustFamily C Shat t, commonCore C T) = ⋂₀ F := by
+    rw [hFdef, Set.sInter_image]
+  rw [this]
+  exact sInter_mem_infClosure' hF hFne hinf
 
 /-- Lemma 5.11: for datasets differing in at most one entry,
 `Q_{t+1}(S) ⊆ Q_t(S')` whenever `t + 1 < N(C, m)`. With `S' = S` this is
