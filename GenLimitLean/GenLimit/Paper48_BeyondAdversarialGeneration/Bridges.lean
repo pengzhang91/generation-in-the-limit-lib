@@ -120,16 +120,8 @@ languages over a countable universe is adversarially generatable in the limit
 without repetition (used in Theorem 5.2). -/
 theorem countable_adversariallyGeneratable_NR [Countable α] [Infinite α]
     (F : Generic.LanguageFamily α) (hF : ∀ i, (F i).Infinite) :
-    AdversariallyGeneratable .NR (Set.range F) := by
-  obtain ⟨gen, hgen, hrep⟩ :=
-    CharikarPabbaraju.countable_collections_nonuniformly_generatable_without_repetition F hF
-  refine ⟨gen, ?_⟩
-  rintro L ⟨i, rfl⟩ x hx
-  obtain ⟨d, hd⟩ := hgen i
-  refine ⟨d, fun t ht => ⟨hd x hx.2 t ?_, fun s _ hst heq => ?_⟩⟩
-  · rw [Generic.sample_card_of_injective x hx.1 t]
-    exact ht
-  · exact (Nat.ne_of_lt hst) (hrep x heq)
+    AdversariallyGeneratable .NR (Set.range F) :=
+  Proofs.adversariallyGeneratable_NR_of_family F hF
 
 /-! ## P38 (Panigrahi–Wei–Zhang, hallucination rates) -/
 
