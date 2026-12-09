@@ -337,7 +337,7 @@ theorem theorem_B_2 : ∀ k, ¬ ActivelyKGeneratable .R k allInfinite := by
 /-- Lemma B.4 (p. 28). If one function of `k` examples is correct at time `k`
 on some ordered `k`-tuple of distinct strings of each target, then the
 collection is actively `k`-generatable. -/
-theorem lemma_B_4 [Countable α] (k : ℕ) (hk : 1 ≤ k) {C : Generic.LanguageClass α}
+theorem lemma_B_4 [Countable α] [Infinite α] (k : ℕ) (hk : 1 ≤ k) {C : Generic.LanguageClass α}
     (hU : Generic.UUS C) (g : (Fin k → α) → α)
     (hg : ∀ L ∈ C, ∃ y : Fin k → α, Function.Injective y ∧ (∀ i, y i ∈ L) ∧
       g y ∈ L ∧ g y ∉ Set.range y) :
@@ -378,7 +378,7 @@ theorem theorem_B_1 (k : ℕ) (hk : 2 ≤ k) :
 
 /-- Remark after Theorem C.2 (p. 35): every countable collection is actively
 `1`-generatable without repetition. -/
-theorem countable_activelyOneGeneratable_NR [Countable α] {C : Generic.LanguageClass α}
+theorem countable_activelyOneGeneratable_NR [Countable α] [Infinite α] {C : Generic.LanguageClass α}
     (hC : C.Countable) (hU : Generic.UUS C) : ActivelyKGeneratable .NR 1 C := by
   sorry
 

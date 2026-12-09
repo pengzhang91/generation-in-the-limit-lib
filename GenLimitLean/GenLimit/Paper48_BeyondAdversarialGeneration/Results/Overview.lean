@@ -32,7 +32,7 @@ variable {α : Type u}
 /-- Theorem 3.1 (p. 6). Every collection of infinite languages over a
 countable universe, possibly uncountable, is actively generatable in the limit
 with repetition. -/
-theorem theorem_3_1 [Countable α] (C : Generic.LanguageClass α) (hU : Generic.UUS C) :
+theorem theorem_3_1 [Countable α] [Infinite α] (C : Generic.LanguageClass α) (hU : Generic.UUS C) :
     ActivelyGeneratable .R C := by
   sorry
 
@@ -161,7 +161,7 @@ theorem theorem_1_1 :
     -- `Act_NR ≠ Act_R`
     (∃ C : Generic.LanguageClass ℕ, Generic.UUS C ∧ ¬ ActivelyGeneratable .NR C) ∧
     -- `Act_R = All`
-    (∀ {α : Type u} [Countable α] (C : Generic.LanguageClass α), Generic.UUS C →
+    (∀ {α : Type u} [Countable α] [Infinite α] (C : Generic.LanguageClass α), Generic.UUS C →
         ActivelyGeneratable .R C) := by
   refine ⟨fun C => theorem_3_9 C, ?_, theorem_3_8, ?_, ?_, ?_, ?_, ?_, theorem_3_2, ?_⟩
   · intro α ord C h
@@ -178,7 +178,7 @@ theorem theorem_1_1 :
     exact activelyKGeneratable_R_of_NR (theorem_3_4 ord C hU hN)
   · intro α C h
     exact activelyGeneratable_R_of_NR h
-  · intro α _ C hU
+  · intro α _ _ C hU
     exact theorem_3_1 C hU
 
 /-- Theorem 1.2 (p. 2), the active generation hierarchy. -/
