@@ -52,13 +52,93 @@ theorem uniform_generator_exists_iff [Countable X] {C : LanguageClass X}
     (∃ A : SetMechanism X n, IsUniformGenerator C n A) ↔ CDimLT C n :=
   ⟨fun ⟨_, hA⟩ => cdimLT_of_uniformGenerator hA, uniformGenerator_of_cdimLT⟩
 
+/-- Under pure privacy, a null event for one dataset is null for every
+dataset (change one entry at a time). -/
+theorem pure_null_transfer {n : ℕ} {ε : ℝ} {A : SetMechanism X n} (hp : IsPrivate ε 0 A)
+    {E : Set (Set X)} (hE : MeasurableSet E) (u v : Fin n → X) (hu : A.law u E = 0) :
+    A.law v E = 0 := by
+  let w : ℕ → Fin n → X := fun k i => if i.val < k then v i else u i
+  have hw : ∀ k, A.law (w k) E = 0 := by
+    intro k
+    induction k with
+    | zero => simpa [w] using hu
+    | succ k ih =>
+      by_cases hk : k < n
+      · have hnb : Privacy.Neighbors (w (k + 1)) (w k) := by
+          refine ⟨⟨k, hk⟩, fun i hi => ?_⟩
+          have hik : i.val ≠ k := fun h => hi (Fin.ext h)
+          simp only [w]
+          by_cases h1 : i.val < k
+          · rw [if_pos h1, if_pos (by omega)]
+          · rw [if_neg h1, if_neg (by omega)]
+        have hle := hp (w (k + 1)) (w k) hnb E hE
+        rw [ih, mul_zero, ENNReal.ofReal_zero, add_zero] at hle
+        exact le_antisymm hle (zero_le _)
+      · have heq : w (k + 1) = w k := funext fun i => by
+          simp only [w]
+          rw [if_pos (by omega), if_pos (by omega)]
+        rw [heq]
+        exact ih
+  have hv : w n = v := funext fun i => by
+    simp only [w]
+    rw [if_pos i.2]
+  rw [← hv]
+  exact hw n
+
 /-- Claim in Section 1.1 (p. 3): under pure differential privacy no algorithm
 with sample size `n ≥ 1` succeeds almost surely, so pure privacy is
 incompatible with Definition 3.1. -/
 theorem pure_private_impossible [Countable X] {C : LanguageClass X}
     (hne : C.Nonempty) (hU : UUS C) {n : ℕ} (hn : 1 ≤ n) (ε : ℝ) :
     ¬ ∃ A : SetMechanism X n, IsPrivate ε 0 A ∧ IsUniformGenerator C n A := by
-  sorry
+  classical
+  rintro ⟨A, hp, hA⟩
+  obtain ⟨L, hL⟩ := hne
+  have hLinf := hU L hL
+  have hseq : ∀ x ∈ L, ∃ S : Fin n → X, Function.Injective S ∧ Set.range S ⊆ L ∧
+      S ⟨0, hn⟩ = x := by
+    intro x hx
+    let g := (hLinf.diff (Set.finite_singleton x)).natEmbedding
+    refine ⟨fun i => if i.val = 0 then x else (g i.val).1, ?_, ?_, by simp⟩
+    · intro i j hij
+      simp only at hij
+      by_cases hi : i.val = 0 <;> by_cases hj : j.val = 0
+      · exact Fin.ext (hi.trans hj.symm)
+      · rw [if_pos hi, if_neg hj] at hij
+        exact absurd hij.symm (g j.val).2.2
+      · rw [if_neg hi, if_pos hj] at hij
+        exact absurd hij (g i.val).2.2
+      · rw [if_neg hi, if_neg hj] at hij
+        exact Fin.ext (g.injective (Subtype.val_injective hij))
+    · rintro _ ⟨i, rfl⟩
+      simp only
+      split_ifs
+      · exact hx
+      · exact (g i.val).2.1
+  have hnull : ∀ x ∈ L, ∀ S : Fin n → X, A.law S {Z | x ∈ Z} = 0 := by
+    intro x hx S
+    obtain ⟨Sx, hinj, hSL, hS0⟩ := hseq x hx
+    apply pure_null_transfer hp (measurableSet_mem x) Sx S
+    haveI := A.prob Sx
+    have h1 := hA L hL Sx hinj hSL
+    have hc : A.law Sx {Z | Z.Infinite ∧ Z ⊆ L \ Set.range Sx}ᶜ = 0 :=
+      (prob_compl_eq_zero_iff (measurableSet_infinite_subset _)).2 h1
+    refine measure_mono_null (t := {Z | Z.Infinite ∧ Z ⊆ L \ Set.range Sx}ᶜ) ?_ hc
+    intro Z hZ hZ'
+    exact (hZ'.2 hZ).2 ⟨⟨0, hn⟩, hS0⟩
+  obtain ⟨x0, hx0⟩ := hLinf.nonempty
+  obtain ⟨S0, hinj0, hSL0, -⟩ := hseq x0 hx0
+  haveI := A.prob S0
+  have h1 := hA L hL S0 hinj0 hSL0
+  have hU0 : A.law S0 (⋃ x ∈ L, {Z : Set X | x ∈ Z}) = 0 :=
+    (measure_biUnion_null_iff (Set.to_countable L)).2 fun x hx => hnull x hx S0
+  have hmono : A.law S0 {Z | Z.Infinite ∧ Z ⊆ L \ Set.range S0} ≤
+      A.law S0 (⋃ x ∈ L, {Z : Set X | x ∈ Z}) := by
+    refine measure_mono fun Z hZ => ?_
+    obtain ⟨y, hy⟩ := hZ.1.nonempty
+    exact Set.mem_biUnion (hZ.2 hy).1 hy
+  rw [h1, hU0] at hmono
+  exact absurd hmono (by norm_num)
 
 /-! ## Section 4 and the intersection closure -/
 
