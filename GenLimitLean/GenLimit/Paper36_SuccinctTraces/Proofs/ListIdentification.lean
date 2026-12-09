@@ -105,6 +105,104 @@ stratification. -/
 theorem not_stratification_cofinite [Nonempty σ] (F : Generic.LanguageFamily (List σ))
     (hF : Set.range F = cofiniteCollection σ) (k : ℕ) :
     ¬ ListIdentification.HasAngluinStratification F k := by
-  sorry
+  classical
+  rintro ⟨layers, hlen, hcov, hrel⟩
+  haveI : Infinite (List σ) := inferInstance
+  have hidx : ∀ D : Finset (List σ), ∃ i, F i = Set.univ \ (↑D : Set (List σ)) := fun D => by
+    have : Set.univ \ (↑D : Set (List σ)) ∈ cofiniteCollection σ := ⟨D, rfl⟩
+    rw [← hF] at this
+    exact this
+  choose idx hidx using hidx
+  have htell : ∀ (i m : ℕ), ∃ T : Finset (List σ), (i ∈ layers.getD m ∅ → m < k →
+      ListIdentification.IsRelativeTellTale F (layers.getD m ∅) i T) := by
+    intro i m
+    by_cases h : i ∈ layers.getD m ∅ ∧ m < k
+    · have hmem : layers.getD m ∅ ∈ layers := by
+        rw [List.getD_eq_getElem _ _ (by rw [hlen]; exact h.2)]
+        exact List.getElem_mem _
+      obtain ⟨T, hT⟩ := hrel _ hmem i h.1
+      exact ⟨T, fun _ _ => hT⟩
+    · exact ⟨∅, fun h1 h2 => absurd ⟨h1, h2⟩ h⟩
+  choose Tell hTell using htell
+  obtain ⟨D, B, u, hD, hB, hu⟩ : ∃ (D B : ℕ → Finset (List σ)) (u : ℕ → List σ),
+      (∀ t, D (t + 1) = insert (u t) (D t)) ∧
+      (∀ t, B (t + 1) = B t ∪ (Finset.range k).biUnion (fun m => Tell (idx (D t)) m)) ∧
+      ∀ t, u t ∉ D t ∪ B (t + 1) := by
+    let step : Finset (List σ) × Finset (List σ) → Finset (List σ) × Finset (List σ) := fun p =>
+      (insert (Classical.choose (Infinite.exists_notMem_finset
+        (p.1 ∪ (p.2 ∪ (Finset.range k).biUnion (fun m => Tell (idx p.1) m))))) p.1,
+       p.2 ∪ (Finset.range k).biUnion (fun m => Tell (idx p.1) m))
+    let S : ℕ → Finset (List σ) × Finset (List σ) := fun t => Nat.rec (∅, ∅) (fun _ p => step p) t
+    refine ⟨fun t => (S t).1, fun t => (S t).2,
+      fun t => Classical.choose (Infinite.exists_notMem_finset
+        ((S t).1 ∪ ((S t).2 ∪ (Finset.range k).biUnion (fun m => Tell (idx (S t).1) m)))),
+      fun t => rfl, fun t => rfl, fun t => ?_⟩
+    exact Classical.choose_spec (Infinite.exists_notMem_finset
+        ((S t).1 ∪ ((S t).2 ∪ (Finset.range k).biUnion (fun m => Tell (idx (S t).1) m))))
+  have hBmono : ∀ s t, s ≤ t → B s ⊆ B t := by
+    intro s t hst
+    induction t, hst using Nat.le_induction with
+    | base => exact Finset.Subset.refl _
+    | succ t _ ih => rw [hB t]; exact ih.trans Finset.subset_union_left
+  have hTB : ∀ t m, m < k → Tell (idx (D t)) m ⊆ B (t + 1) := by
+    intro t m hm x hx
+    rw [hB t]
+    exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨m, Finset.mem_range.mpr hm, hx⟩)
+  have hkeep : ∀ t t', t ≤ t' → ∀ x ∈ D t', x ∈ D t ∨ x ∉ B (t + 1) := by
+    intro t t' htt'
+    induction t', htt' using Nat.le_induction with
+    | base => exact fun x hx => Or.inl hx
+    | succ t' ht ih =>
+      intro x hx
+      rw [hD t', Finset.mem_insert] at hx
+      rcases hx with rfl | hx
+      · right
+        intro hxB
+        exact hu t' (Finset.mem_union_right _ (hBmono (t + 1) (t' + 1) (by omega) hxB))
+      · exact ih x hx
+  have hDmono : ∀ s t, s ≤ t → D s ⊆ D t := by
+    intro s t hst
+    induction t, hst using Nat.le_induction with
+    | base => exact Finset.Subset.refl _
+    | succ t _ ih => rw [hD t]; exact ih.trans (Finset.subset_insert _ _)
+  have hg : ∀ t : ℕ, ∃ m : Fin k, idx (D t) ∈ layers.getD m.val ∅ := by
+    intro t
+    obtain ⟨I, hI, hiI⟩ := hcov (idx (D t))
+    obtain ⟨n, hn, hnI⟩ := List.getElem_of_mem hI
+    exact ⟨⟨n, hlen ▸ hn⟩, by rw [List.getD_eq_getElem _ _ hn, hnI]; exact hiI⟩
+  choose g hg using hg
+  have key : ∀ t t', t < t' → g t = g t' → False := by
+    intro t t' htt' hgg
+    have hm := (g t).isLt
+    obtain ⟨hT1, hT2⟩ := hTell (idx (D t)) (g t).val (hg t) hm
+    have hFt : F (idx (D t)) = Set.univ \ (↑(D t) : Set (List σ)) := hidx _
+    have hFt' : F (idx (D t')) = Set.univ \ (↑(D t') : Set (List σ)) := hidx _
+    have hsub : (↑(Tell (idx (D t)) (g t).val) : Set (List σ)) ⊆ F (idx (D t')) := by
+      intro x hx
+      rw [hFt']
+      refine ⟨trivial, fun hxD => ?_⟩
+      have hxD' : x ∈ D t' := hxD
+      have hxF : x ∈ F (idx (D t)) := hT1 hx
+      rw [hFt] at hxF
+      rcases hkeep t t' htt'.le x hxD' with h1 | h1
+      · exact hxF.2 h1
+      · exact h1 (hTB t _ hm hx)
+    have hle : F (idx (D t')) ⊆ F (idx (D t)) := by
+      rw [hFt, hFt']
+      intro x hx
+      exact ⟨trivial, fun h => hx.2 (hDmono t t' htt'.le h)⟩
+    have hmem' : idx (D t') ∈ layers.getD (g t).val ∅ := by rw [hgg]; exact hg t'
+    have hfull := hT2 (idx (D t')) hmem' hsub hle
+    have hut : u t ∈ F (idx (D t)) := by
+      rw [hFt]
+      exact ⟨trivial, fun h => hu t (Finset.mem_union_left _ h)⟩
+    have := hfull hut
+    rw [hFt'] at this
+    exact this.2 (hDmono (t + 1) t' (by omega) (by rw [hD t]; exact Finset.mem_insert_self _ _))
+  obtain ⟨a, b, hab, hgab⟩ := Fintype.exists_ne_map_eq_of_card_lt
+    (fun t : Fin (k + 1) => g t.val) (by simp)
+  rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hab) with h | h
+  · exact key _ _ h hgab
+  · exact key _ _ h hgab.symm
 
 end GenLimit.SuccinctTraces
