@@ -1,4 +1,5 @@
 import GenLimit.Paper35_SpaceEfficientGeneration.Definitions
+import GenLimit.Support.StrictOrderChains
 import Mathlib.Order.Extension.Linear
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Data.Fin.VecNotation
@@ -71,27 +72,11 @@ theorem prec2_isStrictOrder (α : Type u) : IsStrictOrder (Set α) Prec2 := by
   exact enat_venn fin1 fin2 fin3 fin4 hABlt hBClt
 
 /-- O2. Every finite family can be relisted in a topological order of a
-strict order. -/
+strict order (`Support.StrictOrderChains.exists_perm_topologicallySorted`). -/
 theorem exists_topological_relabeling {α : Type u} {N : ℕ} (r : Set α → Set α → Prop)
     [IsStrictOrder (Set α) r] (raw : Fin (N + 1) → Set α) :
-    ∃ e : Equiv.Perm (Fin (N + 1)), IsTopologicallySorted r (raw ∘ e) := by
-  classical
-  let h : Fin (N + 1) → ℕ := fun i => (Finset.univ.filter fun j => r (raw j) (raw i)).card
-  have hmono : ∀ i j, r (raw i) (raw j) → h i < h j := by
-    intro i j hij
-    apply Finset.card_lt_card
-    rw [Finset.ssubset_iff_of_subset]
-    · exact ⟨i, by simp [hij], by simp [irrefl (r := r) (raw i)]⟩
-    · intro l hl
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hl ⊢
-      exact _root_.trans hl hij
-  refine ⟨Tuple.sort h, fun a b hab => ?_⟩
-  have h1 := hmono _ _ hab
-  by_contra hba
-  push_neg at hba
-  have h2 := Tuple.monotone_sort h hba
-  simp only [Function.comp] at h2
-  omega
+    ∃ e : Equiv.Perm (Fin (N + 1)), IsTopologicallySorted r (raw ∘ e) :=
+  GenLimit.Support.StrictOrderChains.exists_perm_topologicallySorted r raw
 
 variable {α : Type u} {N : ℕ}
 

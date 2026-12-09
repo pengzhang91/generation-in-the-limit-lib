@@ -1,32 +1,21 @@
 import GenLimit.Paper35_SpaceEfficientGeneration.Definitions
+import GenLimit.Support.StrictOrderChains
 import Mathlib.Data.Nat.Log
 
 /-!
 # P35 proofs: rank, Observation 5 and Proposition 6 (Algorithm 1)
 
-Blueprint ids `R1`–`R7`.
+Blueprint ids `R1`–`R7`. The bound on chain lengths for a strict order is
+`GenLimit.Support.StrictOrderChains.chain_length_le`.
 -/
 
 namespace GenLimit.SpaceEfficientGeneration.Proofs
 
-open GenLimit.SpaceEfficientGeneration
+open GenLimit.SpaceEfficientGeneration GenLimit.Support.StrictOrderChains
 
 universe u
 
 variable {β : Type u}
-
-/-- A chain `l ++ [a]` through `S` for a strict order has `|l| ≤ |S|`. -/
-theorem chain_length_le (r : β → β → Prop) [IsStrictOrder β r] (S : Finset β) (a : β)
-    {l : List β} (hS : ∀ x ∈ l, x ∈ S) (hc : List.IsChain r (l ++ [a])) : l.length ≤ S.card := by
-  classical
-  have hp : List.Pairwise r l := (List.pairwise_append.mp (List.isChain_iff_pairwise.mp hc)).1
-  have hnd : l.Nodup := by
-    refine hp.imp ?_
-    intro x y h e
-    subst e
-    exact irrefl x h
-  rw [← List.toFinset_card_of_nodup hnd]
-  exact Finset.card_le_card fun x hx => hS x (List.mem_toFinset.mp hx)
 
 /-- R1. The chains that define `rank` have length less than `|S|`, so the
 supremum in (2) is attained. -/

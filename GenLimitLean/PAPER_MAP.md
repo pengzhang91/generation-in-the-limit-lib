@@ -38,6 +38,7 @@ GenLimit.Paper29_MistakeBoundedLanguageGeneration
 GenLimit.Paper30_TimeSensitiveLanguageGeneration
 GenLimit.Paper31_BoundedMemory
 GenLimit.Paper32_InfinitelyManyHallucinations
+GenLimit.Paper35_SpaceEfficientGeneration
 GenLimit.Paper38_HallucinationRates
 GenLimit.Paper39_DenseGeneration
 GenLimit.Paper43_NoRegretLanguageGeneration
@@ -92,6 +93,7 @@ GenLimit/Paper29_MistakeBoundedLanguageGeneration/  #29 weighted mistake bounds 
 GenLimit/Paper30_TimeSensitiveLanguageGeneration/  #30 randomized timely-density obstructions and sharp upper density
 GenLimit/Paper31_BoundedMemory/             #31 memoryless, density, buffer, and incremental results
 GenLimit/Paper32_InfinitelyManyHallucinations/  #32 precision, recall, novelty, and sparse exploration
+GenLimit/Paper35_SpaceEfficientGeneration/  #35 streaming learners for DFA classes, memory upper and lower bounds
 GenLimit/Paper39_DenseGeneration/           #39 exact- and partial-enumeration patient-scope results
 GenLimit/Bridges/                           explicit cross-paper comparisons
 ```
@@ -131,6 +133,7 @@ GenLimit/Bridges/                           explicit cross-paper comparisons
 | **#30 Time-Sensitive Language Generation** | Almost-sure impossibilities 1–2, uniform-rate refutation for 3, sharp timely upper density 1/2 for 4 | `GenLimit.Paper30_TimeSensitiveLanguageGeneration` | [#30 map](PaperMaps/Paper30_TimeSensitiveLanguageGeneration.md) | Theorem 4 uses a queue-totalized generator with a matching adaptive exact presentation. |
 | **#31 Bounded Memory** | Memoryless and sliding-window density, adaptive buffers and incremental generation and identification | `GenLimit.Paper31_BoundedMemory` | [#31 map](PaperMaps/Paper31_BoundedMemory.md) | All 9 numbered main-text results and 4 appendix results in Overview, with one fixed enumeration of the native countable alphabet for density |
 | **#32 Infinitely Many Hallucinations** | Precision, strict and fractional novelty, batched recall, and appendix sharpness | `GenLimit.Paper32_InfinitelyManyHallucinations` | [#32 map](PaperMaps/Paper32_InfinitelyManyHallucinations.md) | Algorithm 7 proves 4.9. Counterexamples to the recall of Algorithms 2 and 6 in 4.5 and 4.8, and to the raw-batch reading of 3.3. An independent generator attains the 4.8 guarantee. |
+| **#35 Space-Efficient Generation** | Theorems 3, 4 and 10, Lemmas 9, 11 and 12, Observation 5 and Propositions 6–8 on generation from DFAs with at most `s` states with bounded memory | `GenLimit.Paper35_SpaceEfficientGeneration` | [#35 map](PaperMaps/Paper35_SpaceEfficientGeneration.md) | Everything is proved, with no assumed results. Memory counts the states kept between symbols, so the lower bounds are at least as strong as the paper's and the upper bounds ignore scratch space. Lemma 12 as printed is refuted and corrected; Theorem 4 is read for `ε ∈ (0, 1]`. |
 | **#39 Dense Generation** | Earlier-manuscript patient-scope Lemma 3.11 and Theorem 3.14; partial-enumeration Example 3.15, Lemma 3.16, and Theorem 3.17 (arXiv v1 Example 3.17, Lemma 3.18, and Theorem 3.19) | `GenLimit.Paper39_DenseGeneration` | [#39 map](PaperMaps/Paper39_DenseGeneration.md) | Complete for the listed earlier-manuscript theorem paths; public arXiv v1 has a different criticality definition and is not yet formalized |
 | **#43 No-Regret Language Generation** | Realizable and agnostic minimax characterizations, anytime generation, and prediction comparisons | `GenLimit.Paper43_NoRegretLanguageGeneration` | [#43 map](PaperMaps/Paper43_NoRegretLanguageGeneration.md) | The map records the authors’ checked results and qualifications. |
 
@@ -212,6 +215,7 @@ lake build GenLimit.Paper29_MistakeBoundedLanguageGeneration
 lake build GenLimit.Paper30_TimeSensitiveLanguageGeneration
 lake build GenLimit.Paper31_BoundedMemory
 lake build GenLimit.Paper32_InfinitelyManyHallucinations
+lake build GenLimit.Paper35_SpaceEfficientGeneration
 lake build GenLimit.Paper39_DenseGeneration
 lake build GenLimit.Paper39_DenseGeneration.Partial
 lake build GenLimit.Bridges.Paper04ToPaper05

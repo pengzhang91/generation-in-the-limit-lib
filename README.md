@@ -73,6 +73,7 @@ We follow the order in the
 | **#30&nbsp;—&nbsp;Time-Sensitive&nbsp;Language&nbsp;Generation** [\[GMDT 26\]](https://arxiv.org/abs/2605.11302v2) | [Almost-sure impossibilities 1–2, uniform-rate refutation for 3, sharp timely upper density 1/2 for 4](GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/Results/Overview.lean). Theorem 4 uses a queue-totalized generator with a matching adaptive exact presentation. |
 | **#31&nbsp;—&nbsp;Bounded&nbsp;Memory** [\[KMSV 26\]](https://arxiv.org/abs/2605.30324v1) | The [9 main-text and 4 appendix results](GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean) cover memoryless generation, fixed-order density with bounded memory, and incremental identification and generation. [Scope and proof map](GenLimitLean/PaperMaps/Paper31_BoundedMemory.md). |
 | **#32&nbsp;—&nbsp;Infinitely&nbsp;Many&nbsp;Hallucinations** [\[SBC 26\]](https://arxiv.org/abs/2606.28354v1) | [Precision, recall and novelty theorems](GenLimitLean/GenLimit/Paper32_InfinitelyManyHallucinations/Results/Overview.lean), including 4.9 for Algorithm 7. Lean counterexamples give zero lower recall for Algorithms 2 and 6 on full input (4.5 and 4.8). A different generator attains the 4.8 bound. [Proofs and counterexamples](GenLimitLean/PaperMaps/Paper32_InfinitelyManyHallucinations.md). |
+| **#35&nbsp;—&nbsp;Space-Efficient&nbsp;Generation** [\[FPPSS 26\]](https://arxiv.org/abs/2606.25777v1) | [Generation in the limit from the languages of DFAs with at most `s` states by streaming learners with bounded memory](GenLimitLean/GenLimit/Paper35_SpaceEfficientGeneration/Results/Overview.lean): `poly(s, k)` bits give gap `O(k^{2s−2})`, `(k+1)^{O(s)}` bits identify, and gap at most `k^{(1−ε)s}` forces `k^{Ω(εs)}` bits for `ε ∈ (0, 1]`. Memory counts the states kept between symbols. Lemma 12 fails as printed; the integer form its proof gives is proved. [Paper map](GenLimitLean/PaperMaps/Paper35_SpaceEfficientGeneration.md). |
 | **#38&nbsp;—&nbsp;Hallucination&nbsp;Rates** [\[PWZ 26\]](https://arxiv.org/abs/2607.23361v1) | [Theorems 1.1–1.7](GenLimitLean/GenLimit/Paper38_HallucinationRates/Results/Overview.lean) cover hallucination rates and breadth, including joint hierarchies with and without repeated outputs. [Paper map](GenLimitLean/PaperMaps/Paper38_HallucinationRates.md). |
 | **#39&nbsp;—&nbsp;Dense&nbsp;Generation** [\[CLSWZ 26\]](https://arxiv.org/abs/2608.01320v2) | [Optimal lower densities](GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean) are `1/2` for deterministic generators and `1−1/e` in expectation for randomized generators against oblivious presentations, even for finitely many orders at once. [Paper map](GenLimitLean/PaperMaps/Paper39_DenseGeneration.md). |
 | **#43&nbsp;—&nbsp;No-Regret&nbsp;Language&nbsp;Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1) | [Finite-horizon and anytime no-regret generation](GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Results/Overview.lean) in the realizable and agnostic settings. [Paper map](GenLimitLean/PaperMaps/Paper43_NoRegretLanguageGeneration.md). |
@@ -306,6 +307,12 @@ points and module-level reading order.
   arXiv:2606.28354v1, 2026.
   [arXiv v1](https://arxiv.org/abs/2606.28354v1) ·
   [DOI](https://doi.org/10.48550/arXiv.2606.28354).
+
+- **#35 — Space-Efficient Language Generation in the Limit** [\[FPPSS 26\]](https://arxiv.org/abs/2606.25777v1).
+  Nicolas Flammarion, Chirag Pabbaraju, Hristo Papazov, Miltiadis Stouras, and
+  Ola Svensson. arXiv:2606.25777v1, 24 June 2026.
+  [arXiv v1](https://arxiv.org/abs/2606.25777v1) ·
+  [DOI](https://doi.org/10.48550/arXiv.2606.25777).
 
 - **#38 — Hallucination Rates in Language Generation** [\[PWZ 26\]](https://arxiv.org/abs/2607.23361v1).
   Debmalya Panigrahi, Fan Wei, and Ian Zhang.

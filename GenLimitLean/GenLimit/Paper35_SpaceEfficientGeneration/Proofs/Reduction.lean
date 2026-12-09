@@ -1,16 +1,18 @@
 import GenLimit.Paper35_SpaceEfficientGeneration.Proofs.Automata
+import GenLimit.Support.PatternDFA
 
 /-!
 # P35 proofs: the languages of the `INDEX_n` reduction
 
 Blueprint ids `E1`–`E14`: encodings, blocks, the explicit automaton for
 `Base(i, q)` with `2p + ℓ + 4 ≤ 2p + ℓ + 5` states, and the symmetric
-difference of two targets (Appendix D).
+difference of two targets (Appendix D). The automaton for a block is the
+wildcard-pattern automaton of `GenLimit.Support.PatternDFA`.
 -/
 
 namespace GenLimit.SpaceEfficientGeneration.Proofs
 
-open GenLimit.SpaceEfficientGeneration
+open GenLimit.SpaceEfficientGeneration GenLimit.Support.PatternDFA
 open scoped symmDiff
 
 universe u
@@ -53,7 +55,8 @@ theorem blockLanguage_encard (p ℓ j : ℕ) :
   have hinj : Function.Injective (fun u : List (Fin κ) => (1 : Fin κ) :: (enc κ p j ++ u)) := by
     intro u v h
     simpa using h
-  rw [himg, hinj.encard_image, encard_length_eq, Fintype.card_fin]
+  rw [himg, hinj.encard_image,
+    GenLimit.Support.StringCounting.encard_length_eq, Fintype.card_fin]
 
 /-- E4. Blocks are code strings. -/
 theorem blockLanguage_subset_codeStrings (p ℓ j : ℕ) :
@@ -303,135 +306,6 @@ theorem baseLanguage_mem_dfaClass (hκ : 1 < κ) (p ℓ i q : ℕ) :
     DFA.reindex e (baseDFA κ p ℓ (enc κ p (indexMap κ i q))), ?_⟩
   simp only [langOf, DFA.accepts_reindex]
   exact langOf_baseDFA κ hκ p ℓ i q
-
-section Pattern
-
-variable {α : Type u} [DecidableEq α]
-
-/-- One pattern position: `none` matches every symbol, `some a` matches `a`. -/
-def PatOK (o : Option α) (a : α) : Prop := o = none ∨ o = some a
-
-/-- A DFA for the strings that follow the pattern `P` position by position:
-states `0, …, |P|` count the matched positions and `|P| + 1` is dead. -/
-def patternDFA (P : List (Option α)) : DFA α (Fin (P.length + 2)) where
-  step q a :=
-    if P[q.val]? = some none ∨ P[q.val]? = some (some a) then
-      ⟨min (q.val + 1) (P.length + 1), by omega⟩
-    else ⟨P.length + 1, by omega⟩
-  start := ⟨0, by omega⟩
-  accept := {q | q.val = P.length}
-
-theorem patternDFA_dead (P : List (Option α)) (w : List α) :
-    (patternDFA P).evalFrom ⟨P.length + 1, by omega⟩ w = ⟨P.length + 1, by omega⟩ := by
-  induction w with
-  | nil => rfl
-  | cons a w ih =>
-    change (patternDFA P).evalFrom ((patternDFA P).step _ a) w = _
-    have : (patternDFA P).step ⟨P.length + 1, by omega⟩ a = ⟨P.length + 1, by omega⟩ := by
-      dsimp only [patternDFA]
-      split_ifs
-      · exact Fin.ext (by show min (P.length + 1 + 1) (P.length + 1) = P.length + 1; omega)
-      · rfl
-    rw [this, ih]
-
-theorem patternDFA_evalFrom (P : List (Option α)) (w : List α) (i : ℕ) (hi : i < P.length + 2) :
-    (patternDFA P).evalFrom ⟨i, hi⟩ w ∈ (patternDFA P).accept ↔
-      i ≤ P.length ∧ List.Forall₂ PatOK (P.drop i) w := by
-  induction w generalizing i with
-  | nil =>
-    show i = P.length ↔ _
-    rw [List.forall₂_nil_right_iff, List.drop_eq_nil_iff]
-    omega
-  | cons a w ih =>
-    change (patternDFA P).evalFrom ((patternDFA P).step ⟨i, hi⟩ a) w ∈ _ ↔ _
-    by_cases hlt : i < P.length
-    · rw [List.drop_eq_getElem_cons hlt, List.forall₂_cons]
-      have hget : P[i]? = some P[i] := List.getElem?_eq_getElem hlt
-      by_cases hok : PatOK P[i] a
-      · have hstep : (patternDFA P).step ⟨i, hi⟩ a = ⟨i + 1, by omega⟩ := by
-          dsimp only [patternDFA]
-          rw [if_pos]
-          · exact Fin.ext (by show min (i + 1) (P.length + 1) = i + 1; omega)
-          · rw [hget]
-            rcases hok with h | h
-            · left; rw [h]
-            · right; rw [h]
-        rw [hstep, ih]
-        constructor
-        · rintro ⟨-, h⟩
-          exact ⟨by omega, hok, h⟩
-        · rintro ⟨-, -, h⟩
-          exact ⟨by omega, h⟩
-      · have hstep : (patternDFA P).step ⟨i, hi⟩ a = ⟨P.length + 1, by omega⟩ := by
-          dsimp only [patternDFA]
-          rw [if_neg]
-          rw [hget]
-          intro h
-          apply hok
-          rcases h with h | h
-          · exact Or.inl (Option.some.inj h)
-          · exact Or.inr (Option.some.inj h)
-        rw [hstep, patternDFA_dead]
-        constructor
-        · intro h
-          have h' : P.length + 1 = P.length := h
-          omega
-        · rintro ⟨-, h, -⟩
-          exact absurd h hok
-    · have hstep : (patternDFA P).step ⟨i, hi⟩ a = ⟨P.length + 1, by omega⟩ := by
-        dsimp only [patternDFA]
-        have hnone : P[i]? = none := List.getElem?_eq_none (by omega)
-        rw [if_neg (by rw [hnone]; simp)]
-      rw [hstep, patternDFA_dead, List.drop_eq_nil_of_le (by omega)]
-      constructor
-      · intro h
-        have h' : P.length + 1 = P.length := h
-        omega
-      · rintro ⟨-, h⟩
-        cases h
-
-omit [DecidableEq α] in
-theorem forall₂_pattern_replicate (ℓ : ℕ) (x : List α) :
-    List.Forall₂ PatOK (List.replicate ℓ (none : Option α)) x ↔ x.length = ℓ := by
-  induction ℓ generalizing x with
-  | zero =>
-    rw [List.replicate_zero, List.forall₂_nil_left_iff, List.length_eq_zero_iff]
-  | succ ℓ ih =>
-    cases x with
-    | nil => simp
-    | cons b x =>
-      rw [List.replicate_succ, List.forall₂_cons, ih]
-      simp [PatOK]
-
-omit [DecidableEq α] in
-theorem forall₂_pattern_code (c : List α) (ℓ : ℕ) (x : List α) :
-    List.Forall₂ PatOK (c.map some ++ List.replicate ℓ none) x ↔
-      ∃ u : List α, u.length = ℓ ∧ x = c ++ u := by
-  induction c generalizing x with
-  | nil =>
-    rw [List.map_nil, List.nil_append, forall₂_pattern_replicate]
-    constructor
-    · intro h
-      exact ⟨x, h, rfl⟩
-    · rintro ⟨u, hu, rfl⟩
-      exact hu
-  | cons a c ih =>
-    cases x with
-    | nil =>
-      simp
-    | cons b x =>
-      rw [List.map_cons, List.cons_append, List.forall₂_cons, ih]
-      constructor
-      · rintro ⟨h | h, u, hu, rfl⟩
-        · cases h
-        · refine ⟨u, hu, ?_⟩
-          rw [← Option.some.inj h]
-          rfl
-      · rintro ⟨u, hu, h⟩
-        rw [List.cons_append, List.cons.injEq] at h
-        exact ⟨Or.inr (by rw [h.1]), u, hu, h.2⟩
-
-end Pattern
 
 /-- E13. A block is recognized by a DFA with `p + ℓ + 3` states. -/
 theorem blockLanguage_mem_dfaClass (_hκ : 1 < κ) (p ℓ j : ℕ) :

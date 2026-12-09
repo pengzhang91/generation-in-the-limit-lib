@@ -40,6 +40,11 @@ jobs:
           lake build GenLimit.Paper43_NoRegretLanguageGeneration
           lake env lean GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean
 
+      - name: Build and audit Space-Efficient Language Generation in the Limit
+        run: |
+          lake build GenLimit.Paper35_SpaceEfficientGeneration
+          lake env lean GenLimit/Paper35_SpaceEfficientGeneration/Audit.lean
+
       - name: Build
         run: lake build
 

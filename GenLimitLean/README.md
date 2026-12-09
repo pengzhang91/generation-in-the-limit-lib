@@ -14,7 +14,8 @@ Generation with Replay, #23 Banach
 Density, #26 Identification with Computational Trace, #27 Feedback Queries and Mistakes, #28
 Contrastive Generation, #29 Mistake-Bounded Language Generation, #30
 Time-Sensitive Language Generation, #31 Bounded Memory, #32 Infinitely Many
-Hallucinations, #38 Hallucination Rates, #39 Dense Generation, and
+Hallucinations, #35 Space-Efficient Generation, #38 Hallucination Rates, #39
+Dense Generation, and
 #43 No-Regret Language Generation, while
 keeping shared mathematics,
 paper-specific developments, and cross-paper comparisons separate.
@@ -487,6 +488,7 @@ GenLimit.Core
 ├── GenLimit.Paper30_TimeSensitiveLanguageGeneration
 ├── GenLimit.Paper31_BoundedMemory
 ├── GenLimit.Paper32_InfinitelyManyHallucinations
+├── GenLimit.Paper35_SpaceEfficientGeneration
 ├── GenLimit.Paper38_HallucinationRates
 ├── GenLimit.Paper39_DenseGeneration
 └── GenLimit.Paper43_NoRegretLanguageGeneration
@@ -633,6 +635,10 @@ GenLimit.Bridges  (explicit cross-paper results)
 - `GenLimit.Paper32_InfinitelyManyHallucinations` contains #32's precision,
   recall, tail precision, novelty, compressed pod chains and source-algorithm
   counterexamples. The public theorem statements are in `Results.Overview`.
+- `GenLimit.Paper35_SpaceEfficientGeneration` contains #35's streaming
+  learners for the languages of DFAs with at most `s` states: Theorems 3 and
+  10, exponential-space identification, Lemma 12 in the integer form its proof
+  gives, and Theorem 4, with the main statements in `Results.Overview`.
 - `GenLimit.Paper38_HallucinationRates` contains definitions, Lemma 2.5, and
   Theorems 1.1–1.7 of arXiv:2607.23361v1. The seven explicit theorem statements
   in `Results.Overview` cover arbitrary countably infinite universes and fixed
@@ -737,6 +743,7 @@ lake build GenLimit.Paper28_ContrastiveGeneration
 lake build GenLimit.Paper30_TimeSensitiveLanguageGeneration
 lake build GenLimit.Paper31_BoundedMemory
 lake build GenLimit.Paper32_InfinitelyManyHallucinations
+lake build GenLimit.Paper35_SpaceEfficientGeneration
 lake build GenLimit.Paper39_DenseGeneration
 lake build GenLimit.Paper39_DenseGeneration.Partial
 lake build GenLimit.Paper43_NoRegretLanguageGeneration
@@ -813,6 +820,7 @@ interactive theorem goals and diagnostics.
 | #31 Bounded Memory — density, windows, and buffers | [`GenLimit/Core/OrderedDensity.lean`](GenLimit/Core/OrderedDensity.lean), [`GenLimit/Paper31_BoundedMemory/MemorylessDensity.lean`](GenLimit/Paper31_BoundedMemory/MemorylessDensity.lean), [`MinimaxClosure.lean`](GenLimit/Paper31_BoundedMemory/MinimaxClosure.lean), [`WindowHardInstance.lean`](GenLimit/Paper31_BoundedMemory/WindowHardInstance.lean), then [`AdaptiveBuffer.lean`](GenLimit/Paper31_BoundedMemory/AdaptiveBuffer.lean) |
 | #31 Bounded Memory — incremental and Appendix results | [`GenLimit/Paper31_BoundedMemory/IncrementalIdentification.lean`](GenLimit/Paper31_BoundedMemory/IncrementalIdentification.lean), [`ExactIdentificationObstruction.lean`](GenLimit/Paper31_BoundedMemory/ExactIdentificationObstruction.lean), [`IncrementalIndexObstruction.lean`](GenLimit/Paper31_BoundedMemory/IncrementalIndexObstruction.lean), then [`IncrementalElementCoding.lean`](GenLimit/Paper31_BoundedMemory/IncrementalElementCoding.lean) |
 | #32 Infinitely Many Hallucinations | Start with the qualified [`Results/Overview.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Results/Overview.lean); read [`Definitions.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Definitions.lean), [`ExhaustionOperations.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/ExhaustionOperations.lean), [`SupremumCharacterizations.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/SupremumCharacterizations.lean), [`BoundedPrecision.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/BoundedPrecision.lean), [`TailPrecision.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/TailPrecision.lean), [`Recall.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Recall.lean), and [`Diagnostics.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Diagnostics.lean) for the metric layer, then [`Exploration.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Exploration.lean), [`NoNoveltyExploration.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/NoNoveltyExploration.lean), and [`Certificates.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Certificates.lean) for Section 4 |
+| #35 Space-Efficient Generation | [`Results/Overview.lean`](GenLimit/Paper35_SpaceEfficientGeneration/Results/Overview.lean) for the main results, [`Definitions.lean`](GenLimit/Paper35_SpaceEfficientGeneration/Definitions.lean) for the memory model and the objectives, then [the paper map](PaperMaps/Paper35_SpaceEfficientGeneration.md) for the Level 1 decisions, the refutation of Lemma 12 as printed and the bridges to P04, P05, P16 and P31 |
 | #38 Hallucination Rates | [`Results/Overview.lean`](GenLimit/Paper38_HallucinationRates/Results/Overview.lean), then [the paper map](PaperMaps/Paper38_HallucinationRates.md) for the alternative witnesses and actual reuse |
 | #39 Dense Generation — arXiv v2 overview | Start with the edition-pinned [`Results/Overview.lean`](GenLimit/Paper39_DenseGeneration/Results/Overview.lean) |
 | #39 Dense Generation — criticality and machine | [`GenLimit/Paper39_DenseGeneration/Critical.lean`](GenLimit/Paper39_DenseGeneration/Critical.lean), then [`GenLimit/Paper39_DenseGeneration/Patient/Machine.lean`](GenLimit/Paper39_DenseGeneration/Patient/Machine.lean) |
@@ -909,6 +917,9 @@ interactive theorem goals and diagnostics.
   including native countable alphabets, fixed-order minimax values and the scope of the earlier human audit.
 - [`PaperMaps/Paper32_InfinitelyManyHallucinations.md`](PaperMaps/Paper32_InfinitelyManyHallucinations.md)
   maps #32’s source algorithms, precision and recall guarantees, verified counterexamples and earlier human audit.
+- [`PaperMaps/Paper35_SpaceEfficientGeneration.md`](PaperMaps/Paper35_SpaceEfficientGeneration.md)
+  maps #35's upper and lower memory bounds, the memory model, the refutation
+  of Lemma 12 as printed and the other printed errors.
 - [`PaperMaps/Paper38_HallucinationRates.md`](PaperMaps/Paper38_HallucinationRates.md)
   maps #38 definitions, Lemma 2.5, all seven main theorems, alternative
   witnesses, shared infrastructure, and source-proof correspondence.

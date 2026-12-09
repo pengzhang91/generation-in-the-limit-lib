@@ -1,0 +1,2518 @@
+{
+  "schema_version": "0.2.0",
+  "paper": {
+    "id": "paper:flammarion-pabbaraju-papazov-stouras-svensson-space-efficient-generation",
+    "inventory_label": "#35",
+    "aliases": [
+      "FPPSS26SpaceEfficient",
+      "Paper35_SpaceEfficientGeneration",
+      "GENLIMIT-P35"
+    ],
+    "title": "Space-Efficient Language Generation in the Limit",
+    "authors": [
+      "Nicolas Flammarion",
+      "Chirag Pabbaraju",
+      "Hristo Papazov",
+      "Miltiadis Stouras",
+      "Ola Svensson"
+    ],
+    "year": 2026,
+    "citation_key": "FPPSS26SpaceEfficient",
+    "summary": "Studies generation in the limit from C_{s,k}, the languages of DFAs with at most s states over a k-letter alphabet, by learners that read each string symbol by symbol with bounded memory. poly(s, k) bits give generation gap O(k^{2s-2}) (the output omits only strings of length at most 2s - 2), exp(s, k) bits identify the target, and gap at most k^{(1-ε)s} forces k^{Ω(εs)} bits, by a reduction from one-way INDEX_n.",
+    "topics": [
+      "generation-in-the-limit",
+      "bounded-memory",
+      "streaming-learners",
+      "automata",
+      "space-complexity",
+      "communication-lower-bound",
+      "identification"
+    ],
+    "paper_map": "GenLimitLean/PaperMaps/Paper35_SpaceEfficientGeneration.md",
+    "umbrella_module": "GenLimit.Paper35_SpaceEfficientGeneration",
+    "declaration_namespaces": [
+      "GenLimit.SpaceEfficientGeneration",
+      "GenLimit.SpaceEfficientGeneration.Results",
+      "GenLimit.SpaceEfficientGeneration.Bridges",
+      "GenLimit.SpaceEfficientGeneration.Probes"
+    ],
+    "formalization_scope": {
+      "coverage": "partial",
+      "summary": "Every numbered result of arXiv v1 (Theorems 3, 4 and 10, Observation 5, Propositions 6, 7 and 8 with Algorithm 1 and the traversal, Lemmas 9, 11 and 12) and the formalizable unnumbered claims are formalized and proved with no sorry and no assumed results. Memory is counted as persistent states between symbols (Level 1 decision, 9 December 2026), so the lower bounds are at least as strong as the paper's, while the working-memory part of the upper bounds (scratch space, Proposition 6's polynomial space) is not formalized; those cards are partial. Lemma 12 as printed is false and is registered as refuted, with the integer form its proof gives as the correction; the printed state count of the blocks L_j is off by one. These two cards have none coverage.",
+      "specializations": [
+        "The alphabet is a type σ with [Fintype σ] [DecidableEq σ] and k = Fintype.card σ; upper bounds add [Nonempty σ] and lower bounds assume k >= 2. The reduction languages are built over Fin k and transported along an equivalence with σ.",
+        "C_{s,k} is dfaClass σ s, the languages of Mathlib DFAs on Fin n for some n <= s.",
+        "A learner is a StreamingLearner σ Mem (init, readSymbol, endOfString, hypothesis : Mem → FinDFA σ). 'm bits' means UsesAtMostBits m, at most 2^m persistent states between symbols; transitions, scratch space and computability are free (Level 1 decision, 9 December 2026). Proposition 6 appears only as correctness plus pathFrames ℓ <= ceil(log2 ℓ) + 1.",
+        "poly(s, k) bits is c (s (k + 1))^c and O(k^{2s-2}) is C k^{2s-2}: Theorem 10 and the full-breadth variant are proved with c = 4, Theorem 3 and the unary identifier with c = 9 and C = 2.",
+        "The exponential-space budget is (k + 1)^{c s}, tightened from the paper's 2^{O(s (k + 1))}-type reading to match the k^{Ω(s)} lower bound (Level 1 decision, 9 December 2026); it is proved with c = 8.",
+        "Theorem 4 is read for ε in (0, 1] with an absolute c = 1/4 and s >= s₀(ε) = ceil(20/ε), independent of k; real exponents use Real.rpow.",
+        "Lemma 12 is stated in the integer form its proof gives: k >= 2, n <= k^{p-1}, s >= 2p + ℓ + 5 and 2^m < k^n imply gap >= k^ℓ.",
+        "Inputs are surjective enumerations with repetitions (Core's Generic.Presents); learners are deterministic and chosen for each alphabet and s."
+      ],
+      "gaps": [
+        "Lemma 12 as printed is false (refuted by Results.lemma_12_as_printed_false); the integer form Results.lemma_12 is a correction, not coverage of the printed statement.",
+        "The working-memory claims of the upper bounds (scratch space of a transition, one algorithm uniform in s) and the polynomial-space claims of Proposition 6, Proposition 8 and the ≺₂ check are not formalized: there is no space-bounded machine model.",
+        "The printed state count p + ℓ + 2 of the blocks L_j is off by one; Lean proves p + ℓ + 3.",
+        "Theorem 4 as printed ('for any ε > 0' with an absolute constant) fails for large ε; it is registered for ε in (0, 1].",
+        "The time bound for checking ≺₁ (p. 6), Appendix A, the background of Appendix B, the information-theoretic remark (p. 25), footnote 7 and the open problems of Section 5 are not claim cards.",
+        "No human correspondence audit has been recorded."
+      ]
+    },
+    "audit_refs": [
+      {
+        "kind": "kernel-audit",
+        "path": "GenLimitLean/GenLimit/Paper35_SpaceEfficientGeneration/Audit.lean",
+        "scope": "Checks every public and private Paper 35 theorem, the bridges to P04, P05, P16 and P31 and the probes included, and the six support files it introduced, against the standard logical allowlist."
+      }
+    ]
+  },
+  "source_editions": [
+    {
+      "id": "arxiv-2606-25777-v1",
+      "kind": "arxiv",
+      "label": "arXiv:2606.25777v1",
+      "identifier": "arXiv:2606.25777v1",
+      "url": "https://arxiv.org/abs/2606.25777v1",
+      "version_date": "2026-06-24",
+      "pdf_sha256": "98e727c5ce2a9f8741ee71bcc9a5126c5244829f5b0770071b78d97893df96df",
+      "relations": []
+    }
+  ],
+  "claim_inventory": [
+    {
+      "source_edition": "arxiv-2606-25777-v1",
+      "scope": "all-numbered-results",
+      "scope_description": "Theorems 3, 4 and 10, Observation 5, Propositions 6, 7 and 8 and Lemmas 9, 11 and 12 of arXiv v1, with Algorithm 1 on the Proposition 6 card and the procedure SpaceEfficientTraversal on the Proposition 8 card; Lemma 12 as printed (refuted) next to its corrected form; and the unnumbered claims on the relaxed objective (footnote 5), bounded gaps without s (p. 4), finite classes (p. 4), the count of C_{s,k} (p. 5), ≺₁ (footnote 9, p. 8), checking ≺₂ (p. 9), products (p. 10, Appendix B), exponential-space identification (abstract, pp. 10, 24), the full-breadth variant (p. 10), the automata for L_j and Base(i, q) (p. 12, Figure 1), the unary identifier (p. 24) and the relaxed lower bound (Appendix D).",
+      "completeness": "complete",
+      "exclusions": [
+        "Definitions 1 and 2 and equations (1)-(3) are documented in the PaperMap rather than as claim cards.",
+        "Proof-internal steps (equations (4)-(11), the reduction correctness of pp. 12-13, the derivation of Theorem 4 on p. 13, the information-theoretic remark on p. 25) are not claim cards; the slips in them are recorded on the cards they support.",
+        "Prose: index-based generation is trivial (p. 4), the recall of Angluin's full-history algorithm (pp. 5-6), polynomial-time checking of ≺₁ (p. 6), 'this compromise is unavoidable' (p. 10), Appendix A, the background of Appendix B (Myhill-Nerode, Hopcroft), footnote 7 and Section 5."
+      ],
+      "notes": "Lemma 12 as printed is recorded as refuted, with the integer form as correction. Theorem 4 (ε in (0, 1]), Proposition 6 (Algorithm 1's base case), the relaxed form of Lemma 12 and the L_j state count are recorded as corrected. The upper-bound cards are partial because the working-memory part of 'poly(s, k) bits' is not modeled (Level 1 decision, 9 December 2026)."
+    }
+  ],
+  "lean_declaration_inventory": {
+    "scope": "claim-linked",
+    "scope_description": "Overview and Supporting results, the bridges to P04, P05, P16 and P31 used by claim cards, and the refutation of Lemma 12 as printed.",
+    "completeness": "partial",
+    "exclusions": [
+      "Proof-internal lemmas in the Proofs directory, the remaining bridges and probes, and the six general Support files are not inventoried."
+    ],
+    "notes": "The general lemmas moved to GenLimit.Support are FiniteDFAs.dfa_triple_injective, finite_dfa_fin, card_dfa_fin_le and accepts_infinite_iff; StringCounting.encard_length_eq, geom_sum_le_two_mul and geom_sum_le_succ_pow; DFAAgreement.sumDFA, AgreeFrom and agreeFrom_stable_at_card; PatternDFA.patternDFA and patternDFA_evalFrom; ShortStringDFA.Short, extendShort, shortSetDFA and eval_shortSetDFA_mem_accept_iff; StrictOrderChains.chain_length_le and exists_perm_topologicallySorted. Pulling automata back along a map of alphabets uses Mathlib's DFA.comap."
+  },
+  "claims": [
+    {
+      "id": "claim:fppss26:theorem-3",
+      "kind": "theorem",
+      "title": "Polynomial memory gives generation gap O(k^{2s-2})",
+      "statement_summary": "Some learner with poly(s, k) bits of memory generates in the limit from C_{s,k}, the languages of DFAs with at most s states over a k-letter alphabet, with generation gap O(k^{2s-2}); moreover its output omits only target strings of length at most 2s - 2.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Theorem 3",
+          "item_kind": "theorem",
+          "pages": "4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The statement is correct. For k = 1 the gap of Theorem 10's learner is 2s - 1, not O(1); the paper's unary identifier (p. 24) covers that case."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "generation-guarantee"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "dfa-class-at-most-s-states",
+        "surjective-enumeration"
+      ],
+      "tags": [
+        "bounded-memory",
+        "streaming-learner",
+        "generation-gap",
+        "automata"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "working-memory-model-not-formalized"
+        ],
+        "notes": "Memory is counted as persistent states between symbols (Level 1 decision, 9 December 2026): UsesAtMostBits b means at most 2^b memory states, and transitions, scratch space and computability are free. Lean proves the bound with c = 9 and C = 2: Theorem 10's learner for k >= 2 and the unary identifier for k = 1. The scratch space of one transition, which the paper's bits of working memory also count, is not modeled.",
+        "components": [
+          {
+            "id": "gap-bound",
+            "summary": "A learner generates in the limit from C_{s,k} with gap at most C k^{2s-2}.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "short-omissions",
+            "summary": "The output omits only target strings of length at most 2s - 2.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "persistent-memory-bound",
+            "summary": "The learner keeps at most 2^{c (s (k + 1))^c} memory states between symbols.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "working-memory-bound",
+            "summary": "The learner runs in poly(s, k) bits of working memory, the scratch space of each step included, as one algorithm that receives s.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "working-memory-model-not-formalized"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.theorem_3",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "gap-bound",
+            "persistent-memory-bound"
+          ],
+          "notes": "poly(s, k) bits is c (s (k + 1))^c and O(k^{2s-2}) is C k^{2s-2}, with c = 9 and C = 2.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "surjective-enumeration-with-repetitions",
+            "access": "symbol-by-symbol-stream-with-delimiters",
+            "computability": "classical-semantic-transitions",
+            "output": "dfa-with-fin-states"
+          }
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.theorem_10",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "short-omissions"
+          ],
+          "notes": "The 'moreover' part: Theorem 10's learner omits only target strings of length at most 2s - 2, for every k >= 1.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "surjective-enumeration-with-repetitions",
+            "access": "symbol-by-symbol-stream-with-delimiters",
+            "computability": "classical-semantic-transitions",
+            "output": "dfa-with-fin-states"
+          }
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.unary_identification",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The case k = 1: an identifier with 9 s^9 bits, so gap 0."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.geom_sum_le_two_mul",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "1 + k + ... + k^{2s-2} <= 2 k^{2s-2} for k >= 2."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:theorem-10",
+          "provenance": "paper-explicit",
+          "notes": "Theorem 3 is Theorem 10 with the gap bounded by O(k^{2s-2})."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:unary-identification",
+          "provenance": "lean-derived",
+          "notes": "The case k = 1."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:theorem-10",
+      "kind": "theorem",
+      "title": "The traversal learner with a length threshold",
+      "statement_summary": "For a target K recognized by a DFA with at most s states, an algorithm using poly(s, k) space eventually outputs a DFA A' with L(A') a subset of K that misses at most O(k^{2s-2}) strings of K. The remark after it: every missed string has length at most 2s - 2, and A' is a product DFA with at most 2s^2 states.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Theorem 10",
+          "item_kind": "theorem",
+          "pages": "10, 23-24"
+        },
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Remark after Theorem 10",
+          "item_kind": "prose",
+          "pages": "10"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The statement is correct. The proof (p. 23) calls the intermediate states of the length counter B a rejecting sink; they are rejecting states, not sinks."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "generation-guarantee",
+        "algorithm"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "dfa-class-at-most-s-states",
+        "surjective-enumeration"
+      ],
+      "tags": [
+        "bounded-memory",
+        "streaming-learner",
+        "generation-gap",
+        "automata",
+        "traversal"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "working-memory-model-not-formalized"
+        ],
+        "notes": "Memory is counted as persistent states between symbols (Level 1 decision, 9 December 2026): UsesAtMostBits b means at most 2^b memory states, and transitions, scratch space and computability are free. Lean proves the theorem with c = 4: the learner runs the traversal on a ≺₂-sorted list of all automata on Fin s and outputs the product with the length threshold |w| >= 2s - 1. The scratch space of one transition is not modeled.",
+        "components": [
+          {
+            "id": "hallucination-free-short-omissions",
+            "summary": "Eventually L(A') is a subset of K and every omitted string of K has length at most 2s - 2.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "gap-bound",
+            "summary": "The gap is at most 1 + k + ... + k^{2s-2} = O(k^{2s-2}).",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "hypothesis-size",
+            "summary": "Every hypothesis is a DFA with at most 2s^2 states.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "persistent-memory-bound",
+            "summary": "The learner keeps at most 2^{c (s (k + 1))^c} memory states between symbols.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "working-memory-bound",
+            "summary": "The algorithm uses poly(s, k) space, the space of computing the ≺₂ ranks (Proposition 6) included.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "working-memory-model-not-formalized"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.theorem_10",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "hallucination-free-short-omissions",
+            "gap-bound",
+            "hypothesis-size",
+            "persistent-memory-bound"
+          ],
+          "notes": "c = 4; the gap is the geometric sum 1 + k + ... + k^{2s-2}.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "surjective-enumeration-with-repetitions",
+            "access": "symbol-by-symbol-stream-with-delimiters",
+            "computability": "classical-semantic-transitions",
+            "output": "dfa-with-fin-states"
+          }
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.traversalLearner_card",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The persistent memory of the streaming traversal: one index and one state of the current automaton."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.generatesWithGap_of_omittingOnlyShort",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Omitting only strings of length at most n gives gap 1 + k + ... + k^n."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.encard_shortStrings",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "There are 1 + k + ... + k^n strings of length at most n."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:proposition-8",
+          "provenance": "paper-explicit",
+          "notes": "The traversal converges to a hypothesis with finite symmetric difference."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:lemma-9",
+          "provenance": "paper-explicit",
+          "notes": "The symmetric difference contains only strings shorter than 2s - 1."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:product-construction",
+          "provenance": "paper-explicit",
+          "notes": "A' is a product automaton."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 10."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:exponential-space-identification",
+      "kind": "claim",
+      "title": "Exponential memory identifies C_{s,k}",
+      "statement_summary": "If the Theorem 10 learner also stores the inputs of length at most 2s - 2, it outputs a DFA for exactly K: with exp(s, k) memory, C_{s,k} is identifiable in the limit.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Abstract",
+          "item_kind": "prose",
+          "pages": "1"
+        },
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Remark after Theorem 10, exp(s, k) memory",
+          "item_kind": "prose",
+          "pages": "10"
+        },
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Appendix C, end of the proof of Theorem 10",
+          "item_kind": "appendix",
+          "pages": "24"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Correct. The paper leaves exp(s, k) unspecified; the construction needs about 1 + k + ... + k^{2s-2} bits for the stored strings, which is (k + 1)^{O(s)}."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "identification"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "dfa-class-at-most-s-states",
+        "surjective-enumeration"
+      ],
+      "tags": [
+        "bounded-memory",
+        "streaming-learner",
+        "identification-in-the-limit",
+        "automata"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "working-memory-model-not-formalized"
+        ],
+        "notes": "Memory is counted as persistent states between symbols (Level 1 decision, 9 December 2026): UsesAtMostBits b means at most 2^b memory states, and transitions, scratch space and computability are free. The bit budget is (k + 1)^{c s}, tightened at Level 1 (9 December 2026) from a 2^{O(s (k + 1))}-type bound to match the k^{Ω(s)} lower bound of Theorem 4; it is proved with c = 8. The scratch space of one transition is not modeled.",
+        "components": [
+          {
+            "id": "identification",
+            "summary": "Eventually the output recognizes exactly K.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "persistent-memory-bound",
+            "summary": "The learner keeps at most 2^{(k + 1)^{c s}} memory states between symbols.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "working-memory-bound",
+            "summary": "The algorithm uses exp(s, k) bits of working memory, scratch space included.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "working-memory-model-not-formalized"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.exponential_space_identification",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "identification",
+            "persistent-memory-bound"
+          ],
+          "notes": "exp(s, k) is (k + 1)^{c s} with c = 8; the stored short strings are kept over Fin k and pulled back along an equivalence with the alphabet.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "surjective-enumeration-with-repetitions",
+            "access": "symbol-by-symbol-stream-with-delimiters",
+            "computability": "classical-semantic-transitions",
+            "output": "dfa-with-fin-states"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:theorem-10",
+          "provenance": "paper-explicit",
+          "notes": "The traversal part of the learner."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:lemma-9",
+          "provenance": "paper-explicit",
+          "notes": "The traversal hypothesis agrees with K on strings of length at least 2s - 1."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for exponential-space identification."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:lemma-12",
+      "kind": "lemma",
+      "title": "Lemma 12, corrected: the INDEX_n reduction bound in integer form",
+      "statement_summary": "Let k >= 2, n <= k^{p-1} and s >= 2p + ℓ + 5. A learner with m bits, 2^m < k^n, that generates in the limit from C_{s,k} with gap Δ has Δ >= k^ℓ. This is the form the proof of Lemma 12 (pp. 11-13) gives for the printed bound Δ >= k^{s - 2 log_k((m(s) + 1)/log2 k) - 3}.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Lemma 12",
+          "item_kind": "lemma",
+          "pages": "11-13"
+        }
+      ],
+      "source_assessment": {
+        "status": "corrected",
+        "notes": "Lemma 12 as printed lacks the side condition that the exponent is nonnegative (ℓ >= 0, i.e. s >= 2p + 5) and is false without it (claim:fppss26:lemma-12-as-printed). Its exponent -3 is unproved, not refuted: with the paper's real p = 1 + log_k n and n = (m + 1)/log2 k the proof gives -7, and with the ceilings that p and m need (p = 1 + ceil(log_k n), m = ceil(n log2 k) - 1) only -7 up to rounding; a real form the proof supports is k^{s - 2 log_k((m + 1)/log2 k) - 11} whenever that exponent is >= 0 (-9 for k = 2). The proof also needs k >= 2 (it uses the symbols 0 and 1), and the blocks L_j with kn <= j < k^p, which do not partition U unless kn = k^p, must be fed to the learner (pp. 11-12)."
+      },
+      "result_kinds": [
+        "lower-bound",
+        "reduction"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "alphabet-size-at-least-two",
+        "dfa-class-at-most-s-states",
+        "surjective-enumeration"
+      ],
+      "tags": [
+        "bounded-memory",
+        "streaming-learner",
+        "generation-gap",
+        "communication-complexity",
+        "index-problem"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Lean proves the integer form with explicit parameters n, p, ℓ. Memory counts persistent states between symbols, which is what Alice sends to Bob (p. 12), so the bound applies to the paper's learners. Bob needs no uniform convergence time: the decoder picks the q whose block test eventually holds.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.lemma_12",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Overview",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Integer form with the side condition s >= 2p + ℓ + 5 and k >= 2.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "surjective-enumeration-with-repetitions",
+            "access": "symbol-by-symbol-stream-with-delimiters",
+            "computability": "classical-semantic-transitions",
+            "output": "dfa-with-fin-states"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:lemma-11",
+          "provenance": "paper-explicit",
+          "notes": "Bob decodes x_i from Alice's memory state."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:base-automaton-size",
+          "provenance": "paper-explicit",
+          "notes": "Base(i, q) lies in C_{2p + ℓ + 5, k}."
+        },
+        {
+          "type": "corrects",
+          "target": "claim:fppss26:lemma-12-as-printed",
+          "provenance": "lean-derived",
+          "notes": "Adds the side condition and states the exponent the proof gives."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 12 in integer form."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:lemma-12-as-printed",
+      "kind": "claim",
+      "title": "Lemma 12 as printed",
+      "statement_summary": "Any algorithm that uses m(s) bits of space and generates in the limit from C_{s,k} must have generation gap Δ_A(s, k) >= k^{s - 2 log_k((m(s) + 1)/log2 k) - 3}, for every s and m, with a real exponent.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Lemma 12",
+          "item_kind": "lemma",
+          "pages": "11"
+        }
+      ],
+      "source_assessment": {
+        "status": "refuted",
+        "notes": "False as printed: at k = 2, s = 1 and m = 0 the one-state learner that always outputs Σ* identifies C_{1,2} = {∅, Σ*}, so its gap is 0, while the printed bound is 2^{-2} > 0. The printed bound is positive for every s and m, so every identifier refutes it, including the paper's own exponential-space identifier. The refutation shows only that the side condition 'exponent >= 0' is missing; it does not show that the exponent -3 is wrong."
+      },
+      "result_kinds": [
+        "lower-bound"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "alphabet-size-at-least-two",
+        "dfa-class-at-most-s-states"
+      ],
+      "tags": [
+        "bounded-memory",
+        "source-slip",
+        "missing-side-condition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "missing-side-condition-counterexample"
+        ],
+        "notes": "The literal statement is refuted (Lemma12AsPrinted states it verbatim); the integer form its proof gives is proved and registered on claim:fppss26:lemma-12. The refutation is not coverage.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.lemma_12_as_printed_false",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "refutes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "refutation",
+          "covers_components": [],
+          "notes": "k = 2, s = 1, m = 0, memory Unit: the constant Σ* learner has gap 0 below the printed bound 2^{-2}."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.lemma_12",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Overview",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "corrected",
+          "covers_components": [],
+          "notes": "The integer form with s >= 2p + ℓ + 5."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:fppss26:lemma-12",
+          "provenance": "paper-explicit",
+          "notes": "The registered Lemma 12 is the integer form its proof gives."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 12 as printed."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:theorem-4",
+      "kind": "theorem",
+      "title": "Space-breadth tradeoff: small gaps force exponential memory",
+      "statement_summary": "For any ε > 0, any algorithm generating in the limit from C_{s,k} with gap at most k^{(1-ε)s} must use k^{Ω(εs)} bits of memory. The same holds for the relaxed objective |L(A(t)) △ K| <= k^{(1-ε)s}.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Theorem 4",
+          "item_kind": "theorem",
+          "pages": "4"
+        },
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Derivation of Theorem 4 from Lemma 12",
+          "item_kind": "prose",
+          "pages": "13"
+        },
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Appendix D, relaxed objective",
+          "item_kind": "appendix",
+          "pages": "24-25"
+        }
+      ],
+      "source_assessment": {
+        "status": "corrected",
+        "notes": "With an absolute Ω-constant, 'for any ε > 0' fails for large ε: for ε > 1 the hypothesis says Δ = 0, which the exponential-space identifier achieves with (k + 1)^{O(s)} bits, below k^{cεs} once cε exceeds the exponent's constant. This is argued in the PaperMap, not refuted in Lean. The theorem is read for ε in (0, 1] (Level 1 decision, 9 December 2026), the meaningful range: ε = 1 already means Δ <= 1. The derivation on p. 13 halves 'εs - 3' to 'εs/2 - 3' instead of 'εs/2 - 3/2' (-7/2 with the corrected -7 of Lemma 12), and 'm(s) =' should read 'm(s) + 1 >='; the asymptotic claim is unaffected."
+      },
+      "result_kinds": [
+        "lower-bound",
+        "impossibility"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "alphabet-size-at-least-two",
+        "dfa-class-at-most-s-states",
+        "surjective-enumeration"
+      ],
+      "tags": [
+        "bounded-memory",
+        "streaming-learner",
+        "generation-gap",
+        "space-breadth-tradeoff"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Lean proves both parts with an absolute c = 1/4 and s >= s₀(ε) = ceil(20/ε), with s₀ independent of k, by Lemma 12 and its relaxed form with n = m + 1, p = ceil(εs/4) + 1 and ℓ = floor((1 - ε)s) + 1. Real exponents use Real.rpow. Memory counts persistent states between symbols, so the bound applies to the paper's learners.",
+        "components": [
+          {
+            "id": "hallucination-free-objective",
+            "summary": "Gap at most k^{(1-ε)s} forces k^{Ω(εs)} bits.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "relaxed-objective",
+            "summary": "Symmetric difference at most k^{(1-ε)s} forces k^{Ω(εs)} bits.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.theorem_4",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Overview",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "hallucination-free-objective"
+          ],
+          "notes": "ε in (0, 1], c = 1/4, s₀ = ceil(20/ε).",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "surjective-enumeration-with-repetitions",
+            "access": "symbol-by-symbol-stream-with-delimiters",
+            "computability": "classical-semantic-transitions",
+            "output": "dfa-with-fin-states"
+          }
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.theorem_4_symmDiff",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Overview",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "relaxed-objective"
+          ],
+          "notes": "The relaxed objective, same constants.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "surjective-enumeration-with-repetitions",
+            "access": "symbol-by-symbol-stream-with-delimiters",
+            "computability": "classical-semantic-transitions",
+            "output": "dfa-with-fin-states"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:lemma-12",
+          "provenance": "paper-explicit",
+          "notes": "The first part follows from Lemma 12."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:relaxed-lemma-12",
+          "provenance": "paper-explicit",
+          "notes": "The second part follows from the relaxed form of Lemma 12."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 4."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:observation-5",
+      "kind": "other",
+      "title": "Observation 5: rank grows along the order",
+      "statement_summary": "If A' ≺ A then rank(A, ≺) >= rank(A', ≺) + 1, where rank is the length of the longest chain below A.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Observation 5",
+          "item_kind": "other",
+          "pages": "6"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "combinatorial-bound"
+      ],
+      "assumptions": [
+        "strict-partial-order",
+        "finite-family"
+      ],
+      "tags": [
+        "rank",
+        "topological-order"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.observation_5",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Ranks are taken inside a finite set S containing A'."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Observation 5."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:proposition-6",
+      "kind": "proposition",
+      "title": "Proposition 6 and Algorithm 1: ranks in polynomial space",
+      "statement_summary": "rankIteration(s, ≺, j) of Algorithm 1 lists the automata in increasing order of rank and uses poly(s, k) bits of space whenever C ≺ D can be checked in poly(s, k) space; path(C, D, ℓ) is a Savitch-style middle-first search for a chain of length ℓ.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Proposition 6",
+          "item_kind": "proposition",
+          "pages": "7, 19-20"
+        },
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Algorithm 1",
+          "item_kind": "other",
+          "pages": "7"
+        }
+      ],
+      "source_assessment": {
+        "status": "corrected",
+        "notes": "Algorithm 1 as printed does not terminate when C is not below D at ℓ = 1: the ℓ = 1 test has no else branch, so the search recurses with m = ceil(1/2) = 1 on path(C, B, 1) forever; ℓ = 0 also loops. Lean's pathCheck returns decide (C ≺ D) at ℓ = 1 and false at ℓ = 0."
+      },
+      "result_kinds": [
+        "algorithm",
+        "upper-bound"
+      ],
+      "assumptions": [
+        "strict-partial-order",
+        "finite-family"
+      ],
+      "tags": [
+        "rank",
+        "topological-order",
+        "savitch-search",
+        "space-complexity"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "working-memory-model-not-formalized"
+        ],
+        "notes": "Proposition 6 appears only as correctness of Algorithm 1 (with the base case fixed) plus the recursion-depth bound pathFrames ℓ <= ceil(log2 ℓ) + 1 in a cost model (Level 1 decision, 9 December 2026). There is no space-bounded machine model, so the poly(s, k) space claim itself is not formalized.",
+        "components": [
+          {
+            "id": "algorithm-correctness",
+            "summary": "path, computeRank and rankIteration compute chains, ranks and a topological listing.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "recursion-depth",
+            "summary": "The search keeps at most ceil(log2 ℓ) + 1 frames alive at once.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "polynomial-space",
+            "summary": "rankIteration uses poly(s, k) bits of space.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "working-memory-model-not-formalized"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.proposition_6_path",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "algorithm-correctness"
+          ],
+          "notes": "path(C, D, ℓ) holds iff a chain C ≺ B_1 ≺ ... ≺ B_{ℓ-1} ≺ D through S exists, for ℓ >= 1."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.proposition_6_computeRank",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "algorithm-correctness"
+          ],
+          "notes": "computeRank returns the rank (2)."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.proposition_6_rankListing",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "algorithm-correctness"
+          ],
+          "notes": "rankIteration lists every element once, in a topological order."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.proposition_6_frames",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "recursion-depth"
+          ],
+          "notes": "At most ceil(log2 ℓ) + 1 frames of the search are alive at once."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:observation-5",
+          "provenance": "paper-explicit",
+          "notes": "Ranks increase along ≺."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 6."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:proposition-7",
+      "kind": "proposition",
+      "title": "Proposition 7: ≺₂ is a strict partial order",
+      "statement_summary": "The relation A ≺₂ A' iff |L(A) \\ L(A')| is finite and smaller than |L(A') \\ L(A)| is a strict partial order.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Proposition 7",
+          "item_kind": "proposition",
+          "pages": "9, 20-21"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "characterization"
+      ],
+      "assumptions": [
+        "dfa"
+      ],
+      "tags": [
+        "strict-partial-order",
+        "almost-containment"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Lean proves it for arbitrary sets (cardinalities in ℕ∞), not only regular languages.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.proposition_7",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "IsStrictOrder (Set α) Prec2 for every type α."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 7."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:proposition-8",
+      "kind": "proposition",
+      "title": "Proposition 8: the ≺₂ traversal converges to a finite symmetric difference",
+      "statement_summary": "SpaceEfficientTraversal(≺₂) on a ≺₂-sorted list converges to an index i with |L(A_i) △ K| finite, in poly(s, k) memory; if every string of K occurs infinitely often, it identifies K.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Proposition 8",
+          "item_kind": "proposition",
+          "pages": "9"
+        },
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "SpaceEfficientTraversal",
+          "item_kind": "other",
+          "pages": "8"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "generation-guarantee",
+        "algorithm"
+      ],
+      "assumptions": [
+        "finite-family",
+        "surjective-enumeration",
+        "topologically-sorted-list"
+      ],
+      "tags": [
+        "traversal",
+        "bounded-memory",
+        "almost-containment"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "working-memory-model-not-formalized"
+        ],
+        "notes": "The traversal is P31's last-guess learner on a ≺₂-sorted list; Bridges.traversalLearner_memoryAt shows that the streaming traversal runs it, and traversalLearner_card counts its persistent memory. The poly(s, k) space of computing the order (Proposition 6) is not modeled.",
+        "components": [
+          {
+            "id": "convergence",
+            "summary": "The traversal converges to an index i with |L(A_i) △ K| finite.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "identification-under-recurrence",
+            "summary": "If every string of K recurs infinitely often, the limit is K.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "persistent-memory-bound",
+            "summary": "The traversal keeps one index and one automaton state between symbols.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "working-memory-bound",
+            "summary": "The traversal runs in poly(s, k) space, computing ≺₂ included.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "working-memory-model-not-formalized"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.proposition_8",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "convergence",
+            "identification-under-recurrence"
+          ],
+          "notes": "On P31's incrementalRun (orderedIncrementalLearner langs) from index 0."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.traversalLearner_card",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "persistent-memory-bound"
+          ],
+          "notes": "Memory: one index and one state of the current automaton."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Bridges.traversalLearner_memoryAt",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "persistent-memory-bound"
+          ],
+          "notes": "The streaming traversal learner runs P31's incremental learner."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.exists_topological_relabeling",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Every finite family has a topological relabeling for a strict order."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:proposition-7",
+          "provenance": "paper-explicit",
+          "notes": "≺₂ is a strict partial order."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 8."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:lemma-9",
+      "kind": "lemma",
+      "title": "Lemma 9: finite symmetric differences contain only short strings",
+      "statement_summary": "If two DFAs with at most s states have a finite symmetric difference, it contains no string of length at least 2s - 1 (after Gawrychowski, Jeż and Maletti 2011, Lemma 5).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Lemma 9",
+          "item_kind": "lemma",
+          "pages": "10, 21-23"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The statement is correct. The proof text says 'd <= 2s'; the partition-refinement argument gives d <= 2s - 1, which is what the statement needs."
+      },
+      "result_kinds": [
+        "combinatorial-bound"
+      ],
+      "assumptions": [
+        "dfa"
+      ],
+      "tags": [
+        "automata",
+        "symmetric-difference",
+        "partition-refinement"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Lean proves it for any alphabet, finite or not, and also the sharper bound |Q_A| + |Q_B| - 1 that the proof gives.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.lemma_9",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Any alphabet type; state types with at most s elements."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.lemma_9_sharp",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "No string of length at least |Q_A| + |Q_B| - 1 lies in the symmetric difference."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 9."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:lemma-11",
+      "kind": "lemma",
+      "title": "Lemma 11: the one-way INDEX_n lower bound",
+      "statement_summary": "A deterministic one-way protocol for INDEX_n over [k], in which Alice holds x in [k]^n and Bob holds i and outputs x_i, needs n log2 k bits (Kushilevitz 1997).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Lemma 11",
+          "item_kind": "lemma",
+          "pages": "11, 24"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "lower-bound"
+      ],
+      "assumptions": [
+        "deterministic-protocol"
+      ],
+      "tags": [
+        "communication-complexity",
+        "index-problem",
+        "pigeonhole"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved by pigeonhole: Alice's message map is injective.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.lemma_11",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Counting form: at least k^n messages."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.lemma_11_bits",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Bit form: messages in c bits force c >= n log2 k."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 11."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:relaxed-objective-bounds",
+      "kind": "claim",
+      "title": "The bounds hold for the relaxed objective",
+      "statement_summary": "The objective can be relaxed to |L(A(t)) △ K| <= Δ, without the no-hallucination requirement; the upper and lower bounds of the paper are unchanged.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Footnote 5",
+          "item_kind": "prose",
+          "pages": "3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "equivalence",
+        "generation-guarantee"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "dfa-class-at-most-s-states",
+        "surjective-enumeration"
+      ],
+      "tags": [
+        "relaxed-objective",
+        "generation-gap"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Upper bounds carry over because the gap objective implies the relaxed one. The lower bound is Theorem 4's second part, read for ε in (0, 1].",
+        "components": [
+          {
+            "id": "upper-bounds",
+            "summary": "Every upper bound for the gap objective holds for the relaxed objective.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "lower-bounds",
+            "summary": "The lower bound of Theorem 4 holds for the relaxed objective.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.generatesWithSymmDiff_of_generatesWithGap",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "upper-bounds"
+          ],
+          "notes": "Gap Δ implies symmetric difference Δ."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.theorem_4_symmDiff",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "lower-bounds"
+          ],
+          "notes": "Theorem 4 for the relaxed objective, ε in (0, 1]."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:fppss26:theorem-4",
+          "provenance": "paper-explicit",
+          "notes": "Theorem 4's second part."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the relaxed objective (footnote 5)."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:no-bounded-gap-without-state-bound",
+      "kind": "claim",
+      "title": "Without a state bound, bounded gaps fail over all regular languages",
+      "statement_summary": "Without an a priori bound s, no learner, even with unlimited memory, generates in the limit with a bounded gap from all regular languages (Kalavasis, Mehrotra and Velegkas 2024, Theorem 3.10).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Prose after Definition 2, citing Kalavasis et al. (2024), Theorem 3.10",
+          "item_kind": "prose",
+          "pages": "4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "impossibility"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "surjective-enumeration"
+      ],
+      "tags": [
+        "approximate-breadth",
+        "weak-angluin-condition",
+        "regular-languages"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved over the binary alphabet for learners with any memory type, through P04's signed unary rays and P05's Theorem 3.8.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Bridges.no_learner_bounded_gap_all_regular",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Bridges",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Over Bool, for every memory type and every bound Δ."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Bridges.regularRayFamily_not_approximateBreadthGeneratable",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "A family of regular languages that is not approximately breadth-generatable (P04, P05)."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the bounded-gap impossibility without a state bound."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:finite-class-identifiable",
+      "kind": "claim",
+      "title": "C_{s,k} is identifiable with unlimited memory",
+      "statement_summary": "C_{s,k} is a finite collection, so it is identifiable in the limit with unlimited memory (Angluin 1980).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Prose citing Angluin (1980)",
+          "item_kind": "prose",
+          "pages": "4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "identification"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "dfa-class-at-most-s-states",
+        "surjective-enumeration"
+      ],
+      "tags": [
+        "identification-in-the-limit",
+        "finite-class"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Implied by exponential-space identification, which bounds the memory as well.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.exponential_space_identification",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "An identifier with (k + 1)^{8s} bits of persistent memory."
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:fppss26:exponential-space-identification",
+          "provenance": "lean-derived",
+          "notes": "Drop the memory bound."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for identification of C_{s,k}."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:dfa-class-count",
+      "kind": "claim",
+      "title": "C_{s,k} has at most 2^s s^{ks} languages",
+      "statement_summary": "There are N <= 2^s s^{ks} DFAs with at most s states over a k-letter alphabet (start state fixed, smaller automata padded).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Prose and footnote 8",
+          "item_kind": "prose",
+          "pages": "5"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "combinatorial-bound"
+      ],
+      "assumptions": [
+        "finite-alphabet"
+      ],
+      "tags": [
+        "automata",
+        "counting"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Lean bounds the number of languages (ncard of dfaClass σ s) after normalizing the start state to 0 and padding.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.dfaClass_finite_card",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "C_{s,k} is finite with ncard at most 2^s s^{ks}."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the count of C_{s,k}."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:prec1-strict-order",
+      "kind": "claim",
+      "title": "≺₁ is a strict partial order",
+      "statement_summary": "The relation A ≺₁ A' iff L(A) is a proper subset of L(A') is a strict partial order.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Footnote 9",
+          "item_kind": "prose",
+          "pages": "5"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "characterization"
+      ],
+      "assumptions": [],
+      "tags": [
+        "strict-partial-order"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.prec1_isStrictOrder",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "IsStrictOrder (Set α) Prec1 for every type α."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for ≺₁ as a strict order."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:prec1-traversal-identifies-recurring",
+      "kind": "claim",
+      "title": "With ≺₁ the traversal identifies recurring presentations",
+      "statement_summary": "SpaceEfficientTraversal(≺₁) identifies K when every string of K appears infinitely often in the presentation.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Remark on SpaceEfficientTraversal with ≺₁",
+          "item_kind": "prose",
+          "pages": "8"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "identification"
+      ],
+      "assumptions": [
+        "finite-family",
+        "topologically-sorted-list"
+      ],
+      "tags": [
+        "traversal",
+        "identification-in-the-limit"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.prec1_traversal_identifies_of_infinitely_often",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "On P31's last-guess learner over a ≺₁-sorted finite list."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the ≺₁ traversal under recurrence."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:prec1-traversal-can-hallucinate",
+      "kind": "claim",
+      "title": "With ≺₁ the traversal can hallucinate forever",
+      "statement_summary": "SpaceEfficientTraversal(≺₁) may converge to a hypothesis with infinitely many strings outside K.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Remark on SpaceEfficientTraversal with ≺₁",
+          "item_kind": "prose",
+          "pages": "8"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "counterexample"
+      ],
+      "assumptions": [
+        "finite-family",
+        "topologically-sorted-list"
+      ],
+      "tags": [
+        "traversal",
+        "hallucination"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.prec1_traversal_can_hallucinate",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Witness: L_0 = {0}, L_1 = ℕ \\ {0}, K = L_2 = {0} ∪ 2ℕ₊, with 0 presented only at time 0."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the ≺₁ traversal counterexample."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:prec2-poly-space-check",
+      "kind": "claim",
+      "title": "≺₂ can be checked in polynomial space",
+      "statement_summary": "≺₂ is checkable in poly(s, k) space: a regular language is infinite iff an accepting state is reachable through a cycle, i.e. iff it has a string at least as long as the number of states, and a finite difference contains only short strings.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Checking ≺₂",
+          "item_kind": "prose",
+          "pages": "9"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "characterization",
+        "algorithm"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "dfa"
+      ],
+      "tags": [
+        "automata",
+        "pumping-lemma",
+        "space-complexity"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "working-memory-model-not-formalized"
+        ],
+        "notes": "The combinatorial facts are proved (the second through P16's short_of_finite); the polynomial-space procedure is not, for lack of a space-bounded machine model.",
+        "components": [
+          {
+            "id": "infinite-iff-long-string",
+            "summary": "A DFA language is infinite iff it has a string of length at least the number of states.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "finite-language-short-strings",
+            "summary": "A finite DFA language contains only strings shorter than the number of states.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "polynomial-space-procedure",
+            "summary": "The test runs in poly(s, k) space.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "working-memory-model-not-formalized"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.dfa_language_infinite_iff",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "infinite-iff-long-string"
+          ],
+          "notes": "Infinite iff it contains a string of length at least |Q| (Mathlib's pumping lemma)."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Bridges.dfa_finite_language_short",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Bridges",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "finite-language-short-strings"
+          ],
+          "notes": "A finite DFA language has no string of length at least |Q| (P16)."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the ≺₂ check."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:product-construction",
+      "kind": "claim",
+      "title": "The product automaton",
+      "statement_summary": "For DFAs C and D the product automaton on Q_C × Q_D recognizes any Boolean combination of L(C) and L(D), in particular L(A_i) △ K with at most s^2 states.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Appendix B, product constructions",
+          "item_kind": "appendix",
+          "pages": "18-19"
+        },
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Product DFA for the symmetric difference",
+          "item_kind": "prose",
+          "pages": "10"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "construction"
+      ],
+      "assumptions": [
+        "dfa"
+      ],
+      "tags": [
+        "automata",
+        "product-construction"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "productDFA C D rule has state type Q_C × Q_D.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.langOf_productDFA",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Any rule : Prop → Prop → Prop."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the product automaton."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:full-breadth-variant",
+      "kind": "claim",
+      "title": "The full-breadth variant",
+      "statement_summary": "Outputting L(A_{i(t)}) ∪ {w : |w| <= 2s - 2} (again a product DFA with at most 2s^2 states) gives full breadth, L(A') ⊇ K, with O(k^{2s-2}) hallucinations, all of length at most 2s - 2, in poly(s, k) space.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Remark after Theorem 10, full breadth",
+          "item_kind": "prose",
+          "pages": "10"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "upper-bound",
+        "generation-guarantee"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "dfa-class-at-most-s-states",
+        "surjective-enumeration"
+      ],
+      "tags": [
+        "bounded-memory",
+        "streaming-learner",
+        "full-breadth",
+        "automata"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "working-memory-model-not-formalized"
+        ],
+        "notes": "Memory is counted as persistent states between symbols (Level 1 decision, 9 December 2026): UsesAtMostBits b means at most 2^b memory states, and transitions, scratch space and computability are free. Lean proves it with c = 4. The scratch space of one transition is not modeled.",
+        "components": [
+          {
+            "id": "full-breadth-short-hallucinations",
+            "summary": "Eventually K is a subset of L(A') and every hallucination has length at most 2s - 2.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "persistent-memory-bound",
+            "summary": "The learner keeps at most 2^{c (s (k + 1))^c} memory states between symbols.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "working-memory-bound",
+            "summary": "The learner uses poly(s, k) bits of working memory, scratch space included.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "working-memory-model-not-formalized"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.full_breadth_variant",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "full-breadth-short-hallucinations",
+            "persistent-memory-bound"
+          ],
+          "notes": "c = 4; every hallucination has length at most 2s - 2.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "surjective-enumeration-with-repetitions",
+            "access": "symbol-by-symbol-stream-with-delimiters",
+            "computability": "classical-semantic-transitions",
+            "output": "dfa-with-fin-states"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "implementation-variant-of",
+          "target": "claim:fppss26:theorem-10",
+          "provenance": "paper-explicit",
+          "notes": "Same traversal, different output rule."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the full-breadth variant."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:unary-identification",
+      "kind": "claim",
+      "title": "Unary alphabets: identification with polynomial memory",
+      "statement_summary": "Over a unary alphabet, storing the at most 2s - 1 inputs of length at most 2s - 2 identifies C_{s,1} in the limit with poly(s) memory.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Appendix C, proof of Theorem 10, case |Σ| = 1",
+          "item_kind": "appendix",
+          "pages": "24"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "upper-bound",
+        "identification"
+      ],
+      "assumptions": [
+        "unary-alphabet",
+        "dfa-class-at-most-s-states",
+        "surjective-enumeration"
+      ],
+      "tags": [
+        "bounded-memory",
+        "streaming-learner",
+        "identification-in-the-limit",
+        "unary-alphabet"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "working-memory-model-not-formalized"
+        ],
+        "notes": "Memory is counted as persistent states between symbols (Level 1 decision, 9 December 2026): UsesAtMostBits b means at most 2^b memory states, and transitions, scratch space and computability are free. Lean proves it with c = 9 (9 s^9 bits). The scratch space of one transition is not modeled.",
+        "components": [
+          {
+            "id": "identification",
+            "summary": "Eventually the output recognizes exactly K.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "persistent-memory-bound",
+            "summary": "The learner keeps at most 2^{c s^c} memory states between symbols.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "working-memory-bound",
+            "summary": "The learner uses poly(s) bits of working memory, scratch space included.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "working-memory-model-not-formalized"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.unary_identification",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "identification",
+            "persistent-memory-bound"
+          ],
+          "notes": "c = 9: c s^c bits.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "surjective-enumeration-with-repetitions",
+            "access": "symbol-by-symbol-stream-with-delimiters",
+            "computability": "classical-semantic-transitions",
+            "output": "dfa-with-fin-states"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:theorem-10",
+          "provenance": "paper-explicit",
+          "notes": "The traversal part of the learner."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for unary identification."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:block-automaton-size",
+      "kind": "claim",
+      "title": "L_j has a DFA with at most p + ℓ + 2 states",
+      "statement_summary": "Each block L_j = {1 enc(j) u : |u| = ℓ} of the reduction is recognized by a DFA with at most p + ℓ + 2 states.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Construction in the proof of Lemma 12, block languages",
+          "item_kind": "prose",
+          "pages": "12"
+        }
+      ],
+      "source_assessment": {
+        "status": "corrected",
+        "notes": "Off by one: the p + ℓ + 2 prefixes of one accepted string and the dead class are pairwise Myhill-Nerode inequivalent, so a total DFA needs p + ℓ + 3 states. The count for Base(i, q) is still within 2p + ℓ + 5."
+      },
+      "result_kinds": [
+        "construction",
+        "combinatorial-bound"
+      ],
+      "assumptions": [
+        "finite-alphabet"
+      ],
+      "tags": [
+        "automata",
+        "source-slip",
+        "reduction"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "printed-state-count-off-by-one"
+        ],
+        "notes": "The corrected count p + ℓ + 3 is proved; the printed p + ℓ + 2 is not formalized (not refuted in Lean). The correction is not coverage.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.blockLanguage_mem_dfaClass",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "corrected",
+          "covers_components": [],
+          "notes": "A DFA with p + ℓ + 3 states: positions 0, ..., p + ℓ + 1 and a dead state."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:fppss26:base-automaton-size",
+          "provenance": "paper-explicit",
+          "notes": "Base(i, q) is built from blocks."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the block automata."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:base-automaton-size",
+      "kind": "claim",
+      "title": "Base(i, q) has a DFA with at most 2p + ℓ + 5 states",
+      "statement_summary": "The target Base(i, q) of the reduction, the code strings outside the blocks of coordinate i together with the block L_{map(i, q)} and 0Σ*, is recognized by a DFA with at most 2p + ℓ + 5 states (Figure 1).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Construction in the proof of Lemma 12, Base(i, q)",
+          "item_kind": "prose",
+          "pages": "12"
+        },
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Figure 1",
+          "item_kind": "other",
+          "pages": "26"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "construction",
+        "combinatorial-bound"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "alphabet-size-at-least-two"
+      ],
+      "tags": [
+        "automata",
+        "reduction"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Lean builds an explicit automaton with 2p + ℓ + 4 states from wildcard-pattern automata.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.baseLanguage_mem_dfaClass",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "baseLanguage κ p ℓ i q is in dfaClass (Fin κ) (2p + ℓ + 5) for κ >= 2."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the Base(i, q) automata."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:base-symmetric-difference",
+      "kind": "claim",
+      "title": "Two targets differ on exactly 2k^ℓ strings",
+      "statement_summary": "For q ≠ q' the targets Base(i, q) and Base(i, q') differ exactly on the two blocks L_{map(i, q)} and L_{map(i, q')}: |B_q △ B_{q'}| = 2k^ℓ.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Appendix D, relaxed objective",
+          "item_kind": "appendix",
+          "pages": "24"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "combinatorial-bound"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "alphabet-size-at-least-two"
+      ],
+      "tags": [
+        "reduction",
+        "symmetric-difference"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.baseLanguage_symmDiff_encard",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "With p >= 1, n <= κ^{p-1}, i < n and q, q' < κ."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.blockLanguage_encard",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Every block has exactly κ^ℓ strings."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the symmetric difference of two targets."
+        }
+      ]
+    },
+    {
+      "id": "claim:fppss26:relaxed-lemma-12",
+      "kind": "claim",
+      "title": "Lemma 12 for the relaxed objective",
+      "statement_summary": "The bound of Lemma 12 holds for learners that only guarantee |L(A(t)) △ K| <= Δ: Bob decodes x_i as the unique minimizer of |L(H) △ Base(i, q)|.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-25777-v1",
+          "locator": "Appendix D, relaxed objective",
+          "item_kind": "appendix",
+          "pages": "24-25"
+        }
+      ],
+      "source_assessment": {
+        "status": "corrected",
+        "notes": "It inherits Lemma 12's printed exponent and missing side condition (claim:fppss26:lemma-12); the proof gives the same integer form."
+      },
+      "result_kinds": [
+        "lower-bound",
+        "reduction"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "alphabet-size-at-least-two",
+        "dfa-class-at-most-s-states",
+        "surjective-enumeration"
+      ],
+      "tags": [
+        "bounded-memory",
+        "relaxed-objective",
+        "communication-complexity",
+        "index-problem"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Same integer form and memory reading as claim:fppss26:lemma-12; uniqueness of the decoded q uses the triangle inequality and |B_q △ B_{q'}| = 2k^ℓ.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.lemma_12_symmDiff",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Integer form with s >= 2p + ℓ + 5 and k >= 2, relaxed objective."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:base-symmetric-difference",
+          "provenance": "paper-explicit",
+          "notes": "Two targets differ on 2k^ℓ strings."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:fppss26:lemma-11",
+          "provenance": "paper-explicit",
+          "notes": "The INDEX_n lower bound."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the relaxed form of Lemma 12."
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import GenLimit.Paper35_SpaceEfficientGeneration.Proofs.Lemma9
 import GenLimit.Paper35_SpaceEfficientGeneration.Proofs.Orders
 import GenLimit.Paper35_SpaceEfficientGeneration.Proofs.Transport
+import GenLimit.Support.ShortStringDFA
 
 /-!
 # P35 proofs: the upper bounds (Theorems 3 and 10, exponential-space and unary
@@ -14,12 +15,13 @@ limit automaton agrees with the target on every string of length at least
 * the full-breadth variant: `A_f ∪ {|w| ≤ 2s - 2}`;
 * identification: `(A_f ∩ {|w| ≥ 2s - 1}) ∪ S`, where `S` is the buffer of
   the short strings seen so far (kept in memory next to the current string,
-  truncated at length `2s - 2`).
+  truncated at length `2s - 2`). The type of short strings and the automaton
+  for a set of them are in `GenLimit.Support.ShortStringDFA`.
 -/
 
 namespace GenLimit.SpaceEfficientGeneration.Proofs
 
-open GenLimit.SpaceEfficientGeneration GenLimit.BoundedMemory
+open GenLimit.SpaceEfficientGeneration GenLimit.BoundedMemory GenLimit.Support.ShortStringDFA
 open scoped symmDiff
 
 universe u v w
@@ -134,48 +136,6 @@ section Buffer
 
 variable {σ : Type u}
 
-/-- Strings of length at most `n`, as a type. -/
-abbrev Short (σ : Type u) (n : ℕ) := {x : List σ // x.length ≤ n}
-
-instance [Finite σ] (n : ℕ) : Finite (Short σ n) :=
-  (shortStrings_finite σ n).to_subtype
-
-/-- Extend the current string by one symbol, or give up once it is longer
-than `n`. -/
-def extendShort {n : ℕ} : Option (Short σ n) → σ → Option (Short σ n)
-  | some x, a => if h : x.1.length + 1 ≤ n then some ⟨x.1 ++ [a], by simpa using h⟩ else none
-  | none, _ => none
-
-/-- U5. The fold of `extendShort` keeps the string while it is short. -/
-theorem foldl_extendShort {n : ℕ} (x : Short σ n) (w : List σ) :
-    w.foldl extendShort (some x) =
-      if h : x.1.length + w.length ≤ n then some ⟨x.1 ++ w, by simpa using h⟩ else none := by
-  have hnone : ∀ w : List σ, w.foldl (extendShort (n := n)) none = none := by
-    intro w
-    induction w with
-    | nil => rfl
-    | cons _ _ ih => exact ih
-  induction w generalizing x with
-  | nil =>
-    have hx := x.2
-    rw [dif_pos (by simpa using hx)]
-    simp
-  | cons a w ih =>
-    show w.foldl extendShort (extendShort (some x) a) = _
-    by_cases h : x.1.length + 1 ≤ n
-    · have he : extendShort (some x) a = some ⟨x.1 ++ [a], by simpa using h⟩ := by
-        simp [extendShort, h]
-      rw [he, ih]
-      by_cases hc : x.1.length + (w.length + 1) ≤ n
-      · rw [dif_pos (by simp; omega), dif_pos (by simp; omega)]
-        simp
-      · rw [dif_neg (by simp; omega), dif_neg (by simp; omega)]
-    · have he : extendShort (some x) a = none := by simp [extendShort, h]
-      rw [he, hnone, dif_neg (by simp; omega)]
-
-/-- The empty string as a short string. -/
-def shortNil (n : ℕ) : Short σ n := ⟨[], Nat.zero_le _⟩
-
 /-- U6. The buffer learner: the set of short strings seen so far and the
 current string while it is short. Its own output is irrelevant. -/
 def bufferLearner (n : ℕ) (H : FinDFA σ) :
@@ -238,34 +198,13 @@ theorem bufferLearner_memoryAt (n : ℕ) (H : FinDFA σ) (stream : ℕ → List 
           rw [hjx]
           exact x.2
 
-/-- U7. The automaton for a finite set of short strings. -/
-def shortSetDFA (n : ℕ) (S : Set (Short σ n)) : DFA σ (Option (Short σ n)) where
-  step := extendShort
-  start := some (shortNil n)
-  accept := {q | ∃ x ∈ S, q = some x}
-
+/-- U7. The automaton for a finite set of short strings (`Support.ShortStringDFA`)
+accepts exactly that set. -/
 theorem langOf_shortSetDFA (n : ℕ) (S : Set (Short σ n)) :
     langOf (shortSetDFA n S) = Subtype.val '' S := by
   ext w
-  change w.foldl extendShort (some (shortNil n)) ∈ {q | ∃ x ∈ S, q = some x} ↔ _
-  rw [foldl_extendShort]
-  simp only [shortNil, List.nil_append, List.length_nil, zero_add, Set.mem_setOf_eq,
-    Set.mem_image]
-  by_cases h : w.length ≤ n
-  · rw [dif_pos h]
-    constructor
-    · rintro ⟨x, hx, hxe⟩
-      refine ⟨x, hx, ?_⟩
-      have := Option.some.inj hxe
-      rw [← this]
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨x, hx, rfl⟩
-  · rw [dif_neg h]
-    constructor
-    · rintro ⟨x, -, hxe⟩
-      exact absurd hxe (by simp)
-    · rintro ⟨x, -, rfl⟩
-      exact absurd x.2 h
+  rw [mem_langOf]
+  exact eval_shortSetDFA_mem_accept_iff n S w
 
 end Buffer
 
@@ -378,7 +317,7 @@ theorem identification_core (s : ℕ) (hs : 1 ≤ s) :
     finProd (toFin (dfas i)) (lengthAtLeastDFA σ (2 * s - 1)) (fun a b => a ∧ b)
   let hyp : (Σ i : Fin (N + 1), Fin (toFin (dfas i)).size) ×
       (Set (Short (Fin k) n) × Option (Short (Fin k) n)) → FinDFA σ := fun m =>
-    finDFAOf (productDFA (long m.1.1).dfa (dfaComap e (shortSetDFA n m.2.1)) (fun a b => a ∨ b))
+    finDFAOf (productDFA (long m.1.1).dfa ((shortSetDFA n m.2.1).comap e) (fun a b => a ∨ b))
   let A := pairLearner T₀ B₀ hyp
   have hShort : Nat.card (Short (Fin k) n) = ∑ i ∈ Finset.range (2 * s - 1), k ^ i := by
     have h1 : Nat.card (Short (Fin k) n) = (shortStrings (Fin k) n).ncard :=
@@ -426,7 +365,7 @@ theorem identification_core (s : ℕ) (hs : 1 ≤ s) :
       simp only [long, finProd_lang, lengthAtLeastDFA_lang]
       rfl
     refine (or_congr hlong Iff.rfl).trans ?_
-    rw [langOf_dfaComap, Set.mem_preimage, langOf_shortSetDFA]
+    rw [langOf_comap, Set.mem_preimage, langOf_shortSetDFA]
     constructor
     · rintro (⟨hxL, hxlen⟩ | ⟨y, ⟨j, hj, hjy⟩, hyx⟩)
       · exact (hidxf.2 x hxlen).mp hxL
@@ -490,7 +429,7 @@ theorem identification_bits (k s : ℕ) (hk : 1 ≤ k) (hs : 1 ≤ s) :
   have hK : 2 ≤ k + 1 := by omega
   have hsK : s ≤ (k + 1) ^ s := (Nat.lt_pow_self (by omega)).le
   have hC : ∑ i ∈ Finset.range (2 * s - 1), k ^ i ≤ (k + 1) ^ (2 * s - 2) := by
-    have := geom_sum_le_succ_pow k (2 * s - 2)
+    have := GenLimit.Support.StringCounting.geom_sum_le_succ_pow k (2 * s - 2)
     rwa [show 2 * s - 2 + 1 = 2 * s - 1 by omega] at this
   have e1 : s * (k * s) ≤ (k + 1) ^ (2 * s + 1) := by
     calc s * (k * s) ≤ (k + 1) ^ s * ((k + 1) * (k + 1) ^ s) := by

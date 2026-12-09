@@ -19,7 +19,8 @@ universe u
 theorem traversal_card_bits (σ : Type u) [Fintype σ] (s : ℕ) {Mem : Type} [Fintype Mem]
     (h : Fintype.card Mem ≤ Nat.card (DFA σ (Fin s)) * s) :
     Fintype.card Mem ≤ 2 ^ (4 * (s * (Fintype.card σ + 1)) ^ 4) :=
-  h.trans ((Nat.mul_le_mul_right s (card_dfa_fin_le (σ := σ) s)).trans (traversal_bits _ s))
+  h.trans ((Nat.mul_le_mul_right s
+    (GenLimit.Support.FiniteDFAs.card_dfa_fin_le (σ := σ) s)).trans (traversal_bits _ s))
 
 /-- The identifier memory count in bits: `(k+1)^{8s}` for `k ≥ 1`. -/
 theorem identification_card_bits (σ : Type u) [Fintype σ] (s : ℕ) (hk : 1 ≤ Fintype.card σ)
@@ -30,7 +31,7 @@ theorem identification_card_bits (σ : Type u) [Fintype σ] (s : ℕ) (hk : 1 �
     Fintype.card Mem ≤ 2 ^ ((Fintype.card σ + 1) ^ (8 * s)) := by
   refine h.trans (le_trans ?_ (identification_bits _ s hk hs))
   gcongr
-  exact card_dfa_fin_le (σ := σ) s
+  exact GenLimit.Support.FiniteDFAs.card_dfa_fin_le (σ := σ) s
 
 /-- The unary identifier memory count in bits: `9 s^9`. -/
 theorem unary_card_bits (σ : Type u) [Fintype σ] (s : ℕ) (hk : Fintype.card σ = 1)
@@ -40,7 +41,7 @@ theorem unary_card_bits (σ : Type u) [Fintype σ] (s : ℕ) (hk : Fintype.card 
         ((∑ i ∈ Finset.range (2 * s - 1), Fintype.card σ ^ i) + 1))) :
     Fintype.card Mem ≤ 2 ^ (9 * s ^ 9) := by
   refine h.trans (le_trans ?_ (unary_bits s hs))
-  have hc := card_dfa_fin_le (σ := σ) s
+  have hc := GenLimit.Support.FiniteDFAs.card_dfa_fin_le (σ := σ) s
   rw [hk] at hc ⊢
   gcongr
 
