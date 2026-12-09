@@ -310,7 +310,64 @@ mistakes. -/
 theorem mistakeBoundedOn_iInter [Finite α] {G : Generic.Generator α} {F : Generic.LanguageClass α}
     {e : ℕ} (hG : MistakeBoundedOn G F e) {m : ℕ} (hm : 0 < m) (D : Fin m → Generic.Language α)
     (hD : ∀ j, D j ∈ F) : MistakeBoundedOn G {⋂ j, D j} (m * e) := by
-  sorry
+  classical
+  intro L hL x mm hx
+  rw [Set.mem_singleton_iff] at hL
+  subst hL
+  have hsub : ∀ j, (⋂ j, D j) ⊆ D j := fun j => Set.iInter_subset _ j
+  have hext : ∀ j, ∃ xj : Generic.Stream α, (∀ i < mm, xj i = x i) ∧
+      ListsExactly xj (D j) (D j).ncard := fun j =>
+    Proofs.exists_listsExactly_extend hx (hsub j)
+  choose xj hxj1 hxj2 using hext
+  have hmm : ∀ j, mm ≤ (D j).ncard := by
+    intro j
+    rw [← Results.listsExactly_ncard hx]
+    exact Set.ncard_le_ncard (hsub j) (Set.toFinite _)
+  have hbound : ∀ j, mistakes G (D j) (xj j) mm ≤ e := fun j =>
+    ((Proofs.mistakes_mono G (D j) (xj j) (hmm j)).trans (hG (D j) (hD j) (xj j) _ (hxj2 j)))
+  have hout : ∀ j, ∀ i < mm, output G (xj j) i = output G x i := by
+    intro j i hi
+    unfold output
+    congr 1
+    funext k
+    exact hxj1 j k (by omega)
+  have hsamp : ∀ j, ∀ i < mm, sample (xj j) i = sample x i := by
+    intro j i hi
+    exact sample_eq_of_eq_on_prefix fun k hk => hxj1 j k (by omega)
+  rw [Proofs.mistakes_eq_card]
+  have hsubset : ((Finset.range mm).filter fun i => ¬ Generic.CorrectAt G (⋂ j, D j) x i) ⊆
+      (Finset.univ : Finset (Fin m)).biUnion fun j =>
+        (Finset.range mm).filter fun i => ¬ Generic.CorrectAt G (D j) (xj j) i := by
+    intro i hi
+    rw [Finset.mem_filter, Finset.mem_range] at hi
+    rw [Finset.mem_biUnion]
+    unfold Generic.CorrectAt at hi
+    by_cases hin : output G x i ∈ ⋂ j, D j
+    · have hseen : output G x i ∈ sample x i := by
+        by_contra hns; exact hi.2 ⟨hin, hns⟩
+      refine ⟨⟨0, hm⟩, Finset.mem_univ _, ?_⟩
+      rw [Finset.mem_filter, Finset.mem_range]
+      refine ⟨hi.1, ?_⟩
+      unfold Generic.CorrectAt
+      rw [hout _ i hi.1, hsamp _ i hi.1]
+      exact fun h => h.2 hseen
+    · rw [Set.mem_iInter, not_forall] at hin
+      obtain ⟨j, hj⟩ := hin
+      refine ⟨j, Finset.mem_univ _, ?_⟩
+      rw [Finset.mem_filter, Finset.mem_range]
+      refine ⟨hi.1, ?_⟩
+      unfold Generic.CorrectAt
+      rw [hout _ i hi.1]
+      exact fun h => hj h.1
+  calc _ ≤ _ := Finset.card_le_card hsubset
+    _ ≤ ∑ j : Fin m, ((Finset.range mm).filter fun i => ¬ Generic.CorrectAt G (D j) (xj j) i).card :=
+        Finset.card_biUnion_le
+    _ = ∑ j : Fin m, mistakes G (D j) (xj j) mm := by
+        apply Finset.sum_congr rfl
+        intro j _
+        rw [Proofs.mistakes_eq_card]
+    _ ≤ ∑ _j : Fin m, e := Finset.sum_le_sum fun j _ => hbound j
+    _ = m * e := by simp
 
 /-- Lemma 13, combinatorial core: a generator with at most `e` mistakes on
 disjunctions of 3 literals makes at most `(2n)³ · e` mistakes on 3-CNFs
@@ -405,7 +462,52 @@ theorem proposition_23_harmonic [Fintype α] (F : Generic.LanguageClass α) {p Q
     (hF : IsRich F p Q) (G : Generic.Generator α) :
     ∃ L ∈ F, ∃ x m, ListsExactly x L m ∧
       (p : ℝ) * ∑ j ∈ Finset.Ioc p Q, (1 : ℝ) / j ≤ mistakes G L x m := by
-  sorry
+  classical
+  haveI : Nonempty α := ⟨G 0 Fin.elim0⟩
+  obtain ⟨B, hB, hFB⟩ := hF
+  rcases Nat.eq_zero_or_pos Q with rfl | hQ
+  · have hp : p = 0 := by omega
+    subst hp
+    have hmem : (Set.univ : Set α) ∈ F := by
+      have := hFB ∅ (by simp)
+      simpa using this
+    obtain ⟨x, hx⟩ := Proofs.exists_listsExactly (L := (Set.univ : Set α)) (Set.toFinite _)
+    exact ⟨_, hmem, x, _, hx, by simp⟩
+  by_contra hcon
+  push_neg at hcon
+  obtain ⟨f, hdep, hfree, hmain⟩ := Proofs.rich_stage_play F hQ hpQ hB hFB G
+  set H : ℝ := ∑ j ∈ Finset.Ioc p Q, (1 : ℝ) / j with hH
+  let late : ℕ → Equiv.Perm (Fin Q) → Prop := fun i π => Q - p ≤ (π.symm (f i π) : ℕ)
+  have hlt : ∀ π : Equiv.Perm (Fin Q),
+      (((Finset.range (Q - p)).filter fun i => late i π).card : ℝ) < (p : ℝ) * H := by
+    intro π
+    obtain ⟨L, hL, x, m, hx, hle⟩ := hmain π
+    have h1 := hcon L hL x m hx
+    have h2 : ((((Finset.range (Q - p)).filter fun i => late i π).card : ℕ) : ℝ) ≤ (mistakes G L x m : ℝ) :=
+      by exact_mod_cast hle
+    linarith
+  have hsum : ∑ π : Equiv.Perm (Fin Q), (((Finset.range (Q - p)).filter fun i => late i π).card : ℝ) <
+      ∑ _π : Equiv.Perm (Fin Q), (p : ℝ) * H :=
+    Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty fun π _ => hlt π
+  have hN : ∀ i ∈ Finset.range (Q - p),
+      (((Finset.univ.filter fun π : Equiv.Perm (Fin Q) => late i π).card : ℕ) : ℝ) =
+        (p : ℝ) * Q.factorial * (1 / ((Q - i : ℕ) : ℝ)) := by
+    intro i hi
+    rw [Finset.mem_range] at hi
+    have h := Proofs.card_perm_late_mul (Q := Q) (i := i) (p := p) (by omega) (f i)
+      (fun π π' h => hdep i π π' h) (fun π l hl => hfree i (by omega) π l hl)
+    have hpos : (0 : ℝ) < ((Q - i : ℕ) : ℝ) := by exact_mod_cast (by omega : 0 < Q - i)
+    have h' : ((Q - i : ℕ) : ℝ) * ((Finset.univ.filter fun π : Equiv.Perm (Fin Q) => late i π).card : ℝ) =
+        (p : ℝ) * Q.factorial := by exact_mod_cast h
+    field_simp
+    linarith
+  have hexch : ∑ π : Equiv.Perm (Fin Q), (((Finset.range (Q - p)).filter fun i => late i π).card : ℝ) =
+      ∑ i ∈ Finset.range (Q - p), (((Finset.univ.filter fun π : Equiv.Perm (Fin Q) => late i π).card : ℕ) : ℝ) := by
+    simp only [Finset.card_filter, Nat.cast_sum, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
+    exact Finset.sum_comm
+  rw [hexch, Finset.sum_congr rfl hN, ← Finset.mul_sum, Proofs.sum_stages_eq_harmonic_tail hpQ,
+    Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul] at hsum
+  nlinarith [hsum]
 
 /-- `1/(p+1) + ⋯ + 1/Q ≥ ln(Q/p) / 2` for `1 ≤ p ≤ Q`. -/
 theorem harmonic_tail_ge_half_log {p Q : ℕ} (hp : 1 ≤ p) (hpQ : p ≤ Q) :
