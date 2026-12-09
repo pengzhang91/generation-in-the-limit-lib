@@ -1,4 +1,6 @@
 import GenLimit.Paper45_PrivateUniformGeneration.Results.Supporting
+import GenLimit.Paper45_PrivateUniformGeneration.Proofs.UpperBound
+import GenLimit.Paper45_PrivateUniformGeneration.Proofs.LowerBound
 import Mathlib.Probability.Kernel.Defs
 import Mathlib.MeasureTheory.Measure.GiryMonad
 import Mathlib.Analysis.SpecialFunctions.Log.Base
@@ -10,7 +12,7 @@ Di Wang and Peng Ye, *Private Uniform Language Generation*,
 arXiv:2611.00797v1 (31 Oct 2026).
 
 * Theorem 1.1: private uniform generatability ⇔ `CDim(C) < ∞` and
-  `NBDim(C) < ∞`.
+  `NBDim(C) < ∞`, split into `theorem_1_1_mp` and `theorem_1_1_mpr`.
 * Theorem 1.2 and Theorem 5.16: the upper bound (private selection of a
   profile block).
 * Theorem 5.17: excluding the input examples at an additive privacy cost.
@@ -19,6 +21,12 @@ arXiv:2611.00797v1 (31 Oct 2026).
 * Lemma 4.5: the two finiteness conditions are incomparable.
 * Corollary 6.8: `NBDim(C) ≤ 2^{NBDim₂(C)} - 1`.
 * Lemma C.3: finite Littlestone dimension of `C∞∩` bounds `NBDim(C)`.
+
+Cited results taken as hypotheses: the BNSV15 interior-point lower bounds
+`Lemma64InteriorPoint` (Lemma 6.4, `n ≥ 2`) and `BNSV15Lemma69` (Lemma 6.9)
+are explicit hypotheses of `theorem_1_1_mp`, `theorem_1_1`, `theorem_1_3` and
+`theorem_6_1` only. Theorems 1.2, 5.16, 5.17, Corollary 6.8 and the direction
+(⇐) of Theorem 1.1 carry no such hypothesis.
 
 Conventions: see `Definitions`. Asymptotic statements (`O`, `Ω`) are stated
 with an explicit absolute constant quantified before the universe `X`, the
@@ -34,13 +42,36 @@ universe u
 
 variable {X : Type u}
 
+/-- Theorem 1.1, direction (⇒). A privately uniformly generatable class
+(Section 3.2: `(1, δₙ)`-privacy with `δₙ = o(1/n)`) over a countable space has
+finite closure dimension and finite nested branching dimension.
+
+The proof goes through Theorem 6.1, which uses the cited interior-point
+lower bounds of BNSV15. They are **cited results taken as hypotheses**:
+`Lemma64InteriorPoint` (Lemma 6.4 for `n ≥ 2`, a paper lemma from BNSV15
+Lemma B.4) and `BNSV15Lemma69` (Lemma 6.9, BNSV15 Lemmas B.3 and B.4,
+arXiv:1504.07553v2, pp. 42–43); see `InteriorPoint.lean`. -/
+theorem theorem_1_1_mp (h64 : Lemma64InteriorPoint) (h69 : BNSV15Lemma69) [Countable X]
+    {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) :
+    PrivatelyUniformlyGeneratable C → HasFiniteClosureDimension C ∧ NBDim C ≠ ⊤ :=
+  finite_dims_of_privatelyUniformlyGeneratable h64 h69 hne hU
+
+/-- Theorem 1.1, direction (⇐). A class over a countable space with finite
+closure dimension and finite nested branching dimension is privately
+uniformly generatable. This direction uses no cited result. -/
+theorem theorem_1_1_mpr [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) :
+    HasFiniteClosureDimension C ∧ NBDim C ≠ ⊤ → PrivatelyUniformlyGeneratable C :=
+  fun h => privatelyUniformlyGeneratable_of_finite_dims hne hU h.1 h.2
+
 /-- Theorem 1.1. A language class over a countable space is privately
 uniformly generatable (Section 3.2: `(1, δₙ)`-privacy with `δₙ = o(1/n)`) if
 and only if both its closure dimension and its nested branching dimension
-are finite. -/
-theorem theorem_1_1 [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) :
-    PrivatelyUniformlyGeneratable C ↔ HasFiniteClosureDimension C ∧ NBDim C ≠ ⊤ := by
-  sorry
+are finite. Assembled from `theorem_1_1_mp` and `theorem_1_1_mpr`; only
+(⇒) uses the cited hypotheses `Lemma64InteriorPoint` and `BNSV15Lemma69`. -/
+theorem theorem_1_1 (h64 : Lemma64InteriorPoint) (h69 : BNSV15Lemma69) [Countable X]
+    {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) :
+    PrivatelyUniformlyGeneratable C ↔ HasFiniteClosureDimension C ∧ NBDim C ≠ ⊤ :=
+  ⟨theorem_1_1_mp h64 h69 hne hU, theorem_1_1_mpr hne hU⟩
 
 /-- Theorem 1.2. There is an absolute constant `K` such that for every class
 with `CDim(C) < c` (so `c = CDim(C) + 1` is allowed, including
@@ -52,19 +83,24 @@ theorem theorem_1_2 : ∃ K : ℝ, 0 < K ∧
     ∀ (c D : ℕ), CDimLT C c → NBDim C = D →
     ∀ ε δ : ℝ, 0 < ε → ε < 1 → 0 < δ → δ < 1 →
     ∀ n : ℕ, (c : ℝ) + K * ((D : ℝ) * 2 ^ D / ε) * ((D : ℝ) + Real.logb 2 (1 / (ε * δ))) ≤ n →
-      ∃ A : SetMechanism X n, IsPrivate ε δ A ∧ IsUniformGenerator C n A := by
-  sorry
+      ∃ A : SetMechanism X n, IsPrivate ε δ A ∧ IsUniformGenerator C n A :=
+  private_generator_exists
 
 /-- Theorem 1.3. There is an absolute constant `c > 0` such that if
 `n ≥ 1`, `0 < ε ≤ 1`, `0 ≤ δ ≤ 1/(12n)` and `A` is an `(ε, δ)`-private uniform
 generator for `C` with sample size `n`, then `n > CDim(C)`, `NBDim(C)` is
-finite and `n ≥ c · log* NBDim(C)`. -/
-theorem theorem_1_3 : ∃ c : ℝ, 0 < c ∧
+finite and `n ≥ c · log* NBDim(C)`.
+
+The proof goes through Lemmas 6.5 and 6.10, which use the cited BNSV15
+interior-point bounds; they are **cited results taken as hypotheses**
+(`Lemma64InteriorPoint`, `BNSV15Lemma69`, see `InteriorPoint.lean`). -/
+theorem theorem_1_3 (h64 : Lemma64InteriorPoint) (h69 : BNSV15Lemma69) :
+    ∃ c : ℝ, 0 < c ∧
     ∀ {X : Type u} [Countable X] (C : LanguageClass X), C.Nonempty → UUS C →
     ∀ (n : ℕ) (ε δ : ℝ), 1 ≤ n → 0 < ε → ε ≤ 1 → 0 ≤ δ → δ ≤ 1 / (12 * (n : ℝ)) →
     ∀ A : SetMechanism X n, IsPrivate ε δ A → IsUniformGenerator C n A →
-      CDimLT C n ∧ NBDim C ≠ ⊤ ∧ c * logStar (NBDim C).toNat ≤ n := by
-  sorry
+      CDimLT C n ∧ NBDim C ≠ ⊤ ∧ c * logStar (NBDim C).toNat ≤ n :=
+  lower_bound_intro h64 h69
 
 /-- Lemma 4.5. Closure dimension and nested branching dimension are
 incomparable, already for countable classes: one class has `CDim = 1` and
@@ -74,7 +110,10 @@ theorem lemma_4_5 :
         UUS C ∧ HasClosureDimension C 1 ∧ NBDim C = ⊤) ∧
     (∃ (Y : Type) (_ : Countable Y) (C : LanguageClass Y), C.Countable ∧ C.Nonempty ∧
         UUS C ∧ HasInfiniteClosureDimension C ∧ NBDim C = 1) := by
-  sorry
+  obtain ⟨a1, a2, a3, a4⟩ := lemma_A_1
+  obtain ⟨b1, b2, b3, b4⟩ := lemma_A_2
+  exact ⟨⟨ℚ, inferInstance, _, a1, ⟨Set.Ioo 0 1, 0, 1, zero_lt_one, rfl⟩, a2, a3, a4⟩,
+    ⟨ℕ × ℕ, inferInstance, _, b1, ⟨_, 1, le_rfl, rfl⟩, b2, b3, b4⟩⟩
 
 /-- Theorem 5.16. Let `0 ≤ CDim(C) = c < ∞`, `NBDim(C) = D < ∞`,
 `h_fin(C) = h`, `0 < ε, δ < 1`, and let the public threshold `m` satisfy
@@ -92,8 +131,8 @@ theorem theorem_5_16 [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU 
     ∃ A : SetMechanism X n, IsPrivate ε δ A ∧
       (∀ S, A.law S {Z | Z.Infinite} = 1) ∧
       ∀ S : Fin n → X, (∃ L ∈ C, Set.range S ⊆ L) → m ≤ (sequenceSample S).card →
-        A.law S {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)} = 1 := by
-  sorry
+        A.law S {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)} = 1 :=
+  selection_exists hne hU hc hfin0 hh hD hε hε1 hδ hδ1 m hm n
 
 /-- Theorem 5.16, "in particular": the threshold
 `m = c + O(h 2^D / ε · (D + log(1/ε) + log(1/δ)))` satisfies the displayed
@@ -103,8 +142,8 @@ theorem theorem_5_16_threshold : ∃ K : ℝ, 0 < K ∧
       (c : ℝ) + K * ((h : ℝ) * 2 ^ D / ε) *
           ((D : ℝ) + Real.logb 2 (1 / ε) + Real.logb 2 (1 / δ)) ≤ m →
       (c : ℝ) + 8 * h * (2 ^ D + 1) / ε *
-          max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) ≤ m := by
-  sorry
+          max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) ≤ m :=
+  threshold_sufficient
 
 /-- Theorem 5.17. From an `(ε, δ)`-private algorithm whose output is almost
 surely infinite on every input, and any `η > 0`, there is an
@@ -118,26 +157,32 @@ theorem theorem_5_17 [Countable X] {n : ℕ} {ε δ : ℝ} (A : SetMechanism X n
       (∀ S, ProbabilityTheory.IsMarkovKernel (κ S)) ∧
       (∀ S, B.law S = (A.law S).bind (κ S)) ∧
       (∀ S (K : Set X), K.Infinite → κ S K {Z | Z.Infinite ∧ Z ⊆ K \ Set.range S} = 1) ∧
-      IsPrivate ε (δ + η) B := by
-  sorry
+      IsPrivate ε (δ + η) B :=
+  exclusion_exists A hδ hp hinf hη
 
 /-- Corollary 6.8 (rank comparison). If `h_fin(C) < ∞` and
 `NBDim₂(C) < ∞` then `NBDim(C) ≤ 2^{NBDim₂(C)} - 1`. -/
 theorem corollary_6_8 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
     (hh : hfin C ≠ ⊤) (h2 : NBDimK C 2 ≠ ⊤) :
-    NBDim C ≤ ((2 ^ (NBDimK C 2).toNat - 1 : ℕ) : ℕ∞) := by
-  sorry
+    NBDim C ≤ ((2 ^ (NBDimK C 2).toNat - 1 : ℕ) : ℕ∞) :=
+  nbdim_le_two_pow hne hU hh h2
 
 /-- Theorem 6.1. There is an absolute constant `c > 0` such that if `n ≥ 1`,
 `0 ≤ ε ≤ 1`, `0 < δ ≤ 1/(12n)` and `A` is an `(ε, δ)`-private uniform
 generator for `C` with sample size `n`, then `n > CDim(C)`, `n ≥ h_fin(C)`,
-`NBDim(C)` is finite and `n ≥ c · log* NBDim(C)`. -/
-theorem theorem_6_1 : ∃ c : ℝ, 0 < c ∧
+`NBDim(C)` is finite and `n ≥ c · log* NBDim(C)`.
+
+`n ≥ h_fin(C)` comes from Lemma 6.5 (which applies Lemma 6.4) and the
+`log*` bound from Lemma 6.10 (which applies Lemma 6.9). These cited BNSV15
+results are **taken as hypotheses** (`Lemma64InteriorPoint`,
+`BNSV15Lemma69`, see `InteriorPoint.lean`). -/
+theorem theorem_6_1 (h64 : Lemma64InteriorPoint) (h69 : BNSV15Lemma69) :
+    ∃ c : ℝ, 0 < c ∧
     ∀ {X : Type u} [Countable X] (C : LanguageClass X), C.Nonempty → UUS C →
     ∀ (n : ℕ) (ε δ : ℝ), 1 ≤ n → 0 ≤ ε → ε ≤ 1 → 0 < δ → δ ≤ 1 / (12 * (n : ℝ)) →
     ∀ A : SetMechanism X n, IsPrivate ε δ A → IsUniformGenerator C n A →
-      CDimLT C n ∧ hfin C ≤ n ∧ NBDim C ≠ ⊤ ∧ c * logStar (NBDim C).toNat ≤ n := by
-  sorry
+      CDimLT C n ∧ hfin C ≤ n ∧ NBDim C ≠ ⊤ ∧ c * logStar (NBDim C).toNat ≤ n :=
+  lower_bound_main h64 h69
 
 /-- Lemma C.3. If the Littlestone dimension of `C∞∩` is `ℓ < ∞`, then
 `NBDim(C) ≤ 2^{ℓ+1} - 1`. Littlestone trees and shattering are P02's. -/

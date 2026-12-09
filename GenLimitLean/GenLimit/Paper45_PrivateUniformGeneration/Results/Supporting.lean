@@ -1,5 +1,9 @@
 import GenLimit.Paper45_PrivateUniformGeneration.RobustClosure
-import GenLimit.Paper45_PrivateUniformGeneration.InteriorPoint
+import GenLimit.Paper45_PrivateUniformGeneration.Proofs.InteriorPointOne
+import GenLimit.Paper45_PrivateUniformGeneration.Proofs.Cores
+import GenLimit.Paper45_PrivateUniformGeneration.Proofs.Exclusion
+import GenLimit.Paper45_PrivateUniformGeneration.Proofs.HellyObstruction
+import GenLimit.Paper45_PrivateUniformGeneration.Proofs.BinaryBranching
 import GenLimit.Paper45_PrivateUniformGeneration.Examples
 import GenLimit.Paper02_LearningTheory.Prediction
 
@@ -33,15 +37,20 @@ variable {X : Type u}
 dimension. -/
 theorem theorem_3_3 [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) :
     UniformlyGeneratableRand C ↔ HasFiniteClosureDimension C := by
-  sorry
+  rw [hasFiniteClosureDimension_iff_exists_cdimLT']
+  constructor
+  · rintro ⟨n, A, hA⟩
+    exact ⟨n, cdimLT_of_uniformGenerator hA⟩
+  · rintro ⟨n, h⟩
+    exact ⟨n, uniformGenerator_of_cdimLT h⟩
 
 /-- Claim after Theorem 1.3 (p. 3): `CDim(C) + 1` is the exact sample size of
 non-private uniform generation. A uniform generator with sample size `n`
 exists if and only if `CDim(C) < n`. -/
 theorem uniform_generator_exists_iff [Countable X] {C : LanguageClass X}
     (hne : C.Nonempty) (hU : UUS C) (n : ℕ) :
-    (∃ A : SetMechanism X n, IsUniformGenerator C n A) ↔ CDimLT C n := by
-  sorry
+    (∃ A : SetMechanism X n, IsUniformGenerator C n A) ↔ CDimLT C n :=
+  ⟨fun ⟨_, hA⟩ => cdimLT_of_uniformGenerator hA, uniformGenerator_of_cdimLT⟩
 
 /-- Claim in Section 1.1 (p. 3): under pure differential privacy no algorithm
 with sample size `n ≥ 1` succeeds almost surely, so pure privacy is
@@ -54,42 +63,42 @@ theorem pure_private_impossible [Countable X] {C : LanguageClass X}
 /-! ## Section 4 and the intersection closure -/
 
 /-- Every language is in `C∞∩` (Section 4, used in Lemma 4.8). -/
-theorem subset_infClosure {C : LanguageClass X} (hU : UUS C) : C ⊆ infClosure C := by
-  sorry
+theorem subset_infClosure {C : LanguageClass X} (hU : UUS C) : C ⊆ infClosure C :=
+  subset_infClosure' hU
 
 /-- Section 2 (p. 4): `C∞∩` contains every infinite closure `⟨T⟩_C`. -/
 theorem commonCore_mem_infClosure {C : LanguageClass X} {T : Finset X}
     (hT : (versionSpace C T).Nonempty) (hinf : (commonCore C T).Infinite) :
-    commonCore C T ∈ infClosure C := by
-  sorry
+    commonCore C T ∈ infClosure C :=
+  commonCore_mem_infClosure' hT hinf
 
 /-- Section 6 (p. 21), first consequence: if `K ∈ C∞∩` contains `T`, then
 `⟨T⟩_C ⊆ K`. -/
 theorem commonCore_subset_of_mem_infClosure {C : LanguageClass X} {K : Set X}
     (hK : K ∈ infClosure C) {T : Finset X} (hTK : (↑T : Set X) ⊆ K) :
-    commonCore C T ⊆ K := by
-  sorry
+    commonCore C T ⊆ K :=
+  commonCore_subset_of_mem_infClosure' hK hTK
 
 /-- Section 6 (p. 21), second consequence: a nonempty subfamily of `C∞∩` with
 infinite intersection has its intersection in `C∞∩`. -/
 theorem sInter_mem_infClosure {C : LanguageClass X} {F : Set (Set X)}
     (hF : F ⊆ infClosure C) (hne : F.Nonempty) (hinf : (⋂₀ F).Infinite) :
-    ⋂₀ F ∈ infClosure C := by
-  sorry
+    ⋂₀ F ∈ infClosure C :=
+  sInter_mem_infClosure' hF hne hinf
 
 /-- Fact 4.3: ranks and `k`-ranks are monotone on `C∞∩`. -/
 theorem fact_4_3 {C : LanguageClass X} {H K : Set X}
     (hH : H ∈ infClosure C) (hK : K ∈ infClosure C) (hHK : H ⊆ K) :
-    rank C H ≤ rank C K ∧ ∀ k : ℕ, 2 ≤ k → krank C k H ≤ krank C k K := by
-  sorry
+    rank C H ≤ rank C K ∧ ∀ k : ℕ, 2 ≤ k → krank C k H ≤ krank C k K :=
+  ⟨krank_mono_label hK hHK, fun _ _ => krank_mono_label hK hHK⟩
 
 /-- Lemma 4.7: `h_fin(C∞∩) ≤ NBDim(C) + 1`. -/
-theorem lemma_4_7 (C : LanguageClass X) : hfin (infClosure C) ≤ NBDim C + 1 := by
-  sorry
+theorem lemma_4_7 (C : LanguageClass X) : hfin (infClosure C) ≤ NBDim C + 1 :=
+  hfin_infClosure_le C
 
 /-- Lemma 4.8: `h_fin(C) = h_fin(C∞∩)`. -/
-theorem lemma_4_8 {C : LanguageClass X} (hU : UUS C) : hfin C = hfin (infClosure C) := by
-  sorry
+theorem lemma_4_8 {C : LanguageClass X} (hU : UUS C) : hfin C = hfin (infClosure C) :=
+  hfin_eq_hfin_infClosure hU
 
 /-! ## Section 5.1: cores and profiles (standing assumption `NBDim(C) < ∞`) -/
 
@@ -97,8 +106,8 @@ theorem lemma_4_8 {C : LanguageClass X} (hU : UUS C) : hfin C = hfin (infClosure
 assumption `NBDim(C) < ∞` is needed: in the class of open rational intervals
 every subinterval of `(0,1)` has infinite rank and their intersection is empty. -/
 theorem lemma_5_2 {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {K : Set X}
-    (hK : K ∈ infClosure C) : core C K ∈ infClosure C := by
-  sorry
+    (hK : K ∈ infClosure C) : core C K ∈ infClosure C :=
+  core_mem_infClosure hD hK
 
 /-- Lemma 5.3: for nested `H ⊆ K` of equal rank, `core(K) ⊆ core(H)`; if also
 `ρ(core(K)) = ρ(H)`, the cores are equal. -/
@@ -241,27 +250,36 @@ language is almost surely an infinite subset of the closure `⟨Ŝ⟩_C`. -/
 theorem lemma_6_2 [Countable X] {C : LanguageClass X} {n : ℕ} {A : SetMechanism X n}
     (hA : IsUniformGenerator C n A) {L : Set X} (hL : L ∈ C) {S : Fin n → X}
     (hinj : Function.Injective S) (hSL : Set.range S ⊆ L) :
-    A.law S {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)} = 1 := by
-  sorry
+    A.law S {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)} = 1 :=
+  uniformGenerator_ae_commonCore hA hL hinj hSL
 
 /-- Lemma 6.3 ([RLT25]): a uniform generator with sample size `n` forces
 `n > CDim(C)`. -/
 theorem lemma_6_3 [Countable X] {C : LanguageClass X} {n : ℕ} {A : SetMechanism X n}
-    (hA : IsUniformGenerator C n A) : CDimLT C n := by
-  sorry
+    (hA : IsUniformGenerator C n A) : CDimLT C n :=
+  cdimLT_of_uniformGenerator hA
 
 /-- Lemma 6.4 ([BNSV15], proved in Appendix B via interior-point
 fingerprinting codes): for `n ≥ 1`, `ε ≥ 0` and `0 ≤ δ < 1/n` some finite
-domain defeats every `(ε, δ)`-private interior-point mechanism by a margin. -/
-theorem lemma_6_4 {n : ℕ} (hn : 1 ≤ n) {ε δ : ℝ} (hε : 0 ≤ ε) (hδ0 : 0 ≤ δ)
-    (hδ : δ < 1 / n) :
+domain defeats every `(ε, δ)`-private interior-point mechanism by a margin.
+
+The case `n ≥ 2` is a **cited result taken as a hypothesis**:
+`Lemma64InteriorPoint` (a paper lemma from BNSV15 Lemma B.4, assumed). The
+case `n = 1` is proved (`lemma_6_4_one`, the paper's three-line argument with
+`N = 2`). -/
+theorem lemma_6_4 (h64 : Lemma64InteriorPoint) {n : ℕ} (hn : 1 ≤ n) {ε δ : ℝ}
+    (hε : 0 ≤ ε) (hδ0 : 0 ≤ δ) (hδ : δ < 1 / n) :
     ∃ N : ℕ, 2 ≤ N ∧ ∃ η : ℝ, 0 < η ∧ ∀ M : FinMechanism n N, M.IsPrivate ε δ →
       ∃ y : Fin n → Fin N, interiorProb M y < 1 - η := by
-  sorry
+  rcases Nat.lt_or_ge n 2 with h1 | h2
+  · obtain rfl : n = 1 := by omega
+    exact lemma_6_4_one hδ0 (by simpa using hδ)
+  · exact h64 n h2 ε δ hε hδ0 hδ
 
 /-- Lemma 6.5: an `(ε, δ)`-private uniform generator with `δ < 1/n` forces
-`h_fin(C) ≤ n`. -/
-theorem lemma_6_5 [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
+`h_fin(C) ≤ n`. The proof applies Lemma 6.4, so the cited
+`Lemma64InteriorPoint` is an explicit hypothesis. -/
+theorem lemma_6_5 (h64 : Lemma64InteriorPoint) [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
     {n : ℕ} (hn : 1 ≤ n) {ε δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ < 1 / n)
     {A : SetMechanism X n} (hp : IsPrivate ε δ A) (hA : IsUniformGenerator C n A) :
     hfin C ≤ n := by
@@ -274,34 +292,41 @@ theorem lemma_6_6 {C : LanguageClass X} {k s : ℕ} (hk : 2 ≤ k) (hs : 1 ≤ s
     (hH : H ∈ infClosure C) (hK : K ∈ infClosure C) (hHK : H ⊆ K)
     (hrank : krank C k H ≤ s) {d : ℕ} (hd : s + 1 ≤ d) {T : LTree X}
     (hT : IsNBTree C k d T) (hroot : T.label = K) :
-    NodeWithin (fun L => (L ∩ H).Finite) s T := by
-  sorry
+    NodeWithin (fun L => (L ∩ H).Finite) s T :=
+  nodeWithin_of_krank_le hk hs hH hK hHK hrank hd hT hroot
 
 /-- Lemma 6.7: `ρ_k(K) ≤ 2^{ρ₂(K)} - 1` when `ρ₂(K) < ∞`. -/
 theorem lemma_6_7 {C : LanguageClass X} {k : ℕ} (hk : 2 ≤ k) {K : Set X}
     (hK : K ∈ infClosure C) (h2 : krank C 2 K ≠ ⊤) :
     krank C k K ≤ ((2 ^ (krank C 2 K).toNat - 1 : ℕ) : ℕ∞) := by
-  sorry
+  have h1 : 1 ≤ (krank C 2 K).toNat := by
+    have := one_le_krank (k := 2) hK
+    rw [← ENat.coe_toNat h2] at this
+    exact_mod_cast this
+  exact krank_le_two_pow hk h1 hK (ENat.coe_toNat h2).ge
 
 /-- Proof of Corollary 6.8 (p. 24): with `h = h_fin(C)` finite, pruning
 children gives `ρ(K) = ρ_h(K)`. -/
 theorem rank_eq_krank_hfin {C : LanguageClass X} (hU : UUS C) {h : ℕ} (hh : hfin C = h)
     {K : Set X} (hK : K ∈ infClosure C) : rank C K = krank C h K := by
-  sorry
+  obtain ⟨h1, hH⟩ := hellyAtMost_of_hfin_eq ((lemma_4_8 hU).symm.trans hh)
+  refine le_antisymm ?_ (krank_mono_arity le_top K)
+  rw [rank, krank_le_iff]
+  intro d T hT hTd
+  obtain ⟨T', hT'l, hT'⟩ := hTd.prune h1 hH
+  rw [← hT, ← hT'l]
+  exact le_krank_of_isNBTree hT'
 
-/-- Lemma 6.9 ([BNSV15], proved in Appendix B): an `(ε, δ)`-private
-interior-point mechanism on `[N]^m` with success `2/3` needs
-`m = Ω(log* N)`, for `ε ≤ 1` and `δ ≤ 1/(12(m+1))`. -/
-theorem lemma_6_9 : ∃ c : ℝ, 0 < c ∧
-    ∀ (m N : ℕ), 1 ≤ m → 2 ≤ N → ∀ ε δ : ℝ, 0 ≤ ε → ε ≤ 1 → 0 ≤ δ →
-      δ ≤ 1 / (12 * ((m : ℝ) + 1)) → ∀ M : FinMechanism m N, M.IsPrivate ε δ →
-      (∀ y, 2 / 3 ≤ interiorProb M y) → c * logStar N ≤ m := by
-  sorry
+/- Lemma 6.9 ([BNSV15], proved in Appendix B) is the cited result
+`BNSV15Lemma69` (in `InteriorPoint.lean`), stated exactly as printed and taken
+as an explicit hypothesis of Lemma 6.10, Theorem 6.1, Theorem 1.3 and the
+direction (⇒) of Theorem 1.1. -/
 
 /-- Lemma 6.10: a private uniform generator with `n ≥ 2`, `ε ≤ 1` and
 `δ ≤ 1/(12n)` bounds the depth of binary nested branching trees,
-`n = Ω(log* d)`. -/
-theorem lemma_6_10 : ∃ c : ℝ, 0 < c ∧
+`n = Ω(log* d)`. The proof applies Lemma 6.9, so the cited `BNSV15Lemma69` is
+an explicit hypothesis. -/
+theorem lemma_6_10 (h69 : BNSV15Lemma69) : ∃ c : ℝ, 0 < c ∧
     ∀ {X : Type u} [Countable X] (C : LanguageClass X), C.Nonempty → UUS C →
     ∀ (n : ℕ) (ε δ : ℝ), 2 ≤ n → 0 ≤ ε → ε ≤ 1 → 0 ≤ δ → δ ≤ 1 / (12 * (n : ℝ)) →
     ∀ A : SetMechanism X n, IsPrivate ε δ A → IsUniformGenerator C n A →

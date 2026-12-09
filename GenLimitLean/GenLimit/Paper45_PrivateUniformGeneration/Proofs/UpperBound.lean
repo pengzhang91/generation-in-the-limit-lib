@@ -1,0 +1,176 @@
+import GenLimit.Paper45_PrivateUniformGeneration.Results.Supporting
+import GenLimit.Paper45_PrivateUniformGeneration.Proofs.Exclusion
+import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+/-!
+# The upper bound (Theorems 5.16, 1.2 and 1.1 (⇐))
+
+Wang and Ye (arXiv:2611.00797v1), Section 5.4, pp. 17–19, and Section 1.1.
+
+`selectionLaw` is the first half of Algorithm 1: it samples an occurring
+barred profile `σ` with probability `exp(ε λ_S(σ)/8) / Z_S` and releases the
+block core `γ_S(σ)`. Theorem 5.16 is `selection_exists`; Theorem 1.2 combines
+it with the input exclusion of Theorem 5.17 (`exclusion_exists`); Theorem 1.1
+(⇐) applies Theorem 1.2 with `ε = 1/2` and `δₙ = 1/n²`. The `Results.Overview`
+statements are wrappers around these.
+-/
+
+namespace GenLimit.PrivateUniformGeneration
+
+open MeasureTheory Filter Topology GenLimit.Generic
+open scoped ENNReal
+
+universe u
+
+variable {X : Type u}
+
+open Classical in
+/-- The occurring barred profiles `P_S = {σ : λ_S(σ) > 0}`. -/
+noncomputable def occurring (C : LanguageClass X) (c h D m : ℕ) {n : ℕ} (S : Fin n → X) :
+    Finset (List ℕ) :=
+  (Finset.range (robustLength c h m)).image fun t =>
+    augProfile C D (robustClosure C c h (sequenceSample S) t)
+
+/-- The normalizer `Z_S = ∑_{σ ∈ P_S} exp(ε λ_S(σ)/8)`. -/
+noncomputable def normalizer (C : LanguageClass X) (c h D m : ℕ) (ε : ℝ) {n : ℕ}
+    (S : Fin n → X) : ℝ :=
+  ∑ σ ∈ occurring C c h D m S, Real.exp (ε * blockLength C c h D m S σ / 8)
+
+/-- Algorithm 1, first half: the exponential selection of a profile block. -/
+noncomputable def selectionLaw (C : LanguageClass X) (c h D m : ℕ) (ε : ℝ) {n : ℕ}
+    (S : Fin n → X) : Measure (Set X) :=
+  ∑ σ ∈ occurring C c h D m S,
+    ENNReal.ofReal (Real.exp (ε * blockLength C c h D m S σ / 8) / normalizer C c h D m ε S) •
+      Measure.dirac (blockCore C c h D m S σ)
+
+/-- UB1. With at least one robust closure the selection law is a probability
+measure. -/
+theorem isProbabilityMeasure_selectionLaw (C : LanguageClass X) {c h D m : ℕ}
+    (hN : 0 < robustLength c h m) (ε : ℝ) {n : ℕ} (S : Fin n → X) :
+    IsProbabilityMeasure (selectionLaw C c h D m ε S) := by
+  sorry
+
+/-- UB2. Occurring profiles lie in `Ξ = Ξ_D ∪ {(D + 1)}`. -/
+theorem occurring_subset_XiAug {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
+    {c h D : ℕ} (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
+    (hD : NBDim C = D) (m : ℕ) {n : ℕ} (S : Fin n → X) :
+    ∀ σ ∈ occurring C c h D m S, σ ∈ XiAug D := by
+  sorry
+
+/-- UB3. Block lengths of occurring profiles add up to `N(C, m)`. -/
+theorem sum_blockLength (C : LanguageClass X) (c h D m : ℕ) {n : ℕ} (S : Fin n → X) :
+    ∑ σ ∈ occurring C c h D m S, blockLength C c h D m S σ = robustLength c h m := by
+  sorry
+
+/-- UB4. The normalizer bounds `Z_S ≥ 2M/ε` and `Z_S ≥ M e^{ε/4}/δ` with
+`M = 2^D + 1`, from the threshold on `m`. -/
+theorem normalizer_ge {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h D : ℕ}
+    (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
+    (hD : NBDim C = D) {ε δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) (hδ1 : δ < 1)
+    {m : ℕ}
+    (hm : (c : ℝ) + 8 * h * (2 ^ D + 1) / ε *
+        max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) ≤ m)
+    {n : ℕ} (S : Fin n → X) :
+    2 * (2 ^ D + 1) / ε ≤ normalizer C c h D m ε S ∧
+      (2 ^ D + 1) * Real.exp (ε / 4) / δ ≤ normalizer C c h D m ε S := by
+  sorry
+
+/-- UB5. `Z_{S'} ≤ e^{3ε/4} Z_S` for neighbouring datasets. -/
+theorem normalizer_neighbor_le {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
+    {c h D : ℕ} (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
+    (hD : NBDim C = D) {ε δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) (hδ1 : δ < 1)
+    {m : ℕ}
+    (hm : (c : ℝ) + 8 * h * (2 ^ D + 1) / ε *
+        max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) ≤ m)
+    {n : ℕ} {S S' : Fin n → X} (hSS : Privacy.Neighbors S S') :
+    normalizer C c h D m ε S' ≤ Real.exp (3 * ε / 4) * normalizer C c h D m ε S := by
+  sorry
+
+/-- UB6. The selection is `(ε, δ)`-private. -/
+theorem selection_private {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
+    {c h D : ℕ} (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
+    (hD : NBDim C = D) {ε δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) (hδ1 : δ < 1)
+    {m : ℕ}
+    (hm : (c : ℝ) + 8 * h * (2 ^ D + 1) / ε *
+        max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) ≤ m)
+    (n : ℕ) :
+    Privacy.DifferentiallyPrivate ε (ENNReal.ofReal δ)
+      (fun S : Fin n → X => selectionLaw C c h D m ε S) := by
+  sorry
+
+/-- UB7. Every block core is infinite, so the output is almost surely
+infinite. -/
+theorem selection_infinite [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
+    {c h D : ℕ} (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
+    (hD : NBDim C = D) {m : ℕ} (hN : 0 < robustLength c h m) (ε : ℝ) {n : ℕ}
+    (S : Fin n → X) : selectionLaw C c h D m ε S {Z | Z.Infinite} = 1 := by
+  sorry
+
+/-- UB8. On a consistent dataset with at least `m` distinct examples every
+block core is an infinite subset of `⟨Ŝ⟩_C`. -/
+theorem selection_utility [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
+    {c h D : ℕ} (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
+    (hD : NBDim C = D) {m : ℕ} (hcm : c < m) (ε : ℝ) {n : ℕ} (S : Fin n → X)
+    (hS : ∃ L ∈ C, Set.range S ⊆ L) (hm : m ≤ (sequenceSample S).card) :
+    selectionLaw C c h D m ε S
+      {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)} = 1 := by
+  sorry
+
+/-- UB9 (Theorem 5.16). -/
+theorem selection_exists [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
+    {c h D : ℕ} (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite)
+    (hh : hfin C = h) (hD : NBDim C = D)
+    {ε δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) (hδ1 : δ < 1) (m : ℕ)
+    (hm : (c : ℝ) + 8 * h * (2 ^ D + 1) / ε *
+        max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) ≤ m)
+    (n : ℕ) :
+    ∃ A : SetMechanism X n, IsPrivate ε δ A ∧
+      (∀ S, A.law S {Z | Z.Infinite} = 1) ∧
+      ∀ S : Fin n → X, (∃ L ∈ C, Set.range S ⊆ L) → m ≤ (sequenceSample S).card →
+        A.law S {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)} = 1 := by
+  sorry
+
+/-- UB10 (Theorem 5.16, "in particular"). -/
+theorem threshold_sufficient : ∃ K : ℝ, 0 < K ∧
+    ∀ (c h D : ℕ), 1 ≤ D → ∀ ε δ : ℝ, 0 < ε → ε < 1 → 0 < δ → δ < 1 → ∀ m : ℕ,
+      (c : ℝ) + K * ((h : ℝ) * 2 ^ D / ε) *
+          ((D : ℝ) + Real.logb 2 (1 / ε) + Real.logb 2 (1 / δ)) ≤ m →
+      (c : ℝ) + 8 * h * (2 ^ D + 1) / ε *
+          max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) ≤ m := by
+  sorry
+
+/-- UB11. `h_fin(C) ≤ NBDim(C) + 1` (Lemmas 4.7 and 4.8). -/
+theorem hfin_le_NBDim_add_one {C : LanguageClass X} (hU : UUS C) : hfin C ≤ NBDim C + 1 := by
+  sorry
+
+/-- UB12. The bound of Theorem 1.2 implies the threshold of Theorem 5.16 at
+privacy level `δ/2`, for `c' ≤ c`, `1 ≤ D` and `h ≤ D + 1`. -/
+theorem threshold_of_theorem_1_2 : ∃ K : ℝ, 0 < K ∧
+    ∀ (c c' h D : ℕ), c' ≤ c → 1 ≤ D → h ≤ D + 1 →
+    ∀ ε δ : ℝ, 0 < ε → ε < 1 → 0 < δ → δ < 1 → ∀ n : ℕ,
+      (c : ℝ) + K * ((D : ℝ) * 2 ^ D / ε) * ((D : ℝ) + Real.logb 2 (1 / (ε * δ))) ≤ n →
+      (c' : ℝ) + 8 * h * (2 ^ D + 1) / ε *
+          max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / (δ / 2)) + ε / 4) ≤ n := by
+  sorry
+
+/-- UB13 (Theorem 1.2). -/
+theorem private_generator_exists : ∃ K : ℝ, 0 < K ∧
+    ∀ {X : Type u} [Countable X] (C : LanguageClass X), C.Nonempty → UUS C →
+    ∀ (c D : ℕ), CDimLT C c → NBDim C = D →
+    ∀ ε δ : ℝ, 0 < ε → ε < 1 → 0 < δ → δ < 1 →
+    ∀ n : ℕ, (c : ℝ) + K * ((D : ℝ) * 2 ^ D / ε) * ((D : ℝ) + Real.logb 2 (1 / (ε * δ))) ≤ n →
+      ∃ A : SetMechanism X n, IsPrivate ε δ A ∧ IsUniformGenerator C n A := by
+  sorry
+
+/-- UB14. For fixed `a, b`, `a + b log₂(2n²) ≤ n` for all large `n`. -/
+theorem eventually_add_mul_logb_le (a b : ℝ) :
+    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → a + b * Real.logb 2 (2 * (n : ℝ) ^ 2) ≤ n := by
+  sorry
+
+/-- UB15 (Theorem 1.1, ⇐). -/
+theorem privatelyUniformlyGeneratable_of_finite_dims [Countable X] {C : LanguageClass X}
+    (hne : C.Nonempty) (hU : UUS C) (hCD : HasFiniteClosureDimension C) (hD : NBDim C ≠ ⊤) :
+    PrivatelyUniformlyGeneratable C := by
+  sorry
+
+end GenLimit.PrivateUniformGeneration

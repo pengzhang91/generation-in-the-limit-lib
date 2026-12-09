@@ -98,12 +98,14 @@ theorem uniformlyGeneratableRand_iff_uniformlyGeneratable [Countable X] [Nonempt
     (LiRamanTewari.uniform_generatability_iff_finite_closure_dimension hU).symm
 
 /-- Private uniform generatability implies Core's (non-private, stream)
-uniform generatability. -/
+uniform generatability. The proof uses only Lemma 6.3, not the cited BNSV15
+bounds behind Theorem 1.1 (⇒). -/
 theorem uniformlyGeneratable_of_private [Countable X] [Nonempty X]
     {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
-    (h : PrivatelyUniformlyGeneratable C) : Generic.UniformlyGeneratable C :=
-  (LiRamanTewari.uniform_generatability_iff_finite_closure_dimension hU).2
-    ((Results.theorem_1_1 hne hU).1 h).1
+    (h : PrivatelyUniformlyGeneratable C) : Generic.UniformlyGeneratable C := by
+  refine (LiRamanTewari.uniform_generatability_iff_finite_closure_dimension hU).2 ?_
+  obtain ⟨n₀, _, A, δ, _, _, hA⟩ := h
+  exact hasFiniteClosureDimension_iff_exists_cdimLT.2 ⟨n₀, Results.lemma_6_3 (hA n₀ le_rfl).2⟩
 
 /-! ## P02: Littlestone dimension and Section 7
 
@@ -119,7 +121,7 @@ theorem privatelyUniformlyGeneratable_of_littlestone [Countable X] {C : Language
     (hℓ : LiRamanTewari.HasShatteredLittlestoneTree (infClosure C) ℓ)
     (hℓ1 : ¬ LiRamanTewari.HasShatteredLittlestoneTree (infClosure C) (ℓ + 1)) :
     PrivatelyUniformlyGeneratable C :=
-  (Results.theorem_1_1 hne hU).2
+  Results.theorem_1_1_mpr hne hU
     ⟨hCD, ne_top_of_le_ne_top (ENat.coe_ne_top _) (Results.lemma_C_3 hℓ hℓ1)⟩
 
 /-- Section 7: the converse fails. Lemma C.2's class is privately uniformly
@@ -161,7 +163,7 @@ theorem nbdim_ne_top_of_finite {C : LanguageClass X} (hC : C.Finite) : NBDim C �
 privately uniformly generatable in the sense of Section 3.2. -/
 theorem privatelyUniformlyGeneratable_of_finite [Countable X] {C : LanguageClass X}
     (hne : C.Nonempty) (hU : UUS C) (hC : C.Finite) : PrivatelyUniformlyGeneratable C :=
-  (Results.theorem_1_1 hne hU).2
+  Results.theorem_1_1_mpr hne hU
     ⟨finite_language_class_has_finite_closure_dimension hC, nbdim_ne_top_of_finite hC⟩
 
 end GenLimit.PrivateUniformGeneration.Bridges
