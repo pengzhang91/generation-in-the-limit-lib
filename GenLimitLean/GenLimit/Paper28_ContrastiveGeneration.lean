@@ -1,4 +1,6 @@
 import GenLimit.Paper28_ContrastiveGeneration.Results.Overview
+import GenLimit.Paper28_ContrastiveGeneration.Results.Packaged
+import GenLimit.Paper28_ContrastiveGeneration.Results.RandomPresentations
 
 /-!
 # #28 Contrastive Generation

@@ -17,7 +17,7 @@
     ],
     "year": 2026,
     "citation_key": "LHJG26",
-    "summary": "Develops contrastive identification and generation through common-crossing geometry, exact closure-dimension characterizations, clean and corrupted hierarchy separations, and defect-count robustness, while leaving finite-family geometry, effective algorithms, corrupted generation, and random presentations only partially or not formalized.",
+    "summary": "Develops contrastive identification and generation through common-crossing geometry, exact closure-dimension characterizations, clean and corrupted hierarchy separations, and defect-count robustness, while leaving the computability of Algorithm 1 and the statistical programme for random presentations unformalized.",
     "topics": [
       "closure-dimension",
       "common-crossing-graph",
@@ -39,20 +39,18 @@
     ],
     "formalization_scope": {
       "coverage": "partial",
-      "summary": "The nine numbered main theorems in Sections 4–6 and the general infinite-defect identification implication are checked. Ordered and unordered observation strategies have equivalent existence properties. Several detailed examples, appendix criteria and effective or probabilistic extensions remain outside these proofs.",
+      "summary": "The nine numbered main theorems in Sections 4–6 and the general infinite-defect identification implication are checked. Ordered and unordered observation strategies have equivalent existence properties. The examples, the Appendix B and D criteria, corrupted generation and the random-presentation coverage criterion are packaged outside the reviewed Overview; computability of Algorithm 1 and the exploratory statistical programme remain outside these proofs.",
       "specializations": [
         "Identification claims use indexed families while generation and geometry often use extensional Set (Set alpha) classes; concrete hierarchy and corruption witnesses are arithmetic families over Nat.",
         "The semantic generators and identifiers use classical choice and do not establish computability, runtime, oracle complexity, convergence rates, or statistical guarantees.",
         "Theorem 5.4's least-threshold wrapper compares only positive thresholds, resolving the empty-prefix dimension-zero boundary without changing the positive-round statement.",
-        "The repaired absenceCountIdentifier_finitely_identifies theorem directly names the budget-independent witness for Theorem 6.6, but fixed-enumeration tie-breaking and computability remain unproved.",
+        "The repaired absenceCountIdentifier_finitely_identifies theorem directly names the budget-independent witness for Theorem 6.6; the packaged absenceCountTieBreakIdentifier adds the printed fixed-enumeration tie-break, but computability remains unproved.",
         "Existence of ordered and unordered learners is equivalent for clean identification, eventual generation, uniform and nonuniform generation, and finite-corruption identification."
       ],
       "gaps": [
-        "Proposition B.1, Proposition D.1, Example D.2, and the punctured family's unbounded hollow witnesses are source-only.",
-        "The printed Example 5.9 uses a false h-infinity versus h-m incomparability assertion and insufficient ambient assumptions; the appendix repairs the result but Lean uses a different punctured witness.",
-        "Algorithm 1 lacks fixed-enumeration tie-breaking, computability, oracle-free execution, and runtime certification; Example 6.7 lacks its extension asymptotic wrapper.",
-        "Corrupted contrastive generation, random presentations, almost-sure coverage, phase transitions, spectral methods, and rates have no Lean interface.",
-        "The separate confusability and stream-level formulations accompanying Lemmas 4.4 and 4.6 are partially covered."
+        "The printed Example 5.9 uses a false h-infinity versus h-m incomparability assertion and insufficient ambient assumptions; Lean formalizes the safe-core generation and the appendix's repaired separation, not the false printed step.",
+        "Algorithm 1's fixed-enumeration tie-break is an ordinary compiled definition, but no Computable certificate, oracle-free execution theorem, or runtime bound is proved.",
+        "Phase transitions, spectral methods, and rates for random contrastive presentations have no Lean statement; the robust closure dimension for corrupted generation is an open question in the source."
       ]
     },
     "audit_refs": [
@@ -112,7 +110,7 @@
       "Imported Angluin, Generic, Core, Paper02, and Paper08 declarations are not counted as P28 endpoints; the native P28 umbrella imports no paper bridge.",
       "The same hierarchy witness endpoints may support both Theorems 5.13 and 5.14 but count once in the unique declaration inventory."
     ],
-    "notes": "The original forty-four endpoints were checked at the earlier audit checkpoint. RegistryAudit checks the current claim-linked declarations and allowed logical dependencies."
+    "notes": "The original forty-four endpoints were checked at the earlier audit checkpoint. The packaged results in Results/Packaged.lean and Results/RandomPresentations.lean (December 2026) are claim-linked but outside the human-reviewed Overview. RegistryAudit checks the current claim-linked declarations and allowed logical dependencies."
   },
   "claims": [
     {
@@ -255,13 +253,13 @@
       "tags": ["common-crossing-graph", "confusability", "shared-presentation"],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "partial",
+        "coverage": "full",
         "disposition": "maintained",
-        "reason_codes": ["mutual-non-eliminability-corollary-not-packaged"],
-        "notes": "The shared-presentation biconditional is direct; the final corollary is only reconstructible by composing declarations and has no claim-shaped wrapper.",
+        "reason_codes": [],
+        "notes": "The shared-presentation biconditional is direct. The final sentence is packaged in Results/Packaged.lean: mutual non-eliminability yields one presentation valid for both supports (by interleaving the two witnessing streams, so no enumeration is needed), and two distinct mutually non-eliminable supports cannot both be contrastively identified.",
         "components": [
           {"id": "shared-presentation-union-coverage-equivalence", "summary": "A common presentation exists exactly when the union of supports is covered by common-crossing vertices.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
-          {"id": "mutual-non-eliminability-implies-confusability", "summary": "If each hypothesis is non-eliminable from the other, they admit a shared contrastive presentation.", "coverage": "none", "disposition": "candidate", "reason_codes": ["mutual-non-eliminability-corollary-not-packaged"]}
+          {"id": "mutual-non-eliminability-implies-confusability", "summary": "If each hypothesis is non-eliminable from the other, they admit a shared contrastive presentation.", "coverage": "full", "disposition": "maintained", "reason_codes": []}
         ]
       },
       "lean_links": [
@@ -274,6 +272,25 @@
           "covers_components": ["shared-presentation-union-coverage-equivalence"],
           "interface": {"universe": "arbitrary-type-with-explicit-union-enumeration", "presentation": "one-oriented-edge-stream-valid-for-both-supports", "access": "one-union-point-and-enumeration-certificate", "computability": "classical-semantic", "output": "shared-presentation-biconditional"},
           "notes": "The source corollary remains intentionally uncovered rather than inferred from proof helpers."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.lemma_4_4_mutual_nonEliminable",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes-stronger-result",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-generalization",
+          "covers_components": ["mutual-non-eliminability-implies-confusability"],
+          "interface": {"universe": "arbitrary-type", "presentation": "one-oriented-edge-stream-valid-for-both-supports", "access": "two-non-eliminability-witness-streams", "computability": "classical-semantic", "output": "admit-common-presentation"},
+          "notes": "Arbitrary example type; the shared stream interleaves the two non-eliminability witnesses, so neither countability nor an enumeration is assumed."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.lemma_4_4_mutual_nonEliminable_not_identifiable",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "provides-core",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "related-materially-different",
+          "covers_components": ["mutual-non-eliminability-implies-confusability"],
+          "notes": "Spells out the source proof's reading of confusability: no single contrastive identifier identifies two distinct mutually non-eliminable supports of an indexed family."
         }
       ],
       "relations": [{"type": "depends-on", "target": "claim:lhjg26:def4-1-prop4-2-eliminability-coverage", "notes": "The corollary combines the pairwise coverage theorem with the shared-presentation criterion."}],
@@ -297,13 +314,13 @@
       "tags": ["contrastive-identification", "hierarchy", "text-identification"],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "partial",
+        "coverage": "full",
         "disposition": "maintained",
-        "reason_codes": ["strictness-wrapper-not-packaged"],
-        "notes": "The general inclusion is paper-shaped. A stronger disjoint witness exists elsewhere, but no declaration directly packages TextIdentifiable and not ContrastivelyIdentifiable as this lemma's strictness conclusion.",
+        "reason_codes": [],
+        "notes": "The general inclusion is paper-shaped. Results/Packaged.lean packages strictness directly: the disjoint even/odd family over Nat is a UUS class of proper nontrivial supports that is text identifiable but not contrastively identifiable, proved from the stream {2n, 2n+1} valid for both supports as in the source.",
         "components": [
           {"id": "contrastive-identification-subset-text-identification", "summary": "Every contrastively identifiable proper nontrivial class is text identifiable.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
-          {"id": "strictness-on-uus-classes", "summary": "Some UUS class is text identifiable but not contrastively identifiable.", "coverage": "none", "disposition": "candidate", "reason_codes": ["strictness-wrapper-not-packaged"]}
+          {"id": "strictness-on-uus-classes", "summary": "Some UUS class is text identifiable but not contrastively identifiable.", "coverage": "full", "disposition": "maintained", "reason_codes": []}
         ]
       },
       "lean_links": [
@@ -316,6 +333,24 @@
           "covers_components": ["contrastive-identification-subset-text-identification"],
           "interface": {"universe": "nonempty-countable-infinite-type", "presentation": "synthetic-oriented-contrastive-prefix-from-positive-text", "access": "semantic-identifier-and-enumeration-from-countability", "computability": "noncomputable-semantic", "output": "text-identifiability-implication"},
           "notes": "The endpoint covers only inclusion. The disjoint hierarchy witness is related but is not relabeled as a direct strictness theorem."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.lemma_4_6",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-specialization",
+          "covers_components": ["contrastive-identification-subset-text-identification", "strictness-on-uus-classes"],
+          "notes": "Inclusion on every nonempty countable infinite type; the strictness witness is the disjoint even/odd family over Nat."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.lemma_4_6_strictness",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-specialization",
+          "covers_components": ["strictness-on-uus-classes"],
+          "notes": "Infinite proper nontrivial supports, TextIdentifiable and not ContrastivelyIdentifiable, for the disjoint family over Nat."
         }
       ],
       "relations": [{"type": "related-to", "target": "claim:lhjg26:theorem-5-13-clean-diamond", "notes": "The same inclusion is one edge of the later hierarchy theorem; the missing strict wrapper is tracked in both source contexts."}],
@@ -409,17 +444,17 @@
       "tags": ["closure-dimension", "nonuniform-contrastive-generation", "uniform-contrastive-generation"],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "partial",
+        "coverage": "full",
         "disposition": "maintained",
-        "reason_codes": ["bottom-sentinel-reencoded", "numerical-extended-dimension-not-packaged"],
-        "notes": "Lean faithfully exposes the finite semantic predicates used by the theorems, but encodes an inconsistent closure as the empty set plus a separate nonempty-version guard and does not package one value in Nat union infinity.",
+        "reason_codes": [],
+        "notes": "Lean exposes the finite semantic predicates used by the theorems. Results/Packaged.lean adds the source's own forms: contrastiveClosureOrBot returns the distinguished WithBot value for an inconsistent edge set, contrastiveClosureDimension is the single supremum in Nat union infinity (empty supremum 0), and bridge theorems identify both with the existing unorderedClosure, IsContrastivelyHollow, AtMost, Finite and Equals predicates.",
         "components": [
           {"id": "edge-version-space-and-consistent-closure", "summary": "A finite unordered edge set selects the crossing-consistent hypotheses and, when nonempty, their common positive intersection.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
-          {"id": "inconsistent-version-bottom-sentinel", "summary": "An empty edge version space returns a distinguished bottom value rather than an ordinary set.", "coverage": "none", "disposition": "out-of-current-scope", "reason_codes": ["bottom-sentinel-reencoded"]},
+          {"id": "inconsistent-version-bottom-sentinel", "summary": "An empty edge version space returns a distinguished bottom value rather than an ordinary set.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
           {"id": "uniform-distinct-edge-threshold", "summary": "One generator succeeds for every target after one class-wide threshold in the number of distinct observed edges.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
           {"id": "target-dependent-nonuniform-threshold", "summary": "One generator has a finite target-dependent distinct-edge threshold for every target.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
           {"id": "hollow-set-and-finite-dimension-predicates", "summary": "Hollowness means every forced positive is already incident to the observed edges, with predicates for finite upper bounds and exact finite values.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
-          {"id": "single-extended-natural-dimension-value", "summary": "One Nat-union-infinity value records the supremum, including empty, finite, and infinite cases.", "coverage": "none", "disposition": "out-of-current-scope", "reason_codes": ["numerical-extended-dimension-not-packaged"]}
+          {"id": "single-extended-natural-dimension-value", "summary": "One Nat-union-infinity value records the supremum, including empty, finite, and infinite cases.", "coverage": "full", "disposition": "maintained", "reason_codes": []}
         ]
       },
       "lean_links": [
@@ -482,6 +517,42 @@
           "covers_components": ["hollow-set-and-finite-dimension-predicates"],
           "interface": {"universe": "arbitrary-type", "presentation": "finite-unordered-edge-witnesses", "access": "upper-bound-and-least-bound-predicates", "computability": "proposition-level", "output": "exact-finite-closure-dimension"},
           "notes": "Represents finite exact values without constructing a single extended-natural supremum."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.contrastiveClosureOrBot",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["edge-version-space-and-consistent-closure", "inconsistent-version-bottom-sentinel"],
+          "notes": "WithBot (Set alpha): the intersection of consistent supports, or the added bottom value when the edge version space is empty."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.definition_5_3_hollow_iff_closureOrBot",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": ["inconsistent-version-bottom-sentinel", "hollow-set-and-finite-dimension-predicates"],
+          "notes": "Hollowness in the source's terms: the closure is a set C, not bottom, with C minus the incident vertices empty."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.contrastiveClosureDimension",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["single-extended-natural-dimension-value"],
+          "notes": "The supremum in ENat of the cardinalities of hollow finite unordered edge sets; the empty supremum is 0."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.definition_5_3_dimension_eq_iff",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": ["single-extended-natural-dimension-value", "hollow-set-and-finite-dimension-predicates"],
+          "notes": "CDelta(H) = d is the existing ContrastiveClosureDimensionEquals; companion theorems cover the le, lt-top and eq-top cases."
         }
       ],
       "relations": [],
@@ -555,6 +626,15 @@
           "covers_components": ["least-positive-threshold"],
           "interface": {"universe": "arbitrary-nonempty-type", "presentation": "positive-distinct-edge-thresholds", "access": "exact-finite-dimension-certificate", "computability": "proposition-level", "output": "least-positive-threshold-d-plus-one"},
           "notes": "Restricting comparison to positive thresholds retains the source's positive-round intent and removes the zero-prefix ambiguity."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.theorem_5_4_closure_dimension_value",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes-stronger-result",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-generalization",
+          "covers_components": ["qualitative-finite-dimension-equivalence", "least-positive-threshold"],
+          "notes": "Theorem 5.4 stated with the single value CDelta(H) in ENat: uniform generation iff CDelta(H) < infinity, and CDelta(H) = d gives least positive threshold d + 1. Not part of the reviewed Overview."
         }
       ],
       "relations": [{"type": "depends-on", "target": "claim:lhjg26:definitions-5-1-5-3-closure-dimension-interfaces", "notes": "The theorem is stated through the closure, hollowness, dimension, and uniform-threshold interfaces."}],
@@ -611,13 +691,13 @@
       "tags": ["contrastive-generation", "eventual-core", "punctured-support"],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "partial",
+        "coverage": "full",
         "disposition": "maintained",
-        "reason_codes": ["unbounded-hollow-witnesses-not-formalized"],
-        "notes": "Lean proves the arithmetic punctured class generatable, but has no declaration giving its explicit hollow E_n witnesses or infinite closure dimension.",
+        "reason_codes": [],
+        "notes": "Results/Packaged.lean states Example 5.7 for any injective enumeration a of A and any b outside A: the class is contrastively generatable, each displayed E_n = {{a_i, b} : i < n} is hollow with exactly n edges, CDelta = infinity, and the class is not uniformly generatable. The arithmetic punctured family is the instance a m = 2m, b = 1.",
         "components": [
           {"id": "punctured-class-contrastively-generatable", "summary": "The punctured-support class belongs to ordinary contrastive generation by an eventual core.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
-          {"id": "punctured-class-infinite-closure-dimension", "summary": "For every n the displayed n-edge set is hollow, so the closure dimension is infinite.", "coverage": "none", "disposition": "candidate", "reason_codes": ["unbounded-hollow-witnesses-not-formalized"]}
+          {"id": "punctured-class-infinite-closure-dimension", "summary": "For every n the displayed n-edge set is hollow, so the closure dimension is infinite.", "coverage": "full", "disposition": "maintained", "reason_codes": []}
         ]
       },
       "lean_links": [
@@ -630,6 +710,33 @@
           "covers_components": ["punctured-class-contrastively-generatable"],
           "interface": {"universe": "natural-numbers", "presentation": "arbitrary-valid-oriented-contrastive-presentations", "access": "explicit-even-number-eventual-core", "computability": "noncomputable-semantic-generator", "output": "contrastive-generatability-of-the-punctured-family"},
           "notes": "The even-number spine and its one-point punctures instantiate the source's abstract A and a_m construction."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.example_5_7",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["punctured-class-contrastively-generatable", "punctured-class-infinite-closure-dimension"],
+          "notes": "General A = range a with a injective and b not in A; also derives failure of uniform generation via Theorem 5.4."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.example_5_7_hollow",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["punctured-class-infinite-closure-dimension"],
+          "notes": "Each displayed E_n is contrastively hollow and has cardinality n."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.example_5_7_puncturedFamily",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-specialization",
+          "covers_components": ["punctured-class-infinite-closure-dimension"],
+          "notes": "The existing arithmetic punctured family has infinite closure dimension and is not uniformly generatable."
         }
       ],
       "relations": [{"type": "specializes", "target": "claim:lhjg26:definition-5-10-proposition-5-11-eventual-core", "notes": "The class is generated by the eventual-core sufficiency proposition."}],
@@ -687,17 +794,45 @@
       "tags": ["augmented-support", "contrastive-identification", "source-qualification"],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": ["augmented-support-example-not-formalized", "false-printed-incomparability-step"],
-        "notes": "Neither the literal nor repaired augmented family is formalized. Lean's punctured family proves related hierarchy separations but does not cover this source example.",
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": ["false-printed-incomparability-step"],
+        "notes": "Results/Packaged.lean formalizes the augmented family A, A union {b m}: safe-core generation under the printed assumption (A infinite), and the appendix's repaired separation (A and B = range b disjoint, b injective, a point outside A union B) giving a UUS proper nontrivial class that is contrastively generatable but not contrastively identifiable. The false printed incomparability of h-infinity and h-m is not formalized.",
         "components": [
-          {"id": "augmented-class-safe-core-generation", "summary": "The shared infinite core makes the augmented class contrastively generatable.", "coverage": "none", "disposition": "candidate", "reason_codes": ["augmented-support-example-not-formalized"]},
+          {"id": "augmented-class-safe-core-generation", "summary": "The shared infinite core makes the augmented class contrastively generatable.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
           {"id": "printed-h-infinity-h-m-incomparability", "summary": "The source claims h-infinity and each augmented h-m are incomparable and form a non-covering barrier.", "coverage": "none", "disposition": "not-planned", "reason_codes": ["false-printed-incomparability-step"]},
-          {"id": "appendix-strengthened-augmented-separation", "summary": "Under disjoint infinite A and B with a nonempty exterior, distinct augmented supports witness contrastive nonidentifiability.", "coverage": "none", "disposition": "candidate", "reason_codes": ["appendix-repair-not-formalized"]}
+          {"id": "appendix-strengthened-augmented-separation", "summary": "Under disjoint infinite A and B with a nonempty exterior, distinct augmented supports witness contrastive nonidentifiability.", "coverage": "full", "disposition": "maintained", "reason_codes": []}
         ]
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.example_5_9_safe_core",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["augmented-class-safe-core-generation"],
+          "notes": "Only A infinite is assumed, as in the printed example; the proof is Proposition 5.8 with every support containing A."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.example_5_9_not_contrastivelyIdentifiable",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes-stronger-result",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-generalization",
+          "covers_components": ["appendix-strengthened-augmented-separation"],
+          "notes": "Countable example type; only A nonempty (not infinite), b injective, A disjoint from range b, and a point outside A union range b. Uses the non-covering barrier between A union {b 0} and A union {b 1}."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.example_5_9",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["augmented-class-safe-core-generation", "appendix-strengthened-augmented-separation"],
+          "notes": "The appendix's repaired witness: infinite proper nontrivial supports, contrastively generatable, not contrastively identifiable."
+        }
+      ],
       "relations": [{"type": "related-to", "target": "claim:lhjg26:theorem-5-13-clean-diamond", "notes": "The appendix uses the strengthened augmented construction for one strict hierarchy edge; Lean instead uses the punctured class."}],
       "audit_refs": [{"kind": "ai-statement-faithfulness", "path": "GenLimitLean/AuditRecords/Paper28_ContrastiveGeneration/evidence/source-comparison.md", "locator": "Sections 5.8 and 12.1", "scope": "Records the literal contradiction, the missing complement assumption, the appendix repair, and the distinct Lean witness."}]
     },
@@ -766,8 +901,27 @@
       "assumptions": ["finite-nonempty-hypothesis-family", "proper-nontrivial-hypotheses"],
       "tags": ["common-crossing-graph", "finite-family-confusability", "shared-presentation"],
       "novelty": "published-result-claim",
-      "formalization": {"coverage": "none", "disposition": "candidate", "reason_codes": ["finite-family-coverage-criterion-not-formalized"], "notes": "Lean formalizes only the two-hypothesis coverage criterion and accepts a shared stream as a certificate in Proposition 5.12.", "components": []},
-      "lean_links": [],
+      "formalization": {"coverage": "full", "disposition": "maintained", "reason_codes": [], "notes": "Results/Packaged.lean defines the vertex set of the family common crossing graph and proves the criterion for any finite family (Finset of supports), with an explicit union point and enumeration as in lemma_4_4, and on a countable example type for a family with nonempty union.", "components": []},
+      "lean_links": [
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.proposition_B_1",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes-stronger-result",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Arbitrary example type with a supplied point of the union and an enumeration covering it."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.proposition_B_1_countable",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Countable example type; the union of the supports is nonempty."
+        }
+      ],
       "relations": [{"type": "related-to", "target": "claim:lhjg26:lemma-4-4-shared-presentation", "notes": "Lemma 4.4 is the pairwise special case but does not formalize the finite-family graph."}],
       "audit_refs": [{"kind": "ai-statement-faithfulness", "path": "GenLimitLean/AuditRecords/Paper28_ContrastiveGeneration/evidence/source-comparison.md", "locator": "Sections 3.3, 6.5, and 13", "scope": "Records the finite-family criterion as absent from the target declaration set."}]
     },
@@ -1053,17 +1207,45 @@
       "tags": ["confusability", "finite-family-confusability", "membership-pattern"],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": ["membership-pattern-criterion-not-formalized", "higher-order-witness-not-formalized"],
-        "notes": "Lean has the downstream finite-family contradiction once a shared stream is supplied, but no family graph, pattern criterion, or six-cell witness.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Results/Packaged.lean proves Proposition D.1 for an indexed family Fin r -> Set alpha (r > 0, nonempty supports, countable type) with Boolean membership patterns, and Example D.2 on Nat with the six residue cells modulo 6: an explicit complementary-cell stream is shared by all three supports, pairwise intersections are infinite, the triple intersection is empty, (D.1) holds, and Proposition 5.12 rules out contrastive generation for any class containing the three supports.",
         "components": [
-          {"id": "membership-pattern-complement-criterion", "summary": "A finite family has a shared presentation exactly when every realized nonzero pattern has a realized complement.", "coverage": "none", "disposition": "candidate", "reason_codes": ["membership-pattern-criterion-not-formalized"]},
-          {"id": "six-cell-higher-order-witness", "summary": "Six infinite complementary membership cells give a shared presentation for three hypotheses with empty triple intersection.", "coverage": "none", "disposition": "candidate", "reason_codes": ["higher-order-witness-not-formalized"]},
-          {"id": "pairwise-analysis-insufficiency", "summary": "Infinite pairwise intersections do not prevent a finite-family obstruction to contrastive generation.", "coverage": "none", "disposition": "candidate", "reason_codes": ["higher-order-witness-not-formalized"]}
+          {"id": "membership-pattern-complement-criterion", "summary": "A finite family has a shared presentation exactly when every realized nonzero pattern has a realized complement.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
+          {"id": "six-cell-higher-order-witness", "summary": "Six infinite complementary membership cells give a shared presentation for three hypotheses with empty triple intersection.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
+          {"id": "pairwise-analysis-insufficiency", "summary": "Infinite pairwise intersections do not prevent a finite-family obstruction to contrastive generation.", "coverage": "full", "disposition": "maintained", "reason_codes": []}
         ]
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.proposition_D_1",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes-stronger-result",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-generalization",
+          "covers_components": ["membership-pattern-complement-criterion"],
+          "notes": "Assumes only nonempty supports (not proper nontrivial) and r > 0 on a countable type."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.example_D_2_criterion",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-specialization",
+          "covers_components": ["six-cell-higher-order-witness"],
+          "notes": "The six-cell family on Nat satisfies (D.1)."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.example_D_2",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-specialization",
+          "covers_components": ["six-cell-higher-order-witness", "pairwise-analysis-insufficiency"],
+          "notes": "X = Nat with cells given by residues modulo 6."
+        }
+      ],
       "relations": [{"type": "depends-on", "target": "claim:lhjg26:proposition-5-12-finite-family-obstruction", "notes": "The example invokes Proposition 5.12 after establishing a shared presentation and empty triple intersection."}],
       "audit_refs": [{"kind": "ai-statement-faithfulness", "path": "GenLimitLean/AuditRecords/Paper28_ContrastiveGeneration/evidence/source-comparison.md", "locator": "Sections 3.3, 6.5, 13, and 16.2", "scope": "Records all family-scale membership-pattern material as unformalized."}]
     },
@@ -1378,12 +1560,12 @@
       "formalization": {
         "coverage": "partial",
         "disposition": "maintained",
-        "reason_codes": ["fixed-enumeration-tie-break-not-formalized", "computability-not-certified"],
-        "notes": "Lean defines the exact statistic and an arbitrary classical minimum-count selector. It neither fixes the source enumeration tie-break nor proves computability, oracle-free execution, or a runtime bound.",
+        "reason_codes": ["computability-not-certified"],
+        "notes": "Lean defines the exact statistic and an arbitrary classical minimum-count selector. Results/Packaged.lean adds the printed tie-break on Nat (the least minimizer in the natural order) as an ordinary compiled definition, proves its specification and its correctness for every finite corruption budget, and evaluates it on Example 6.7 by decide. No Computable certificate, oracle-free execution theorem, or runtime bound is proved.",
         "components": [
           {"id": "finite-prefix-absence-statistic", "summary": "For each candidate x, count prefix indices whose observed pair is not incident to x.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
           {"id": "minimum-over-observed-endpoints", "summary": "Return some observed endpoint attaining the minimum absence count.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
-          {"id": "fixed-enumeration-tie-breaking", "summary": "Among tied minimizers, choose the first in one fixed enumeration of the example space.", "coverage": "none", "disposition": "candidate", "reason_codes": ["fixed-enumeration-tie-break-not-formalized"]},
+          {"id": "fixed-enumeration-tie-breaking", "summary": "Among tied minimizers, choose the first in one fixed enumeration of the example space.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
           {"id": "computable-oracle-free-procedure", "summary": "The named algorithm is certified computable and uses no class oracle, with an effective finite-prefix execution interface.", "coverage": "none", "disposition": "candidate", "reason_codes": ["computability-not-certified"]}
         ]
       },
@@ -1407,6 +1589,25 @@
           "covers_components": ["minimum-over-observed-endpoints"],
           "interface": {"universe": "natural-numbers", "presentation": "finite-oriented-edge-history", "access": "finite-seen-endpoint-set-and-absence-count", "computability": "noncomputable-classical-minimizer-choice", "output": "some-minimum-absence-endpoint"},
           "notes": "The choice among tied minimizers is deliberately arbitrary, so this does not implement the fixed-enumeration algorithm literally."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.absenceCountTieBreakIdentifier",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "implements-construction",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["minimum-over-observed-endpoints", "fixed-enumeration-tie-breaking"],
+          "interface": {"universe": "natural-numbers", "presentation": "finite-oriented-edge-history", "access": "finite-seen-endpoint-set-and-absence-count", "computability": "compiled-definition-without-computable-certificate", "output": "least-minimum-absence-endpoint"},
+          "notes": "Among observed endpoints of minimum absence count, outputs the least natural number; a compiled definition, not noncomputable."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.absenceCountTieBreakIdentifier_spec",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["minimum-over-observed-endpoints", "fixed-enumeration-tie-breaking"],
+          "notes": "On a nonempty prefix the output is an observed endpoint, minimizes the absence count, and is the least such minimizer."
         }
       ],
       "relations": [{"type": "implementation-variant-of", "target": "claim:lhjg26:theorem-6-6-co-singleton-recovery", "notes": "The theorem proves semantic correctness of the named Lean minimizer for every finite corruption budget."}],
@@ -1440,6 +1641,15 @@
           "covers_components": [],
           "interface": {"universe": "natural-numbers", "presentation": "every-finitely-corrupted-oriented-co-singleton-stream", "access": "finite-prefix-absence-count-minimizer-independent-of-budget", "computability": "noncomputable-semantic-identifier", "output": "eventual-stabilization-to-the-true-hole-for-all-k"},
           "notes": "This post-audit repair exposes the concrete witness already used by the existential theorem, without adding assumptions or oracle access."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.theorem_6_6_algorithm_1",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes-stronger-result",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "Fin-CtrId for the co-singleton class witnessed by Algorithm 1 with the printed fixed-enumeration tie-break; follows from absenceMinimizer_finitely_identifies, which covers every minimizer-selecting identifier."
         }
       ],
       "relations": [
@@ -1464,14 +1674,14 @@
       "tags": ["absence-count", "co-singleton-class", "worked-trace"],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "partial",
+        "coverage": "full",
         "disposition": "maintained",
-        "reason_codes": ["example-extension-asymptotic-not-packaged"],
-        "notes": "Lean checks the exact finite trace and strengthens its minimizer conclusion to uniqueness over all seen endpoints. General helper lemmas imply related asymptotics, but no Example 6.7-specific extension theorem is exposed.",
+        "reason_codes": [],
+        "notes": "Lean checks the exact finite trace and strengthens its minimizer conclusion to uniqueness over all seen endpoints. Results/Packaged.lean adds the extension statement (along every 1-corrupted presentation of h_3 extending the prefix, the count of 3 stays at most 1 and every other count diverges), a concrete extension showing it is not vacuous, and the printed algorithm's output 3 on the prefix.",
         "components": [
           {"id": "displayed-six-value-count-vector", "summary": "The six observed candidates have absence counts 4, 5, 5, 1, 4, and 5.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
           {"id": "hole-three-unique-minimizer", "summary": "Candidate three is the unique minimum-absence endpoint after the displayed prefix.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
-          {"id": "all-extension-asymptotic", "summary": "Along every valid extension the true count remains bounded while each false center's count diverges.", "coverage": "none", "disposition": "candidate", "reason_codes": ["example-extension-asymptotic-not-packaged"]}
+          {"id": "all-extension-asymptotic", "summary": "Along every valid extension the true count remains bounded while each false center's count diverges.", "coverage": "full", "disposition": "maintained", "reason_codes": []}
         ]
       },
       "lean_links": [
@@ -1494,6 +1704,33 @@
           "covers_components": ["hole-three-unique-minimizer"],
           "interface": {"universe": "natural-numbers", "presentation": "explicit-six-edge-history", "access": "finite-seen-endpoint-set", "computability": "kernel-decision-procedure", "output": "strict-minimum-against-every-other-seen-endpoint"},
           "notes": "The source says the algorithm identifies s=3; Lean exposes uniqueness explicitly."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.example_6_7_extension_asymptotics",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["all-extension-asymptotic"],
+          "notes": "Extensions are 1-corrupted contrastive presentations of the co-singleton h_3 whose first six pairs are the displayed prefix."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.example_6_7_extension_exists",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "provides-core",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "related-materially-different",
+          "covers_components": ["all-extension-asymptotic"],
+          "notes": "Non-vacuity: the displayed prefix extends to a 1-corrupted presentation of h_3."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.example_6_7_algorithm_1_output",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["hole-three-unique-minimizer"],
+          "notes": "Algorithm 1 with the printed tie-break outputs 3 on the displayed prefix (checked by decide)."
         }
       ],
       "relations": [{"type": "related-to", "target": "claim:lhjg26:algorithm-1-absence-count", "notes": "This is the finite worked trace of Algorithm 1."}],
@@ -1551,20 +1788,57 @@
       "source_assessment": {"status": "no-known-issue", "notes": "The proposed interfaces and the co-singleton identify-then-generate implication are mathematically coherent, but they are outside the current Lean API."},
       "result_kinds": ["corrupted-generation", "definition", "identify-then-generate"],
       "assumptions": ["finite-contrastive-corruption", "co-singleton-class"],
-      "tags": ["corrupted-presentation", "contrastive-generation", "source-only-gap"],
+      "tags": ["corrupted-presentation", "contrastive-generation"],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": ["corrupted-generation-interface-not-formalized", "corrupted-generation-result-not-formalized"],
-        "notes": "The repository formalizes corrupted identification but exposes no corrupted-generation predicate or identify-then-generate bridge for that predicate.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Results/Packaged.lean defines k-CtrGen and Fin-CtrGen over the existing k-corrupted contrastive presentations (budget 0 is ordinary contrastive generation), proves the identify-then-generate lift Fin-CtrId to Fin-CtrGen (and k-CtrId to k-CtrGen) for UUS indexed families, and derives Remark E.2 for the co-singleton class from Theorem 6.6. The open question of a robust closure dimension is not a theorem and is not formalized.",
         "components": [
-          {"id": "k-corrupted-contrastive-generation-interface", "summary": "Define generation success against every k-corrupted contrastive presentation.", "coverage": "none", "disposition": "candidate", "reason_codes": ["corrupted-generation-interface-not-formalized"]},
-          {"id": "finite-corruption-contrastive-generation-interface", "summary": "Define one learner that succeeds for every finite contrastive corruption budget.", "coverage": "none", "disposition": "candidate", "reason_codes": ["corrupted-generation-interface-not-formalized"]},
-          {"id": "co-singleton-identify-then-generate-lift", "summary": "The co-singleton family is finitely corruption contrastively generatable by robust identification followed by target generation.", "coverage": "none", "disposition": "candidate", "reason_codes": ["corrupted-generation-result-not-formalized"]}
+          {"id": "k-corrupted-contrastive-generation-interface", "summary": "Define generation success against every k-corrupted contrastive presentation.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
+          {"id": "finite-corruption-contrastive-generation-interface", "summary": "Define one learner that succeeds for every finite contrastive corruption budget.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
+          {"id": "co-singleton-identify-then-generate-lift", "summary": "The co-singleton family is finitely corruption contrastively generatable by robust identification followed by target generation.", "coverage": "full", "disposition": "maintained", "reason_codes": []}
         ]
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.KContrastivelyGeneratable",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["k-corrupted-contrastive-generation-interface"],
+          "notes": "Built from KCorruptedGeneratesFrom: eventual unseen positives on every k-corrupted contrastive presentation."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.FinitelyCorruptionContrastivelyGeneratable",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["finite-corruption-contrastive-generation-interface"],
+          "notes": "One generator for every finite corruption budget."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.remark_E_2",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["co-singleton-identify-then-generate-lift"],
+          "notes": "The co-singleton class over Nat is in Fin-CtrGen."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.remark_E_2_identify_then_generate",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.Packaged",
+          "role": "formalizes-stronger-result",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "strengthened",
+          "covers_components": ["co-singleton-identify-then-generate-lift"],
+          "notes": "The general template: Fin-CtrId of a UUS indexed family gives Fin-CtrGen of its range."
+        }
+      ],
       "relations": [
         {"type": "related-to", "target": "claim:lhjg26:theorem-6-6-co-singleton-recovery", "notes": "Remark E.2 proposes applying the robust identifier before switching to generation from its recovered co-singleton index."}
       ],
@@ -1581,23 +1855,51 @@
         {"edition": "arxiv-2605-06211-v1", "locator": "Definition E.3", "item_kind": "definition", "pages": "22", "section": "Appendix E.2"},
         {"edition": "arxiv-2605-06211-v1", "locator": "Statistical directions following Definition E.3", "item_kind": "prose", "pages": "22", "section": "Appendix E.2"}
       ],
-      "source_assessment": {"status": "not-assessed", "notes": "The distributional interface is a proposal and the subsequent phase-transition, spectral, and convergence-rate discussion is deliberately exploratory rather than an exact theorem with fixed hypotheses."},
+      "source_assessment": {"status": "accepted-with-qualification", "notes": "Definition E.3 and its almost-sure positive-side coverage criterion are exact and correct for a countable example space with pair distributions on the discrete pair space; they are proved in Lean. The subsequent phase-transition, spectral, and convergence-rate discussion is deliberately exploratory rather than an exact theorem with fixed hypotheses and is not assessed as a claim."},
       "result_kinds": ["probabilistic-presentation", "statistical-research-direction"],
       "assumptions": ["iid-oriented-pair-sampling", "pair-distribution"],
-      "tags": ["probabilistic-generation", "random-presentation", "source-only-gap"],
+      "tags": ["probabilistic-generation", "random-presentation"],
       "novelty": "published-informal-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": ["probability-interface-not-formalized", "statistical-claims-underspecified"],
-        "notes": "The current paper-facing Lean development is deterministic and contains neither a probability-space presentation API nor formal statistical-rate statements.",
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": ["statistical-claims-underspecified"],
+        "notes": "Results/RandomPresentations.lean defines a mu-random contrastive presentation (independent pairs of law mu on unordered pairs, every positive-mass pair crossing h) and proves on a countable type that positive-side coverage holds almost surely iff every positive lies in a pair of positive mass (second Borel-Cantelli lemma), and that the stream is then almost surely a valid presentation. The statistical programme has no Lean statement.",
         "components": [
-          {"id": "mu-random-contrastive-presentation", "summary": "A random contrastive presentation is an iid stream of oriented pairs sampled from a distribution mu.", "coverage": "none", "disposition": "candidate", "reason_codes": ["probability-interface-not-formalized"]},
-          {"id": "almost-sure-positive-side-coverage-criterion", "summary": "Almost-sure coverage of each positive example is governed by its positive-coordinate marginal support.", "coverage": "none", "disposition": "candidate", "reason_codes": ["probability-interface-not-formalized", "statistical-claims-underspecified"]},
+          {"id": "mu-random-contrastive-presentation", "summary": "A random contrastive presentation is an iid stream of oriented pairs sampled from a distribution mu.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
+          {"id": "almost-sure-positive-side-coverage-criterion", "summary": "Almost-sure coverage of each positive example is governed by its positive-coordinate marginal support.", "coverage": "full", "disposition": "maintained", "reason_codes": []},
           {"id": "phase-transition-spectral-and-rate-program", "summary": "Study phase transitions, graph or operator spectra, and convergence or sample-complexity rates for random contrastive data.", "coverage": "none", "disposition": "candidate", "reason_codes": ["statistical-claims-underspecified"]}
         ]
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.IsRandomContrastivePresentation",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.RandomPresentations",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": ["mu-random-contrastive-presentation"],
+          "notes": "Random unordered pairs X t on a probability space: measurable, mutually independent, each of law mu; every pair of positive mu-mass crosses h. Pairs are unordered as in the source's [X]^2."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.definition_E_3_almost_sure_coverage",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.RandomPresentations",
+          "role": "formalizes",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "exact",
+          "covers_components": ["almost-sure-positive-side-coverage-criterion"],
+          "notes": "Countable example type and discrete measurable structure on pairs."
+        },
+        {
+          "declaration": "GenLimit.ContrastiveGeneration.Results.definition_E_3",
+          "module": "GenLimit.Paper28_ContrastiveGeneration.Results.RandomPresentations",
+          "role": "formalizes-stronger-result",
+          "source_editions": ["arxiv-2605-06211-v1"],
+          "source_relationship": "strengthened",
+          "covers_components": ["mu-random-contrastive-presentation", "almost-sure-positive-side-coverage-criterion"],
+          "notes": "Adds that every observed pair crosses h almost surely, so the stream is almost surely a valid contrastive presentation exactly under the coverage criterion."
+        }
+      ],
       "relations": [
         {"type": "related-to", "target": "claim:lhjg26:definitions-5-1-5-3-closure-dimension-interfaces", "notes": "The proposed probabilistic program asks for quantitative analogues of the deterministic contrastive-generation interfaces."}
       ],

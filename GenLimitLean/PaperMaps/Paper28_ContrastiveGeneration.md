@@ -72,17 +72,44 @@ The introduction’s fourth main result follows from `Results.infinite_defect_id
 
 This map does not claim a complete formalization of:
 
-- the finite-family common-crossing/membership-pattern criteria and the
-  displayed unbounded hollow witnesses for the punctured family;
-- corrupted generation, random contrastive presentations, probabilistic
-  rates, or spectral claims; or
-- a constructive, oracle-free Algorithm 1 with computable fixed-enumeration
-  tie-breaking and a runtime theorem.
+- a `Computable` certificate, oracle-free execution theorem, or runtime bound
+  for Algorithm 1 (the packaged tie-break identifier below is an ordinary
+  compiled definition, not a certified one);
+- the phase-transition, spectral, and rate programme for random contrastive
+  presentations, which the source states only as an expectation; or
+- the printed Example 5.9's incomparability of `h∞` and `h_m`, which is false
+  (`A ⊊ A ∪ {b_m}`). The appendix adds disjoint infinite sets and a nonempty
+  exterior, and that repaired version is formalized below.
 
-The paper's printed Example 5.9 also needs stronger set assumptions than its
-main-text statement supplies; the appendix adds disjoint infinite sets and a
-nonempty exterior. Lean does not formalize the under-specified printed
-example, and instead uses a different valid punctured-family witness.
+## Added results (December 2026)
+
+Two further modules close most of the remaining registry items. Both are
+imported by the umbrella, use the namespace
+`GenLimit.ContrastiveGeneration.Results`, and are outside the human-reviewed
+Overview.
+
+[Results/Packaged.lean](../GenLimit/Paper28_ContrastiveGeneration/Results/Packaged.lean):
+
+| Paper item | Lean declaration |
+|---|---|
+| Lemma 4.4, final sentence | `lemma_4_4_mutual_nonEliminable`, `lemma_4_4_mutual_nonEliminable_not_identifiable` |
+| Lemma 4.6, strictness | `lemma_4_6_strictness`, `lemma_4_6` (disjoint even/odd family over `ℕ`) |
+| Definition 5.1, bottom value | `contrastiveClosureOrBot` (`WithBot (Set α)`), `definition_5_3_hollow_iff_closureOrBot` |
+| Definition 5.3, value in `ℕ ∪ {∞}` | `contrastiveClosureDimension` (`ℕ∞`), `definition_5_3_dimension_eq_iff` and the `le`, `lt_top`, `eq_top` variants, `theorem_5_4_closure_dimension_value` |
+| Example 5.7 | `example_5_7` (any injective `a`, `b ∉ range a`), `example_5_7_hollow`, `example_5_7_puncturedFamily` |
+| Example 5.9 | `augmentedSupportFamily`, `example_5_9_safe_core`, `example_5_9_not_contrastivelyIdentifiable`, `example_5_9` |
+| Proposition B.1 | `familyCommonVertices`, `proposition_B_1`, `proposition_B_1_countable` |
+| Proposition D.1, Example D.2 | `MembershipPatternCriterion`, `proposition_D_1`, `sixCellSupport`, `sixCellStream`, `example_D_2` |
+| Algorithm 1, tie-break | `absenceCountTieBreakIdentifier`, `absenceCountTieBreakIdentifier_spec`, `algorithm_1_finitely_identifies`, `theorem_6_6_algorithm_1` |
+| Example 6.7, extensions | `example_6_7_extension_asymptotics`, `example_6_7_extension_exists`, `example_6_7_algorithm_1_output` |
+| Definition E.1, Remark E.2 | `KContrastivelyGeneratable`, `FinitelyCorruptionContrastivelyGeneratable`, `definition_E_1_zero_budget`, `remark_E_2_identify_then_generate`, `remark_E_2` |
+
+[Results/RandomPresentations.lean](../GenLimit/Paper28_ContrastiveGeneration/Results/RandomPresentations.lean)
+formalizes Definition E.3: `IsRandomContrastivePresentation` (independent
+unordered pairs of law `μ`, every pair of positive mass crossing `h`), and
+`definition_E_3_almost_sure_coverage` / `definition_E_3` (on a countable type,
+positive-side coverage holds almost surely iff every positive lies in a pair of
+positive mass; proved with the second Borel–Cantelli lemma).
 
 ## Difficulty and assumption boundary
 
