@@ -34,7 +34,31 @@ theorem exists_minimal_finite_subfamily {C F : Set (Set X)} (hF : F ⊆ infClosu
     ∃ G : Finset (Set X), (↑G : Set (Set X)) ⊆ F ∧ 2 ≤ G.card ∧
       (⋂₀ (↑G : Set (Set X))).Finite ∧
       ∀ K ∈ G, (⋂₀ (↑(G.erase K) : Set (Set X))).Infinite := by
-  sorry
+  have hex : ∃ k, ∃ G : Finset (Set X), (↑G : Set (Set X)) ⊆ F ∧ G.Nonempty ∧
+      (⋂₀ (↑G : Set (Set X))).Finite ∧ G.card = k := by
+    obtain ⟨G, h1, h2, h3⟩ := h
+    exact ⟨G.card, G, h1, h2, h3, rfl⟩
+  obtain ⟨G, hGF, hGne, hGfin, hGk⟩ := Nat.find_spec hex
+  have hmin : ∀ G' : Finset (Set X), (↑G' : Set (Set X)) ⊆ F → G'.Nonempty →
+      (⋂₀ (↑G' : Set (Set X))).Finite → G.card ≤ G'.card := by
+    intro G' h1 h2 h3
+    rw [hGk]
+    exact Nat.find_min' hex ⟨G', h1, h2, h3, rfl⟩
+  have h2 : 2 ≤ G.card := by
+    by_contra hlt
+    have h1 : G.card = 1 := by
+      have := Finset.card_pos.2 hGne
+      omega
+    obtain ⟨K, rfl⟩ := Finset.card_eq_one.1 h1
+    simp only [Finset.coe_singleton, Set.sInter_singleton] at hGfin
+    exact infinite_of_mem_infClosure (hF (hGF (by simp))) hGfin
+  refine ⟨G, hGF, h2, hGfin, fun K hK hfinK => ?_⟩
+  have hne' : (G.erase K).Nonempty := by
+    rw [← Finset.card_pos, Finset.card_erase_of_mem hK]
+    omega
+  have := hmin (G.erase K) (fun L hL => hGF (Finset.mem_of_mem_erase hL)) hne' hfinK
+  rw [Finset.card_erase_of_mem hK] at this
+  omega
 
 open Classical in
 /-- HO2 (Lemma 6.5, first case). A minimal finite subfamily of `C∞∩` with

@@ -395,7 +395,30 @@ theorem lemma_6_5 (h64 : Lemma64InteriorPoint) [Countable X] {C : LanguageClass 
     {n : ℕ} (hn : 1 ≤ n) {ε δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ < 1 / n)
     {A : SetMechanism X n} (hp : IsPrivate ε δ A) (hA : IsUniformGenerator C n A) :
     hfin C ≤ n := by
-  sorry
+  classical
+  rw [lemma_4_8 hU]
+  by_cases hH : HellyAtMost (infClosure C) n
+  · exact hfin_le_of_hellyAtMost hn hH
+  exfalso
+  obtain ⟨F, hF, hFne, hFfin, hsmall⟩ := exists_family_of_not_hellyAtMost hH
+  by_cases hcase : ∃ G : Finset (Set X), (↑G : Set (Set X)) ⊆ F ∧ G.Nonempty ∧
+      (⋂₀ (↑G : Set (Set X))).Finite
+  · obtain ⟨G, hGF, hG2, hGfin, hmin⟩ := exists_minimal_finite_subfamily hF hcase
+    have hcard : n + 1 ≤ G.card := by
+      by_contra hlt
+      push_neg at hlt
+      have hGne : (↑G : Set (Set X)).Nonempty := by
+        rw [Finset.coe_nonempty]
+        exact Finset.card_pos.1 (by omega)
+      exact hsmall _ hGF hGne
+        (by rw [Set.encard_coe_eq_coe_finsetCard]; exact_mod_cast (by omega : G.card ≤ n)) hGfin
+    exact helly_case_finite hn hδ hp hA (hGF.trans hF) hcard hGfin hmin
+  · push_neg at hcase
+    obtain ⟨N, hN, η, hη, hM⟩ := lemma_6_4 h64 hn (le_max_right ε 0) hδ0 hδ
+    obtain ⟨M, hMp, hMacc⟩ := helly_case_infinite hn (hp.mono (le_max_left ε 0) le_rfl) hA hF
+      hFne hFfin (fun G hGF hGne => hcase G hGF hGne) hN hη
+    obtain ⟨y, hy⟩ := hM M hMp
+    linarith [hMacc y]
 
 /-- Lemma 6.6: if `H ⊆ K` in `C∞∩` and `ρ_k(H) ≤ s`, every `k`-ary tree with
 root label `K` of depth at least `s + 1` has a node at most `s` edges below

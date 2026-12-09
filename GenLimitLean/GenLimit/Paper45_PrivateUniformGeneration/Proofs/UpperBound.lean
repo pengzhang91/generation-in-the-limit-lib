@@ -63,7 +63,14 @@ theorem occurring_subset_XiAug {C : LanguageClass X} (hne : C.Nonempty) (hU : UU
     {c h D : ℕ} (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
     (hD : NBDim C = D) (m : ℕ) {n : ℕ} (S : Fin n → X) :
     ∀ σ ∈ occurring C c h D m S, σ ∈ XiAug D := by
-  sorry
+  intro σ hσ
+  simp only [occurring, Finset.mem_image] at hσ
+  obtain ⟨t, -, rfl⟩ := hσ
+  unfold augProfile
+  split_ifs with h1 h2
+  · exact Or.inl (Results.profile_mem_Xi hD h1).1
+  · exact Or.inr rfl
+  · exact Or.inl ⟨List.Pairwise.nil, by simp⟩
 
 /-- UB3. Block lengths of occurring profiles add up to `N(C, m)`. -/
 theorem sum_blockLength (C : LanguageClass X) (c h D m : ℕ) {n : ℕ} (S : Fin n → X) :
