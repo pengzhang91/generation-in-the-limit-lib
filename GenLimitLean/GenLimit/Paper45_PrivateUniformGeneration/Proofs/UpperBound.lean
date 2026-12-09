@@ -159,7 +159,68 @@ theorem selection_utility [Countable X] {C : LanguageClass X} (hne : C.Nonempty)
     (hS : ∃ L ∈ C, Set.range S ⊆ L) (hm : m ≤ (sequenceSample S).card) :
     selectionLaw C c h D m ε S
       {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)} = 1 := by
-  sorry
+  classical
+  have h1 : 1 ≤ h := by
+    have : (1 : ℕ∞) ≤ hfin C := le_iInf₂ fun h' hP => by exact_mod_cast hP.1
+    rw [hh] at this
+    exact_mod_cast this
+  have hh0 : (0 : ℝ) < h := Nat.cast_pos.2 (by omega)
+  have hN : 0 < robustLength c h m := by
+    unfold robustLength
+    apply Nat.ceil_pos.2
+    apply div_pos _ hh0
+    have : (c : ℝ) < m := by exact_mod_cast hcm
+    linarith
+  haveI := isProbabilityMeasure_selectionLaw C (D := D) hN ε S
+  have hD' : NBDim C ≠ ⊤ := by
+    rw [hD]
+    exact ENat.coe_ne_top D
+  obtain ⟨L, hL, hSL⟩ := hS
+  have hgoodQ : ∀ t, t < robustLength c h m →
+      robustClosure C c h (sequenceSample S) t ∈ infClosure C ∧
+        robustClosure C c h (sequenceSample S) t ⊆ commonCore C (sequenceSample S) := by
+    intro t ht
+    have hsize : c + h * t < (sequenceSample S).card := by
+      have h2 : (t : ℝ) < ((m : ℝ) - c) / h := Nat.lt_ceil.1 ht
+      rw [lt_div_iff₀ hh0] at h2
+      have h3 : ((c + h * t : ℕ) : ℝ) < m := by
+        push_cast
+        linarith
+      have h4 : c + h * t < m := by exact_mod_cast h3
+      omega
+    have htle : t ≤ h * t := Nat.le_mul_of_pos_left t h1
+    have hR : (robustFamily C (sequenceSample S) t).Nonempty := by
+      obtain ⟨T, hTS, hTc⟩ := Finset.exists_subset_card_eq
+        (show (sequenceSample S).card - t ≤ (sequenceSample S).card from Nat.sub_le _ _)
+      refine ⟨T, hTS, by omega, L, hL, (Finset.coe_subset.2 hTS).trans ?_⟩
+      rw [coe_sequenceSample]
+      exact hSL
+    refine ⟨Results.lemma_5_10 hne hU hc hfin0 hh hsize hR, ?_⟩
+    obtain ⟨T, hT⟩ := hR
+    unfold robustClosure
+    rw [if_neg (not_le.2 hsize), if_pos ⟨T, hT⟩]
+    exact (Set.biInter_subset_of_mem hT).trans (Results.commonCore_anti hT.1)
+  have hall : ∀ σ ∈ occurring C c h D m S, Measure.dirac (blockCore C c h D m S σ)
+      {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)} = 1 := by
+    intro σ hσ
+    apply Measure.dirac_apply_of_mem
+    have hex : ∃ t, t < robustLength c h m ∧
+        augProfile C D (robustClosure C c h (sequenceSample S) t) = σ := by
+      simp only [occurring, Finset.mem_image, Finset.mem_range] at hσ
+      exact hσ
+    unfold blockCore
+    rw [dif_pos hex]
+    obtain ⟨hQ, hQsub⟩ := hgoodQ _ (Nat.find_spec hex).1
+    unfold augCore
+    rw [if_pos hQ]
+    obtain ⟨hI, hIsub⟩ := Results.iteratedCore_mem hD' hQ
+    exact ⟨infinite_of_mem_infClosure hI, hIsub.trans hQsub⟩
+  calc selectionLaw C c h D m ε S {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)}
+      = selectionLaw C c h D m ε S Set.univ := by
+        simp only [selectionLaw, Measure.coe_finset_sum, Finset.sum_apply, Measure.smul_apply,
+          smul_eq_mul, measure_univ]
+        exact Finset.sum_congr rfl fun σ hσ => by rw [hall σ hσ]
+    _ = 1 := measure_univ
 
 /-- UB9 (Theorem 5.16). -/
 theorem selection_exists [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
