@@ -293,7 +293,52 @@ theorem lemma_5_7 {C : LanguageClass X} {D : ℕ} (hD : NBDim C = D) {H K : Set 
 theorem lemma_5_8 {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {H K : Set X}
     (hH : H ∈ infClosure C) (hK : K ∈ infClosure C) (hHK : H ⊆ K)
     (hprof : profile C H = profile C K) : iteratedCore C H = iteratedCore C K := by
-  sorry
+  suffices ∀ (r : ℕ) (H K : Set X), H ∈ infClosure C → K ∈ infClosure C → H ⊆ K →
+      (rank C K).toNat = r → profile C H = profile C K →
+        iteratedCore C H = iteratedCore C K from
+    this _ H K hH hK hHK rfl hprof
+  intro r
+  induction r using Nat.strong_induction_on with
+  | _ r ih =>
+    intro H K hH hK hHK hr hprof
+    have hsH := profile_spec hD hH
+    have hsK := profile_spec hD hK
+    have hrk : rank C H = rank C K := by
+      have h1 : (profile C H).head? = some (rank C H).toNat := by
+        rw [hsH.1]
+        split_ifs <;> rfl
+      have h2 : (profile C K).head? = some (rank C K).toNat := by
+        rw [hsK.1]
+        split_ifs <;> rfl
+      rw [hprof, h2] at h1
+      have h3 := Option.some.inj h1
+      rw [← ENat.coe_toNat (rank_ne_top hD hH), ← ENat.coe_toNat (rank_ne_top hD hK), h3]
+    obtain ⟨h53a, h53b⟩ := lemma_5_3 hD hH hK hHK hrk
+    rw [hsH.2, hsK.2]
+    by_cases hcK : rank C (core C K) = rank C K
+    · have hcH : rank C (core C H) = rank C H := by
+        by_contra hne
+        have h4 := hprof
+        rw [hsH.1, hsK.1, if_neg hne, if_pos hcK] at h4
+        exact (profile_props hD _ (core C H) (lemma_5_2 hD hH) rfl).2.2 (List.cons.inj h4).2
+      rw [if_pos hcH, if_pos hcK]
+      exact h53b (hcK.trans hrk.symm)
+    · have hcH : rank C (core C H) ≠ rank C H := by
+        intro heq
+        have h4 := hprof
+        rw [hsH.1, hsK.1, if_pos heq, if_neg hcK] at h4
+        exact (profile_props hD _ (core C K) (lemma_5_2 hD hK) rfl).2.2 (List.cons.inj h4).2.symm
+      rw [if_neg hcH, if_neg hcK]
+      have hp' : profile C (core C K) = profile C (core C H) := by
+        have h4 := hprof
+        rw [hsH.1, hsK.1, if_neg hcH, if_neg hcK] at h4
+        exact (List.cons.inj h4).2.symm
+      have hlt : (rank C (core C H)).toNat < r := by
+        have h5 := toNat_rank_core_lt hD hH hcH
+        rw [hrk, hr] at h5
+        exact h5
+      exact (ih _ hlt (core C K) (core C H) (lemma_5_2 hD hK) (lemma_5_2 hD hH) h53a rfl
+        hp').symm
 
 /-! ## Sections 5.2–5.3: robust closures and profile blocks
 
