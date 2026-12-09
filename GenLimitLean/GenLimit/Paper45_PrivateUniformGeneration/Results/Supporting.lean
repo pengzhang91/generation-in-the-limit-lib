@@ -243,10 +243,45 @@ theorem fact_5_6 {d d' : ℕ} (hd : 1 ≤ d) (hdd : d ≤ d') {σ τ : List ℕ}
     (hσ : σ ∈ Xi d) (hτ : τ ∈ Xi d) : ProfLE d' σ τ ↔ ProfLE d σ τ := by
   sorry
 
+/-- Profiles are strictly decreasing, nonempty, with entries in `[1, ρ(K)]`. -/
+theorem profile_props {C : LanguageClass X} (hD : NBDim C ≠ ⊤) :
+    ∀ (r : ℕ) (K : Set X), K ∈ infClosure C → (rank C K).toNat = r →
+      (profile C K).Pairwise (· > ·) ∧ (∀ a ∈ profile C K, 1 ≤ a ∧ a ≤ r) ∧
+        profile C K ≠ [] := by
+  intro r
+  induction r using Nat.strong_induction_on with
+  | _ r ih =>
+    intro K hK hr
+    have h1 := one_le_toNat_rank hD hK
+    rw [(profile_spec hD hK).1]
+    split_ifs with heq
+    · refine ⟨List.pairwise_singleton _ _, fun a ha => ?_, List.cons_ne_nil _ _⟩
+      rw [List.mem_singleton] at ha
+      constructor <;> omega
+    · have hcK := lemma_5_2 hD hK
+      have hlt := toNat_rank_core_lt hD hK heq
+      rw [hr] at hlt
+      obtain ⟨hp, hb, -⟩ := ih _ hlt (core C K) hcK rfl
+      refine ⟨List.pairwise_cons.2 ⟨fun a ha => ?_, hp⟩, fun a ha => ?_, List.cons_ne_nil _ _⟩
+      · have := (hb a ha).2
+        omega
+      · rcases List.mem_cons.1 ha with rfl | ha
+        · constructor <;> omega
+        · have := hb a ha
+          constructor <;> omega
+
 /-- Before Lemma 5.7 (p. 13): every profile lies in `Ξ_{NBDim(C)} ∖ {()}`. -/
 theorem profile_mem_Xi {C : LanguageClass X} {D : ℕ} (hD : NBDim C = D) {K : Set X}
     (hK : K ∈ infClosure C) : profile C K ∈ Xi D ∧ profile C K ≠ [] := by
-  sorry
+  have hD' : NBDim C ≠ ⊤ := by
+    rw [hD]
+    exact ENat.coe_ne_top D
+  obtain ⟨hp, hb, hne⟩ := profile_props hD' _ K hK rfl
+  have hle : (rank C K).toNat ≤ D := by
+    have h1 : rank C K ≤ NBDim C := krank_le_NBDimK hK
+    rw [hD, ← ENat.coe_toNat (rank_ne_top hD' hK)] at h1
+    exact_mod_cast h1
+  exact ⟨⟨hp, fun a ha => ⟨(hb a ha).1, (hb a ha).2.trans hle⟩⟩, hne⟩
 
 /-- Lemma 5.7: profiles are monotone, `H ⊆ K ⇒ profile(K) ⪯ profile(H)`. -/
 theorem lemma_5_7 {C : LanguageClass X} {D : ℕ} (hD : NBDim C = D) {H K : Set X}
@@ -353,7 +388,26 @@ generator for every sample size. -/
 theorem private_generator_of_infinite_intersection [Countable X] {C : LanguageClass X}
     (hne : C.Nonempty) (hU : UUS C) (hinf : (⋂₀ C).Infinite) (n : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ A : SetMechanism X n, IsPrivate 0 δ A ∧ IsUniformGenerator C n A := by
-  sorry
+  let A₀ : SetMechanism X n := ⟨fun _ => Measure.dirac (⋂₀ C), fun _ => inferInstance⟩
+  have hp₀ : IsPrivate 0 0 A₀ := by
+    intro u v _ E _
+    simp [A₀]
+  have hinf₀ : ∀ S, A₀.law S {Z | Z.Infinite} = 1 := fun S =>
+    Measure.dirac_apply_of_mem hinf
+  obtain ⟨κ, B, hκ, hBlaw, hgood, hpB⟩ := exclusion_exists A₀ le_rfl hp₀ hinf₀ hδ
+  refine ⟨B, by simpa using hpB, ?_⟩
+  intro L hL S hinj hSL
+  rw [hBlaw S, Measure.bind_apply (measurableSet_infinite_subset _)
+    (κ S).measurable.aemeasurable]
+  show ∫⁻ K, κ S K {Z | Z.Infinite ∧ Z ⊆ L \ Set.range S} ∂(Measure.dirac (⋂₀ C)) = 1
+  rw [lintegral_dirac' _ ((κ S).measurable_coe (measurableSet_infinite_subset _))]
+  haveI := hκ S
+  apply le_antisymm prob_le_one
+  calc (1 : ℝ≥0∞) = κ S (⋂₀ C) {Z | Z.Infinite ∧ Z ⊆ ⋂₀ C \ Set.range S} :=
+        (hgood S _ hinf).symm
+    _ ≤ κ S (⋂₀ C) {Z | Z.Infinite ∧ Z ⊆ L \ Set.range S} := by
+      refine measure_mono fun Z hZ => ?_
+      exact ⟨hZ.1, hZ.2.trans (Set.diff_subset_diff_left (Set.sInter_subset_of_mem hL))⟩
 
 /-! ## Section 6: lower bounds -/
 
