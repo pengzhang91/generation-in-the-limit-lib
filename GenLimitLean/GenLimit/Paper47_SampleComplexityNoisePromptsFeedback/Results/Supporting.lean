@@ -9,8 +9,9 @@ import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Bridges
 * Section 4's recipe, steps (iii)–(iv).
 * Examples 1–3.
 * The concrete witnesses of Theorems 6, 7 and 9, and the four-language
-  construction of Theorem 13 (its adversary argument and the stronger
-  fixed-budget statement the printed proof establishes).
+  construction of Theorem 13 (its adversary argument). The stronger
+  fixed-budget statement the printed proof establishes,
+  `theorem_13_budget_one`, is a main result in `Results.Overview`.
 * Generic obstructions used by Theorems 8–10 and Corollary 3, threshold
   monotonicity, the left-quotient constructions of Appendix E.1, the
   prefix reduction of Corollary 9, and the facts about `FC(C, f)` used in
@@ -290,14 +291,5 @@ theorem theorem_13_adversary [Countable τ] {A B : Set (List τ)} (hA : A.Infini
   sorry
 
 end FourLanguages
-
-/-- Theorem 13 (p. 23), what the printed proof establishes: already for the
-fixed budget `f = 1` no partial recursive procedure returns a valid
-threshold for every finite list of grammars generating infinite languages. -/
-theorem theorem_13_budget_one :
-    ¬ ∃ A : List CFG.Description →. ℕ, Partrec A ∧
-      ∀ gs : List CFG.Description, (∀ g ∈ gs, (CFG.language g).Infinite) →
-        ∃ m ∈ A gs, FeedbackMGeneratable {L | ∃ g ∈ gs, L = CFG.language g} 1 m := by
-  sorry
 
 end GenLimit.SampleComplexityNPF.Results

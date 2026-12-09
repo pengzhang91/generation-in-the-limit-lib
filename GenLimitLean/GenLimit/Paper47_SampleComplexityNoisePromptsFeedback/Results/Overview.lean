@@ -280,11 +280,27 @@ theorem theorem_6 (n : ℕ) (hn : 4 ≤ n) :
 
 /-- Theorem 13 (pp. 23–24): no algorithm outputs, for every finite list of
 grammars generating infinite languages and every budget `f`, a threshold at
-which the collection is generatable with `f` feedback queries. -/
+which the collection is generatable with `f` feedback queries.
+
+Note (Level 1, 9 Dec 2026): as printed, with `f` part of the input, this
+already follows from P16's `theorem_3_1` at `f = 0` (budget `0` is P16's
+noiseless threshold). The content of the printed proof is the fixed-budget
+statement `theorem_13_budget_one` below. -/
 theorem theorem_13 :
     ¬ ∃ A : List CFG.Description × ℕ →. ℕ, Partrec A ∧
       ∀ (gs : List CFG.Description) (f : ℕ), (∀ g ∈ gs, (CFG.language g).Infinite) →
         ∃ m ∈ A (gs, f), FeedbackMGeneratable {L | ∃ g ∈ gs, L = CFG.language g} f m := by
+  sorry
+
+/-- Theorem 13 (p. 23), what the printed proof establishes: already for the
+fixed budget `f = 1` no partial recursive procedure returns a valid
+threshold for every finite list of grammars generating infinite languages.
+Added as a second main result at the Level-1 check (9 Dec 2026); the
+statement is unchanged from the step-1 supporting statement. -/
+theorem theorem_13_budget_one :
+    ¬ ∃ A : List CFG.Description →. ℕ, Partrec A ∧
+      ∀ gs : List CFG.Description, (∀ g ∈ gs, (CFG.language g).Infinite) →
+        ∃ m ∈ A gs, FeedbackMGeneratable {L | ∃ g ∈ gs, L = CFG.language g} 1 m := by
   sorry
 
 /-- Theorem 14 (p. 24): NFAs with at most `s` states and `f < |C| - 1` give the

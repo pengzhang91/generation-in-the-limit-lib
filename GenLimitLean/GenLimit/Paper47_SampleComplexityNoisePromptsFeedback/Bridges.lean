@@ -1,6 +1,11 @@
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Examples
 import GenLimit.Paper19_EffectOfNoise.Definitions
 import GenLimit.Paper01_LanguageGeneration.Prompted.Strings
+import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Noise
+import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Prompts
+import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Feedback
+import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.PartialOrder
+import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Witnesses
 
 /-!
 # Bridges to the library's noiseless, noisy, prompted and feedback notions
