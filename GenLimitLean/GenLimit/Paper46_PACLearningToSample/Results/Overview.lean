@@ -50,8 +50,8 @@ theorem theorem_5_1 (hnet : EpsNetTheorem) :
           c * ((vcDimC C : ℝ) * (Real.log (1 / ε) + 1) + 1) / ε ≤ N →
             ∀ f ∈ C, (lang f).Nonempty →
               (99 / 100 : ℝ) ≤ probability (samples (uniformOn (lang f)) N)
-                {S | tvDist (A ε S).law (uniformOn (lang f)) ≤ ε} := by
-  sorry
+                {S | tvDist (A ε S).law (uniformOn (lang f)) ≤ ε} :=
+  Proofs.theorem_5_1' hnet
 
 /-! ## Section 6.3: Theorem 6.12 -/
 
@@ -73,8 +73,8 @@ theorem theorem_6_12 {n : ℕ} (hn : 1 ≤ n) (C : Set (Concept (Word n)))
     1 - δ ≤ probability (algorithm2 O x₀ (uniformOn (lang f)) n C.ncard ε δ αhat)
       {hs | hs.length ≤ n + 1 ∧
         1 - ε ≤ probability (uniformOn (lang f)) ↑(interLang hs) ∧
-        mass (interLang hs) ≤ mass (lang f) / alg2Gamma n C.ncard δ} := by
-  sorry
+        mass (interLang hs) ≤ mass (lang f) / alg2Gamma n C.ncard δ} :=
+  Proofs.theorem_6_12' hn C O herm hgen hcount x₀ f hf hne ε δ αhat hε hε1 hδ hδ1 hα hα'
 
 /-! ## Section 6.2: Theorem 6.8 -/
 
@@ -90,8 +90,8 @@ theorem theorem_6_8_core {k : ℕ} (G : Bits k → Bits (2 * k)) (s : Bits k)
     (hN : (1 / ε) * Real.log (1 / δ) ≤ N) :
     1 - δ ≤ probability (samples (uniformOn (lang (blumConcept G s))) N)
       {S | tvDist (uniformOn (lang (blumLearner G s S))) (uniformOn (lang (blumConcept G s))) ≤
-        ε} := by
-  sorry
+        ε} :=
+  Proofs.theorem_6_8_core' G s hne ε δ hε hδ N hN
 
 /-! ## Section 6.5: Theorem 6.20 -/
 
@@ -106,8 +106,8 @@ theorem theorem_6_20_sampling_core (S : UniqueSignatureScheme k ℓ d r) (p : Bi
     (s : Bits r) :
     sigSampler S p s = uniformOn (sigLang S p s) ∧
       mass (sigLang S p s) =
-        (if S.pk s = p then (2 : ℝ) ^ ℓ else 2 ^ (ℓ + d)) / 2 ^ (k + ℓ + d + (r + 1)) := by
-  sorry
+        (if S.pk s = p then (2 : ℝ) ^ ℓ else 2 ^ (ℓ + d)) / 2 ^ (k + ℓ + d + (r + 1)) :=
+  Proofs.theorem_6_20_sampling_core' S p s
 
 /-- Theorem 6.20, item 2 (p. 39), combinatorial core: for every labeled data
 set of size `N` there are at most `2N + 1` candidate descriptions such that
@@ -116,8 +116,8 @@ over `C` is ERM over the candidates. -/
 theorem theorem_6_20_erm_core (S : UniqueSignatureScheme k ℓ d r)
     (data : List (SigPoint k ℓ d r × Bool)) :
     ∃ cands : Finset (Bits k × Bits r), cands.card ≤ 2 * data.length + 1 ∧
-      ∀ p s, ∃ q ∈ cands, ∀ e ∈ data, sigConcept S p s e.1 = sigConcept S q.1 q.2 e.1 := by
-  sorry
+      ∀ p s, ∃ q ∈ cands, ∀ e ∈ data, sigConcept S p s e.1 = sigConcept S q.1 q.2 e.1 :=
+  Proofs.theorem_6_20_erm_core' S data
 
 /-- Theorem 6.20, item 3 (p. 40), without running time: the SQ algorithm of
 the proof asks at most `k + r + 2` queries, all of tolerance `ε/10`, and for
@@ -126,8 +126,8 @@ theorem theorem_6_20_sq_core (S : UniqueSignatureScheme k ℓ d r) (ε : ℝ) (h
     (sigSQProgram S ε).Uses (k + r + 2) (ε / 10) ∧
       ∀ (D : PMF (SigPoint k ℓ d r)) (p : Bits k) (s : Bits r)
         (O : SQuery (SigPoint k ℓ d r) → ℝ → ℝ), IsSTATOracle D (sigConcept S p s) O →
-          LiRamanTewari.predictionRisk D (sigConcept S p s) ((sigSQProgram S ε).run O) ≤ ε := by
-  sorry
+          LiRamanTewari.predictionRisk D (sigConcept S p s) ((sigSQProgram S ε).run O) ≤ ε :=
+  Proofs.theorem_6_20_sq_core' S ε hε
 
 /-- Theorem 6.20, item 3, in the form of Definition 6 (derived). -/
 theorem theorem_6_20_sq_learner (S : UniqueSignatureScheme k ℓ d r) :
@@ -152,8 +152,8 @@ theorem theorem_6_20_forger_core (S : UniqueSignatureScheme k ℓ d r) (s : Bits
     (ms : List (Bits ℓ)) (μ : PMF (SigPoint k ℓ d r))
     (hμ : tvDist μ (uniformOn (sigLang S (S.pk s) s)) ≤ 1 / 4) :
     3 / 4 - (ms.length : ℝ) / 2 ^ ℓ ≤
-      probability μ {z | ∃ m, m ∉ ms ∧ z = (S.pk s, m, S.sign m s, zeroTag r)} := by
-  sorry
+      probability μ {z | ∃ m, m ∉ ms ∧ z = (S.pk s, m, S.sign m s, zeroTag r)} :=
+  Proofs.theorem_6_20_forger_core' S s ms μ hμ
 
 end Signature
 
@@ -165,7 +165,7 @@ variation. -/
 theorem proposition_A_1 [Fintype α] [DecidableEq α] [Inhabited α] (μ : PMF α) (L : Finset α)
     (hL : L.Nonempty) (hbal : IsBalanced μ) (ε ε' : ℝ) (hbr : 1 - ε ≤ breadth μ L)
     (hcons : 1 - ε' ≤ consistency μ L) :
-    tvDist μ (uniformOn L) ≤ max ε ε' := by
-  sorry
+    tvDist μ (uniformOn L) ≤ max ε ε' :=
+  Proofs.proposition_A_1' μ L hL hbal ε ε' hbr hcons
 
 end GenLimit.PACLearningToSample.Results

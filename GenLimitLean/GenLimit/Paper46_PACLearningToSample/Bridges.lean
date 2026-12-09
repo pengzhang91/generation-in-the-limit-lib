@@ -67,7 +67,7 @@ sample `S ⊆ L` with probability at least `1 − ε − |S|/|L|` (Remark 1: the
 memorizer has `ε = 1 − |S|/|L|` and freshness `0`). -/
 theorem fresh_probability_ge [DecidableEq α] [Inhabited α] (μ : PMF α) (L S : Finset α)
     (hL : L.Nonempty) (hS : S ⊆ L) (ε : ℝ) (hμ : tvDist μ (uniformOn L) ≤ ε) :
-    1 - ε - (S.card : ℝ) / L.card ≤ probability μ ↑(L \ S) := by
-  sorry
+    1 - ε - (S.card : ℝ) / L.card ≤ probability μ ↑(L \ S) :=
+  Proofs.fresh_probability_ge' μ L S hL hS ε hμ
 
 end GenLimit.PACLearningToSample.Bridges
