@@ -41,7 +41,7 @@
         "Upper bounds are stated in rule form (Level 1 decision, 9 December 2026): the safe-guess rule VersionSpaceGuess (Propositions 7-10) and MinCountRule (Theorem 11, Theorem 1, Corollary 2) are realizable, and every generator following them meets an explicit bound. Running time is dropped; the bare existence form would follow from the KPR bound.",
         "Explicit constants replace O(·) and Ω(·): n + 1 (Propositions 7 and 9, kept at Level 1; the paper's n is also correct), n (Proposition 8), 4n² + 1 (Proposition 10), q(n + 1) (Theorem 11), (p/2) ln(Q/p) (Proposition 23), and (n − 1)/4, c·n·p(n), (n − 1)/4, (C(n,2) − 1)/4, (n − 1)/2 (Corollary 24 a-e).",
         "Polynomial p(n) is generalized to any function p in Theorems 1 and 11 and Corollary 2; in Corollary 24 b it is a function bounded by C(n + 1)^k.",
-        "Decision-tree size is the number of leaves; disjunctions of 3 literals allow repeated literals; the selection rules are required on all histories.",
+        "Decision-tree size is the number of leaves; disjunctions of 3 literals allow repeated literals; the selection rules are required on all histories (harmless: the *_on_plays lemmas give the same bounds when they hold only on histories of distinct words).",
         "Proposition 23 is stated over any finite universe and in existence form; Corollary 24 e assumes n ≥ 1."
       ],
       "gaps": [
@@ -632,7 +632,7 @@
       ],
       "source_assessment": {
         "status": "no-known-issue",
-        "notes": "The paper's count of n mistakes is also correct (not a slip): if L fixes k coordinates, the exhausted rounds i ≥ 1 give at most n − k mistakes, and a round-0 mistake forces k ≥ 1."
+        "notes": "The paper's count of n mistakes is also correct (not a slip): if L fixes k coordinates, the exhausted rounds i ≥ 1 give at most n − k mistakes, and a round-0 mistake forces k ≥ 1. Machine-checked: proposition_7_sharp (every safe-guess generator makes at most n mistakes; step-5 audit Probe 8)."
       },
       "result_kinds": [
         "constructive-upper-bound",
@@ -655,7 +655,7 @@
         "reason_codes": [
           "polynomial-time-not-modelled"
         ],
-        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The rule VersionSpaceGuess F G outputs an unseen word of Core's commonCore F S (the intersection of the languages of F containing the seen words S) whenever one exists. The Lean bound is n + 1 (Level 1: kept; within the paper's O(n)). A conjunction is a subcube given by a partial assignment.",
+        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The rule VersionSpaceGuess F G outputs an unseen word of Core's commonCore F S (the intersection of the languages of F containing the seen words S) whenever one exists. The Lean bound is n + 1 (Level 1: kept; within the paper's O(n)). A conjunction is a subcube given by a partial assignment. The rule is required on every history; this is harmless: proposition_7_on_plays shows the same bound when it holds only on histories of distinct words (step-5 audit Probes 1 and 9).",
         "components": [
           {
             "id": "rule-mistake-bound",
@@ -706,6 +706,28 @@
           "source_relationship": "faithful-specialization",
           "covers_components": [],
           "notes": "The paper's search set, the subcube spanned by the examples, is the core of the conjunction family."
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.proposition_7_on_plays",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.DistinctHistories",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Step-5 audit (Probes 1, 9): a generator that follows the rule only on histories of distinct words (the only ones occurring in a play) has the same bound as proposition_7."
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.proposition_7_sharp",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.DistinctHistories",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Step-5 audit (Probe 8): every generator with VersionSpaceGuess makes at most n mistakes on conjunctions, the paper's own count; proposition_7 keeps n + 1."
         }
       ],
       "relations": [
@@ -763,7 +785,7 @@
         "reason_codes": [
           "polynomial-time-not-modelled"
         ],
-        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The rule VersionSpaceGuess F G outputs an unseen word of Core's commonCore F S (the intersection of the languages of F containing the seen words S) whenever one exists. The bound is n: round 0 plus affine subspaces of dimensions 0, …, n − 2 inside a hyperplane. For n = 0 the family is empty.",
+        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The rule VersionSpaceGuess F G outputs an unseen word of Core's commonCore F S (the intersection of the languages of F containing the seen words S) whenever one exists. The bound is n: round 0 plus affine subspaces of dimensions 0, …, n − 2 inside a hyperplane. For n = 0 the family is empty. The rule is required on every history; this is harmless: proposition_8_on_plays shows the same bound when it holds only on histories of distinct words (step-5 audit Probes 1 and 9).",
         "components": [
           {
             "id": "rule-mistake-bound",
@@ -814,6 +836,17 @@
           "source_relationship": "faithful-specialization",
           "covers_components": [],
           "notes": "For n ≥ 1 the core of the parity family is the affine span of the examples over 𝔽₂, written as sums of an odd number of examples."
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.proposition_8_on_plays",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.DistinctHistories",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Step-5 audit (Probes 1, 9): a generator that follows the rule only on histories of distinct words (the only ones occurring in a play) has the same bound as proposition_8."
         }
       ],
       "relations": [
@@ -848,7 +881,7 @@
       ],
       "source_assessment": {
         "status": "no-known-issue",
-        "notes": "The parenthetical 'at most n connected components' in the proof is loose: L = {0,1}^n has n + 1. The paper's count of n mistakes is still correct: with L the union of a set W of levels, exhausted rounds i ≥ 1 give at most |W| − 1 mistakes, and a round-0 mistake forces |W| ≤ n."
+        "notes": "The parenthetical 'at most n connected components' in the proof is loose: L = {0,1}^n has n + 1. The paper's count of n mistakes is still correct: with L the union of a set W of levels, exhausted rounds i ≥ 1 give at most |W| − 1 mistakes, and a round-0 mistake forces |W| ≤ n. Machine-checked: proposition_9_sharp (at most n mistakes; step-5 audit Probe 8)."
       },
       "result_kinds": [
         "constructive-upper-bound",
@@ -871,7 +904,7 @@
         "reason_codes": [
           "polynomial-time-not-modelled"
         ],
-        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The rule VersionSpaceGuess F G outputs an unseen word of Core's commonCore F S (the intersection of the languages of F containing the seen words S) whenever one exists. The Lean bound is n + 1 (Level 1: kept; within the paper's O(n)): at most one mistake at round 0 plus at most n newly occupied levels. The paper's swap search follows the rule because the swap graph on a weight level is connected.",
+        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The rule VersionSpaceGuess F G outputs an unseen word of Core's commonCore F S (the intersection of the languages of F containing the seen words S) whenever one exists. The Lean bound is n + 1 (Level 1: kept; within the paper's O(n)): at most one mistake at round 0 plus at most n newly occupied levels. The paper's swap search follows the rule because the swap graph on a weight level is connected. The rule is required on every history; this is harmless: proposition_9_on_plays shows the same bound when it holds only on histories of distinct words (step-5 audit Probes 1 and 9).",
         "components": [
           {
             "id": "rule-mistake-bound",
@@ -933,6 +966,28 @@
           "source_relationship": "faithful-specialization",
           "covers_components": [],
           "notes": "A language is symmetric (invariant under permutations of the variables) iff it is a union of weight levels."
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.proposition_9_on_plays",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.DistinctHistories",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Step-5 audit (Probes 1, 9): a generator that follows the rule only on histories of distinct words (the only ones occurring in a play) has the same bound as proposition_9."
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.proposition_9_sharp",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.DistinctHistories",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Step-5 audit (Probe 8): every generator with VersionSpaceGuess makes at most n mistakes on symmetric functions, the paper's own count; proposition_9 keeps n + 1."
         }
       ],
       "relations": [
@@ -990,7 +1045,7 @@
         "reason_codes": [
           "polynomial-time-not-modelled"
         ],
-        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The rule VersionSpaceGuess F G outputs an unseen word of Core's commonCore F S (the intersection of the languages of F containing the seen words S) whenever one exists. A clause is an ordered pair of literals (a repeated literal is a unit clause), so there are (2n)² clauses and ϕ_i strictly shrinks at each exhausted moment.",
+        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The rule VersionSpaceGuess F G outputs an unseen word of Core's commonCore F S (the intersection of the languages of F containing the seen words S) whenever one exists. A clause is an ordered pair of literals (a repeated literal is a unit clause), so there are (2n)² clauses and ϕ_i strictly shrinks at each exhausted moment. The rule is required on every history; this is harmless: proposition_10_on_plays shows the same bound when it holds only on histories of distinct words (step-5 audit Probes 1 and 9).",
         "components": [
           {
             "id": "rule-mistake-bound",
@@ -1041,6 +1096,17 @@
           "source_relationship": "faithful-specialization",
           "covers_components": [],
           "notes": "The core of the 2-CNF family is the set of solutions of ϕ_i, the conjunction of all 2-clauses true on the examples."
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.proposition_10_on_plays",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.DistinctHistories",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Step-5 audit (Probes 1, 9): a generator that follows the rule only on histories of distinct words (the only ones occurring in a play) has the same bound as proposition_10."
         }
       ],
       "relations": [
@@ -1100,7 +1166,7 @@
         "reason_codes": [
           "polynomial-time-not-modelled"
         ],
-        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. MinCountRule: a safe guess above a seen word when possible; at a crucial moment (seen words upward closed), a maximal unseen word output the fewest times at earlier crucial moments. The rule is required on all histories, and realizability needs recursion on the history length (minCountRule_exists).",
+        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. MinCountRule: a safe guess above a seen word when possible; at a crucial moment (seen words upward closed), a maximal unseen word output the fewest times at earlier crucial moments. The rule is required on all histories (harmless: theorem_11_on_plays gives the same bound when it holds only on histories of distinct words; step-5 audit Probe 9), and realizability needs recursion on the history length (minCountRule_exists).",
         "components": [
           {
             "id": "rule-mistake-bound",
@@ -1151,6 +1217,17 @@
           "source_relationship": "faithful-specialization",
           "covers_components": [],
           "notes": "The algorithm of Theorem 11 exists as a generator: it reads its own earlier outputs, so it is defined by recursion on the history length."
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.theorem_11_on_plays",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.DistinctHistories",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Step-5 audit (Probes 1, 9): a generator that follows the rule only on histories of distinct words (the only ones occurring in a play) has the same bound as theorem_11. (MinCountRule, patched by the recursion of the minimal-count generator)."
         }
       ],
       "relations": [
@@ -1215,24 +1292,6 @@
       },
       "lean_links": [
         {
-          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.lemma_12_board",
-          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
-          "role": "formalizes",
-          "source_editions": [
-            "arxiv-2606-16077-v3"
-          ],
-          "source_relationship": "faithful-equivalent",
-          "covers_components": [],
-          "notes": "If k ≥ 1 is on the board after s steps of a play, then 2^(k − 1) ≤ s.",
-          "interface": {
-            "universe": "multisets-of-natural-numbers",
-            "presentation": "game-play",
-            "access": "deterministic-finite-history-generator",
-            "computability": "classical-semantic-running-time-not-modelled",
-            "output": "steps-before-a-number-appears"
-          }
-        },
-        {
           "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.lemma_12",
           "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
           "role": "formalizes",
@@ -1241,7 +1300,25 @@
           ],
           "source_relationship": "faithful-equivalent",
           "covers_components": [],
-          "notes": "Step-wise form: the step j (zero-based) that creates the number pick j + 1 has 2^(pick j) ≤ j + 1."
+          "notes": "Step-wise form: the step j (zero-based) that creates the number pick j + 1 has 2^(pick j) ≤ j + 1. Covers the paper's \"appears\", including a number created and erased in the same step (the library's game_play_tight creates 2 and erases it)."
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.lemma_12_board",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "If k ≥ 1 is on the board after s steps of a play, then 2^(k − 1) ≤ s. For numbers that survive the step: a number created and erased in the same step is not on the board afterwards, so lemma_12 (step-wise form) is the link that covers the paper's \"appears\".",
+          "interface": {
+            "universe": "multisets-of-natural-numbers",
+            "presentation": "game-play",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "steps-before-a-number-appears"
+          }
         }
       ],
       "relations": [],
@@ -1293,7 +1370,7 @@
         "reason_codes": [
           "polynomial-time-not-modelled"
         ],
-        "notes": "Combinatorial core: the same generator transfers the bound, with the explicit factor (2n)^3. Disjunctions of 3 literals allow repeated literals (so shorter disjunctions and tautologies are included). The polynomial-time part is trivial here (the algorithm is unchanged) but is not modelled.",
+        "notes": "Combinatorial core: the same generator transfers the bound, with the explicit factor (2n)^3. Disjunctions of 3 literals allow repeated literals (so shorter disjunctions and tautologies are included). The polynomial-time part is trivial here (the algorithm is unchanged) but is not modelled. The hypothesis bounds the mistakes on disjunction3Family, which also contains the shorter disjunctions and the tautologies (so univ). Under the reading \"exactly three literals on distinct variables\", a bound on that smaller family does not obviously bound the mistakes on univ, so lemma_13 is weaker than the printed lemma in that reading (hence formalizes-weaker-result).",
         "components": [
           {
             "id": "same-generator-mistake-transfer",

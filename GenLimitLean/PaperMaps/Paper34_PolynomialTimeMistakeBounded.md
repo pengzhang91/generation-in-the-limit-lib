@@ -16,7 +16,7 @@ Page numbers are the printed ones, which equal the PDF pages of arXiv v3. Main r
 ## Conventions
 
 - **Words and languages.** `Word n := Fin n → Bool`, bits numbered `0, …, n − 1`. The inclusion order `⪯` of Section 5 is Lean's pointwise order (`false < true`). A language is a `Set (Word n)` and a family is a `Generic.LanguageClass (Word n)`; a Boolean function is its set of 1-inputs.
-- **Generators.** `Generic.Generator (Word n)`; `Generic.output G x i = G i (x 0, …, x (i − 1))` is the paper's `G(1ⁿ, x₁ … xᵢ)`. A sequence of generators is `SeqGenerator := ∀ n, Generic.Generator (Word n)`. Lean generators are also defined on histories with repeated words; those values never matter, but the selection rules are required on every history (a harmless strengthening).
+- **Generators.** `Generic.Generator (Word n)`; `Generic.output G x i = G i (x 0, …, x (i − 1))` is the paper's `G(1ⁿ, x₁ … xᵢ)`. A sequence of generators is `SeqGenerator := ∀ n, Generic.Generator (Word n)`. Lean generators are also defined on histories with repeated words; those values never matter, but the selection rules are required on every history (harmless: `proposition_7_on_plays`, …, `proposition_10_on_plays` and `theorem_11_on_plays` in `Results/DistinctHistories` show the same bounds for a generator that follows the rule only on histories of distinct words, the only ones that occur in a play; step-5 audit Probes 1 and 9).
 - **Plays (Definition 5).** `ListsExactly x L m` says that `x` is injective on the rounds below `m` and lists exactly `L`, so `m = |L|` (`listsExactly_ncard`). Round `i < m` is a mistake iff `¬ Generic.CorrectAt G L x i`, that is, the output is not in `L ∖ {x 0, …, x (i − 1)}`. `mistakes G L x m` is P29's `mistakeCount` of this trace.
 - **Mistake bounds.** `MistakeBoundedOn G F e` bounds the mistakes on every language of `F` and every listing; `MakesAtMostMistakes G F e := ∀ n, MistakeBoundedOn (G n) (F n) (e n)` is Definition 5.
 - **Lower bounds.** "The minimal number of mistakes is at least `B`" reads: for every generator there are `L ∈ F` and a listing with at least `B` mistakes. By the bridge `mistakes_le_worstCase` this is a lower bound on P29's worst case.
@@ -34,13 +34,13 @@ The 24 numbered items, as formalized (F), core only (C) or not formalizable (N):
 | Remark 4 | 4 | N | none | about running time only; its counting part is `disjunction3_log_mistakes` |
 | Definition 5 | 5 | F | `MakesAtMostMistakes`, `MistakeBoundedOn` (Definitions) | faithful |
 | Definition 6 | 5 | C | `PolyMistakeGeneratable` (Definitions) | time-free form only; automatic for families of size `2^poly(n)` (`polyMistakeGeneratable_of_hasExpPolySize`) |
-| Proposition 7 | 6 | C | `proposition_7` | rule form, bound `n + 1`; running time dropped |
+| Proposition 7 | 6 | C | `proposition_7`; `proposition_7_sharp` (DistinctHistories) | rule form, bound `n + 1`; the paper's `n` is `proposition_7_sharp`; running time dropped |
 | Proposition 8 | 6 | C | `proposition_8` | rule form, bound `n`; running time dropped |
-| Proposition 9 | 6–7 | C | `proposition_9` | rule form, bound `n + 1`; running time dropped |
+| Proposition 9 | 6–7 | C | `proposition_9`; `proposition_9_sharp` (DistinctHistories) | rule form, bound `n + 1`; the paper's `n` is `proposition_9_sharp`; running time dropped |
 | Proposition 10 | 7 | C | `proposition_10` | rule form, bound `4n² + 1`; running time dropped |
 | Theorem 11 | 8–9 | C | `theorem_11`; `minCountRule_exists` (Supporting) | rule form, bound `q(n + 1)`; running time dropped |
-| Lemma 12 | 8–9 | F | `lemma_12_board`, `lemma_12` (Supporting) | proved |
-| Lemma 13 | 9 | C | `lemma_13`; `mistakeBoundedOn_iInter` (Supporting) | same generator, bound `(2n)³ · e`; running time not modelled |
+| Lemma 12 | 8–9 | F | `lemma_12` (formalizes), `lemma_12_board` (Supporting) | proved; `lemma_12` covers a number created and erased in the same step, `lemma_12_board` only numbers that survive the step |
+| Lemma 13 | 9 | C | `lemma_13`; `mistakeBoundedOn_iInter` (Supporting) | same generator, bound `(2n)³ · e`; running time not modelled. The hypothesis bounds the mistakes on `disjunction3Family`, which also contains the shorter disjunctions and the tautologies (so `univ`); if the paper means exactly three literals on distinct variables, a bound on that smaller family does not obviously bound the mistakes on `univ`, so `lemma_13` is weaker than the printed lemma in that reading |
 | Lemma 14 | 9 | N | none | needs circuits and Circuit-SAT → 3-SAT; without time the open regime is trivial (`open_regime_zero_mistakes`) |
 | Lemma 15 | 9–10 | N | none | needs signatures, PPT forgers and Katz's Theorem 3.5; the counting step is `exists_correct_of_mistakes_le` |
 | Assumption 16 | 10–11 | N | none | a statement about PPT algorithms |
@@ -74,7 +74,7 @@ The claim cards, with source assessments, are in [`registry/papers/P34.json`](..
 ## Level 1 decisions (9 December 2026)
 
 1. **Rule form of the upper bounds.** Propositions 7–10, Theorem 11, Theorem 1 and Corollary 2 say that a family is polynomial-time MBLG. Each is stated about the paper's algorithm, written as a selection rule: the rule is realizable, and every generator following it meets an explicit bound. Running time is dropped. The rules are `VersionSpaceGuess F G` (whenever the core `⋂{L ∈ F : S ⊆ L}` of the seen words `S`, Core's `Generic.commonCore`, has an unseen word, output one) for Propositions 7–10, and `MinCountRule G` (a safe guess above a seen word when possible; at a crucial moment, a maximal unseen word output the fewest times at earlier crucial moments) for Theorem 11, Theorem 1 and Corollary 2. The bare existence form ("some generator makes `O(·)` mistakes") would follow from the Kleinberg–Peale–Reingold bound (`mistakeBoundedOn_of_ncard_le`) and would say nothing about the paper.
-2. **Propositions 7 and 9 keep `n + 1`.** The Lean bound is `n + 1`, within the paper's `O(n)`. The paper's own count `n` is also correct, so it is not a slip: in Proposition 7, if `L` fixes `k` coordinates, the exhausted rounds `i ≥ 1` give at most `n − k` mistakes and a round-0 mistake forces `k ≥ 1`; in Proposition 9, with `L` the union of a set `W` of weight levels, they give at most `|W| − 1` and a round-0 mistake forces `|W| ≤ n`. The Lean proofs use the simpler count: at most one mistake at round 0 plus at most `n` exhausted rounds afterwards.
+2. **Propositions 7 and 9 keep `n + 1`.** The Lean bound is `n + 1`, within the paper's `O(n)`. The paper's own count `n` is also correct, so it is not a slip: in Proposition 7, if `L` fixes `k` coordinates, the exhausted rounds `i ≥ 1` give at most `n − k` mistakes and a round-0 mistake forces `k ≥ 1`; in Proposition 9, with `L` the union of a set `W` of weight levels, they give at most `|W| − 1` and a round-0 mistake forces `|W| ≤ n`. The Lean proofs use the simpler count: at most one mistake at round 0 plus at most `n` exhausted rounds afterwards. The paper's count `n` is proved as `proposition_7_sharp` and `proposition_9_sharp` (`Results/DistinctHistories`, adopted from step-5 audit Probe 8); the frozen Overview stays at `n + 1`.
 
 In step 2, `theorem_1` and `corollary_2` were aligned with decision 1 (from "some generator following the rule has the bound" to the rule form); no other statement changed.
 
@@ -138,6 +138,10 @@ No printed numbered statement is false. The slips are in proofs and prose:
 7. **Corollary 24 a, c, d (pp. 15–16).** The proofs use `p = n/2` and leave odd `n` implicit; `p = ⌊Q/2⌋` gives `p(Q − p)/Q ≥ (Q − 1)/4` for both parities of `Q`.
 8. **Conclusion (p. 16).** "The suggestion of Kleinberg, Peale, and Reingold does take into account the computational complexity of generation" reads as a slip for "does not": the next sentence says the paper "fills this gap". Prose, not a claim card.
 9. **Unused hypothesis (Lean, p. 4 remark).** `maxterms_ncard_le_zeroLeaves` keeps the frozen hypothesis `hT` (the function is monotone), but the proof does not use it: the bound holds for every decision tree (`Proofs/Maxterms.lean`). The build shows one unused-variable linter warning for it.
+10. **Lemma 17's proof (p. 12).** The good round `i` is said to lie in `1, …, n`; it ranges over `0, …, p(n)` (at most `p(n)` of the first `p(n) + 1` rounds are wrong). Cosmetic.
+11. **Proposition 22 (p. 13).** The language consists of pairs `(i, y) ∈ {1, …, n} × {0,1}^{p(n)}`, so its words have length `⌈log₂ n⌉ + p(n)`, not `n`; a re-indexing of the family is needed to fit Definition 6. Cosmetic, not formalized.
+12. **Conclusion (p. 16), second slip.** Generation is said to be impossible in polynomial time "unless" one-way functions exist; it should be "if" (item 8 is the "does take into account" slip in the same paragraph). Prose.
+13. **Theorem 11's proof (p. 8).** The claim that every element of `M` has a seen word directly above it fails for `1ⁿ` while it is unmarked (it is in `M` and has nothing above it); the count becomes `|M| ≤ n·i + 1`. The running-time claim is unaffected and not formalized.
 
 Minor notes, not errors: the proof of Theorem 11 also gives `q · n` mistakes when `q ≥ 1` (then there are at most `2ⁿ − 1` crucial moments); the paper quotes Kleinberg, Peale and Reingold as `⌈log₂ s⌉`, and Lean proves the stronger `⌊log₂ s⌋`.
 
@@ -147,7 +151,7 @@ Minor notes, not errors: the proof of Theorem 11 also gives `q · n` mistakes wh
 - **"For any polynomial `p(n)`"** is any function `p` in Theorems 1 and 11 and Corollary 2 (one generator works for every `p`, as the paper's algorithm does not depend on `p`), and a function with `p n ≤ C (n + 1)^k` in Corollary 24 b.
 - **Decision-tree size** is the number of leaves. This is at most the number of nodes, so the upper bound covers either convention.
 - **Disjunctions of 3 literals** allow repeated literals, so shorter disjunctions and tautologies are in the family; only `lemma_13` and `disjunction3_log_mistakes` use the family.
-- **The selection rules are required on all histories,** including histories with repeated words; realizability is unaffected. `MinCountRule` reads the generator's own earlier outputs, so `minCountRule_exists` uses recursion on the history length.
+- **The selection rules are required on all histories,** including histories with repeated words; realizability is unaffected, and the requirement is harmless (`bound_of_rule_on_injective_histories`, `theorem_11_on_plays`). `MinCountRule` reads the generator's own earlier outputs, so `minCountRule_exists` uses recursion on the history length.
 - **Proposition 23** is stated over any finite universe and in existence form: the paper's expectation over a random permutation becomes a count over all `Q!` permutations, and some permutation attains the average.
 - **Corollary 24 e** assumes `n ≥ 1` (for `n = 0` the parity family is empty). Corollary 24 a is for conjunctions of variables, as printed; `corollary_24_a_literals` transfers it to Proposition 7's family.
 
