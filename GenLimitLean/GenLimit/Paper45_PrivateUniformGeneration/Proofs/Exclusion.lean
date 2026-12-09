@@ -33,8 +33,8 @@ def residueSet (e : X → ℕ) (K : Set X) (b j : ℕ) : Set X :=
   {x | x ∈ K ∧ rankIn e K x % b = j}
 
 /-- EX1. -/
-theorem residueSet_subset (e : X → ℕ) (K : Set X) (b j : ℕ) : residueSet e K b j ⊆ K := by
-  sorry
+theorem residueSet_subset (e : X → ℕ) (K : Set X) (b j : ℕ) : residueSet e K b j ⊆ K :=
+  fun _ hx => hx.1
 
 /-- EX2. Every residue class of an infinite set is infinite. -/
 theorem residueSet_infinite {e : X → ℕ} (he : Function.Injective e) {K : Set X}
@@ -43,8 +43,8 @@ theorem residueSet_infinite {e : X → ℕ} (he : Function.Injective e) {K : Set
 
 /-- EX3. A point lies in at most one residue class. -/
 theorem eq_of_mem_residueSet {e : X → ℕ} {K : Set X} {b j j' : ℕ} {x : X}
-    (h : x ∈ residueSet e K b j) (h' : x ∈ residueSet e K b j') : j = j' := by
-  sorry
+    (h : x ∈ residueSet e K b j) (h' : x ∈ residueSet e K b j') : j = j' :=
+  h.2.symm.trans h'.2
 
 /-- EX4. Each residue class depends measurably on `K` (membership of `x`
 depends only on the finitely many points with code at most `e x`). -/

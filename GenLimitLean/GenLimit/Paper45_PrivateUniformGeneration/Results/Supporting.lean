@@ -115,7 +115,11 @@ theorem lemma_5_3 {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {H K : Set X}
     (hH : H ∈ infClosure C) (hK : K ∈ infClosure C) (hHK : H ⊆ K)
     (hrank : rank C H = rank C K) :
     core C K ⊆ core C H ∧ (rank C (core C K) = rank C H → core C H = core C K) := by
-  sorry
+  have h1 : core C K ⊆ core C H := Set.sInter_subset_sInter fun T ⟨hT1, hT2, hT3⟩ =>
+    ⟨hT1, hT2.trans hHK, hT3.trans hrank⟩
+  refine ⟨h1, fun hr => le_antisymm ?_ h1⟩
+  exact Set.sInter_subset_of_mem
+    ⟨lemma_5_2 hD hK, Set.sInter_subset_of_mem ⟨hH, hHK, hrank⟩, hr⟩
 
 /-- Definitions 5.4 and 5.5: the fuelled `profile` and `iteratedCore` satisfy
 the paper's recursive equations on `C∞∩` when `NBDim(C) < ∞`. -/
@@ -125,13 +129,39 @@ theorem profile_spec {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {K : Set X}
       else (rank C K).toNat :: profile C (core C K)) ∧
     iteratedCore C K = (if rank C (core C K) = rank C K then core C K
       else iteratedCore C (core C K)) := by
-  sorry
+  obtain ⟨r', hr'⟩ : ∃ r', (rank C K).toNat = r' + 1 :=
+    ⟨_, (Nat.sub_add_cancel (one_le_toNat_rank hD hK)).symm⟩
+  have e1 : profile C K = profileAux C (r' + 1) K := by rw [profile, hr']
+  have e2 : iteratedCore C K = iterCoreAux C (r' + 1) K := by rw [iteratedCore, hr']
+  rw [e1, e2]
+  simp only [profileAux, iterCoreAux]
+  split_ifs with heq
+  · exact ⟨rfl, rfl⟩
+  · have hcK := lemma_5_2 hD hK
+    have hle : (rank C (core C K)).toNat ≤ r' := by
+      have := toNat_rank_core_lt hD hK heq
+      omega
+    exact ⟨by rw [profileAux_eq_profile hD hcK hle],
+      iterCoreAux_eq_iteratedCore hD hcK hle⟩
 
 /-- After Definition 5.5 (p. 12): `core*(K) ∈ C∞∩` and `core*(K) ⊆ K`. -/
 theorem iteratedCore_mem {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {K : Set X}
     (hK : K ∈ infClosure C) :
     iteratedCore C K ∈ infClosure C ∧ iteratedCore C K ⊆ K := by
-  sorry
+  suffices ∀ (r : ℕ) (K : Set X), K ∈ infClosure C → (rank C K).toNat = r →
+      iteratedCore C K ∈ infClosure C ∧ iteratedCore C K ⊆ K from this _ K hK rfl
+  intro r
+  induction r using Nat.strong_induction_on with
+  | _ r ih =>
+    intro K hK hr
+    rw [(profile_spec hD hK).2]
+    have hcK := lemma_5_2 hD hK
+    split_ifs with heq
+    · exact ⟨hcK, core_subset hK⟩
+    · have hlt := toNat_rank_core_lt hD hK heq
+      rw [hr] at hlt
+      obtain ⟨h1, h2⟩ := ih _ hlt (core C K) hcK rfl
+      exact ⟨h1, h2.trans (core_subset hK)⟩
 
 /-- Section 5.1 (p. 12): `|Ξ_d| = 2^d`. -/
 theorem Xi_ncard (d : ℕ) : (Xi d).Finite ∧ (Xi d).ncard = 2 ^ d := by
@@ -177,7 +207,23 @@ Standing data: `c = CDim(C) ≥ 0` (`HasClosureDimension C c` with
 /-- Section 5.2 (p. 14): if `CDim(C) ≥ 0` then `h_fin(C) ≥ 2`. -/
 theorem two_le_hfin {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
     (hfin0 : (⋂₀ C).Finite) : 2 ≤ hfin C := by
-  sorry
+  by_contra hlt
+  push_neg at hlt
+  have hge : (1 : ℕ∞) ≤ hfin C := le_iInf₂ fun h hP => by exact_mod_cast hP.1
+  have hnt : hfin C ≠ ⊤ := ne_top_of_lt hlt
+  have h1 : hfin C = ((1 : ℕ) : ℕ∞) := by
+    rw [← ENat.coe_toNat hnt] at hlt hge ⊢
+    have a : (hfin C).toNat < 2 := by exact_mod_cast hlt
+    have b : 1 ≤ (hfin C).toNat := by exact_mod_cast hge
+    congr 1
+    omega
+  obtain ⟨-, hH⟩ := hellyAtMost_of_hfin_eq h1
+  obtain ⟨G, hGC, ⟨L, hLG⟩, hGc, hGfin⟩ := hH C le_rfl hne hfin0
+  have hsub : L ⊆ ⋂₀ G := by
+    refine Set.subset_sInter fun L' hL' => ?_
+    have : L = L' := Set.encard_le_one_iff.1 (by exact_mod_cast hGc) L L' hLG hL'
+    rw [this]
+  exact hU L (hGC hLG) (hGfin.subset hsub)
 
 /-- Lemma 5.10: in the second case of Definition 5.9 the robust closure is in
 `C∞∩`. -/

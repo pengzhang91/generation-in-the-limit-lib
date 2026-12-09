@@ -66,6 +66,9 @@ theorem exists_family_of_not_hellyAtMost {C : Set (Set X)} {n : ℕ}
     (h : ¬ HellyAtMost C n) :
     ∃ F ⊆ C, F.Nonempty ∧ (⋂₀ F).Finite ∧
       ∀ G ⊆ F, G.Nonempty → G.encard ≤ n → (⋂₀ G).Infinite := by
-  sorry
+  unfold HellyAtMost at h
+  push_neg at h
+  obtain ⟨F, hF, hne, hfin, hG⟩ := h
+  exact ⟨F, hF, hne, hfin, fun G hGF hGne hGc hGfin => hG G hGF hGne hGc hGfin⟩
 
 end GenLimit.PrivateUniformGeneration

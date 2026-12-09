@@ -60,7 +60,9 @@ theorem occurring_subset_XiAug {C : LanguageClass X} (hne : C.Nonempty) (hU : UU
 /-- UB3. Block lengths of occurring profiles add up to `N(C, m)`. -/
 theorem sum_blockLength (C : LanguageClass X) (c h D m : ℕ) {n : ℕ} (S : Fin n → X) :
     ∑ σ ∈ occurring C c h D m S, blockLength C c h D m S σ = robustLength c h m := by
-  sorry
+  classical
+  unfold occurring blockLength
+  rw [← Finset.card_eq_sum_card_image, Finset.card_range]
 
 /-- UB4. The normalizer bounds `Z_S ≥ 2M/ε` and `Z_S ≥ M e^{ε/4}/δ` with
 `M = 2^D + 1`, from the threshold on `m`. -/
@@ -141,7 +143,8 @@ theorem threshold_sufficient : ∃ K : ℝ, 0 < K ∧
 
 /-- UB11. `h_fin(C) ≤ NBDim(C) + 1` (Lemmas 4.7 and 4.8). -/
 theorem hfin_le_NBDim_add_one {C : LanguageClass X} (hU : UUS C) : hfin C ≤ NBDim C + 1 := by
-  sorry
+  rw [Results.lemma_4_8 hU]
+  exact Results.lemma_4_7 C
 
 /-- UB12. The bound of Theorem 1.2 implies the threshold of Theorem 5.16 at
 privacy level `δ/2`, for `c' ≤ c`, `1 ≤ D` and `h ≤ D + 1`. -/
