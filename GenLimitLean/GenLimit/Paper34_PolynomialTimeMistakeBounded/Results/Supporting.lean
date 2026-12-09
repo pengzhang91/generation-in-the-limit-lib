@@ -1,0 +1,359 @@
+import GenLimit.Paper34_PolynomialTimeMistakeBounded.Examples
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Nat.Log
+import Mathlib.Data.ZMod.Units
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-!
+# Paper 34: supporting statements
+
+Source: Jimenez, Kozachinskiy, Opazo, arXiv:2606.16077v3.
+
+* elementary facts about plays and mistake bounds;
+* the safe-guess rule: correctness off exhausted moments, and the paper's
+  description of the version-space core for each family of Section 4;
+* Lemma 12 (the game with numbers), the decision-tree count behind
+  Corollary 2, and the one-maxterm remark of p. 4;
+* Lemma 13 (combinatorial core);
+* the combinatorial and number-theoretic steps of the reductions in Sections 6
+  and 7 (Lemmas 15 and 17 themselves are not formalizable);
+* the cited finite bound of Kleinberg, Peale and Reingold [15] and the
+  time-free reading of Definition 6;
+* Proposition 23 in the harmonic form its proof gives, the richness claims in
+  the proof of Corollary 24, and an explicit form of Corollary 24 b.
+-/
+
+namespace GenLimit.PolynomialTimeMistakeBounded.Results
+
+open GenLimit.Generic GenLimit.PolynomialTimeMistakeBounded
+
+universe u
+
+variable {α : Type u} {n : ℕ}
+
+/-! ## Plays and mistake bounds -/
+
+/-- A mistake bound passes to subfamilies and to larger bounds. -/
+theorem mistakeBoundedOn_mono {G : Generic.Generator α} {F F' : Generic.LanguageClass α} {e e' : ℕ}
+    (h : MistakeBoundedOn G F e) (hF : F' ⊆ F) (he : e ≤ e') : MistakeBoundedOn G F' e' :=
+  fun L hL x m hx => (h L (hF hL) x m hx).trans he
+
+/-- A play of length `m` has at most `m` mistakes. -/
+theorem mistakes_le (G : Generic.Generator α) (L : Generic.Language α) (x : Generic.Stream α) (m : ℕ) :
+    mistakes G L x m ≤ m := by
+  unfold mistakes MistakeBounded.mistakeCount
+  exact (Finset.card_filter_le _ _).trans (Finset.card_range m).le
+
+/-- A listing of `L` has exactly `|L|` entries. -/
+theorem listsExactly_ncard {x : Generic.Stream α} {L : Generic.Language α} {m : ℕ}
+    (h : ListsExactly x L m) : L.ncard = m := by
+  rw [← h.2, Set.ncard_image_of_injOn h.1, ← Finset.coe_Iio, Set.ncard_coe_finset, Nat.card_Iio]
+
+/-- The common step of Lemmas 15 and 17 (pp. 10, 12): a generator that makes at
+most `e < m` mistakes on a play of length `m` outputs a fresh member of the
+language within its first `e + 1` rounds. -/
+theorem exists_correct_of_mistakes_le {G : Generic.Generator α} {L : Generic.Language α}
+    {x : Generic.Stream α} {m e : ℕ} (h : mistakes G L x m ≤ e) (he : e < m) :
+    ∃ i ≤ e, Generic.CorrectAt G L x i := by
+  classical
+  by_contra hne
+  push_neg at hne
+  have hsub : Finset.range (e + 1) ⊆
+      (Finset.range m).filter (fun s => mistakeTrace G L x s = true) := by
+    intro i hi
+    simp only [Finset.mem_range] at hi
+    simp only [Finset.mem_filter, Finset.mem_range, mistakeTrace, decide_eq_true_eq]
+    exact ⟨by omega, hne i (by omega)⟩
+  have h1 := Finset.card_le_card hsub
+  simp only [Finset.card_range] at h1
+  have h2 : mistakes G L x m =
+      ((Finset.range m).filter (fun s => mistakeTrace G L x s = true)).card := rfl
+  omega
+
+/-- The open regime of Lemmas 14–15 and the singleton family of Proposition 22
+are trivial without a time bound: when the language is known, outputting an
+unseen member of it makes no mistakes. -/
+theorem open_regime_zero_mistakes [Nonempty α] (L : Generic.Language α) :
+    ∃ G : Generic.Generator α, MistakeBoundedOn G {L} 0 := by
+  sorry
+
+/-! ## The safe-guess rule (Propositions 7–10) -/
+
+/-- Some generator follows the safe-guess rule. -/
+theorem exists_versionSpaceGuess [Nonempty α] (F : Generic.LanguageClass α) :
+    ∃ G : Generic.Generator α, VersionSpaceGuess F G := by
+  classical
+  refine ⟨fun t xs =>
+    if h : ∃ y ∈ commonCore F (sequenceSample xs), y ∉ sequenceSample xs then h.choose
+    else Classical.arbitrary α, ?_⟩
+  intro t xs h
+  simp only [dif_pos h]
+  exact h.choose_spec
+
+/-- A safe guess is correct: if the core of the seen words has an unseen word,
+the output of a safe-guess generator is a fresh member of every language of `F`
+containing the seen words. -/
+theorem versionSpaceGuess_correctAt {F : Generic.LanguageClass α} {G : Generic.Generator α}
+    {L : Generic.Language α} {x : Generic.Stream α} {i : ℕ} (hG : VersionSpaceGuess F G)
+    (hL : L ∈ F) (hS : (↑(sample x i) : Set α) ⊆ L)
+    (hfree : ∃ y ∈ commonCore F (sample x i), y ∉ sample x i) : Generic.CorrectAt G L x i := by
+  have h := hG i (fun j => x j) (by rwa [sequenceSample_prefix])
+  rw [sequenceSample_prefix] at h
+  exact ⟨commonCore_subset_of_mem_versionSpace ⟨hL, hS⟩ h.1, h.2⟩
+
+open Classical in
+/-- A safe-guess generator errs only at exhausted moments, where the core of the
+seen words contains no unseen word (the paper's "crucial" situations in
+Propositions 7–10). -/
+theorem versionSpaceGuess_mistakes_le_exhausted {F : Generic.LanguageClass α}
+    {G : Generic.Generator α} {L : Generic.Language α} {x : Generic.Stream α} {m : ℕ}
+    (hG : VersionSpaceGuess F G) (hL : L ∈ F) (hx : ListsExactly x L m) :
+    mistakes G L x m ≤
+      ((Finset.range m).filter fun i => commonCore F (sample x i) ⊆ ↑(sample x i)).card := by
+  sorry
+
+/-- Proposition 7's search set: the core of the seen words in the conjunction
+family is the set of words that agree with all of them wherever they all agree
+(for no seen words and `n ≥ 1` it is empty). -/
+theorem commonCore_conjunctionFamily (S : Finset (Word n)) :
+    commonCore (conjunctionFamily n) S = {y | ∀ j b, (∀ s ∈ S, s j = b) → y j = b} := by
+  sorry
+
+/-- Proposition 8's search set: for `n ≥ 1` the core of the seen words in the
+parity family is their affine span over `𝔽₂`, the sums of an odd number of
+seen words. -/
+theorem commonCore_parityFamily (hn : 1 ≤ n) (S : Finset (Word n)) (y : Word n) :
+    y ∈ commonCore (parityFamily n) S ↔
+      ∃ T ⊆ S, Odd T.card ∧ y = fun j => decide (Odd (T.filter fun s => s j = true).card) := by
+  sorry
+
+/-- Symmetric functions are the functions of the weight. -/
+theorem mem_symmetricFamily_iff (L : Generic.Language (Word n)) :
+    L ∈ symmetricFamily n ↔ ∃ W : Set ℕ, L = {x | weight x ∈ W} := by
+  sorry
+
+/-- Proposition 9's search set: the core of the seen words in the symmetric
+family is the union of the weight levels they occupy (the connected components
+of the swap graph in the paper's proof). -/
+theorem commonCore_symmetricFamily (S : Finset (Word n)) :
+    commonCore (symmetricFamily n) S = {y | ∃ s ∈ S, weight s = weight y} := by
+  sorry
+
+open Classical in
+/-- Proposition 10's search set: the core of the seen words in the 2-CNF family is
+the set of satisfying assignments of `ϕᵢ`, the conjunction of all 2-clauses
+true on every seen word. -/
+theorem commonCore_twoCNFFamily (S : Finset (Word n)) :
+    commonCore (twoCNFFamily n) S =
+      twoCNFLanguage (Finset.univ.filter fun c : Clause2 n => ∀ s ∈ S, c.Holds s) := by
+  sorry
+
+/-! ## Theorem 11, Lemma 12 and Corollary 2 -/
+
+/-- Some generator follows the algorithm of Theorem 11 (defined by recursion on
+the length of the history, since the counters refer to earlier outputs). -/
+theorem minCountRule_exists : ∃ G : Generic.Generator (Word n), MinCountRule G := by
+  sorry
+
+/-- Lemma 12 (pp. 8–9): in the game with numbers, the number `pick j + 1` created
+at step `j + 1` (one-based) needs at least `2 ^ pick j` steps; equivalently a
+number `k ≥ 1` first appears after at least `2^(k-1)` steps. -/
+theorem lemma_12 {B : ℕ → Multiset ℕ} {pick : ℕ → ℕ} {s : ℕ} (h : IsGamePlay B pick s)
+    {j : ℕ} (hj : j < s) : 2 ^ pick j ≤ j + 1 := by
+  sorry
+
+/-- Lemma 12, board form: a number `k ≥ 1` on the board after `s` steps forces
+`s ≥ 2^(k-1)`. -/
+theorem lemma_12_board {B : ℕ → Multiset ℕ} {pick : ℕ → ℕ} {s : ℕ} (h : IsGamePlay B pick s)
+    {k : ℕ} (hk : k ∈ B s) (hk1 : 1 ≤ k) : 2 ^ (k - 1) ≤ s := by
+  sorry
+
+/-- p. 4: a monotone function computed by a decision tree has at most as many
+maxterms as the tree has 0-leaves. -/
+theorem maxterms_ncard_le_zeroLeaves (T : DecisionTree n)
+    (hT : IsUpperSet {x : Word n | T.eval x = true}) :
+    (maxterms {x : Word n | T.eval x = true}).ncard ≤ T.zeroLeaves := by
+  sorry
+
+theorem zeroLeaves_le_leaves (T : DecisionTree n) : T.zeroLeaves ≤ T.leaves := by
+  induction T with
+  | leaf b => cases b <;> simp [DecisionTree.zeroLeaves, DecisionTree.leaves]
+  | node j t₀ t₁ ih₀ ih₁ =>
+      simp only [DecisionTree.zeroLeaves, DecisionTree.leaves]
+      omega
+
+/-- Corollary 2's family lies inside Theorem 11's family. -/
+theorem decisionTreeMonotoneFamily_subset (n s : ℕ) :
+    decisionTreeMonotoneFamily n s ⊆ monotoneFamily n s := by
+  rintro L ⟨hup, T, hT, rfl⟩
+  exact ⟨hup, (maxterms_ncard_le_zeroLeaves T hup).trans ((zeroLeaves_le_leaves T).trans hT)⟩
+
+/-- p. 4: the monotone functions with exactly one maxterm are the disjunctions of
+variables. -/
+theorem monotone_one_maxterm_iff (L : Generic.Language (Word n)) :
+    (IsUpperSet L ∧ (maxterms L).ncard = 1) ↔ ∃ T : Finset (Fin n), L = variableDisjunction T := by
+  sorry
+
+/-! ## Lemma 13 (combinatorial core) -/
+
+/-- The argument of Lemma 13: a generator with at most `e` mistakes on `F`, run
+unchanged on an intersection of `m ≥ 1` members of `F`, makes at most `m · e`
+mistakes. -/
+theorem mistakeBoundedOn_iInter [Finite α] {G : Generic.Generator α} {F : Generic.LanguageClass α}
+    {e : ℕ} (hG : MistakeBoundedOn G F e) {m : ℕ} (hm : 0 < m) (D : Fin m → Generic.Language α)
+    (hD : ∀ j, D j ∈ F) : MistakeBoundedOn G {⋂ j, D j} (m * e) := by
+  sorry
+
+/-- Lemma 13, combinatorial core: a generator with at most `e` mistakes on
+disjunctions of 3 literals makes at most `(2n)³ · e` mistakes on 3-CNFs
+(a 3-CNF has at most `(2n)³` distinct clauses). The running time is dropped. -/
+theorem lemma_13 (G : Generic.Generator (Word n)) (e : ℕ)
+    (hG : MistakeBoundedOn G (disjunction3Family n) e) :
+    MistakeBoundedOn G (threeCNFFamily n) ((2 * n) ^ 3 * e) := by
+  sorry
+
+/-! ## Number-theoretic steps of Section 7 -/
+
+/-- Shamir's trick (p. 11): from `z^q = x^P` with `gcd(P, q) = 1` one gets a
+`q`-th root of `x`, namely `z^α x^β` with `αP + βq = 1`. -/
+theorem shamir_trick {M : Type*} [CommGroup M] {x z : M} {q P : ℕ} (hcop : Nat.Coprime P q)
+    (h : z ^ q = x ^ P) : ∃ y : M, y ^ q = x := by
+  refine ⟨z ^ Nat.gcdA P q * x ^ Nat.gcdB P q, ?_⟩
+  have key : ((P : ℤ) * Nat.gcdA P q + q * Nat.gcdB P q) = 1 := by
+    rw [← Nat.gcd_eq_gcd_ab, hcop.gcd_eq_one]; simp
+  have hz : z ^ (q : ℤ) = x ^ (P : ℤ) := by simpa [zpow_natCast] using h
+  calc (z ^ Nat.gcdA P q * x ^ Nat.gcdB P q) ^ q
+      = (z ^ Nat.gcdA P q * x ^ Nat.gcdB P q) ^ (q : ℤ) := (zpow_natCast _ q).symm
+    _ = (z ^ (q : ℤ)) ^ Nat.gcdA P q * x ^ ((q : ℤ) * Nat.gcdB P q) := by
+        rw [mul_zpow, ← zpow_mul, ← zpow_mul, ← zpow_mul, mul_comm (Nat.gcdA P q : ℤ),
+          mul_comm (Nat.gcdB P q : ℤ)]
+    _ = x ^ ((P : ℤ) * Nat.gcdA P q + q * Nat.gcdB P q) := by rw [hz, ← zpow_mul, zpow_add]
+    _ = x := by rw [key, zpow_one]
+
+/-- Footnote 1 (p. 12): for `p` coprime to `φ(N)`, `x ↦ x^p` is a permutation of
+`ℤ_N^*`. -/
+theorem pow_bijective_of_coprime_totient (N : ℕ) [NeZero N] {p : ℕ} (h : Nat.Coprime p N.totient) :
+    Function.Bijective fun x : (ZMod N)ˣ => x ^ p := by
+  have hc : (Nat.card (ZMod N)ˣ).Coprime p := by
+    rw [Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]
+    exact h.symm
+  exact (powCoprime hc).bijective
+
+/-! ## The cited finite bound and the time-free Definition 6 -/
+
+/-- Kleinberg, Peale and Reingold [15] (cited pp. 2, 4): a finite family of
+`s` languages has a generator with at most `⌊log₂ s⌋` mistakes (the paper
+quotes `⌈log₂ s⌉`). Over a finite universe every family is finite. To be
+proved from P29's weighted-step algebra (`MistakeBounded.updated_active_weight_le`). -/
+theorem kpr_finite_mistake_bound [Fintype α] [Nonempty α] (F : Generic.LanguageClass α) :
+    ∃ G : Generic.Generator α, MistakeBoundedOn G F (Nat.log 2 F.ncard) := by
+  sorry
+
+/-- p. 3: without a time bound every family of size at most `2^q` has a
+generator with at most `q` mistakes. -/
+theorem mistakeBoundedOn_of_ncard_le [Fintype α] [Nonempty α] (F : Generic.LanguageClass α) {q : ℕ}
+    (hF : F.ncard ≤ 2 ^ q) : ∃ G : Generic.Generator α, MistakeBoundedOn G F q := by
+  obtain ⟨G, hG⟩ := kpr_finite_mistake_bound F
+  refine ⟨G, mistakeBoundedOn_mono hG subset_rfl ?_⟩
+  calc Nat.log 2 F.ncard ≤ Nat.log 2 (2 ^ q) := Nat.log_mono_right hF
+    _ = q := Nat.log_pow (by norm_num) q
+
+/-- The time-free reading of Definition 6 is satisfied by every family of size
+`2^{poly(n)}`; the paper's notion is entirely about running time. -/
+theorem polyMistakeGeneratable_of_hasExpPolySize (F : SeqFamily) (hF : HasExpPolySize F) :
+    PolyMistakeGeneratable F := by
+  obtain ⟨C, k, hC⟩ := hF
+  refine ⟨⟨C, k, hC⟩, fun n => (mistakeBoundedOn_of_ncard_le (F n) (hC n)).choose, C, k, ?_⟩
+  intro n
+  exact (mistakeBoundedOn_of_ncard_le (F n) (hC n)).choose_spec
+
+/-- There are at most `(2n)³` disjunctions of 3 literals. -/
+theorem disjunction3Family_ncard_le (n : ℕ) : (disjunction3Family n).ncard ≤ (2 * n) ^ 3 := by
+  unfold disjunction3Family
+  rw [← Nat.card_coe_set_eq]
+  refine (Finite.card_range_le _).trans ?_
+  simp
+  ring_nf
+  rfl
+
+/-- Remark after Theorem 3 (p. 4): without a time bound, disjunctions of 3
+literals have a generator with `O(log n)` mistakes. -/
+theorem disjunction3_log_mistakes (n : ℕ) :
+    ∃ G : Generic.Generator (Word n), MistakeBoundedOn G (disjunction3Family n) (Nat.log 2 ((2 * n) ^ 3)) := by
+  obtain ⟨G, hG⟩ := kpr_finite_mistake_bound (disjunction3Family n)
+  exact ⟨G, mistakeBoundedOn_mono hG subset_rfl (Nat.log_mono_right (disjunction3Family_ncard_le n))⟩
+
+/-! ## Proposition 23 and the richness claims of Corollary 24 -/
+
+/-- Proposition 23 in the form its proof gives (pp. 14–15): against a
+`(p, Q)`-rich family every generator makes at least
+`p (1/(p+1) + ⋯ + 1/Q)` mistakes on some language of the family. -/
+theorem proposition_23_harmonic [Fintype α] (F : Generic.LanguageClass α) {p Q : ℕ} (hpQ : p ≤ Q)
+    (hF : IsRich F p Q) (G : Generic.Generator α) :
+    ∃ L ∈ F, ∃ x m, ListsExactly x L m ∧
+      (p : ℝ) * ∑ j ∈ Finset.Ioc p Q, (1 : ℝ) / j ≤ mistakes G L x m := by
+  sorry
+
+/-- `1/(p+1) + ⋯ + 1/Q ≥ ln(Q/p) / 2` for `1 ≤ p ≤ Q`. -/
+theorem harmonic_tail_ge_half_log {p Q : ℕ} (hp : 1 ≤ p) (hpQ : p ≤ Q) :
+    Real.log ((Q : ℝ) / p) / 2 ≤ ∑ j ∈ Finset.Ioc p Q, (1 : ℝ) / j := by
+  sorry
+
+/-- `1/(p+1) + ⋯ + 1/Q ≥ (Q - p) / Q`. -/
+theorem harmonic_tail_ge_ratio {p Q : ℕ} (hpQ : p ≤ Q) :
+    ((Q : ℝ) - p) / Q ≤ ∑ j ∈ Finset.Ioc p Q, (1 : ℝ) / j := by
+  rcases Nat.eq_zero_or_pos Q with hQ | hQ
+  · subst hQ; simp
+  calc ((Q : ℝ) - p) / Q = ∑ j ∈ Finset.Ioc p Q, (1 : ℝ) / Q := by
+        rw [Finset.sum_const, Nat.card_Ioc, nsmul_eq_mul, Nat.cast_sub hpQ]; ring
+    _ ≤ ∑ j ∈ Finset.Ioc p Q, (1 : ℝ) / j := by
+        apply Finset.sum_le_sum
+        intro j hj
+        simp only [Finset.mem_Ioc] at hj
+        have hj0 : (0 : ℝ) < j := by exact_mod_cast (by omega : 0 < j)
+        exact one_div_le_one_div_of_le hj0 (by exact_mod_cast hj.2)
+
+/-- Corollary 24 a, proof (p. 15): conjunctions of variables are `(p, n)`-rich for
+every `p`, via the sets `Bᵢ = {x : xᵢ = 1}`. -/
+theorem isRich_monotoneConjunctionFamily (n p : ℕ) : IsRich (monotoneConjunctionFamily n) p n := by
+  refine ⟨fun i => {x : Word n | x i = true}, ?_, fun T _ => ⟨T, ?_⟩⟩
+  · intro i
+    refine ⟨fun j => decide (j ≠ i), by simp, fun j hj => by simp [hj]⟩
+  · ext x
+    simp [monotoneConjunction]
+
+/-- Corollary 24 b, proof (p. 15): with `Q = C(n, ⌊n/2⌋)`, monotone functions with
+at most `q` maxterms are `(q, Q)`-rich, via `B_S = {x : x has a 1 in S}` for the
+`⌊n/2⌋`-subsets `S`. -/
+theorem isRich_monotoneFamily (n q : ℕ) : IsRich (monotoneFamily n q) q (n.choose (n / 2)) := by
+  sorry
+
+/-- Corollary 24 c, proof (p. 15): symmetric functions are `(p, n+1)`-rich for
+every `p`, via `Bᵢ = {x : weight x ≠ i}`. -/
+theorem isRich_symmetricFamily (n p : ℕ) : IsRich (symmetricFamily n) p (n + 1) := by
+  sorry
+
+/-- Corollary 24 d, proof (p. 16): 2-CNFs are `(p, C(n,2))`-rich for every `p`, via
+`B_{i,j} = {x : xᵢ ∨ xⱼ}` for `i < j`. -/
+theorem isRich_twoCNFFamily (n p : ℕ) : IsRich (twoCNFFamily n) p (n.choose 2) := by
+  sorry
+
+/-- Corollary 24 b with explicit constants for one length `n`: for
+`1 ≤ q ≤ C(n, ⌊n/2⌋)` every generator makes at least
+`(q/2) ln(C(n, ⌊n/2⌋)/q)` mistakes on monotone functions with at most `q`
+maxterms. -/
+theorem corollary_24_b_explicit (n q : ℕ) (hq : 1 ≤ q) (hqQ : q ≤ n.choose (n / 2))
+    (G : Generic.Generator (Word n)) :
+    ∃ L ∈ monotoneFamily n q, ∃ x m, ListsExactly x L m ∧
+      (q : ℝ) / 2 * Real.log ((n.choose (n / 2) : ℝ) / q) ≤ mistakes G L x m := by
+  obtain ⟨L, hL, x, m, hx, hb⟩ := proposition_23_harmonic _ hqQ (isRich_monotoneFamily n q) G
+  refine ⟨L, hL, x, m, hx, le_trans ?_ hb⟩
+  have h := harmonic_tail_ge_half_log hq hqQ
+  calc (q : ℝ) / 2 * Real.log ((n.choose (n / 2) : ℝ) / q)
+      = q * (Real.log ((n.choose (n / 2) : ℝ) / q) / 2) := by ring
+    _ ≤ q * ∑ j ∈ Finset.Ioc q (n.choose (n / 2)), (1 : ℝ) / j :=
+        mul_le_mul_of_nonneg_left h (Nat.cast_nonneg q)
+
+end GenLimit.PolynomialTimeMistakeBounded.Results
