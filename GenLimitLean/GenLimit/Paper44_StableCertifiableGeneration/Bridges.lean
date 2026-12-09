@@ -5,6 +5,7 @@ import GenLimit.Bridges.AngluinToPaper02
 import GenLimit.Paper05_HallucinationsBreadthAndStability.IncreasingCoverage
 import GenLimit.Paper16_ComplexityBarriers.PatternBlocks
 import GenLimit.Paper04_ExploringFacetsOfLanguageGeneration.FeedbackExample
+import GenLimit.Paper44_StableCertifiableGeneration.Proofs.LimitBridges
 
 /-!
 # Bridges from the paper-local notions to library notions
@@ -39,15 +40,15 @@ variable {X : Type u}
 languages. -/
 theorem limitGeneratable_iff_setGeneratableInLimit [Countable X] [Infinite X]
     {H : Set (Set X)} (hH : Generic.UUS H) :
-    LimitGeneratable H ↔ Generic.SetGeneratableInLimit H := by
-  sorry
+    LimitGeneratable H ↔ Generic.SetGeneratableInLimit H :=
+  limitGeneratable_iff_setGeneratableInLimit_proof hH
 
 /-- Definition 2.1 agrees with the library's element-valued generation in the
 limit (via P27 Theorem 3.9). -/
 theorem limitGeneratable_iff_generatableInLimit [Countable X] [Infinite X]
     {H : Set (Set X)} (hH : Generic.UUS H) :
-    LimitGeneratable H ↔ Generic.GeneratableInLimit H := by
-  sorry
+    LimitGeneratable H ↔ Generic.GeneratableInLimit H :=
+  limitGeneratable_iff_generatableInLimit_proof hH
 
 /-! ## Uniform generation -/
 
@@ -56,15 +57,15 @@ set-driven `MGeneratable H i`. Both say: every finite set of at least `i`
 elements consistent with some member of `H` has an infinite common core. -/
 theorem uniformlyGeneratableAt_iff_mGeneratable [Countable X] [Infinite X]
     {H : Set (Set X)} (hH : Generic.UUS H) (i : ℕ) :
-    UniformlyGeneratableAt H i ↔ ComplexityBarriers.MGeneratable H i := by
-  sorry
+    UniformlyGeneratableAt H i ↔ ComplexityBarriers.MGeneratable H i :=
+  uniformlyGeneratableAt_iff_mGeneratable_proof hH i
 
 /-- Definition 2.2 (existence of a threshold) agrees with the library's
 element-valued uniform generation. -/
 theorem uniformlyGeneratable_iff_generic [Countable X] [Infinite X]
     {H : Set (Set X)} (hH : Generic.UUS H) :
-    UniformlyGeneratable H ↔ Generic.UniformlyGeneratable H := by
-  sorry
+    UniformlyGeneratable H ↔ Generic.UniformlyGeneratable H :=
+  uniformlyGeneratable_iff_generic_proof hH
 
 /-! ## Identification -/
 
@@ -73,8 +74,8 @@ extensional identification (presentations with repetitions) for collections of
 infinite languages. -/
 theorem identifiableInLimit_iff_extensionallyIdentifiable [Countable X]
     {H : Set (Set X)} (hH : Generic.UUS H) :
-    IdentifiableInLimit H ↔ Angluin.ExtensionallyIdentifiable H := by
-  sorry
+    IdentifiableInLimit H ↔ Angluin.ExtensionallyIdentifiable H :=
+  identifiableInLimit_iff_extensionallyIdentifiable_proof hH
 
 /-! ## Stable generation -/
 
@@ -87,8 +88,8 @@ theorem stablyGeneratable_range_iff_p05 [Infinite X]
     StablyGeneratable (Set.range F) ↔
       ∃ G : BreadthCharacterizations.SupportAlgorithm X,
         BreadthCharacterizations.IsStableGenerator G F ∧
-          BreadthCharacterizations.SampleAllowingInfiniteCoverage G F := by
-  sorry
+          BreadthCharacterizations.SampleAllowingInfiniteCoverage G F :=
+  stablyGeneratable_range_iff_p05_proof hF
 
 /-! ## Query feedback -/
 
@@ -96,8 +97,8 @@ theorem stablyGeneratable_range_iff_p05 [Infinite X]
 (fresh outputs, presentations with repetitions). -/
 theorem limitGeneratableWithQueries_iff_sourceSetQueryGeneratable
     [Countable X] [Infinite X] {H : Set (Set X)} (hH : Generic.UUS H) :
-    LimitGeneratableWithQueries H ↔ FeedbackQueries.SourceSetQueryGeneratable H := by
-  sorry
+    LimitGeneratableWithQueries H ↔ FeedbackQueries.SourceSetQueryGeneratable H :=
+  limitGeneratableWithQueries_iff_sourceSetQueryGeneratable_proof hH
 
 /-- The signed version space is P04's feedback version space with an empty
 sample. -/
