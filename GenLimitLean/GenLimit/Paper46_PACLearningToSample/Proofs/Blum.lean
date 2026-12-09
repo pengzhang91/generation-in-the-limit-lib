@@ -63,12 +63,42 @@ theorem bitsVal_injective : Function.Injective (bitsVal (k := k)) := by
 /-- BL1b: MSB-first comparison. -/
 theorem exists_first_diff_of_bitsVal_lt (i j : Bits k) (h : bitsVal i < bitsVal j) :
     ∃ t : Fin k, (∀ u : Fin k, u < t → i u = j u) ∧ i t = false ∧ j t = true := by
-  sorry
+  induction k with
+  | zero => simp [bitsVal] at h
+  | succ k ih =>
+    rw [bitsVal_succ, bitsVal_succ] at h
+    have hi := bitsVal_lt (Fin.tail i)
+    have hj := bitsVal_lt (Fin.tail j)
+    by_cases h0 : i 0 = j 0
+    · rw [h0] at h
+      obtain ⟨t, ht1, ht2, ht3⟩ := ih (Fin.tail i) (Fin.tail j) (by omega)
+      refine ⟨t.succ, ?_, ht2, ht3⟩
+      intro u hu
+      cases u using Fin.cases with
+      | zero => exact h0
+      | succ u => exact ht1 u (Fin.succ_lt_succ_iff.mp hu)
+    · have : i 0 = false ∧ j 0 = true := by
+        cases hi0 : i 0 <;> cases hj0 : j 0 <;> simp [hi0, hj0] at h h0 ⊢
+        omega
+      exact ⟨0, fun u hu => absurd hu (Fin.not_lt_zero u), this⟩
+
+theorem blumBits_length (G : Bits k → Bits (2 * k)) (s i : Bits k) :
+    (blumBits G s i).length = k + ((List.finRange k).map fun t => if i t then 0 else k).sum := by
+  have hb : ∀ t : Fin k, (if i t = true then ([] : List Bool) else
+      List.ofFn (prgRight G (ggmNode G s ((List.ofFn i).take t.val)))).length =
+      if i t then 0 else k := by
+    intro t; split_ifs <;> simp
+  simp only [blumBits, List.length_append, List.length_ofFn, List.length_flatMap, hb]
 
 /-- BL2. -/
 theorem blumBits_length_le (G : Bits k → Bits (2 * k)) (s i : Bits k) :
     (blumBits G s i).length ≤ k * (k + 1) := by
-  sorry
+  rw [blumBits_length]
+  have : ((List.finRange k).map fun t => if i t then 0 else k).sum ≤ k * k := by
+    have h := List.sum_le_card_nsmul ((List.finRange k).map fun t => if i t then 0 else k) k
+      (by intro x hx; simp only [List.mem_map] at hx; obtain ⟨t, -, rfl⟩ := hx; split_ifs <;> omega)
+    simpa using h
+  nlinarith
 
 /-- BL3 (`wordIndex_blumPoint`). -/
 theorem wordIndex_blumPoint' (G : Bits k → Bits (2 * k)) (s i : Bits k) :
@@ -78,36 +108,135 @@ theorem wordIndex_blumPoint' (G : Bits k → Bits (2 * k)) (s i : Bits k) :
   rw [List.getD_eq_getElem?_getD, List.getElem?_append_left (by simp)]
   simp
 
+theorem eq_of_padWord_eq {n : ℕ} (l1 l2 : List Bool) (hl : l1.length = l2.length)
+    (hn : l1.length ≤ n) (h : padWord n l1 = padWord n l2) : l1 = l2 := by
+  apply List.ext_getElem hl
+  intro m h1 h2
+  have := congrFun h ⟨m, by omega⟩
+  simp only [padWord] at this
+  simpa only [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h1,
+    List.getElem?_eq_getElem h2, Option.getD_some] using this
+
+theorem flatMap_eq_blocks {β γ : Type*} (L : List β) (F G : β → List γ)
+    (hlen : ∀ b, (F b).length = (G b).length) (h : L.flatMap F = L.flatMap G) :
+    ∀ b ∈ L, F b = G b := by
+  induction L with
+  | nil => simp
+  | cons a L ih =>
+    rw [List.flatMap_cons, List.flatMap_cons] at h
+    obtain ⟨h1, h2⟩ := List.append_inj h (hlen a)
+    intro b hb
+    rcases List.mem_cons.mp hb with rfl | hb
+    · exact h1
+    · exact ih h2 b hb
+
+theorem ggmNode_append (G : Bits k → Bits (2 * k)) (s : Bits k) (p q : List Bool) :
+    ggmNode G s (p ++ q) = ggmNode G (ggmNode G s p) q := by
+  simp [ggmNode, List.foldl_append]
+
 /-- BL4: equal special strings have equal unpadded bits. -/
 theorem blumBits_eq_of_blumPoint_eq (G : Bits k → Bits (2 * k)) (s s' i : Bits k)
     (h : blumPoint G s i = blumPoint G s' i) : blumBits G s i = blumBits G s' i := by
-  sorry
+  refine eq_of_padWord_eq _ _ ?_ (blumBits_length_le G s i) h
+  rw [blumBits_length, blumBits_length]
 
 /-- BL5: equal unpadded bits store equal right siblings. -/
 theorem sibling_eq_of_blumBits_eq (G : Bits k → Bits (2 * k)) (s s' i : Bits k)
     (h : blumBits G s i = blumBits G s' i) (t : Fin k) (ht : i t = false) :
     prgRight G (ggmNode G s ((List.ofFn i).take t.val)) =
       prgRight G (ggmNode G s' ((List.ofFn i).take t.val)) := by
-  sorry
+  have h2 := List.append_cancel_left h
+  have := flatMap_eq_blocks _ _ _ (fun u => by split_ifs <;> simp) h2 t (List.mem_finRange t)
+  simp only [ht] at this
+  exact List.ofFn_injective (by simpa using this)
 
 /-- BL6: the forward computation of Lemma 6.4 is seed-free. -/
 theorem blum_forward_eq (G : Bits k → Bits (2 * k)) (s s' i j : Bits k)
     (h : blumPoint G s i = blumPoint G s' i) (hij : bitsVal i < bitsVal j) :
     blumPoint G s j = blumPoint G s' j ∧ blumLabel G s j = blumLabel G s' j := by
-  sorry
+  obtain ⟨t, hlt, hit, hjt⟩ := exists_first_diff_of_bitsVal_lt i j hij
+  have hbits := blumBits_eq_of_blumPoint_eq G s s' i h
+  have htake : ∀ u : ℕ, u ≤ t.val → (List.ofFn j).take u = (List.ofFn i).take u := by
+    intro u hu
+    apply List.ext_getElem (by simp)
+    intro m h1 h2
+    simp only [List.getElem_take, List.getElem_ofFn]
+    simp only [List.length_take, List.length_ofFn] at h1
+    exact (hlt ⟨m, by omega⟩ (by rw [Fin.lt_def]; simp; omega)).symm
+  have hnode : ∀ u : ℕ, t.val < u → u ≤ k →
+      ggmNode G s ((List.ofFn j).take u) = ggmNode G s' ((List.ofFn j).take u) := by
+    intro u hu huk
+    have e : (List.ofFn j).take u = ((List.ofFn i).take t.val ++ [true]) ++
+        ((List.ofFn j).drop (t.val + 1)).take (u - (t.val + 1)) := by
+      have hu' : u = t.val + 1 + (u - (t.val + 1)) := by omega
+      conv_lhs => rw [hu', List.take_add]
+      congr 1
+      rw [List.take_succ, htake t.val le_rfl]
+      congr 1
+      rw [List.getElem?_ofFn]
+      simp [hjt]
+    simp only [e, ggmNode_append]
+    congr 1
+    have hs := sibling_eq_of_blumBits_eq G s s' i hbits t hit
+    simp only [ggmNode, List.foldl_cons, List.foldl_nil, if_true] at hs ⊢
+    exact hs
+  have hF : ∀ u : Fin k, (if j u = true then ([] : List Bool) else
+      List.ofFn (prgRight G (ggmNode G s ((List.ofFn j).take u.val)))) =
+      (if j u = true then ([] : List Bool) else
+      List.ofFn (prgRight G (ggmNode G s' ((List.ofFn j).take u.val)))) := by
+    intro u
+    by_cases hju : j u = true
+    · simp [hju]
+    · rw [if_neg hju, if_neg hju]
+      rcases lt_trichotomy u t with hut | rfl | hut
+      · have hiu : i u = false := by rw [hlt u hut]; simpa using hju
+        rw [htake u.val hut.le, sibling_eq_of_blumBits_eq G s s' i hbits u hiu]
+      · exact absurd hjt hju
+      · rw [hnode u.val hut u.isLt.le]
+  have hb : blumBits G s j = blumBits G s' j := by
+    unfold blumBits
+    rw [List.flatMap_congr (fun u _ => hF u)]
+  have hlab : blumLabel G s j = blumLabel G s' j := by
+    unfold blumLabel ggmValue
+    have := hnode k t.isLt le_rfl
+    rw [List.take_of_length_le (by simp)] at this
+    rw [this]
+  refine ⟨?_, hlab⟩
+  unfold blumPoint
+  rw [hb]
 
 /-- BL7 (`lemma_6_4_core`). -/
 theorem lemma_6_4_core' (G : Bits k → Bits (2 * k)) :
     ∃ forward : Word (k * (k + 1)) → Bits k → Word (k * (k + 1)) × Bool,
       ∀ s i j : Bits k, bitsVal i < bitsVal j →
         forward (blumPoint G s i) j = (blumPoint G s j, blumLabel G s j) := by
-  sorry
+  classical
+  refine ⟨fun x j => if hx : ∃ s : Bits k, blumPoint G s (wordIndex x) = x then
+    (blumPoint G hx.choose j, blumLabel G hx.choose j) else (x, false), ?_⟩
+  intro s i j hij
+  have hex : ∃ s' : Bits k, blumPoint G s' (wordIndex (blumPoint G s i)) = blumPoint G s i :=
+    ⟨s, by rw [wordIndex_blumPoint']⟩
+  dsimp only
+  rw [dif_pos hex]
+  have hs : blumPoint G hex.choose i = blumPoint G s i :=
+    (congrArg (blumPoint G hex.choose) (wordIndex_blumPoint' G s i).symm).trans hex.choose_spec
+  obtain ⟨h1, h2⟩ := blum_forward_eq G hex.choose s i j hs hij
+  rw [h1, h2]
 
 /-- BL8 (`blumHyp_seed_free`). -/
 theorem blumHyp_seed_free' (G : Bits k → Bits (2 * k)) (s s' i : Bits k)
     (h : blumPoint G s i = blumPoint G s' i) (b : Bool) :
     blumHyp G s (blumPoint G s i) b = blumHyp G s' (blumPoint G s' i) b := by
-  sorry
+  rw [← h]
+  funext y
+  unfold blumHyp
+  rw [wordIndex_blumPoint']
+  split_ifs with h1 h2
+  · rfl
+  · rfl
+  · have hlt : bitsVal i < bitsVal (wordIndex y) := by omega
+    obtain ⟨e1, e2⟩ := blum_forward_eq G s s' i (wordIndex y) h hlt
+    rw [e1, e2]
 
 /-- BL9. -/
 theorem mem_lang_blumConcept (G : Bits k → Bits (2 * k)) (s : Bits k)
