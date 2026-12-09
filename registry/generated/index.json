@@ -3483,6 +3483,8 @@
       "claim:mpvz26:certifiable-generation-characterization",
       "claim:mpvz26:certifiable-queries-implies-stable",
       "claim:mpvz26:certifiable-with-queries-characterization",
+      "claim:mpvz26:erasing-patterns",
+      "claim:mpvz26:erasing-terminal-free-patterns",
       "claim:mpvz26:every-value-attained",
       "claim:mpvz26:figure-1-hierarchy",
       "claim:mpvz26:finite-collections-teaching",
@@ -3669,8 +3671,6 @@
       "claim:lrt25:infinite-prompt-separation",
       "claim:lrt25:nonuniform-not-imply-euc",
       "claim:lrt25:pac-online-generation-landscape",
-      "claim:mpvz26:erasing-patterns",
-      "claim:mpvz26:erasing-terminal-free-patterns",
       "claim:mvyz26:theorem-1-3",
       "claim:prr25:ordinary-vs-representative-uniform-separation",
       "claim:sbc26:k-batched-density-bounds",
@@ -3697,8 +3697,6 @@
     ],
     "in-progress": [
       "claim:kw26banach:theorem-4-1",
-      "claim:mpvz26:erasing-patterns",
-      "claim:mpvz26:erasing-terminal-free-patterns",
       "claim:mvyz26:theorem-1-3"
     ],
     "maintained": [
@@ -4087,6 +4085,8 @@
       "claim:mpvz26:certifiable-generation-characterization",
       "claim:mpvz26:certifiable-queries-implies-stable",
       "claim:mpvz26:certifiable-with-queries-characterization",
+      "claim:mpvz26:erasing-patterns",
+      "claim:mpvz26:erasing-terminal-free-patterns",
       "claim:mpvz26:every-value-attained",
       "claim:mpvz26:figure-1-hierarchy",
       "claim:mpvz26:finite-collections-teaching",
@@ -7067,6 +7067,12 @@
     ],
     "GenLimit.StableCertifiableGeneration.Results.theorem_3_6_dyadic": [
       "claim:mpvz26:generation-hierarchy"
+    ],
+    "GenLimit.StableCertifiableGeneration.Results.theorem_3_7": [
+      "claim:mpvz26:erasing-terminal-free-patterns"
+    ],
+    "GenLimit.StableCertifiableGeneration.Results.theorem_3_8": [
+      "claim:mpvz26:erasing-patterns"
     ],
     "GenLimit.StableCertifiableGeneration.Results.theorem_4_5": [
       "claim:mpvz26:stable-with-queries-characterization"
@@ -16795,7 +16801,7 @@
     "cards": 584,
     "claims": 546,
     "papers": 38,
-    "registered_lean_declarations": 990
+    "registered_lean_declarations": 992
   },
   "coverage_policy": "umbrella-complete",
   "formalization_frontier": [
@@ -17824,58 +17830,6 @@
       "source_assessment": "accepted-with-qualification"
     },
     {
-      "claim_id": "claim:mpvz26:erasing-patterns",
-      "coverage": "partial",
-      "disposition": "in-progress",
-      "gap_scope": "components",
-      "missing_component_ids": [
-        "non-identifiability-small-alphabets"
-      ],
-      "missing_components": [
-        {
-          "coverage": "none",
-          "disposition": "in-progress",
-          "id": "non-identifiability-small-alphabets",
-          "reason_codes": [
-            "cited-external-result",
-            "proof-pending"
-          ],
-          "summary": "Non-identifiability in the limit for alphabets of size 2, 3 and 4 (Reidenbach 2008; the paper's unproved remark that it survives removing variable-free patterns holds by a short tell-tale argument, checked in the independent audit)."
-        }
-      ],
-      "reason_codes": [
-        "cited-external-result",
-        "proof-pending"
-      ],
-      "source_assessment": "accepted-with-qualification"
-    },
-    {
-      "claim_id": "claim:mpvz26:erasing-terminal-free-patterns",
-      "coverage": "partial",
-      "disposition": "in-progress",
-      "gap_scope": "components",
-      "missing_component_ids": [
-        "non-identifiability-binary"
-      ],
-      "missing_components": [
-        {
-          "coverage": "none",
-          "disposition": "in-progress",
-          "id": "non-identifiability-binary",
-          "reason_codes": [
-            "cited-external-result",
-            "proof-pending"
-          ],
-          "summary": "Non-identifiability in the limit over a binary alphabet (Reidenbach 2006)."
-        }
-      ],
-      "reason_codes": [
-        "cited-external-result",
-        "proof-pending"
-      ],
-      "source_assessment": "no-known-issue"
-    },
-    {
       "claim_id": "claim:mvyz26:theorem-1-3",
       "coverage": "partial",
       "disposition": "in-progress",
@@ -17943,8 +17897,6 @@
     "claim:lrt25:infinite-prompt-separation",
     "claim:lrt25:nonuniform-not-imply-euc",
     "claim:lrt25:pac-online-generation-landscape",
-    "claim:mpvz26:erasing-patterns",
-    "claim:mpvz26:erasing-terminal-free-patterns",
     "claim:mvyz26:theorem-1-3"
   ],
   "open_problem_claim_ids": [],
@@ -18669,8 +18621,7 @@
         "arxiv-2610-28918-v1": "all-numbered-results"
       },
       "claims_by_formalization_coverage": {
-        "full": 18,
-        "partial": 2
+        "full": 20
       },
       "entry_kind": "claim-indexed",
       "id": "paper:mansouri-pour-velegkas-zilles-stable-certifiable-generation",

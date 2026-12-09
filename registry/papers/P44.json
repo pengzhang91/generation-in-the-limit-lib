@@ -33,8 +33,8 @@
       "GenLimit.StableCertifiableGeneration.Results"
     ],
     "formalization_scope": {
-      "coverage": "partial",
-      "summary": "All numbered results of Sections 2 to 5 and Appendices B and C are formalized, including the phase construction for the only-if direction of Theorem 3.4 and the counting bound of Theorem C.2. Everything is proved except the non-identifiability conjuncts of Theorems 3.7 and 3.8, which depend on two cited results of Reidenbach (2006 and 2008) that are stated in Proofs/Reidenbach.lean and not yet proved.",
+      "coverage": "full",
+      "summary": "All numbered results of Sections 2 to 5 and Appendices B and C are formalized and proved, including the phase construction for the only-if direction of Theorem 3.4 and the counting bound of Theorem C.2. The non-identifiability conjuncts of Theorems 3.7 and 3.8 rest on two results the paper cites from Reidenbach (2006 and 2008); following the library's practice for cited external theorems, they are not formalized but taken as the explicit hypotheses Reidenbach2006 and Reidenbach2008.",
       "specializations": [
         "Countable domain and infinite languages become Countable X and Generic.UUS; Infinite X is added where a generator must exist, because B_X is empty for finite X.",
         "Enumerations are repetition-free and exact; finite sequences are lists with repetitions allowed.",
@@ -43,8 +43,7 @@
         "Theorem 3.6 separations, Theorem 5.7 witnesses and Theorem 5.8 are stated with countable witness collections, which is stronger than printed."
       ],
       "gaps": [
-        "Results.theorem_3_7 and Results.theorem_3_8 are proved except their last conjunct (non-identifiability); it depends on eTFPClass_not_identifiable_binary (Reidenbach 2006) and ePClass_not_identifiable_three_four (Reidenbach 2008), both still unproved. The proved conjuncts are registered through Proofs.PatternSummary.",
-        "Theorem 3.8 also relies on the paper's unproved remark that Reidenbach's argument survives removing variable-free patterns.",
+        "Reidenbach (2006, binary terminal-free E-pattern languages) and Reidenbach (2008, E-pattern languages over 3 or 4 letters) are assumed, not proved: Results.theorem_3_7 and Results.theorem_3_8 take them as the hypotheses Reidenbach2006 and Reidenbach2008, stated as failures of Angluin's tell-tale condition, the form in which they are proved.",
         "No human correspondence audit has been recorded."
       ]
     },
@@ -52,7 +51,7 @@
       {
         "kind": "kernel-audit",
         "path": "GenLimitLean/GenLimit/Paper44_StableCertifiableGeneration/Audit.lean",
-        "scope": "Checks every public and private Paper 44 theorem and the four Paper 44 bridge modules against the standard logical allowlist. It currently fails on exactly five declarations that depend on the two open Reidenbach lemmas (Results.theorem_3_7, Results.theorem_3_8, ePClass_not_identifiable and the two lemmas themselves); none of them is registered."
+        "scope": "Checks every public and private Paper 44 theorem and the four Paper 44 bridge modules against the standard logical allowlist."
       }
     ]
   },
@@ -87,7 +86,7 @@
     "exclusions": [
       "Proof-internal lemmas in the Proofs directory other than the two certificate correction lemmas are not inventoried."
     ],
-    "notes": "Proofs/Reidenbach.lean contains the two cited results, which are not yet proved."
+    "notes": "Proofs/Reidenbach.lean states the two cited results of Reidenbach as the propositions Reidenbach2006 and Reidenbach2008 and proves everything else around them, including the paper's variable-free remark."
   },
   "claims": [
     {
@@ -585,13 +584,12 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "partial",
-        "disposition": "in-progress",
+        "coverage": "full",
+        "disposition": "maintained",
         "reason_codes": [
-          "cited-external-result",
-          "proof-pending"
+          "cited-external-result"
         ],
-        "notes": "Open: the cited non-identifiability result is stated in Lean as an assumption-free theorem that is not yet proved, so the last conjunct of Results.theorem_3_7 is not yet proved.",
+        "notes": "Proved, with the cited non-identifiability result of Reidenbach (2006) taken as the explicit hypothesis Reidenbach2006 (library practice for cited external theorems).",
         "components": [
           {
             "id": "certifiable-and-uniform-parts",
@@ -602,17 +600,34 @@
           },
           {
             "id": "non-identifiability-binary",
-            "summary": "Non-identifiability in the limit over a binary alphabet (Reidenbach 2006).",
-            "coverage": "none",
-            "disposition": "in-progress",
+            "summary": "Non-identifiability in the limit over a binary alphabet, from the cited result of Reidenbach (2006), assumed as a hypothesis.",
+            "coverage": "full",
+            "disposition": "maintained",
             "reason_codes": [
-              "cited-external-result",
-              "proof-pending"
+              "cited-external-result"
             ]
           }
         ]
       },
       "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_3_7",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "certifiable-and-uniform-parts",
+            "non-identifiability-binary"
+          ],
+          "notes": "Full statement. The last conjunct uses the hypothesis Reidenbach2006 Γ: over a binary alphabet some terminal-free E-pattern language has no finite tell-tale within the class (Reidenbach 2006, TCS 350). Non-identifiability then follows by Angluin's theorem.",
+          "interface": {
+            "universe": "finite-alphabet-patterns",
+            "computability": "classical-semantic"
+          }
+        },
         {
           "declaration": "GenLimit.StableCertifiableGeneration.eTFPClass_certifiable_uniform_two_not_one",
           "module": "GenLimit.Paper44_StableCertifiableGeneration.Proofs.PatternSummary",
@@ -624,7 +639,7 @@
           "covers_components": [
             "certifiable-and-uniform-parts"
           ],
-          "notes": "Proves the first three conjuncts of Theorem 3.7. The full statement Results.theorem_3_7 is in Results.Overview, but its last conjunct (binary non-identifiability, Reidenbach 2006) rests on eTFPClass_not_identifiable_binary in Proofs.Reidenbach, which is still open, so the full theorem is not registered.",
+          "notes": "Proves the first three conjuncts of Theorem 3.7 with no dependence on the cited result.",
           "interface": {
             "universe": "finite-alphabet-patterns",
             "computability": "classical-semantic"
@@ -666,7 +681,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "The non-identifiability conjunct is Reidenbach (2008, Theoretical Computer Science 397(1):166-193). The paper asserts without proof that Reidenbach's argument survives removing variable-free patterns (footnote 3); removing languages can make identification easier, so the transfer is not automatic."
+        "notes": "The non-identifiability conjunct is Reidenbach (2008, Theoretical Computer Science 397(1):166-193), with the binary case from Reidenbach (2006). The paper asserts without proof that Reidenbach's argument survives removing variable-free patterns (footnote 3); this holds by a short tell-tale argument, proved as ePClass_not_identifiable_of_full."
       },
       "result_kinds": [
         "membership",
@@ -685,13 +700,12 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "partial",
-        "disposition": "in-progress",
+        "coverage": "full",
+        "disposition": "maintained",
         "reason_codes": [
-          "cited-external-result",
-          "proof-pending"
+          "cited-external-result"
         ],
-        "notes": "Open: the two cited non-identifiability lemmas are not yet proved, so the last conjunct of Results.theorem_3_8 is not yet proved.",
+        "notes": "Proved, with the cited results of Reidenbach (2006, 2008) taken as the explicit hypotheses Reidenbach2006 and Reidenbach2008 (library practice for cited external theorems). The paper's variable-free remark is proved.",
         "components": [
           {
             "id": "stable-and-not-uniform-parts",
@@ -702,17 +716,34 @@
           },
           {
             "id": "non-identifiability-small-alphabets",
-            "summary": "Non-identifiability in the limit for alphabets of size 2, 3 and 4 (Reidenbach 2008; the paper's unproved remark that it survives removing variable-free patterns holds by a short tell-tale argument, checked in the independent audit).",
-            "coverage": "none",
-            "disposition": "in-progress",
+            "summary": "Non-identifiability in the limit for alphabets of size 2, 3 and 4, from the cited results of Reidenbach (2006, 2008), assumed as hypotheses; the paper's variable-free remark is proved.",
+            "coverage": "full",
+            "disposition": "maintained",
             "reason_codes": [
-              "cited-external-result",
-              "proof-pending"
+              "cited-external-result"
             ]
           }
         ]
       },
       "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_3_8",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "stable-and-not-uniform-parts",
+            "non-identifiability-small-alphabets"
+          ],
+          "notes": "Full statement. The last conjunct uses the hypotheses Reidenbach2006 Γ (binary case) and Reidenbach2008 Γ (sizes 3 and 4): some E-pattern language has no finite tell-tale within the class, variable-free patterns included (Reidenbach 2008, TCS 397). The transfer to the class without variable-free patterns is ePClass_not_identifiable_of_full.",
+          "interface": {
+            "universe": "finite-alphabet-patterns",
+            "computability": "classical-semantic"
+          }
+        },
         {
           "declaration": "GenLimit.StableCertifiableGeneration.ePClass_stable_not_uniform",
           "module": "GenLimit.Paper44_StableCertifiableGeneration.Proofs.PatternSummary",
@@ -724,7 +755,7 @@
           "covers_components": [
             "stable-and-not-uniform-parts"
           ],
-          "notes": "Proves the stability and non-uniformity conjuncts of Theorem 3.8. The full statement Results.theorem_3_8 is in Results.Overview, but its last conjunct (non-identifiability for alphabet sizes 2, 3, 4, Reidenbach 2006/2008) rests on the two open lemmas in Proofs.Reidenbach, so the full theorem is not registered.",
+          "notes": "Proves the stability and non-uniformity conjuncts of Theorem 3.8 with no dependence on the cited results.",
           "interface": {
             "universe": "finite-alphabet-patterns",
             "computability": "classical-semantic"

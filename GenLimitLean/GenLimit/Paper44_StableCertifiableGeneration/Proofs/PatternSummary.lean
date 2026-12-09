@@ -5,10 +5,11 @@ import GenLimit.Paper44_StableCertifiableGeneration.Proofs.Certifiable
 # Paper 44: the self-contained parts of Theorems 3.7 and 3.8
 
 `Results.theorem_3_7` and `Results.theorem_3_8` end with a non-identifiability
-conjunct that the paper cites from Reidenbach (2006, 2008); those cited
-results are still open in `Proofs.Reidenbach`. This file packages the
-remaining conjuncts, which the paper proves itself, as two theorems with no
-dependence on the cited results.
+conjunct that the paper cites from Reidenbach (2006, 2008); the library takes
+those cited results as explicit hypotheses (`Reidenbach2006`,
+`Reidenbach2008` in `Proofs.Reidenbach`). This file packages the remaining
+conjuncts, which the paper proves itself, as two theorems with no dependence
+on the cited results.
 -/
 
 namespace GenLimit.StableCertifiableGeneration

@@ -86,8 +86,13 @@ theorem theorem_3_6 :
 /-- Theorem 3.7 (p. 8). Over a finite alphabet with at least two letters, the
 erasing terminal-free pattern languages are certifiably and 2-uniformly
 generatable, not 1-uniformly generatable, and, for a binary alphabet, not
-identifiable in the limit. -/
-theorem theorem_3_7 (Γ : Type u) [Fintype Γ] (hΓ : 2 ≤ Fintype.card Γ) :
+identifiable in the limit.
+
+The last conjunct is the paper's citation of Reidenbach (2006), which the
+library does not formalize: it is taken as the explicit hypothesis
+`Reidenbach2006 Γ` (see `Proofs/Reidenbach.lean`). -/
+theorem theorem_3_7 (Γ : Type u) [Fintype Γ] (hΓ : 2 ≤ Fintype.card Γ)
+    (hR06 : Reidenbach2006 Γ) :
     CertifiablyGeneratable (eTFPClass Γ) ∧
       UniformlyGeneratableAt (eTFPClass Γ) 2 ∧
       ¬ UniformlyGeneratableAt (eTFPClass Γ) 1 ∧
@@ -95,19 +100,28 @@ theorem theorem_3_7 (Γ : Type u) [Fintype Γ] (hΓ : 2 ≤ Fintype.card Γ) :
   haveI : Nonempty Γ := Fintype.card_pos_iff.mp (by omega)
   exact ⟨⟨_, _, certifiable_of_witnesses eTFPClass_hasCertifyingWitnesses⟩,
     eTFPClass_uniformAt_two, eTFPClass_not_uniformAt_one,
-    eTFPClass_not_identifiable_binary Γ⟩
+    eTFPClass_not_identifiable_binary Γ hR06⟩
 
 /-- Theorem 3.8 (p. 8). Over a finite alphabet with at least two letters, the
 erasing pattern languages are stably generatable, not uniformly generatable,
-and, for alphabets of size 2, 3 or 4, not identifiable in the limit. -/
-theorem theorem_3_8 (Γ : Type u) [Fintype Γ] (hΓ : 2 ≤ Fintype.card Γ) :
+and, for alphabets of size 2, 3 or 4, not identifiable in the limit.
+
+The last conjunct is the paper's citation of Reidenbach (2006, binary case)
+and Reidenbach (2008, sizes 3 and 4), which the library does not formalize:
+they are taken as the explicit hypotheses `Reidenbach2006 Γ` and
+`Reidenbach2008 Γ`. The paper's remark that Reidenbach's argument survives
+the removal of variable-free patterns is proved
+(`ePClass_not_identifiable_of_full`). -/
+theorem theorem_3_8 (Γ : Type u) [Fintype Γ] (hΓ : 2 ≤ Fintype.card Γ)
+    (hR06 : Reidenbach2006 Γ) (hR08 : Reidenbach2008 Γ) :
     StablyGeneratable (ePClass Γ) ∧
       ¬ UniformlyGeneratable (ePClass Γ) ∧
       (Fintype.card Γ = 2 ∨ Fintype.card Γ = 3 ∨ Fintype.card Γ = 4 →
         ¬ IdentifiableInLimit (ePClass Γ)) := by
   haveI : Nonempty Γ := Fintype.card_pos_iff.mp (by omega)
   obtain ⟨a, b, hab⟩ := Fintype.exists_pair_of_one_lt_card (by omega : 1 < Fintype.card Γ)
-  exact ⟨ePClass_stablyGeneratable, ePClass_not_uniform hab, ePClass_not_identifiable Γ⟩
+  exact ⟨ePClass_stablyGeneratable, ePClass_not_uniform hab,
+    ePClass_not_identifiable Γ hR06 hR08⟩
 
 /-! ## Section 4 -/
 

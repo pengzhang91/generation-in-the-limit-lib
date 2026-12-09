@@ -2,7 +2,7 @@
 
 Farnam Mansouri, Alireza F. Pour, Grigoris Velegkas, and Sandra Zilles. [arXiv:2610.28918v1](https://arxiv.org/abs/2610.28918v1) (20 October 2026). The library registers this paper as P44.
 
-Everything below is proved except one conjunct in each of Theorems 3.7 and 3.8: the non-identifiability claims, which the paper takes from Reidenbach (2006, 2008). The two cited statements are in [`Proofs/Reidenbach.lean`](../GenLimit/Paper44_StableCertifiableGeneration/Proofs/Reidenbach.lean) and still use `sorry`. See "Open items" below.
+Everything below is proved. The non-identifiability conjuncts of Theorems 3.7 and 3.8 rest on two results that the paper cites from Reidenbach (2006, 2008). Following the library's practice for cited external theorems, these are not formalized: they enter as the explicit hypotheses `Reidenbach2006` and `Reidenbach2008`, defined in [`Proofs/Reidenbach.lean`](../GenLimit/Paper44_StableCertifiableGeneration/Proofs/Reidenbach.lean). See "Cited results taken as hypotheses" below.
 
 From GenLimitLean, build this development with
 
@@ -32,8 +32,8 @@ Page numbers are PDF pages of arXiv v1. Declarations in the tables are in the na
 | Theorem 3.4 | 6, 16 | `theorem_3_4` | proved; needs `[Infinite X]` |
 | Theorem 3.5 | 7 | `theorem_3_5` | proved; needs `[Infinite X]` |
 | Theorem 3.6 | 7, 16–17 | `theorem_3_6`; witnesses `theorem_3_6_dyadic`, `theorem_3_6_coSingleton`, `theorem_3_6_coSingletonNat` | proved; separations are countable; printed certificate corrected |
-| Theorem 3.7 | 8, 17 | `theorem_3_7` | proved except the binary non-identifiability conjunct (Reidenbach 2006, `sorry`) |
-| Theorem 3.8 | 8, 17–18 | `theorem_3_8` | proved except the non-identifiability conjunct for alphabets of size 2, 3, 4 (Reidenbach 2008, `sorry`) |
+| Theorem 3.7 | 8, 17 | `theorem_3_7` | proved; the binary non-identifiability conjunct assumes `Reidenbach2006` |
+| Theorem 3.8 | 8, 17–18 | `theorem_3_8` | proved; the non-identifiability conjunct for alphabets of size 2, 3, 4 assumes `Reidenbach2006` and `Reidenbach2008` |
 | Theorem 4.5 | 9, 19 | `theorem_4_5` | proved; needs `[Infinite X]` |
 | Theorem 4.6 | 9, 19–20 | `theorem_4_6` | proved; reading of "realizable finite interaction" |
 | Theorem 4.7 | 9, 20 | `theorem_4_7`; witness `theorem_4_7_coSingleton_withQueries` | proved without Theorem 3.7 |
@@ -86,7 +86,7 @@ All proofs are in [`Proofs/`](../GenLimit/Paper44_StableCertifiableGeneration/Pr
 | `TwoBlock`, `OddTail`, `MarkerClass`, `TaggedUnion` | Theorem 5.8, Proposition C.1, Theorem C.2, Corollary C.3 |
 | `Regular` | Theorem 5.10 with explicit DFAs |
 | `Patterns`, `PatternStable` | Theorem 3.7 generation parts and Theorem 3.8 stable and non-uniform parts |
-| `Reidenbach` | the two cited non-identifiability results (`sorry`) |
+| `Reidenbach` | the two cited results as propositions, Angluin's direction, and the variable-free transfer |
 | `Figure1Proof` | Theorem 4.7 |
 
 The definitions are in `Definitions`, `TeachingDimensions`, `QueryFeedback`, `Figure1`, `Examples`, and `PatternLanguages`. [`Probes.lean`](../GenLimit/Paper44_StableCertifiableGeneration/Probes.lean) contains non-vacuity checks and the counterexamples showing that `[Infinite X]` cannot be dropped.
@@ -104,8 +104,9 @@ The definitions are in `Definitions`, `TeachingDimensions`, `QueryFeedback`, `Fi
 
 Two proofs are formalized in full rather than cited: the phase construction for the only-if direction of Theorem 3.4, and the counting bound of Theorem C.2.
 
-## Open items
+## Cited results taken as hypotheses
 
-- `eTFPClass_not_identifiable_binary` (Reidenbach, *Theoretical Computer Science* 350(1):91–102, 2006): over a binary alphabet the terminal-free erasing pattern languages are not identifiable in the limit. Used by the last conjunct of `theorem_3_7`.
-- `ePClass_not_identifiable_three_four` (Reidenbach, *Theoretical Computer Science* 397(1):166–193, 2008): for alphabets of size 3 or 4 the erasing pattern languages are not identifiable in the limit. Used by the last conjunct of `theorem_3_8`; the binary case follows from the first lemma because the terminal-free class is a subclass.
-- Both lemmas use `sorry`, so `Results.theorem_3_7` and `Results.theorem_3_8` are proved except for their last conjunct. The proved conjuncts are packaged as `eTFPClass_certifiable_uniform_two_not_one` and `ePClass_stable_not_uniform` in `Proofs/PatternSummary.lean`; the registry links these two theorems, not the full `theorem_3_7` and `theorem_3_8`, until the cited lemmas are proved. Every other declaration in Overview, Supporting and Bridges is free of `sorry`. In the registry these are the components `non-identifiability-binary` and `non-identifiability-small-alphabets`, recorded as coverage `none`, disposition `in-progress`.
+- `Reidenbach2006 Γ` (D. Reidenbach, *A non-learnable class of E-pattern languages*, Theoretical Computer Science 350(1):91–102, 2006): if `|Γ| = 2`, some terminal-free E-pattern language has no finite tell-tale within the class of terminal-free E-pattern languages. Hypothesis of `theorem_3_7` and `theorem_3_8`.
+- `Reidenbach2008 Γ` (D. Reidenbach, *Discontinuities in pattern inference*, Theoretical Computer Science 397(1):166–193, 2008): if `|Γ| = 3` or `4`, some E-pattern language has no finite tell-tale within the class of all E-pattern languages, variable-free patterns included (`ePFullClass`). Hypothesis of `theorem_3_8`.
+- Both are stated as failures of Angluin's tell-tale condition, the form in which they are proved. Non-identifiability then follows from Angluin's direction (`not_identifiable_of_no_tellTale`). The paper's remark that the 2008 argument survives removing variable-free patterns is proved as `ePClass_not_identifiable_of_full`.
+- The conjuncts that do not depend on the cited results are also packaged without hypotheses as `eTFPClass_certifiable_uniform_two_not_one` and `ePClass_stable_not_uniform` in `Proofs/PatternSummary.lean`.
