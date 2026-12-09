@@ -1,0 +1,366 @@
+import GenLimit.Paper45_PrivateUniformGeneration.RobustClosure
+import GenLimit.Paper45_PrivateUniformGeneration.InteriorPoint
+import GenLimit.Paper45_PrivateUniformGeneration.Examples
+import GenLimit.Paper02_LearningTheory.Prediction
+
+/-!
+# Private uniform generation: supporting results
+
+Wang and Ye, *Private Uniform Language Generation*, arXiv:2611.00797v1.
+Cited results, structural lemmas of Sections 4–6, the example classes of
+Appendices A, C and D, and unnumbered claims. The main results are in
+`Results.Overview`.
+
+Standing hypotheses follow the paper: `[Countable X]` where countability is
+used, `C.Nonempty` and `Generic.UUS C` (languages are infinite). Section 5
+also assumes `NBDim(C) < ∞`, and Sections 5.2–5.4 assume `0 ≤ CDim(C) < ∞`;
+these are explicit hypotheses below.
+-/
+
+namespace GenLimit.PrivateUniformGeneration.Results
+
+open MeasureTheory GenLimit.Generic GenLimit.PrivateUniformGeneration
+open scoped ENNReal
+
+universe u
+
+variable {X : Type u}
+
+/-! ## Section 3: non-private uniform generation -/
+
+/-- Theorem 3.3 ([RLT25]), in this paper's randomized one-shot model
+(Definition 3.1): uniform generatability is equivalent to finite closure
+dimension. -/
+theorem theorem_3_3 [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) :
+    UniformlyGeneratableRand C ↔ HasFiniteClosureDimension C := by
+  sorry
+
+/-- Claim after Theorem 1.3 (p. 3): `CDim(C) + 1` is the exact sample size of
+non-private uniform generation. A uniform generator with sample size `n`
+exists if and only if `CDim(C) < n`. -/
+theorem uniform_generator_exists_iff [Countable X] {C : LanguageClass X}
+    (hne : C.Nonempty) (hU : UUS C) (n : ℕ) :
+    (∃ A : SetMechanism X n, IsUniformGenerator C n A) ↔ CDimLT C n := by
+  sorry
+
+/-- Claim in Section 1.1 (p. 3): under pure differential privacy no algorithm
+with sample size `n ≥ 1` succeeds almost surely, so pure privacy is
+incompatible with Definition 3.1. -/
+theorem pure_private_impossible [Countable X] {C : LanguageClass X}
+    (hne : C.Nonempty) (hU : UUS C) {n : ℕ} (hn : 1 ≤ n) (ε : ℝ) :
+    ¬ ∃ A : SetMechanism X n, IsPrivate ε 0 A ∧ IsUniformGenerator C n A := by
+  sorry
+
+/-! ## Section 4 and the intersection closure -/
+
+/-- Every language is in `C∞∩` (Section 4, used in Lemma 4.8). -/
+theorem subset_infClosure {C : LanguageClass X} (hU : UUS C) : C ⊆ infClosure C := by
+  sorry
+
+/-- Section 2 (p. 4): `C∞∩` contains every infinite closure `⟨T⟩_C`. -/
+theorem commonCore_mem_infClosure {C : LanguageClass X} {T : Finset X}
+    (hT : (versionSpace C T).Nonempty) (hinf : (commonCore C T).Infinite) :
+    commonCore C T ∈ infClosure C := by
+  sorry
+
+/-- Section 6 (p. 21), first consequence: if `K ∈ C∞∩` contains `T`, then
+`⟨T⟩_C ⊆ K`. -/
+theorem commonCore_subset_of_mem_infClosure {C : LanguageClass X} {K : Set X}
+    (hK : K ∈ infClosure C) {T : Finset X} (hTK : (↑T : Set X) ⊆ K) :
+    commonCore C T ⊆ K := by
+  sorry
+
+/-- Section 6 (p. 21), second consequence: a nonempty subfamily of `C∞∩` with
+infinite intersection has its intersection in `C∞∩`. -/
+theorem sInter_mem_infClosure {C : LanguageClass X} {F : Set (Set X)}
+    (hF : F ⊆ infClosure C) (hne : F.Nonempty) (hinf : (⋂₀ F).Infinite) :
+    ⋂₀ F ∈ infClosure C := by
+  sorry
+
+/-- Fact 4.3: ranks and `k`-ranks are monotone on `C∞∩`. -/
+theorem fact_4_3 {C : LanguageClass X} {H K : Set X}
+    (hH : H ∈ infClosure C) (hK : K ∈ infClosure C) (hHK : H ⊆ K) :
+    rank C H ≤ rank C K ∧ ∀ k : ℕ, 2 ≤ k → krank C k H ≤ krank C k K := by
+  sorry
+
+/-- Lemma 4.7: `h_fin(C∞∩) ≤ NBDim(C) + 1`. -/
+theorem lemma_4_7 (C : LanguageClass X) : hfin (infClosure C) ≤ NBDim C + 1 := by
+  sorry
+
+/-- Lemma 4.8: `h_fin(C) = h_fin(C∞∩)`. -/
+theorem lemma_4_8 {C : LanguageClass X} (hU : UUS C) : hfin C = hfin (infClosure C) := by
+  sorry
+
+/-! ## Section 5.1: cores and profiles (standing assumption `NBDim(C) < ∞`) -/
+
+/-- Lemma 5.2: the core of a member of `C∞∩` is in `C∞∩`. The standing
+assumption `NBDim(C) < ∞` is needed: in the class of open rational intervals
+every subinterval of `(0,1)` has infinite rank and their intersection is empty. -/
+theorem lemma_5_2 {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {K : Set X}
+    (hK : K ∈ infClosure C) : core C K ∈ infClosure C := by
+  sorry
+
+/-- Lemma 5.3: for nested `H ⊆ K` of equal rank, `core(K) ⊆ core(H)`; if also
+`ρ(core(K)) = ρ(H)`, the cores are equal. -/
+theorem lemma_5_3 {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {H K : Set X}
+    (hH : H ∈ infClosure C) (hK : K ∈ infClosure C) (hHK : H ⊆ K)
+    (hrank : rank C H = rank C K) :
+    core C K ⊆ core C H ∧ (rank C (core C K) = rank C H → core C H = core C K) := by
+  sorry
+
+/-- Definitions 5.4 and 5.5: the fuelled `profile` and `iteratedCore` satisfy
+the paper's recursive equations on `C∞∩` when `NBDim(C) < ∞`. -/
+theorem profile_spec {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {K : Set X}
+    (hK : K ∈ infClosure C) :
+    profile C K = (if rank C (core C K) = rank C K then [(rank C K).toNat]
+      else (rank C K).toNat :: profile C (core C K)) ∧
+    iteratedCore C K = (if rank C (core C K) = rank C K then core C K
+      else iteratedCore C (core C K)) := by
+  sorry
+
+/-- After Definition 5.5 (p. 12): `core*(K) ∈ C∞∩` and `core*(K) ⊆ K`. -/
+theorem iteratedCore_mem {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {K : Set X}
+    (hK : K ∈ infClosure C) :
+    iteratedCore C K ∈ infClosure C ∧ iteratedCore C K ⊆ K := by
+  sorry
+
+/-- Section 5.1 (p. 12): `|Ξ_d| = 2^d`. -/
+theorem Xi_ncard (d : ℕ) : (Xi d).Finite ∧ (Xi d).ncard = 2 ^ d := by
+  sorry
+
+/-- Section 5.1 (p. 12): `⪯_d` is a total order on `Ξ_d`, with the empty
+sequence as greatest element. -/
+theorem profLE_total_order (d : ℕ) :
+    (∀ σ ∈ Xi d, ProfLE d σ σ) ∧
+    (∀ σ ∈ Xi d, ∀ τ ∈ Xi d, ProfLE d σ τ → ProfLE d τ σ → σ = τ) ∧
+    (∀ σ ∈ Xi d, ∀ τ ∈ Xi d, ∀ ρ ∈ Xi d, ProfLE d σ τ → ProfLE d τ ρ → ProfLE d σ ρ) ∧
+    (∀ σ ∈ Xi d, ∀ τ ∈ Xi d, ProfLE d σ τ ∨ ProfLE d τ σ) ∧
+    (∀ σ ∈ Xi d, ProfLE d σ []) := by
+  sorry
+
+/-- Fact 5.6: for `d' ≥ d ≥ 1`, the restriction of `⪯_{d'}` to `Ξ_d` is `⪯_d`. -/
+theorem fact_5_6 {d d' : ℕ} (hd : 1 ≤ d) (hdd : d ≤ d') {σ τ : List ℕ}
+    (hσ : σ ∈ Xi d) (hτ : τ ∈ Xi d) : ProfLE d' σ τ ↔ ProfLE d σ τ := by
+  sorry
+
+/-- Before Lemma 5.7 (p. 13): every profile lies in `Ξ_{NBDim(C)} ∖ {()}`. -/
+theorem profile_mem_Xi {C : LanguageClass X} {D : ℕ} (hD : NBDim C = D) {K : Set X}
+    (hK : K ∈ infClosure C) : profile C K ∈ Xi D ∧ profile C K ≠ [] := by
+  sorry
+
+/-- Lemma 5.7: profiles are monotone, `H ⊆ K ⇒ profile(K) ⪯ profile(H)`. -/
+theorem lemma_5_7 {C : LanguageClass X} {D : ℕ} (hD : NBDim C = D) {H K : Set X}
+    (hH : H ∈ infClosure C) (hK : K ∈ infClosure C) (hHK : H ⊆ K) :
+    ProfLE D (profile C K) (profile C H) := by
+  sorry
+
+/-- Lemma 5.8: nested sets with equal profiles have equal iterated cores. -/
+theorem lemma_5_8 {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {H K : Set X}
+    (hH : H ∈ infClosure C) (hK : K ∈ infClosure C) (hHK : H ⊆ K)
+    (hprof : profile C H = profile C K) : iteratedCore C H = iteratedCore C K := by
+  sorry
+
+/-! ## Sections 5.2–5.3: robust closures and profile blocks
+
+Standing data: `c = CDim(C) ≥ 0` (`HasClosureDimension C c` with
+`(⋂₀ C).Finite`), `h = h_fin(C)`, `D = NBDim(C)`. -/
+
+/-- Section 5.2 (p. 14): if `CDim(C) ≥ 0` then `h_fin(C) ≥ 2`. -/
+theorem two_le_hfin {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
+    (hfin0 : (⋂₀ C).Finite) : 2 ≤ hfin C := by
+  sorry
+
+/-- Lemma 5.10: in the second case of Definition 5.9 the robust closure is in
+`C∞∩`. -/
+theorem lemma_5_10 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h : ℕ}
+    (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
+    {Shat : Finset X} {t : ℕ} (hsize : c + h * t < Shat.card)
+    (hR : (robustFamily C Shat t).Nonempty) :
+    robustClosure C c h Shat t ∈ infClosure C := by
+  sorry
+
+/-- Lemma 5.11: for datasets differing in at most one entry,
+`Q_{t+1}(S) ⊆ Q_t(S')` whenever `t + 1 < N(C, m)`. With `S' = S` this is
+nestedness; exchanging `S, S'` gives the second interlacing inclusion. -/
+theorem lemma_5_11 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h : ℕ}
+    (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
+    (m : ℕ) {n : ℕ} {S S' : Fin n → X} (hSS : Privacy.Neighbors S S') {t : ℕ}
+    (ht : t + 1 < robustLength c h m) :
+    robustClosure C c h (sequenceSample S) (t + 1) ⊆
+      robustClosure C c h (sequenceSample S') t := by
+  sorry
+
+/-- Section 5.3 (p. 16): `|Ξ| = 2^{NBDim(C)} + 1`. -/
+theorem XiAug_ncard (D : ℕ) : (XiAug D).Finite ∧ (XiAug D).ncard = 2 ^ D + 1 := by
+  sorry
+
+/-- Lemma 5.12: the barred profile is monotone on `C∞∩ ∪ {∅, X}` for the order
+`⪯_{NBDim(C)+1}`, and equal barred profiles of nested sets give equal barred
+iterated cores. -/
+theorem lemma_5_12 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {D : ℕ}
+    (hD : NBDim C = D) {H K : Set X}
+    (hH : H ∈ infClosure C ∪ {∅, Set.univ}) (hK : K ∈ infClosure C ∪ {∅, Set.univ})
+    (hHK : H ⊆ K) :
+    ProfLE (D + 1) (augProfile C D K) (augProfile C D H) ∧
+      (augProfile C D H = augProfile C D K → augCore C H = augCore C K) := by
+  sorry
+
+/-- Fact 5.14: `γ_S(σ)` is the barred iterated core of every robust closure in
+the `σ`-block. -/
+theorem fact_5_14 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h D : ℕ}
+    (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
+    (hD : NBDim C = D) (m : ℕ) {n : ℕ} (S : Fin n → X) (σ : List ℕ) {t : ℕ}
+    (ht : t < robustLength c h m)
+    (hσ : augProfile C D (robustClosure C c h (sequenceSample S) t) = σ) :
+    blockCore C c h D m S σ = augCore C (robustClosure C c h (sequenceSample S) t) := by
+  sorry
+
+/-- Lemma 5.15: block lengths have sensitivity at most two, and a block of
+length more than two survives a replacement with the same core. -/
+theorem lemma_5_15 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h D : ℕ}
+    (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
+    (hD : NBDim C = D) (m : ℕ) {n : ℕ} {S S' : Fin n → X} (hSS : Privacy.Neighbors S S')
+    {σ : List ℕ} (hσ : σ ∈ XiAug D) :
+    |(blockLength C c h D m S σ : ℤ) - blockLength C c h D m S' σ| ≤ 2 ∧
+      (2 < blockLength C c h D m S σ →
+        0 < blockLength C c h D m S' σ ∧ blockCore C c h D m S σ = blockCore C c h D m S' σ) := by
+  sorry
+
+/-- Section 5 (p. 11), the case `CDim(C) = -1`: the constant algorithm
+followed by Theorem 5.17's input exclusion is a `(0, δ)`-private uniform
+generator for every sample size. -/
+theorem private_generator_of_infinite_intersection [Countable X] {C : LanguageClass X}
+    (hne : C.Nonempty) (hU : UUS C) (hinf : (⋂₀ C).Infinite) (n : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ A : SetMechanism X n, IsPrivate 0 δ A ∧ IsUniformGenerator C n A := by
+  sorry
+
+/-! ## Section 6: lower bounds -/
+
+/-- Lemma 6.2: a uniform generator's output on `n` distinct examples of a
+language is almost surely an infinite subset of the closure `⟨Ŝ⟩_C`. -/
+theorem lemma_6_2 [Countable X] {C : LanguageClass X} {n : ℕ} {A : SetMechanism X n}
+    (hA : IsUniformGenerator C n A) {L : Set X} (hL : L ∈ C) {S : Fin n → X}
+    (hinj : Function.Injective S) (hSL : Set.range S ⊆ L) :
+    A.law S {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)} = 1 := by
+  sorry
+
+/-- Lemma 6.3 ([RLT25]): a uniform generator with sample size `n` forces
+`n > CDim(C)`. -/
+theorem lemma_6_3 [Countable X] {C : LanguageClass X} {n : ℕ} {A : SetMechanism X n}
+    (hA : IsUniformGenerator C n A) : CDimLT C n := by
+  sorry
+
+/-- Lemma 6.4 ([BNSV15], proved in Appendix B via interior-point
+fingerprinting codes): for `n ≥ 1`, `ε ≥ 0` and `0 ≤ δ < 1/n` some finite
+domain defeats every `(ε, δ)`-private interior-point mechanism by a margin. -/
+theorem lemma_6_4 {n : ℕ} (hn : 1 ≤ n) {ε δ : ℝ} (hε : 0 ≤ ε) (hδ0 : 0 ≤ δ)
+    (hδ : δ < 1 / n) :
+    ∃ N : ℕ, 2 ≤ N ∧ ∃ η : ℝ, 0 < η ∧ ∀ M : FinMechanism n N, M.IsPrivate ε δ →
+      ∃ y : Fin n → Fin N, interiorProb M y < 1 - η := by
+  sorry
+
+/-- Lemma 6.5: an `(ε, δ)`-private uniform generator with `δ < 1/n` forces
+`h_fin(C) ≤ n`. -/
+theorem lemma_6_5 [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
+    {n : ℕ} (hn : 1 ≤ n) {ε δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ < 1 / n)
+    {A : SetMechanism X n} (hp : IsPrivate ε δ A) (hA : IsUniformGenerator C n A) :
+    hfin C ≤ n := by
+  sorry
+
+/-- Lemma 6.6: if `H ⊆ K` in `C∞∩` and `ρ_k(H) ≤ s`, every `k`-ary tree with
+root label `K` of depth at least `s + 1` has a node at most `s` edges below
+the root whose label meets `H` in a finite set. -/
+theorem lemma_6_6 {C : LanguageClass X} {k s : ℕ} (hk : 2 ≤ k) (hs : 1 ≤ s) {H K : Set X}
+    (hH : H ∈ infClosure C) (hK : K ∈ infClosure C) (hHK : H ⊆ K)
+    (hrank : krank C k H ≤ s) {d : ℕ} (hd : s + 1 ≤ d) {T : LTree X}
+    (hT : IsNBTree C k d T) (hroot : T.label = K) :
+    NodeWithin (fun L => (L ∩ H).Finite) s T := by
+  sorry
+
+/-- Lemma 6.7: `ρ_k(K) ≤ 2^{ρ₂(K)} - 1` when `ρ₂(K) < ∞`. -/
+theorem lemma_6_7 {C : LanguageClass X} {k : ℕ} (hk : 2 ≤ k) {K : Set X}
+    (hK : K ∈ infClosure C) (h2 : krank C 2 K ≠ ⊤) :
+    krank C k K ≤ ((2 ^ (krank C 2 K).toNat - 1 : ℕ) : ℕ∞) := by
+  sorry
+
+/-- Proof of Corollary 6.8 (p. 24): with `h = h_fin(C)` finite, pruning
+children gives `ρ(K) = ρ_h(K)`. -/
+theorem rank_eq_krank_hfin {C : LanguageClass X} (hU : UUS C) {h : ℕ} (hh : hfin C = h)
+    {K : Set X} (hK : K ∈ infClosure C) : rank C K = krank C h K := by
+  sorry
+
+/-- Lemma 6.9 ([BNSV15], proved in Appendix B): an `(ε, δ)`-private
+interior-point mechanism on `[N]^m` with success `2/3` needs
+`m = Ω(log* N)`, for `ε ≤ 1` and `δ ≤ 1/(12(m+1))`. -/
+theorem lemma_6_9 : ∃ c : ℝ, 0 < c ∧
+    ∀ (m N : ℕ), 1 ≤ m → 2 ≤ N → ∀ ε δ : ℝ, 0 ≤ ε → ε ≤ 1 → 0 ≤ δ →
+      δ ≤ 1 / (12 * ((m : ℝ) + 1)) → ∀ M : FinMechanism m N, M.IsPrivate ε δ →
+      (∀ y, 2 / 3 ≤ interiorProb M y) → c * logStar N ≤ m := by
+  sorry
+
+/-- Lemma 6.10: a private uniform generator with `n ≥ 2`, `ε ≤ 1` and
+`δ ≤ 1/(12n)` bounds the depth of binary nested branching trees,
+`n = Ω(log* d)`. -/
+theorem lemma_6_10 : ∃ c : ℝ, 0 < c ∧
+    ∀ {X : Type u} [Countable X] (C : LanguageClass X), C.Nonempty → UUS C →
+    ∀ (n : ℕ) (ε δ : ℝ), 2 ≤ n → 0 ≤ ε → ε ≤ 1 → 0 ≤ δ → δ ≤ 1 / (12 * (n : ℝ)) →
+    ∀ A : SetMechanism X n, IsPrivate ε δ A → IsUniformGenerator C n A →
+    ∀ (d : ℕ) (T : LTree X), IsNBTree C 2 d T → c * logStar d ≤ n := by
+  sorry
+
+/-! ## Appendix A: the two separating classes of Lemma 4.5 -/
+
+/-- Lemma A.1: open rational intervals form a countable class with
+`CDim = 1` and `NBDim = ∞`. -/
+theorem lemma_A_1 :
+    Examples.intervalClass.Countable ∧ UUS Examples.intervalClass ∧
+      HasClosureDimension Examples.intervalClass 1 ∧ NBDim Examples.intervalClass = ⊤ := by
+  sorry
+
+/-- Lemma A.2: the spine class is countable with `CDim = ∞` and `NBDim = 1`. -/
+theorem lemma_A_2 :
+    Examples.spineClass.Countable ∧ UUS Examples.spineClass ∧
+      HasInfiniteClosureDimension Examples.spineClass ∧ NBDim Examples.spineClass = 1 := by
+  sorry
+
+/-! ## Appendix C: Littlestone dimension (P02's `LittlestoneShattered`) -/
+
+/-- Lemma C.1: `CDim(C₁) = 0`, `Ldim(C₁) = 1` and `NBDim(C₁) = ∞`. -/
+theorem lemma_C_1 :
+    UUS Examples.omitRowClass ∧
+      HasClosureDimension Examples.omitRowClass 0 ∧ (⋂₀ Examples.omitRowClass).Finite ∧
+      LiRamanTewari.HasShatteredLittlestoneTree Examples.omitRowClass 1 ∧
+      ¬ LiRamanTewari.HasShatteredLittlestoneTree Examples.omitRowClass 2 ∧
+      NBDim Examples.omitRowClass = ⊤ := by
+  sorry
+
+/-- Lemma C.2: for disjoint countably infinite `A, B, D` covering `X`,
+`C₂ = {B ∪ F : F ⊆ A finite} ∪ {D}` has `CDim = 0`, `NBDim = 1`, infinite
+Littlestone dimension and `(C₂)∞∩ = C₂`. -/
+theorem lemma_C_2 [Countable X] {A B D : Set X} (hA : A.Infinite) (hB : B.Infinite)
+    (hDinf : D.Infinite) (hAB : Disjoint A B) (hAD : Disjoint A D) (hBD : Disjoint B D)
+    (hcover : A ∪ B ∪ D = Set.univ) :
+    HasClosureDimension (Examples.finiteExtensionClass A B D) 0 ∧
+      (⋂₀ Examples.finiteExtensionClass A B D).Finite ∧
+      NBDim (Examples.finiteExtensionClass A B D) = 1 ∧
+      LiRamanTewari.HasInfiniteLittlestoneDimension (Examples.finiteExtensionClass A B D) ∧
+      infClosure (Examples.finiteExtensionClass A B D) = Examples.finiteExtensionClass A B D := by
+  sorry
+
+/-! ## Appendix D: Helly number versus nested branching dimension -/
+
+/-- Lemma D.1: for `q ≥ 1`, `CDim(C_bin,q) = 0`, `h_fin(C_bin,q) = 2` and
+`NBDim(C_bin,q) = q + 1`. -/
+theorem lemma_D_1 {q : ℕ} (hq : 1 ≤ q) :
+    HasClosureDimension (Examples.prefixClass q) 0 ∧ (⋂₀ Examples.prefixClass q).Finite ∧
+      hfin (Examples.prefixClass q) = 2 ∧ NBDim (Examples.prefixClass q) = q + 1 := by
+  sorry
+
+/-- Lemma D.2: for `k ≥ 2`, `CDim(C_omit,k) = 0`, `h_fin(C_omit,k) = k` and
+`NBDim(C_omit,k) = k - 1`. -/
+theorem lemma_D_2 {k : ℕ} (hk : 2 ≤ k) :
+    HasClosureDimension (Examples.omitClass k) 0 ∧ (⋂₀ Examples.omitClass k).Finite ∧
+      hfin (Examples.omitClass k) = k ∧ NBDim (Examples.omitClass k) = ((k - 1 : ℕ) : ℕ∞) := by
+  sorry
+
+end GenLimit.PrivateUniformGeneration.Results
