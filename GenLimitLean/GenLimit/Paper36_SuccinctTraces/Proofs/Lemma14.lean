@@ -170,7 +170,60 @@ theorem split_liveReachableCount (M : FinDFA σ) {up ur : List σ} {a : σ}
     (hr : M.dfa.eval ur = M.dfa.step (M.dfa.eval up) a)
     (hlive : M.IsLive (M.dfa.step (M.dfa.eval up) a)) :
     (M.split (M.dfa.eval up) a).liveReachableCount = M.liveReachableCount + 1 := by
-  sorry
+  classical
+  haveI := M.instFintype
+  set p := M.dfa.eval up with hp
+  set N := M.split p a with hN
+  haveI : Fintype N.State := N.instFintype
+  have hproj_some : ∀ q : M.State, M.splitProj p a (some q) = q := fun q => rfl
+  have hproj_none : M.splitProj p a none = M.dfa.step p a := rfl
+  have hnone_reach : N.IsReachable none := by
+    refine ⟨up ++ [a], ?_⟩
+    rw [DFA.eval_append_singleton, show N.dfa.eval up = some p from split_eval_of_avoids M p a hup]
+    show (if p = p ∧ a = a then none else _) = _
+    rw [if_pos ⟨rfl, rfl⟩]
+  have hnone_live : N.IsLive none := by
+    rw [split_isLive_iff, hproj_none]
+    exact hlive
+  have hsome_reach : ∀ q : M.State, M.IsReachable q → N.IsReachable (some q) := by
+    rintro q ⟨w, hw⟩
+    by_cases hq : q = M.dfa.step p a
+    · refine ⟨ur, ?_⟩
+      rw [split_eval_of_avoids M p a hur, hr, hq]
+    · refine ⟨w, ?_⟩
+      have hprojw := splitProj_eval M p a w
+      rw [hw] at hprojw
+      generalize hT : N.dfa.eval w = T at hprojw
+      cases T with
+      | none => exact absurd hprojw.symm hq
+      | some q' => exact congrArg some hprojw
+  let φ : Option {q : M.State // M.IsLive q ∧ M.IsReachable q} →
+      {s : N.State // N.IsLive s ∧ N.IsReachable s} := fun o =>
+    match o with
+    | none => ⟨none, hnone_live, hnone_reach⟩
+    | some q => ⟨some q.1, by rw [split_isLive_iff, hproj_some]; exact q.2.1,
+        hsome_reach q.1 q.2.2⟩
+  have hbij : Function.Bijective φ := by
+    constructor
+    · rintro (_ | q) (_ | q') h
+      · rfl
+      · exact absurd (congrArg Subtype.val h) (by simp [φ])
+      · exact absurd (congrArg Subtype.val h) (by simp [φ])
+      · have h1 : q.1 = q'.1 := Option.some.inj (congrArg Subtype.val h)
+        rw [Subtype.ext h1]
+    · rintro ⟨s, hl, w, hw⟩
+      cases s with
+      | none => exact ⟨none, rfl⟩
+      | some q =>
+        have hl' : M.IsLive q := by rwa [split_isLive_iff, hproj_some] at hl
+        have hr' : M.IsReachable q := ⟨w, by
+          have := splitProj_eval M p a w
+          rw [hw] at this
+          exact this.symm⟩
+        exact ⟨some ⟨q, hl', hr'⟩, rfl⟩
+  have h1 := Nat.card_eq_of_bijective φ hbij
+  unfold FinDFA.liveReachableCount
+  rw [← h1, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, Fintype.card_option]
 
 end FinDFA
 
