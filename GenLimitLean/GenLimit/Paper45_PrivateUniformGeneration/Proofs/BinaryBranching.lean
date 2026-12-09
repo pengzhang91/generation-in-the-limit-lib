@@ -25,13 +25,55 @@ universe u
 
 variable {X : Type u}
 
+/-- If no node within `s` edges of the root meets `H` finitely, intersecting
+labels with `H` gives a tree of depth `s + 1` rooted at `T.label ∩ H`. -/
+theorem interTree_exists {C : Set (Set X)} {k : ℕ∞} {H : Set X} (hH : H ∈ infClosure C) :
+    ∀ (s d : ℕ) (T : LTree X), IsNBTree C k d T → s + 1 ≤ d →
+      ¬ NodeWithin (fun L => (L ∩ H).Finite) s T →
+      ∃ T' : LTree X, T'.label = T.label ∩ H ∧ IsNBTree C k (s + 1) T' := by
+  have hmem : ∀ L ∈ infClosure C, (L ∩ H).Infinite → L ∩ H ∈ infClosure C := by
+    intro L hL hinf
+    rw [← Set.sInter_pair]
+    refine sInter_mem_infClosure' ?_ ⟨_, Set.mem_insert _ _⟩ (by rwa [Set.sInter_pair])
+    intro L' hL'
+    rcases hL' with rfl | rfl
+    · exact hL
+    · exact hH
+  intro s
+  induction s with
+  | zero =>
+    intro d T hT _ hN
+    exact ⟨LTree.leaf (T.label ∩ H), rfl, isNBTree_leaf (hmem _ hT.label_mem hN)⟩
+  | succ s ih =>
+    intro d T hT hd hN
+    simp only [NodeWithin, not_or, not_exists] at hN
+    obtain ⟨hinf, hch⟩ := hN
+    obtain ⟨d', rfl⟩ : ∃ d', d = d' + 2 := ⟨d - 2, by omega⟩
+    obtain ⟨hl, hne, hk', hsub, hfin, hchT⟩ := hT
+    choose T' hT'l hT' using fun i => ih (d' + 1) (T.child i) (hchT i) (by omega) (hch i)
+    refine ⟨LTree.mk (T.label ∩ H) T.Idx T', rfl, hmem _ hl hinf, hne, hk', fun i => ?_, ?_,
+      hT'⟩
+    · change (T' i).label ⊆ T.label ∩ H
+      rw [hT'l]
+      exact Set.inter_subset_inter_left _ (hsub i)
+    · change (⋂ i, (T' i).label).Finite
+      simp only [hT'l]
+      exact hfin.subset (Set.iInter_mono fun i => Set.inter_subset_left)
+
 /-- BB1 (Lemma 6.6). -/
 theorem nodeWithin_of_krank_le {C : Set (Set X)} {k s : ℕ} (hk : 2 ≤ k) (hs : 1 ≤ s)
     {H K : Set X} (hH : H ∈ infClosure C) (hK : K ∈ infClosure C) (hHK : H ⊆ K)
     (hrank : krank C k H ≤ s) {d : ℕ} (hd : s + 1 ≤ d) {T : LTree X}
     (hT : IsNBTree C k d T) (hroot : T.label = K) :
     NodeWithin (fun L => (L ∩ H).Finite) s T := by
-  sorry
+  by_contra hN
+  obtain ⟨T', hT'l, hT'⟩ := interTree_exists hH s d T hT hd hN
+  rw [hroot, Set.inter_eq_right.2 hHK] at hT'l
+  have h1 := le_krank_of_isNBTree hT'
+  rw [hT'l] at h1
+  have h2 := h1.trans hrank
+  have : s + 1 ≤ s := by exact_mod_cast h2
+  omega
 
 /-- BB2 (Lemma 6.7, the induction): for `q ≥ 1`, `ρ₂(K) ≤ q` implies
 `ρ_k(K) ≤ 2^q - 1`. -/
