@@ -9,3 +9,18 @@ The original Apache License 2.0 is included as LICENSE.
 The FiniteWitness extension and focused packaging were added for the
 manuscript by Xiaoyu Li, Andi Han, Jiaojiao Jiang, and Junbin Gao.
 See CREDITS.md and UPSTREAM.json for the division of contributions.
+
+Import record for generation-in-the-limit-lib (GenLimitLib):
+The six modules Basic, Characterization, Confirmation, Histories,
+Normalization and SampleSearch were vendored from the authors' revision
+0b3178f0 and are unchanged. On 8 December 2026 the Separation, Simplified
+and Width modules (with the FiniteWitness, Simplified and Width aggregator
+files) were added from the authors' revision
+a8278829a00c74d264584ac7b50b450c9ed95290 of
+https://github.com/xiaoyulics/language-generation-characterization,
+byte-identical to that revision. The authors' audit files
+Simplified/Audit.lean and Width/{Audit,CoreAudit,HierarchyAudit,
+LandscapeAudit,SupplementAudit}.lean were not copied; their checks are
+folded into GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean.
+The numbered results of arXiv:2609.10525v2 are restated in
+GenLimit/Paper41_FiniteWitnessesSeparationWidth/Results/Overview.lean.

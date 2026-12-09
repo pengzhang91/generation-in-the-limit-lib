@@ -1,0 +1,3140 @@
+{
+  "schema_version": "0.2.0",
+  "paper": {
+    "id": "paper:li-han-jiang-gao-finite-witnesses-separation-width",
+    "inventory_label": "#41",
+    "aliases": [
+      "LHJG26FiniteWitnesses",
+      "Paper41_FiniteWitnessesSeparationWidth",
+      "GENLIMIT-P41"
+    ],
+    "title": "Characterizing Language Generation in the Limit: Finite Witnesses and a Separation-Width Hierarchy",
+    "authors": [
+      "Xiaoyu Li",
+      "Andi Han",
+      "Jiaojiao Jiang",
+      "Junbin Gao"
+    ],
+    "year": 2026,
+    "citation_key": "LHJG26FiniteWitnesses",
+    "summary": "Characterizes generation in the limit for arbitrary families over a countably infinite universe by compatible finite positive witnesses, proved through a universal set-driven normalization, then measures witness size by positive separation width, whose every value 0, 1, 2, ..., omega, omega + 1 occurs; countable-support and finite-profile obstructions explain why local dimensions cannot replace it. The Lean proofs are the authors' own.",
+    "topics": [
+      "bounded-capture",
+      "computable-generation",
+      "countable-support-obstruction",
+      "eventually-unbounded-closure",
+      "finite-witness-characterization",
+      "locking",
+      "padding-collapse",
+      "positive-separation",
+      "separation-width",
+      "set-driven-normalization",
+      "width-hierarchy"
+    ],
+    "paper_map": "GenLimitLean/PaperMaps/Paper41_FiniteWitnessesSeparationWidth.md",
+    "umbrella_module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth",
+    "declaration_namespaces": [
+      "GenLimit.FiniteWitness",
+      "GenLimit.FiniteWitnessesSeparationWidth.Results"
+    ],
+    "formalization_scope": {
+      "coverage": "partial",
+      "summary": "All numbered results of Sections 2-8 and Appendices A-D of arXiv v2 have Lean statements in Results/Overview.lean, proved by the authors' Lean development (Xiaoyu Li, Andi Han, Jiaojiao Jiang, Junbin Gao), imported unchanged from their repository at revision a8278829. The exceptions are the finite-evaluation clause of Theorem 3.1, the Computable form of Corollary 3.2, the second sentence of Proposition D.1, and Appendix E.",
+      "specializations": [
+        "The authors disclose that OpenAI Codex assisted with mathematical exploration, proof development, Lean formalization, and manuscript preparation. The proofs are the authors'; GenLimitLib added only the numbered facade, the audit file, and registration.",
+        "Classes are extensional Set (Set alpha) classes with no countability assumption. Generators are total functions on ordered finite histories, texts are exact streams with repetitions, and freshness is relative to the observed inputs only.",
+        "Witness assignments are functions on all sets of points, positive on members of the class; values off the class are irrelevant.",
+        "Width takes values in WithTop (WithTop Nat): the inner top is omega and the outer top is omega + 1. It is defined by the three cases of Definition 6.4 using assignments that satisfy (2.3), and Remark 6.7's optimization formula is a separate theorem.",
+        "The anchored and two-core examples live on Nat plus Nat; the hierarchy, cofinite and all-infinite statements hold on every countably infinite type. Several results need only an infinite or an arbitrary universe.",
+        "Some proofs differ from the printed ones while proving the same statements: Corollary 5.1 follows from the singleton theorem, the finite upper bound uses a balanced two-block assignment, and the all-infinite endpoint and Proposition D.1 use capture or countable coredness instead of a direct generator diagonal."
+      ],
+      "gaps": [
+        "Theorem 3.1's clause that g uses only finitely many evaluations of G has no Lean statement for the v2 construction.",
+        "Corollary 3.2 is covered by an executable normalization on Nat that provably locks; no Computable or Partrec theorem is stated.",
+        "The second sentence of Proposition D.1 has no Lean statement.",
+        "Appendix E (Propositions E.1 and E.2, Corollary E.3) is not formalized.",
+        "The worked trace in Appendices A.2-A.3 and the six-representative width-one remark after Proposition 7.3 are not formalized."
+      ]
+    },
+    "audit_refs": [
+      {
+        "kind": "kernel-audit",
+        "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+        "scope": "Checks that every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, public or private, depends only on propext, Classical.choice and Quot.sound, that no such constant is postulated, and that all 23 numbered Overview results exist. This covers every declaration printed by the authors' audit files at revision a8278829. It does not establish source correspondence."
+      },
+      {
+        "kind": "kernel-audit",
+        "path": "GenLimitLean/RegistryAudit.lean",
+        "scope": "Generated audit resolving every claim-linked declaration, its defining module, and its allowed logical dependencies."
+      }
+    ]
+  },
+  "source_editions": [
+    {
+      "id": "arxiv-2609-10525-v2",
+      "kind": "arxiv",
+      "label": "arXiv:2609.10525v2",
+      "identifier": "arXiv:2609.10525v2",
+      "url": "https://arxiv.org/abs/2609.10525v2",
+      "version_date": "2026-09-10",
+      "pdf_sha256": "0bf50f263c33f702eedd97924612b407066d88a0cc2c200d4c22ef7de3759b8d",
+      "relations": []
+    }
+  ],
+  "claim_inventory": [
+    {
+      "source_edition": "arxiv-2609-10525-v2",
+      "scope": "custom",
+      "scope_description": "Twenty-five claim groups: Definitions 2.1-2.2 with Theorem 2.3; Theorem 3.1 with Algorithm 1; Corollary 3.2; Corollary 5.1; Definition 5.2 with Corollary 5.3; Definition 6.1 with Proposition 6.2; Theorem 6.3; Definition 6.4; Corollary 6.5; Proposition 6.6; Remark 6.7; Theorem 7.1; Lemma 7.2; Propositions 7.3, 7.4 and 7.5; Theorem 8.1 with the finite-level remark after it; Proposition 8.2; Appendix A.1; Propositions B.1, C.1 and D.1; Propositions E.1 and E.2; and Corollary E.3.",
+      "completeness": "complete",
+      "exclusions": [
+        "Introduction paraphrases, Figure 1, Table 1 and the related-work discussion are folded into the precise cards.",
+        "Prose remarks without separate claims are folded into the nearest card: the EUC-not-necessary remark after Corollary 5.3, the Figure 2 width-two example, and the VC and Littlestone countable-support remarks in Section 8.",
+        "The worked normalization trace of Appendices A.2-A.3 (Table 2, the error chain, the witness formula evaluation and display (A.1)) illustrates Theorem 3.1 with a specific word code and is not a separate card.",
+        "The six-representative width-one remark after Proposition 7.3, the quantifier discussions of Appendix D after Proposition D.1, and Appendix E.4 on oracle access are commentary rather than numbered claims.",
+        "Appendix F describes the authors' formalization and makes no mathematical claim."
+      ],
+      "notes": "Complete means complete for this twenty-five-card scope. Page locators are printed pages of the checksum-pinned 32-page arXiv v2 PDF, which coincide with PDF pages. The authors' later revision (25 September 2026) renumbers Propositions 7.3-7.5 as 7.5-7.7 and Theorem 8.1 as Proposition 8.1, and adds results that this card set does not cover; see the paper map."
+    }
+  ],
+  "lean_declaration_inventory": {
+    "scope": "claim-linked",
+    "scope_description": "The 23 numbered wrappers in GenLimit.FiniteWitnessesSeparationWidth.Results and the authors' main declarations, construction definitions, and model definitions for each claim card.",
+    "completeness": "complete",
+    "exclusions": [
+      "Results proved for the authors' revised manuscript but absent from arXiv v2 (the BeyondEUC, ApproachTree, DisjointSum, Landscape, CountablyCored, FiniteEUCUnion, ObservableCovers, GenericTails, TwoCoreCovers and CoverConditions modules) are compiled and listed in the paper map, not linked to claim cards.",
+      "The earlier normalization of revision 0b3178f0 (Characterization, Confirmation, Histories, Normalization, SampleSearch and Width.Executable) is kept for P27 and linked only where it bears on a v2 claim.",
+      "Helper lemmas for histories, checkpoints, diagonal states, incidence counting, transport and cost bookkeeping are proof support."
+    ],
+    "notes": "RegistryAudit checks every linked declaration; GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean checks every theorem of the development."
+  },
+  "claims": [
+    {
+      "id": "claim:lhjg26fw:theorem-2-3-finite-witness-characterization",
+      "kind": "theorem",
+      "title": "Generation in the limit is equivalent to set-driven generation and to compatible finite witnesses",
+      "statement_summary": "For a countably infinite universe and any family of infinite languages, three conditions are equivalent: the family is generatable in the limit; it is generatable by a set-driven generator; and one finite positive witness assignment makes the full intersection of every nonempty active family infinite at every finite sample (condition (2.3)).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Definition 2.1",
+          "item_kind": "definition",
+          "pages": "5",
+          "section": "Section 2"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Definition 2.2",
+          "item_kind": "definition",
+          "pages": "5",
+          "section": "Section 2"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Theorem 2.3",
+          "item_kind": "theorem",
+          "pages": "6",
+          "section": "Section 2"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proof of Theorem 2.3",
+          "item_kind": "section",
+          "pages": "8",
+          "section": "Section 4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The equivalence holds as printed. No countability or definability assumption is placed on the family."
+      },
+      "result_kinds": [
+        "characterization",
+        "finite-witness-condition"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "infinite-target-languages",
+        "family-of-arbitrary-cardinality"
+      ],
+      "tags": [
+        "active-family",
+        "finite-witness",
+        "generation-in-the-limit",
+        "set-driven-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The Lean model is the library's sequence-input model: one total generator on ordered finite histories, exact streams with repetitions, and freshness against observed inputs only. The witness assignment is a function on all sets of points, positive on members of the class.",
+        "components": [
+          {
+            "id": "model-and-witness-definitions",
+            "summary": "Generation in the limit, set-driven generators, witness assignments, active families, and condition (2.3) as in Definitions 2.1 and 2.2.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "three-way-equivalence",
+            "summary": "The three conditions (i)-(iii) are equivalent for every family of infinite languages over a countably infinite universe.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.theorem_2_3",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "three-way-equivalence"
+          ],
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "two-biconditionals"
+          },
+          "notes": "Numbered wrapper: (i iff ii) and (ii iff iii)."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Simplified.full_characterization",
+          "module": "GenLimit.FiniteWitness.Simplified.Normalization",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "three-way-equivalence"
+          ],
+          "notes": "Authors' declaration; the proof goes through the v2 normalization (first-k checkpoints, |S| rounds)."
+        },
+        {
+          "declaration": "GenLimit.Generic.GeneratableInLimit",
+          "module": "GenLimit.Core.ClassGeneration",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "model-and-witness-definitions"
+          ],
+          "notes": "Library definition of Definition 2.1 for classes: one generator, eventual correctness and freshness on every exact presentation."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.SetDrivenGeneratable",
+          "module": "GenLimit.FiniteWitness.Basic",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "model-and-witness-definitions"
+          ],
+          "notes": "A set-driven generator is ofSet g, which runs g on the set of observed elements."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.HasFiniteWitnesses",
+          "module": "GenLimit.FiniteWitness.Basic",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "model-and-witness-definitions"
+          ],
+          "notes": "One assignment fixed before all samples; positivity is required on members of the class and values off the class are irrelevant."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:theorem-3-1-universal-normalization",
+          "provenance": "paper-explicit",
+          "notes": "The implication (i) to (iii) applies the universal normalization."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for theorem_2_3, Simplified.full_characterization, and the model definitions."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:theorem-3-1-universal-normalization",
+      "kind": "theorem",
+      "title": "Universal set-driven normalization with finite locking witnesses",
+      "statement_summary": "For every total generator G there is one total set-input function g, fixed before any target, such that every infinite language L generated by G has a finite T_L contained in L with g(S) a fresh member of L for every finite S between T_L and L. The paper adds that g uses only finitely many evaluations of G on each input.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Theorem 3.1",
+          "item_kind": "theorem",
+          "pages": "6",
+          "section": "Section 3"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Algorithm 1 and Equation (3.2)",
+          "item_kind": "section",
+          "pages": "6--7",
+          "section": "Section 3.1"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proof of Theorem 3.1",
+          "item_kind": "section",
+          "pages": "7",
+          "section": "Section 3.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The locking conclusion and its quantifier order are as printed. The finite-evaluation clause is an operational property of Algorithm 1."
+      },
+      "result_kinds": [
+        "normalization",
+        "locking"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "infinite-target-languages"
+      ],
+      "tags": [
+        "first-k-checkpoints",
+        "genuine-error-chain",
+        "locking-witness",
+        "set-driven-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "finite-evaluation-clause-not-stated"
+        ],
+        "notes": "The locking statement is formalized with g chosen before the target. No Lean statement says that the v2 construction evaluates G only finitely often on each input; the earlier construction kept in the library has such a statement for words of length at most 2|S|.",
+        "components": [
+          {
+            "id": "universal-locking-normalization",
+            "summary": "One g, built from G alone, locks every infinite target on which G succeeds.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "finitely-many-generator-evaluations",
+            "summary": "The constructed g evaluates G only finitely often on each finite input.",
+            "coverage": "none",
+            "disposition": "candidate",
+            "reason_codes": [
+              "finite-evaluation-clause-not-stated"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.theorem_3_1",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "universal-locking-normalization"
+          ],
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "existence-of-one-locking-set-function"
+          },
+          "notes": "Numbered wrapper with the paper's quantifier order: for every G there exists g such that for every infinite L, success of G on every text for L implies Locks g L."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Simplified.universal_normalization",
+          "module": "GenLimit.FiniteWitness.Simplified.Normalization",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "universal-locking-normalization"
+          ],
+          "notes": "Authors' declaration for the v2 construction."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Simplified.normalized_locks",
+          "module": "GenLimit.FiniteWitness.Simplified.Normalization",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "universal-locking-normalization"
+          ],
+          "notes": "Locking theorem for Algorithm 1 with an abstract checkpoint interface and a fresh repaired generator."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Simplified.normalized",
+          "module": "GenLimit.FiniteWitness.Simplified.Search",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "Algorithm 1: exactly |S| rounds of least-code unconfirmed strict extensions containing the first-k checkpoints."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Locks",
+          "module": "GenLimit.FiniteWitness.Basic",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The locking property (3.1) used in the conclusion."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.normalized_finite_query_bound",
+          "module": "GenLimit.FiniteWitness.Width.FiniteQueries",
+          "role": "mirrors-construction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "The earlier normalization's output at S depends only on the repaired generator on words over S of length at most 2|S|. This concerns a different construction from Algorithm 1."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for theorem_3_1 and the authors' v2 normalization declarations."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:corollary-3-2-computability-preservation",
+      "kind": "corollary",
+      "title": "Computable generators have computable normalizations",
+      "statement_summary": "With an effective coding of the universe, a total computable generator has a total computable normalization g as in Theorem 3.1; the proof observes that each candidate test is decidable from S and one call to G, and each code search terminates.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Corollary 3.2",
+          "item_kind": "corollary",
+          "pages": "8",
+          "section": "Section 3.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The finite-search argument is standard and the executable Lean search confirms its termination structure on the natural numbers."
+      },
+      "result_kinds": [
+        "computability",
+        "normalization"
+      ],
+      "assumptions": [
+        "effective-universe-coding",
+        "total-computable-generator"
+      ],
+      "tags": [
+        "computable-generation",
+        "executable-search",
+        "least-code-search"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "no-computable-predicate"
+        ],
+        "notes": "On the natural numbers the authors give an executable search that decodes codes up to the code of an appended-sample candidate, prove it equal to the least-code specification, and prove that it locks every infinite target on which G succeeds. No Mathlib Computable or Partrec statement is proved.",
+        "components": [
+          {
+            "id": "executable-normalization-on-nat",
+            "summary": "On the natural numbers, Algorithm 1 is realized by an explicit terminating search whose output locks every infinite target on which G succeeds.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "computable-normalization",
+            "summary": "A total computable G has a total computable normalization.",
+            "coverage": "none",
+            "disposition": "candidate",
+            "reason_codes": [
+              "no-computable-predicate"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.corollary_3_2",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "executable-normalization-on-nat"
+          ],
+          "interface": {
+            "universe": "nat",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "executable-definition-without-computable-predicate",
+            "output": "locking-of-an-executable-set-function"
+          },
+          "notes": "Locking of executableNormalization G for every G on the natural numbers."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Simplified.executable_universal_normalization",
+          "module": "GenLimit.FiniteWitness.Simplified.Executable",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [
+            "executable-normalization-on-nat"
+          ],
+          "notes": "Authors' declaration."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Simplified.executableNormalized_eq",
+          "module": "GenLimit.FiniteWitness.Simplified.Executable",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "executable-normalization-on-nat"
+          ],
+          "notes": "The executable search equals the least-code specification, including the empty sample."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Simplified.executableNormalization",
+          "module": "GenLimit.FiniteWitness.Simplified.Executable",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Executable definition; it repairs repeated outputs by the maximum observed value plus one, a fixed fresh fallback the paper allows."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:theorem-3-1-universal-normalization",
+          "provenance": "paper-explicit",
+          "notes": "The corollary is the effective version of Theorem 3.1."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for corollary_3_2 and the executable normalization declarations."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:corollary-5-1-countable-families",
+      "kind": "corollary",
+      "title": "Countable families satisfy the finite-witness condition and are generatable",
+      "statement_summary": "Every countable family of infinite languages satisfies the finite-witness condition and is generatable in the limit, recovering the Kleinberg--Mullainathan countable-family theorem.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Corollary 5.1",
+          "item_kind": "corollary",
+          "pages": "9",
+          "section": "Section 5.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "sufficient-condition"
+      ],
+      "assumptions": [
+        "countable-family",
+        "infinite-target-languages"
+      ],
+      "tags": [
+        "countable-family",
+        "finite-witness"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Lean derives both conclusions from the stronger singleton-witness theorem; the index-padding proof in the paper is not separately formalized. The universe need only be infinite.",
+        "components": [
+          {
+            "id": "finite-witness-condition",
+            "summary": "A countable family of infinite languages satisfies (2.3) for some finite positive assignment.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "generatable",
+            "summary": "A countable family of infinite languages is generatable in the limit.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.corollary_5_1",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [
+            "finite-witness-condition",
+            "generatable"
+          ],
+          "interface": {
+            "universe": "infinite-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "finite-witnesses-and-generatability"
+          },
+          "notes": "Requires only an infinite universe."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.countable_hasBoundedWitnesses_one",
+          "module": "GenLimit.FiniteWitness.Width.Singleton",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [
+            "finite-witness-condition"
+          ],
+          "notes": "Valid assignments of size at most one."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.countable_ordinary",
+          "module": "GenLimit.FiniteWitness.Width.Singleton",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [
+            "generatable"
+          ],
+          "notes": "Generatability over any infinite universe."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:theorem-2-3-finite-witness-characterization",
+          "provenance": "paper-explicit",
+          "notes": "The paper applies Theorem 2.3 to the constructed assignment."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for corollary_5_1, countable_hasBoundedWitnesses_one and countable_ordinary."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:corollary-5-3-increasing-euc-covers",
+      "kind": "corollary",
+      "title": "Increasing covers by EUC classes satisfy the finite-witness condition",
+      "statement_summary": "With positive closure cl_K(S) the intersection of the members of K containing S, a class K has eventually unbounded closure (EUC) if every member contains a finite F with infinite closure, equivalently if the closure is eventually infinite along every text of every member. A union of an increasing sequence of EUC classes satisfies the finite-witness condition and is generatable in the limit.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Equation (5.1)",
+          "item_kind": "equation",
+          "pages": "9",
+          "section": "Section 5.2"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Definition 5.2",
+          "item_kind": "definition",
+          "pages": "9",
+          "section": "Section 5.2"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Corollary 5.3",
+          "item_kind": "corollary",
+          "pages": "9--10",
+          "section": "Section 5.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed; the paper records that no necessity is claimed."
+      },
+      "result_kinds": [
+        "definition",
+        "sufficient-condition"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "increasing-cover"
+      ],
+      "tags": [
+        "eventually-unbounded-closure",
+        "increasing-cover",
+        "positive-closure"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The cover is indexed from 0 in Lean. EUC forces every member to be infinite, so no separate infinitude hypothesis is needed.",
+        "components": [
+          {
+            "id": "euc-definition-and-text-equivalence",
+            "summary": "Positive closure, Definition 5.2, and its equivalence with eventual infinite closure along every text of every member.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "increasing-cover-sufficiency",
+            "summary": "An increasing EUC cover gives finite witnesses and generatability.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.corollary_5_3",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "increasing-cover-sufficiency"
+          ],
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "finite-witnesses-and-generatability"
+          },
+          "notes": "Both conclusions for a monotone sequence K with H equal to its union."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.increasing_euc_cover",
+          "module": "GenLimit.FiniteWitness.Width.EUC",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "increasing-cover-sufficiency"
+          ],
+          "notes": "Finite-witness conclusion; holds over any type."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.increasing_euc_cover_ordinary",
+          "module": "GenLimit.FiniteWitness.Width.EUC",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "increasing-cover-sufficiency"
+          ],
+          "notes": "Generatability conclusion."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.EventuallyUnboundedClosure",
+          "module": "GenLimit.FiniteWitness.Width.EUC",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "euc-definition-and-text-equivalence"
+          ],
+          "notes": "Definition 5.2."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.euc_iff_eventual_on_texts",
+          "module": "GenLimit.FiniteWitness.Width.EUC",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "euc-definition-and-text-equivalence"
+          ],
+          "notes": "The text formulation stated after Definition 5.2, for classes of infinite languages over a countable universe."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.positiveClosure",
+          "module": "GenLimit.FiniteWitness.Width.Barriers",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [
+            "euc-definition-and-text-equivalence"
+          ],
+          "notes": "Defined for every finite S; it is the whole universe when no member contains S, a case (5.1) leaves undefined."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:theorem-2-3-finite-witness-characterization",
+          "provenance": "paper-explicit",
+          "notes": "The paper applies Theorem 2.3 to the constructed assignment."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for corollary_5_3, the EUC definitions and the increasing-cover theorems."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:proposition-6-2-separation-equivalence",
+      "kind": "proposition",
+      "title": "Finite witnesses are exactly positive separating assignments",
+      "statement_summary": "A positive assignment separates a family if every nonempty subfamily with finite common intersection contains L and K with the witness of L not contained in K. A positive assignment with finite values satisfies (2.3) if and only if it separates the family, and for a fixed positive assignment it suffices to test countable bad subfamilies.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Definition 6.1",
+          "item_kind": "definition",
+          "pages": "10",
+          "section": "Section 6"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proposition 6.2",
+          "item_kind": "proposition",
+          "pages": "10",
+          "section": "Section 6"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed; the countable reduction uses countability of the universe."
+      },
+      "result_kinds": [
+        "characterization",
+        "definition"
+      ],
+      "assumptions": [
+        "countable-universe"
+      ],
+      "tags": [
+        "bad-subfamily",
+        "countable-reduction",
+        "positive-separation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The countable reduction is proved for every set-valued assignment, positive or not.",
+        "components": [
+          {
+            "id": "finite-assignment-separation-equivalence",
+            "summary": "For finite positive assignments, (2.3) is equivalent to separation (6.1).",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "countable-bad-subfamily-reduction",
+            "summary": "For a fixed assignment, separation can be tested on countable bad subfamilies.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.proposition_6_2",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [
+            "finite-assignment-separation-equivalence",
+            "countable-bad-subfamily-reduction"
+          ],
+          "interface": {
+            "universe": "countable-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "two-biconditionals"
+          },
+          "notes": "Two conjuncts; the second holds for arbitrary set-valued assignments."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.valid_iff_positive_separates",
+          "module": "GenLimit.FiniteWitness.Width.Foundation",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "finite-assignment-separation-equivalence"
+          ],
+          "notes": "Valid means positive and satisfying (2.3)."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Separates",
+          "module": "GenLimit.FiniteWitness.Separation",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "finite-assignment-separation-equivalence"
+          ],
+          "notes": "Condition (6.1) for finite assignments."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.finiteWitnesses_iff_separating",
+          "module": "GenLimit.FiniteWitness.Separation",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "finite-assignment-separation-equivalence"
+          ],
+          "notes": "Existence form: the finite-witness condition holds exactly when a positive separating finite assignment exists."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.SetSeparates",
+          "module": "GenLimit.FiniteWitness.Width.Foundation",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "countable-bad-subfamily-reduction"
+          ],
+          "notes": "Condition (6.1) for set-valued assignments."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.setSeparates_iff_countable",
+          "module": "GenLimit.FiniteWitness.Width.Foundation",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [
+            "countable-bad-subfamily-reduction"
+          ],
+          "notes": "Authors' declaration."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.exists_countable_same_core",
+          "module": "GenLimit.FiniteWitness.Width.Foundation",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The countable subfamily with the same intersection used in the proof."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for proposition_6_2 and the separation declarations."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:theorem-6-3-singleton-witnesses",
+      "kind": "theorem",
+      "title": "Countable families admit distinct singleton witnesses",
+      "statement_summary": "Every countable family of infinite languages admits a separating singleton assignment T(L) = {p_L} with all points p_L distinct.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Theorem 6.3",
+          "item_kind": "theorem",
+          "pages": "11",
+          "section": "Section 6"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "witness-size-bound"
+      ],
+      "assumptions": [
+        "countable-family",
+        "infinite-target-languages"
+      ],
+      "tags": [
+        "countable-family",
+        "singleton-witness"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The Lean statement gives an injective point map on the class and a valid assignment equal to the singletons; validity is equivalent to separation by Proposition 6.2. Only an infinite universe is needed.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.theorem_6_3",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "interface": {
+            "universe": "infinite-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "injective-singleton-assignment"
+          },
+          "notes": "Requires only an infinite universe."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.countable_singleton_witnesses",
+          "module": "GenLimit.FiniteWitness.Width.Singleton",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Authors' declaration."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:proposition-6-2-separation-equivalence",
+          "provenance": "paper-explicit",
+          "notes": "Separation and validity agree for finite positive assignments."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for theorem_6_3 and countable_singleton_witnesses."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:definition-6-4-positive-separation-width",
+      "kind": "definition",
+      "title": "Positive separation width on the scale 0, 1, 2, ..., omega, omega + 1",
+      "statement_summary": "The width is the least uniform finite bound on separating witness sizes when one exists; omega if a pointwise finite separating assignment exists but no uniform bound does; and omega + 1 if no pointwise finite separating assignment exists. The empty class has width zero.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Definition 6.4",
+          "item_kind": "definition",
+          "pages": "11",
+          "section": "Section 6"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Ordered scale before Definition 6.4",
+          "item_kind": "prose",
+          "pages": "11",
+          "section": "Section 6"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Well defined as printed."
+      },
+      "result_kinds": [
+        "definition",
+        "width"
+      ],
+      "assumptions": [],
+      "tags": [
+        "omega-level",
+        "separation-width",
+        "witness-size"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Lean defines the width with assignments satisfying (2.3), which agree with finite positive separating assignments by Proposition 6.2. Values lie in WithTop (WithTop Nat): the inner top is omega and the outer top is omega + 1.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.definition_6_4",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "width-case-characterizations"
+          },
+          "notes": "The three cases as three characterizations of the width."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.separationWidth",
+          "module": "GenLimit.FiniteWitness.Width.Value",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The definition by the three cases."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.SeparationValue",
+          "module": "GenLimit.FiniteWitness.Width.Value",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The ordered scale 0 < 1 < ... < omega < omega + 1."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.HasBoundedWitnesses",
+          "module": "GenLimit.FiniteWitness.Width.Foundation",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "A valid assignment with all sizes at most d."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.width_le_finite_iff",
+          "module": "GenLimit.FiniteWitness.Width.Value",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "Case (i)."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.width_eq_omega_iff",
+          "module": "GenLimit.FiniteWitness.Width.Value",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "Case (ii)."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.width_eq_top_iff",
+          "module": "GenLimit.FiniteWitness.Width.Value",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "Case (iii)."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:proposition-6-2-separation-equivalence",
+          "provenance": "lean-derived",
+          "notes": "The width is stated for separating assignments and computed for valid ones."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for definition_6_4 and the width definitions."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:corollary-6-5-generation-threshold",
+      "kind": "corollary",
+      "title": "Generation in the limit is exactly width at most omega",
+      "statement_summary": "A family of infinite languages over a countably infinite universe is generatable in the limit if and only if its positive separation width is at most omega.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Corollary 6.5",
+          "item_kind": "corollary",
+          "pages": "11",
+          "section": "Section 6"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "characterization",
+        "width"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "infinite-target-languages"
+      ],
+      "tags": [
+        "generation-threshold",
+        "separation-width"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.corollary_6_5",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "biconditional"
+          },
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.ordinary_iff_width",
+          "module": "GenLimit.FiniteWitness.Width.Value",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "Authors' declaration."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:theorem-2-3-finite-witness-characterization",
+          "provenance": "paper-explicit",
+          "notes": "Width at most omega means a finite assignment satisfying (2.3) exists."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:proposition-6-2-separation-equivalence",
+          "provenance": "paper-explicit",
+          "notes": "Separation and (2.3) agree."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for corollary_6_5 and ordinary_iff_width."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:proposition-6-6-basic-properties",
+      "kind": "proposition",
+      "title": "Width is relabeling invariant, monotone, and zero exactly for an infinite common core",
+      "statement_summary": "The width is invariant under bijective relabeling of the universe, monotone under passing to subfamilies, and zero exactly when the full common intersection is infinite, with the empty intersection taken to be the universe.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proposition 6.6",
+          "item_kind": "proposition",
+          "pages": "12",
+          "section": "Section 6"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "structural-property",
+        "width"
+      ],
+      "assumptions": [],
+      "tags": [
+        "monotonicity",
+        "relabeling",
+        "separation-width",
+        "zero-width"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Relabeling is along any equivalence of types; the zero-width criterion needs an infinite universe.",
+        "components": [
+          {
+            "id": "relabeling-invariance",
+            "summary": "Width is invariant under bijective relabeling.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "subfamily-monotonicity",
+            "summary": "Width is monotone under passing to subfamilies.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "zero-width-criterion",
+            "summary": "Width is zero exactly when the full common intersection is infinite.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.proposition_6_6",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "relabeling-invariance",
+            "subfamily-monotonicity",
+            "zero-width-criterion"
+          ],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "three-structural-properties"
+          },
+          "notes": "Three conjuncts."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.width_transport",
+          "module": "GenLimit.FiniteWitness.Width.Transport",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "relabeling-invariance"
+          ],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.transportClass",
+          "module": "GenLimit.FiniteWitness.Width.Transport",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The image of a class under an equivalence."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.width_mono",
+          "module": "GenLimit.FiniteWitness.Width.Value",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "subfamily-monotonicity"
+          ],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.width_zero_iff",
+          "module": "GenLimit.FiniteWitness.Width.Value",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "zero-width-criterion"
+          ],
+          "notes": ""
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for proposition_6_6 and the width property declarations."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:remark-6-7-optimization-formula",
+      "kind": "claim",
+      "title": "Width is the attained minimum of the supremum witness cost",
+      "statement_summary": "With cost |W| for finite W and omega + 1 for infinite W, the width equals the minimum over separating set-valued positive assignments of the supremum of the witness costs, with empty supremum zero; the minimum is attained.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Remark 6.7",
+          "item_kind": "other",
+          "pages": "12",
+          "section": "Section 6"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "characterization",
+        "width"
+      ],
+      "assumptions": [
+        "infinite-target-languages"
+      ],
+      "tags": [
+        "assignment-cost",
+        "separation-width"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.remark_6_7",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "is-least-statement"
+          },
+          "notes": "IsLeast of the set of attained costs."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.width_isLeast_cost",
+          "module": "GenLimit.FiniteWitness.Width.Cost",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "Authors' declaration."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.assignmentCost",
+          "module": "GenLimit.FiniteWitness.Width.Cost",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Supremum over the class of setCost, which charges omega + 1 to an infinite witness."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.IsSeparator",
+          "module": "GenLimit.FiniteWitness.Width.Cost",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Positive set-valued assignment satisfying (6.1)."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:definition-6-4-positive-separation-width",
+          "provenance": "paper-explicit",
+          "notes": "The remark gives an equivalent formula for Definition 6.4."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for remark_6_7 and width_isLeast_cost."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:theorem-7-1-separation-width-hierarchy",
+      "kind": "theorem",
+      "title": "Every value of the separation width occurs",
+      "statement_summary": "On every countably infinite universe, every countable family of infinite languages has width at most one; every value d in N0 together with omega is the width of some generatable family; and the family of all infinite subsets has width omega + 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Theorem 7.1",
+          "item_kind": "theorem",
+          "pages": "12",
+          "section": "Section 7"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Completion of Theorem 7.1",
+          "item_kind": "section",
+          "pages": "16",
+          "section": "Section 7.4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "hierarchy",
+        "width"
+      ],
+      "assumptions": [
+        "countably-infinite-universe"
+      ],
+      "tags": [
+        "full-range",
+        "separation-width",
+        "width-hierarchy"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The constructions on Nat plus Nat are transported to every countably infinite type.",
+        "components": [
+          {
+            "id": "countable-width-at-most-one",
+            "summary": "Every countable family of infinite languages has width at most one.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "every-generatable-level",
+            "summary": "Every value up to omega is the width of a generatable family.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "all-infinite-width-omega-plus-one",
+            "summary": "The family of all infinite subsets has width omega + 1.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.theorem_7_1",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "countable-width-at-most-one",
+            "every-generatable-level",
+            "all-infinite-width-omega-plus-one"
+          ],
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "three-hierarchy-statements"
+          },
+          "notes": "Three conjuncts."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.full_range",
+          "module": "GenLimit.FiniteWitness.Width.Endpoints",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "every-generatable-level"
+          ],
+          "notes": "Every value of the scale, including omega + 1, is the width of a class of infinite languages; generatability is added in the wrapper via Corollary 6.5."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.allInfinite_width",
+          "module": "GenLimit.FiniteWitness.Width.Endpoints",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "all-infinite-width-omega-plus-one"
+          ],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:theorem-6-3-singleton-witnesses",
+          "provenance": "paper-explicit",
+          "notes": "Part (i)."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:proposition-7-3-exact-finite-levels",
+          "provenance": "paper-explicit",
+          "notes": "Finite levels in part (ii)."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:proposition-7-4-omega-level",
+          "provenance": "paper-explicit",
+          "notes": "The omega level in part (ii)."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:proposition-7-5-endpoints",
+          "provenance": "paper-explicit",
+          "notes": "Part (iii)."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for theorem_7_1 and the hierarchy endpoints."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:lemma-7-2-bounded-capture",
+      "kind": "lemma",
+      "title": "Bounded capture with core avoidance",
+      "statement_summary": "If finite sets U_n have uniformly bounded size and C is an at most countable family of infinite sets, there is a set D containing infinitely many U_n but containing no member of C.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Lemma 7.2",
+          "item_kind": "lemma",
+          "pages": "12--13",
+          "section": "Section 7.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "combinatorial-lemma"
+      ],
+      "assumptions": [
+        "countable-family-of-cores",
+        "uniformly-bounded-finite-sets"
+      ],
+      "tags": [
+        "bounded-capture",
+        "diagonalization"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The universe is arbitrary; the family to avoid is any countably indexed family, and its finite members are ignored.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.lemma_7_2",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "none",
+            "computability": "classical-semantic",
+            "output": "existence-of-a-capturing-set"
+          },
+          "notes": "Countably indexed family; only infinite members must be avoided."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Simplified.bounded_capture_indexed",
+          "module": "GenLimit.FiniteWitness.Simplified.Capture",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Authors' declaration, proved by the direct diagonal argument of the paper."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Simplified.bounded_capture",
+          "module": "GenLimit.FiniteWitness.Simplified.Capture",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Nat-indexed form, direct diagonal proof."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.bounded_capture",
+          "module": "GenLimit.FiniteWitness.Width.Capture",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Same statement proved by induction on the size bound; the hierarchy proofs use this version."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for lemma_7_2 and the two capture proofs."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:proposition-7-3-exact-finite-levels",
+      "kind": "proposition",
+      "title": "The anchored classes have width ceil(k/2)",
+      "statement_summary": "For every k at least 1, the anchored class H^(k) built from (7.1)-(7.2) has width ceil(k/2); consequently every positive integer is the width of a class generatable in the limit.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Equations (7.1)-(7.2)",
+          "item_kind": "equation",
+          "pages": "13",
+          "section": "Section 7.2"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proposition 7.3",
+          "item_kind": "proposition",
+          "pages": "14",
+          "section": "Section 7.2"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proof of Proposition 7.3",
+          "item_kind": "section",
+          "pages": "14--15",
+          "section": "Section 7.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed. The lower bound handles witnesses that depend on whole targets, including tail points."
+      },
+      "result_kinds": [
+        "exact-value",
+        "width"
+      ],
+      "assumptions": [],
+      "tags": [
+        "anchored-class",
+        "incidence-counting",
+        "separation-width"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The class lives on Nat plus Nat; anchors are the first k points of each block and D, E range over all subsets of the tails. Lean also covers k = 0 (the empty class, width 0). The upper bound uses a balanced two-block assignment instead of the cyclic allocation; the optimum is the same.",
+        "components": [
+          {
+            "id": "exact-width",
+            "summary": "The width of H^(k) is ceil(k/2).",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "every-positive-integer-generatable",
+            "summary": "Every positive integer is the width of a generatable class.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.proposition_7_3",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "exact-width",
+            "every-positive-integer-generatable"
+          ],
+          "interface": {
+            "universe": "nat-sum-nat",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "exact-width-and-generatability"
+          },
+          "notes": "For every k, width (k + 1) / 2 and generatability; and width d for H^(2d)."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Anchored.family",
+          "module": "GenLimit.FiniteWitness.Width.Anchored",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The class H^(k) of (7.1)-(7.2)."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Anchored.exact_width",
+          "module": "GenLimit.FiniteWitness.Width.AnchoredUpper",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "exact-width"
+          ],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Anchored.lower_bound",
+          "module": "GenLimit.FiniteWitness.Width.AnchoredLower",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "exact-width"
+          ],
+          "notes": "Every bounded valid assignment, including tail-dependent ones, has bound at least ceil(k/2)."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Anchored.upper_bound",
+          "module": "GenLimit.FiniteWitness.Width.AnchoredUpper",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "exact-width"
+          ],
+          "notes": "A valid assignment of size ceil(k/2)."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Anchored.realizes_every_finite",
+          "module": "GenLimit.FiniteWitness.Width.AnchoredUpper",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "every-positive-integer-generatable"
+          ],
+          "notes": "H^(2d) has width d."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:lemma-7-2-bounded-capture",
+          "provenance": "paper-explicit",
+          "notes": "The lower bound applies bounded capture."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for proposition_7_3 and the anchored-class declarations."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:proposition-7-4-omega-level",
+      "kind": "proposition",
+      "title": "The two-core class is generatable and has width omega",
+      "statement_summary": "The class H_two of all languages containing one of two fixed disjoint infinite blocks is generatable in the limit and has width omega.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Equation (7.4)",
+          "item_kind": "equation",
+          "pages": "15",
+          "section": "Section 7.3"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proposition 7.4",
+          "item_kind": "proposition",
+          "pages": "15",
+          "section": "Section 7.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "exact-value",
+        "width"
+      ],
+      "assumptions": [],
+      "tags": [
+        "omega-level",
+        "separation-width",
+        "two-core-class"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The class is defined on Nat plus Nat as the languages containing all left points or all right points; it includes the whole universe, which lies on both sides.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.proposition_7_4",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "interface": {
+            "universe": "nat-sum-nat",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "generatability-and-width"
+          },
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.TwoCore.family",
+          "module": "GenLimit.FiniteWitness.Width.TwoCore",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The class (7.4)."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.TwoCore.exact_width",
+          "module": "GenLimit.FiniteWitness.Width.TwoCore",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "Width omega."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.TwoCore.ordinary",
+          "module": "GenLimit.FiniteWitness.Width.TwoCore",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "Generatability."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:proposition-7-3-exact-finite-levels",
+          "provenance": "paper-explicit",
+          "notes": "Each H^(k) embeds in H_two, giving the lower bound."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for proposition_7_4 and the two-core declarations."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:proposition-7-5-endpoints",
+      "kind": "proposition",
+      "title": "Cofinite targets have width one; all infinite targets have width omega + 1",
+      "statement_summary": "The family of all cofinite subsets of N has width 1, whereas the family of all infinite subsets of N has width omega + 1; by relabeling the same holds on every countably infinite universe.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proposition 7.5",
+          "item_kind": "proposition",
+          "pages": "16",
+          "section": "Section 7.4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "exact-value",
+        "width"
+      ],
+      "assumptions": [
+        "countably-infinite-universe"
+      ],
+      "tags": [
+        "all-infinite-class",
+        "cofinite-class",
+        "separation-width"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Stated for every countably infinite type. The all-infinite endpoint is proved by capture and the characterization rather than the paper's direct generator diagonal.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.proposition_7_5",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "two-exact-widths"
+          },
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.cofinite_width",
+          "module": "GenLimit.FiniteWitness.Width.Endpoints",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "Cofinite endpoint."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.allInfinite_width",
+          "module": "GenLimit.FiniteWitness.Width.Endpoints",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "All-infinite endpoint."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.allInfinite_not_ordinary",
+          "module": "GenLimit.FiniteWitness.Width.Endpoints",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "The family of all infinite subsets is not generatable."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.cofinite",
+          "module": "GenLimit.FiniteWitness.Width.Endpoints",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.allInfinite",
+          "module": "GenLimit.FiniteWitness.Width.Endpoints",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for proposition_7_5 and the endpoint declarations."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:theorem-8-1-countable-support-obstruction",
+      "kind": "theorem",
+      "title": "No countably supported dimension characterizes generation",
+      "statement_summary": "No invariant D with values in N0 together with infinity both characterizes generation in the limit by finiteness and has every infinite value witnessed by a countable subfamily. At finite levels, for every d at least 1 the anchored class H^(2d+1) has width d + 1 while each of its countable subfamilies has width at most one.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Theorem 8.1",
+          "item_kind": "theorem",
+          "pages": "16",
+          "section": "Section 8"
+        },
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Finite-level failure of countable determination",
+          "item_kind": "prose",
+          "pages": "17",
+          "section": "Section 8"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed. The remarks about VC and Littlestone dimensions having countable support are informal and not part of this card."
+      },
+      "result_kinds": [
+        "impossibility",
+        "width"
+      ],
+      "assumptions": [
+        "countably-infinite-universe"
+      ],
+      "tags": [
+        "countable-support",
+        "dimension-obstruction",
+        "separation-width"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The invariant is an arbitrary function on classes; both conditions are required only for classes of infinite languages. The finite-level wrapper names H^(2d+1) and holds for every d, including d = 0.",
+        "components": [
+          {
+            "id": "countable-support-obstruction",
+            "summary": "No invariant satisfies both (i) and (ii) of Theorem 8.1.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "finite-level-countable-determination",
+            "summary": "H^(2d+1) has width d + 1 while its countable subfamilies have width at most one.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.theorem_8_1",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "countable-support-obstruction"
+          ],
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "nonexistence-of-an-invariant"
+          },
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.no_countably_supported_dimension",
+          "module": "GenLimit.FiniteWitness.Width.Barriers",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "countable-support-obstruction"
+          ],
+          "notes": "Authors' declaration."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.section_8_finite_level",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [
+            "finite-level-countable-determination"
+          ],
+          "interface": {
+            "universe": "nat-sum-nat",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "width-and-countable-subfamily-bound"
+          },
+          "notes": "Named class Anchored.family (2 * d + 1), every natural d."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.finite_level_not_countably_determined",
+          "module": "GenLimit.FiniteWitness.Width.Barriers",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "finite-level-countable-determination"
+          ],
+          "notes": "Authors' existential form: some class of infinite languages has width d + 1 and countable subfamilies of width at most one."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:proposition-7-5-endpoints",
+          "provenance": "paper-explicit",
+          "notes": "The all-infinite class is not generatable."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:theorem-6-3-singleton-witnesses",
+          "provenance": "paper-explicit",
+          "notes": "Countable subfamilies are generatable and have width at most one."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for theorem_8_1, section_8_finite_level and the barrier declarations."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:proposition-8-2-identical-finite-profiles",
+      "kind": "proposition",
+      "title": "Cofinite and all-infinite classes have identical finite profiles",
+      "statement_summary": "The cofinite class and the class of all infinite subsets have identical traces on every finite domain and identical positive closures at every finite sample, yet only the first is generatable in the limit.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proposition 8.2",
+          "item_kind": "proposition",
+          "pages": "17",
+          "section": "Section 8"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "impossibility"
+      ],
+      "assumptions": [
+        "countably-infinite-universe"
+      ],
+      "tags": [
+        "finite-traces",
+        "positive-closure",
+        "profile-obstruction"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Stated on every countably infinite type rather than only on N.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.proposition_8_2",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "four-conjuncts"
+          },
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.profiles_do_not_determine_ordinary",
+          "module": "GenLimit.FiniteWitness.Width.Barriers",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Authors' declaration."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.finiteTraces",
+          "module": "GenLimit.FiniteWitness.Width.Barriers",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Traces L intersected with F, over members L."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:proposition-7-5-endpoints",
+          "provenance": "paper-explicit",
+          "notes": "Generatability status of the two classes."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for proposition_8_2 and profiles_do_not_determine_ordinary."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:appendix-a-1-sorting-fails",
+      "kind": "counterexample",
+      "title": "Sorting the input of a successful generator can fail",
+      "statement_summary": "On N0 with target L = {1, 2, 3, ...}, the generator that outputs 0 on strictly increasing words with a gap and the maximum plus one otherwise succeeds on every text for L, but running it on the sorted observed set fails infinitely often on the text 1, 3, 2, 5, 4, 7, 6, ...",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Appendix A.1",
+          "item_kind": "appendix",
+          "pages": "20",
+          "section": "Appendix A.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "counterexample"
+      ],
+      "assumptions": [],
+      "tags": [
+        "normalization",
+        "sorting"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The worked trace of Appendices A.2--A.3 (Table 2 and display (A.1)) uses a weight-lexicographic word code that differs from the Lean encoding and is not formalized.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.appendix_A_1",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "interface": {
+            "universe": "nat",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "success-and-failure"
+          },
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Sorting.sorting_counterexample",
+          "module": "GenLimit.FiniteWitness.Width.Sorting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "Authors' declaration."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Sorting.sorted_output_zero",
+          "module": "GenLimit.FiniteWitness.Width.Sorting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "The sorted prefixes ending at 2k + 1 produce output 0."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.Sorting.generator",
+          "module": "GenLimit.FiniteWitness.Width.Sorting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The generator of Appendix A.1."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for appendix_A_1 and the sorting counterexample."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:proposition-b-1-witness-divergence",
+      "kind": "proposition",
+      "title": "Witnesses diverge along an explicit two-core chain",
+      "statement_summary": "For every valid finite-witness assignment on H_two, the number of B-points in the witness of B together with the first n points of A tends to infinity, and symmetrically with the blocks interchanged.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proposition B.1",
+          "item_kind": "proposition",
+          "pages": "23",
+          "section": "Appendix B"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed; no rate is claimed."
+      },
+      "result_kinds": [
+        "divergence"
+      ],
+      "assumptions": [],
+      "tags": [
+        "two-core-class",
+        "witness-divergence"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "rightChain n is the target B together with the first n points of A, and rightPart counts the B-points of a witness; leftChain and leftPart are the symmetric versions.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.proposition_B_1",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "interface": {
+            "universe": "nat-sum-nat",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "two-divergence-statements"
+          },
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.TwoCore.right_witness_tendsto",
+          "module": "GenLimit.FiniteWitness.Width.Divergence",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "The chain B with the first n points of A."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.TwoCore.left_witness_tendsto",
+          "module": "GenLimit.FiniteWitness.Width.Divergence",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "The symmetric chain."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:lemma-7-2-bounded-capture",
+          "provenance": "paper-explicit",
+          "notes": "The proof applies bounded capture."
+        },
+        {
+          "type": "related-to",
+          "target": "claim:lhjg26fw:proposition-7-4-omega-level",
+          "provenance": "paper-explicit",
+          "notes": "Divergence along one chain strengthens the absence of a uniform witness bound in Proposition 7.4."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for proposition_B_1 and the divergence theorems."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:proposition-c-1-padding-collapse",
+      "kind": "proposition",
+      "title": "Optimizing bad-sample size collapses to zero or infinity",
+      "statement_summary": "For a finite positive assignment T let b_T be the supremum of |S| + 1 over samples with nonempty active family and finite active core (empty supremum zero). The infimum of b_T over T is 0 for generatable families and infinity otherwise.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proposition C.1",
+          "item_kind": "proposition",
+          "pages": "23",
+          "section": "Appendix C"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "collapse",
+        "impossibility"
+      ],
+      "assumptions": [
+        "countably-infinite-universe",
+        "infinite-target-languages"
+      ],
+      "tags": [
+        "bad-sample",
+        "padding"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "badCost is a supremum in WithTop Nat and paddedDimension is the infimum over positive finite assignments.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.proposition_C_1",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "two-implications"
+          },
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.padding_collapse",
+          "module": "GenLimit.FiniteWitness.Width.Padding",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "Authors' declaration."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.paddedDimension",
+          "module": "GenLimit.FiniteWitness.Width.Padding",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The infimum of b_T."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.padding_removes_finite_defects",
+          "module": "GenLimit.FiniteWitness.Width.Padding",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The padding step of the proof."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lhjg26fw:theorem-2-3-finite-witness-characterization",
+          "provenance": "paper-explicit",
+          "notes": "Applies the characterization."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for proposition_C_1 and padding_collapse."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:proposition-d-1-density-one",
+      "kind": "proposition",
+      "title": "Density-one sets are not generatable despite abundant finite intersections",
+      "statement_summary": "The class of subsets of N0 with asymptotic density one is not generatable in the limit. For the empty witness assignment, every nonempty finite subfamily of every active family has infinite intersection, but the full active intersection at each finite sample S is exactly S.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proposition D.1",
+          "item_kind": "proposition",
+          "pages": "24",
+          "section": "Appendix D"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Valid as printed."
+      },
+      "result_kinds": [
+        "impossibility"
+      ],
+      "assumptions": [],
+      "tags": [
+        "density-one",
+        "finite-intersections",
+        "quantifier-order"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "second-sentence-not-stated"
+        ],
+        "notes": "Non-generatability is proved through countable coredness, the argument of the authors' revised manuscript (Corollary 4.2 there), not the v2 diagonal construction. The second sentence has no Lean statement.",
+        "components": [
+          {
+            "id": "density-one-not-generatable",
+            "summary": "The density-one class is not generatable in the limit.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "empty-assignment-intersection-profile",
+            "summary": "Under the empty assignment, finite subfamilies of active families have infinite intersection while the full active intersection at S is S.",
+            "coverage": "none",
+            "disposition": "candidate",
+            "reason_codes": [
+              "second-sentence-not-stated"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.FiniteWitnessesSeparationWidth.Results.proposition_D_1",
+          "module": "GenLimit.Paper41_FiniteWitnessesSeparationWidth.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "density-one-not-generatable"
+          ],
+          "interface": {
+            "universe": "nat",
+            "presentation": "exact-stream-with-repetitions",
+            "computability": "classical-semantic",
+            "output": "non-generatability"
+          },
+          "notes": "First sentence only."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.densityOne_not_generatable",
+          "module": "GenLimit.FiniteWitness.Width.CountablyCored",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [
+            "density-one-not-generatable"
+          ],
+          "notes": "Authors' declaration."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.densityOneClass",
+          "module": "GenLimit.FiniteWitness.Width.CountablyCored",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Subsets L of Nat with |L intersected with [0, n)| / n tending to 1."
+        },
+        {
+          "declaration": "GenLimit.FiniteWitness.densityOne_not_countablyCored",
+          "module": "GenLimit.FiniteWitness.Width.CountablyCored",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2609-10525-v2"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "The revised manuscript's route: no countable family of infinite sets has a member inside every density-one set."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:lhjg26fw:theorem-2-3-finite-witness-characterization",
+          "provenance": "paper-explicit",
+          "notes": "Shows that finite active intersections cannot replace the full intersection in (2.3)."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration, defining-module, and axiom audit for proposition_D_1 and densityOne_not_generatable."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper41_FiniteWitnessesSeparationWidth/Audit.lean",
+          "scope": "Axiom audit of every theorem in the GenLimit.FiniteWitness and GenLimit.FiniteWitnessesSeparationWidth namespaces, run with lake env lean outside the default build. It does not establish source correspondence."
+        }
+      ]
+    },
+    {
+      "id": "claim:lhjg26fw:proposition-e-1-computable-singleton-criterion",
+      "kind": "proposition",
+      "title": "Computable generation of one target is equivalent to containing an infinite c.e. set",
+      "statement_summary": "For an infinite L contained in N0, a total computable generator for L exists iff a total computable set function locks L, iff L contains an infinite computably enumerable subset, iff L contains an infinite decidable subset; then some computable set-driven generator is correct on every finite positive sample.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proposition E.1",
+          "item_kind": "proposition",
+          "pages": "26",
+          "section": "Appendix E.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "not-assessed",
+        "notes": "Not formalized, and the written proof was not checked for this registration."
+      },
+      "result_kinds": [
+        "computability"
+      ],
+      "assumptions": [
+        "computable-generator",
+        "natural-number-universe"
+      ],
+      "tags": [
+        "computable-generation",
+        "immune-set"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "needs-computability-framework"
+        ],
+        "notes": "Not formalized: the statement needs a Computable or Partrec notion of generator, which neither the authors nor the library supply.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:lhjg26fw:proposition-e-2-dense-immune-singleton",
+      "kind": "proposition",
+      "title": "A dense co-c.e. singleton with width zero and no computable generator",
+      "statement_summary": "There is a co-c.e. set I of density one such that the singleton class {I} has width zero but no total computable generator.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Proposition E.2",
+          "item_kind": "proposition",
+          "pages": "27",
+          "section": "Appendix E.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Not formalized. The written proof was read for this registration and no issue was found."
+      },
+      "result_kinds": [
+        "computability"
+      ],
+      "assumptions": [
+        "computable-generator",
+        "natural-number-universe"
+      ],
+      "tags": [
+        "computable-generation",
+        "immune-set"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "needs-computability-framework"
+        ],
+        "notes": "Not formalized: the statement needs a Computable or Partrec notion of generator, which neither the authors nor the library supply.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:lhjg26fw:corollary-e-3-decidable-density-one",
+      "kind": "corollary",
+      "title": "Decidable density-one sets: width one, individually computable, not uniformly computable",
+      "statement_summary": "The family of decidable density-one subsets of N0 has width one and every member has a computable generator, but no single total computable generator works for the whole family.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2609-10525-v2",
+          "locator": "Corollary E.3",
+          "item_kind": "corollary",
+          "pages": "27",
+          "section": "Appendix E.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Not formalized. The written proof was read for this registration and no issue was found."
+      },
+      "result_kinds": [
+        "computability"
+      ],
+      "assumptions": [
+        "computable-generator",
+        "natural-number-universe"
+      ],
+      "tags": [
+        "computable-generation",
+        "immune-set"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "needs-computability-framework"
+        ],
+        "notes": "Not formalized: the statement needs a Computable or Partrec notion of generator, which neither the authors nor the library supply.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": []
+    }
+  ]
+}
