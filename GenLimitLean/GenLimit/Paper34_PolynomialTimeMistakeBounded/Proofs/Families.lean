@@ -35,11 +35,43 @@ theorem weight_comp_perm (x : Word n) (σ : Equiv.Perm (Fin n)) : weight (x ∘ 
 /-- FA2. Two words of the same weight differ by a permutation of the variables. -/
 theorem exists_perm_of_weight_eq {x y : Word n} (h : weight x = weight y) :
     ∃ σ : Equiv.Perm (Fin n), y = x ∘ σ := by
-  sorry
+  classical
+  have h1 : Fintype.card {j // y j = true} = Fintype.card {j // x j = true} := by
+    rw [Fintype.card_subtype, Fintype.card_subtype]
+    exact h.symm
+  have h2 : Fintype.card {j // ¬ y j = true} = Fintype.card {j // ¬ x j = true} := by
+    rw [Fintype.card_subtype_compl, Fintype.card_subtype_compl, h1]
+  let e1 := Fintype.equivOfCardEq h1
+  let e2 := Fintype.equivOfCardEq h2
+  refine ⟨Equiv.subtypeCongr e1 e2, ?_⟩
+  funext j
+  by_cases hj : y j = true
+  · have : (Equiv.subtypeCongr e1 e2) j = (e1 ⟨j, hj⟩ : Fin n) := by
+      simp [Equiv.subtypeCongr, hj]
+    simp only [Function.comp, this]
+    rw [hj]; exact ((e1 ⟨j, hj⟩).2).symm
+  · have : (Equiv.subtypeCongr e1 e2) j = (e2 ⟨j, hj⟩ : Fin n) := by
+      simp [Equiv.subtypeCongr, hj]
+    simp only [Function.comp, this]
+    have h3 := (e2 ⟨j, hj⟩).2
+    simp only [Bool.not_eq_true] at hj h3
+    rw [hj, h3]
 
 /-- FA3. Every weight `i ≤ n` is the weight of some word. -/
 theorem exists_word_weight {i : ℕ} (hi : i ≤ n) : ∃ x : Word n, weight x = i := by
-  sorry
+  refine ⟨fun j => decide ((j : ℕ) < i), ?_⟩
+  unfold weight ones
+  have : (Finset.univ.filter fun j : Fin n => (decide ((j : ℕ) < i)) = true).card =
+      (Finset.range i).card := by
+    apply Finset.card_bij (fun (j : Fin n) _ => (j : ℕ))
+    · intro j hj
+      simpa using hj
+    · intro a _ b _ h
+      exact Fin.ext h
+    · intro k hk
+      rw [Finset.mem_range] at hk
+      exact ⟨⟨k, by omega⟩, by simpa using hk, rfl⟩
+  rw [this, Finset.card_range]
 
 /-- FA4. There are `(2n)²` ordered 2-clauses. -/
 theorem card_clause2 : Fintype.card (Clause2 n) = (2 * n) ^ 2 := by
@@ -52,7 +84,32 @@ literals with `1 ≤ k ≤ (2n)³` (the empty 3-CNF uses the tautology
 theorem threeCNFLanguage_eq_iInter (hn : 1 ≤ n) (φ : Finset (Clause3 n)) :
     ∃ k, 0 < k ∧ k ≤ (2 * n) ^ 3 ∧ ∃ D : Fin k → Generic.Language (Word n),
       (∀ j, D j ∈ disjunction3Family n) ∧ threeCNFLanguage φ = ⋂ j, D j := by
-  sorry
+  classical
+  rcases φ.eq_empty_or_nonempty with rfl | hφ
+  · refine ⟨1, by norm_num, ?_, fun _ => {x | Clause3.Holds ((⟨0, hn⟩, true), (⟨0, hn⟩, false), (⟨0, hn⟩, true)) x},
+      fun _ => ⟨_, rfl⟩, ?_⟩
+    · calc 1 ≤ 2 * n := by omega
+        _ ≤ (2 * n) ^ 3 := Nat.le_self_pow (by norm_num) _
+    · ext x
+      simp only [threeCNFLanguage, Finset.notMem_empty, false_imp_iff, implies_true,
+        Set.mem_setOf_eq, Set.mem_iInter, true_iff]
+      intro _
+      unfold Clause3.Holds Literal.Holds
+      cases x ⟨0, hn⟩ <;> simp
+  · refine ⟨φ.card, Finset.card_pos.2 hφ, ?_, fun j => {x | Clause3.Holds (φ.equivFin.symm j).1 x},
+      fun j => ⟨_, rfl⟩, ?_⟩
+    · have h1 : φ.card ≤ Fintype.card (Clause3 n) := Finset.card_le_univ φ
+      have h2 : Fintype.card (Clause3 n) = (2 * n) ^ 3 := by
+        simp only [Clause3, Literal, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool]
+        ring
+      omega
+    · ext x
+      simp only [threeCNFLanguage, Set.mem_setOf_eq, Set.mem_iInter]
+      constructor
+      · intro h j
+        exact h _ (φ.equivFin.symm j).2
+      · intro h c hc
+        simpa using h (φ.equivFin ⟨c, hc⟩)
 
 /-- FA6. Over words of length 0 every generator makes no mistakes: the only
 nonempty language is the single word, which is output at round 0. -/

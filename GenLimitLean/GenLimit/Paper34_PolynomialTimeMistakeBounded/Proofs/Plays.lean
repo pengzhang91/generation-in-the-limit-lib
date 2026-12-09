@@ -67,7 +67,30 @@ theorem sample_succ_eq_insert [DecidableEq α] (x : Generic.Stream α) (i : ℕ)
 /-- P6. Every finite language has a listing (over a nonempty type). -/
 theorem exists_listsExactly [Nonempty α] {L : Generic.Language α} (hL : L.Finite) :
     ∃ x : Generic.Stream α, ListsExactly x L L.ncard := by
-  sorry
+  classical
+  let e := hL.toFinset.equivFin
+  have hk : L.ncard = hL.toFinset.card := Set.ncard_eq_toFinset_card L hL
+  refine ⟨fun i => if h : i < hL.toFinset.card then ((e.symm ⟨i, h⟩ : hL.toFinset) : α)
+    else Classical.arbitrary α, ?_, ?_⟩
+  · intro a ha b hb hab
+    have ha' : a < hL.toFinset.card := by simpa [hk] using ha
+    have hb' : b < hL.toFinset.card := by simpa [hk] using hb
+    simp only [dif_pos ha', dif_pos hb'] at hab
+    have := e.symm.injective (Subtype.ext hab)
+    simpa using this
+  · ext y
+    constructor
+    · rintro ⟨i, hi, rfl⟩
+      have hi' : i < hL.toFinset.card := by simpa [hk] using hi
+      simp only [dif_pos hi']
+      exact (Set.Finite.mem_toFinset hL).1 (e.symm ⟨i, hi'⟩).2
+    · intro hy
+      have hy' : y ∈ hL.toFinset := (Set.Finite.mem_toFinset hL).2 hy
+      refine ⟨(e ⟨y, hy'⟩ : ℕ), ?_, ?_⟩
+      · rw [Set.mem_Iio, hk]; exact (e ⟨y, hy'⟩).2
+      · have h2 : (e ⟨y, hy'⟩ : ℕ) < hL.toFinset.card := (e ⟨y, hy'⟩).2
+        simp only [dif_pos h2]
+        simp
 
 /-- P7. Over a finite type, a listing of `A ⊆ B` extends to a listing of `B` that
 agrees with it on the first `m` rounds (the step of Lemma 13 that the paper
@@ -75,7 +98,62 @@ leaves implicit). -/
 theorem exists_listsExactly_extend [Finite α] {x : Generic.Stream α} {A B : Generic.Language α}
     {m : ℕ} (hx : ListsExactly x A m) (hAB : A ⊆ B) :
     ∃ x' : Generic.Stream α, (∀ i < m, x' i = x i) ∧ ListsExactly x' B B.ncard := by
-  sorry
+  classical
+  haveI : Nonempty α := ⟨x 0⟩
+  obtain ⟨y, hy⟩ := exists_listsExactly (L := B \ A) (Set.toFinite _)
+  have hmA : m = A.ncard := by
+    rw [← hx.2, Set.ncard_image_of_injOn hx.1]; rw [← Finset.coe_range, Set.ncard_coe_finset, Finset.card_range]
+  refine ⟨fun i => if i < m then x i else y (i - m), fun i hi => by simp [hi], ?_, ?_⟩
+  · have hcard : B.ncard = m + (B \ A).ncard := by
+      rw [hmA, ← Set.ncard_union_eq (Set.disjoint_sdiff_right) (Set.toFinite _) (Set.toFinite _),
+        Set.union_diff_cancel hAB]
+    rw [hcard]
+    intro a ha b hb hab
+    simp only [Set.mem_Iio] at ha hb
+    by_cases h1 : a < m <;> by_cases h2 : b < m
+    · simp only [if_pos h1, if_pos h2] at hab
+      exact hx.1 (Set.mem_Iio.2 h1) (Set.mem_Iio.2 h2) hab
+    · simp only [if_pos h1, if_neg h2] at hab
+      exfalso
+      have h3 : y (b - m) ∈ B \ A := by
+        rw [← hy.2]; exact ⟨b - m, by simp; omega, rfl⟩
+      apply h3.2
+      rw [← hab, ← hx.2]; exact ⟨a, h1, rfl⟩
+    · simp only [if_neg h1, if_pos h2] at hab
+      exfalso
+      have h3 : y (a - m) ∈ B \ A := by
+        rw [← hy.2]; exact ⟨a - m, by simp; omega, rfl⟩
+      apply h3.2
+      rw [hab, ← hx.2]; exact ⟨b, h2, rfl⟩
+    · simp only [if_neg h1, if_neg h2] at hab
+      have := hy.1 (Set.mem_Iio.2 (show a - m < (B \ A).ncard by omega))
+        (Set.mem_Iio.2 (show b - m < (B \ A).ncard by omega)) hab
+      omega
+  · have hcard : B.ncard = m + (B \ A).ncard := by
+      rw [hmA, ← Set.ncard_union_eq (Set.disjoint_sdiff_right) (Set.toFinite _) (Set.toFinite _),
+        Set.union_diff_cancel hAB]
+    rw [hcard]
+    ext z
+    constructor
+    · rintro ⟨i, hi, rfl⟩
+      simp only [Set.mem_Iio] at hi
+      by_cases h1 : i < m
+      · simp only [if_pos h1]
+        exact hAB (by rw [← hx.2]; exact ⟨i, h1, rfl⟩)
+      · simp only [if_neg h1]
+        have : y (i - m) ∈ B \ A := by
+          rw [← hy.2]; exact ⟨i - m, by simp; omega, rfl⟩
+        exact this.1
+    · intro hz
+      by_cases hzA : z ∈ A
+      · rw [← hx.2] at hzA
+        obtain ⟨i, hi, rfl⟩ := hzA
+        exact ⟨i, by simp at hi ⊢; omega, by simp [show i < m from hi]⟩
+      · have : z ∈ B \ A := ⟨hz, hzA⟩
+        rw [← hy.2] at this
+        obtain ⟨i, hi, rfl⟩ := this
+        simp only [Set.mem_Iio] at hi
+        exact ⟨m + i, by simp; omega, by simp⟩
 
 /-! ## The mistake count -/
 
