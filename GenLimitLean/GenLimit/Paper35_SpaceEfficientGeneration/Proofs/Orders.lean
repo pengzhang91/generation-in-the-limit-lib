@@ -1,6 +1,8 @@
 import GenLimit.Paper35_SpaceEfficientGeneration.Definitions
 import Mathlib.Order.Extension.Linear
 import Mathlib.Data.Fin.Tuple.Sort
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
 
 /-!
 # P35 proofs: the orders `≺₁`, `≺₂` and the traversal
@@ -215,6 +217,61 @@ theorem prec1_traversal_can_hallucinate :
         ∃ T f, ∀ t, T ≤ t →
           incrementalRun (orderedIncrementalLearner langs) 0 stream t = f ∧
             (langs f \ langs target).Infinite := by
-  sorry
+  classical
+  let langs : Fin 3 → Set ℕ := ![{0}, {n | n ≠ 0}, {n | n % 2 = 0}]
+  let stream : ℕ → ℕ := fun t => 2 * t
+  have key : ∀ (A B : Set ℕ) (x : ℕ), x ∈ A → x ∉ B → ¬ (A ⊂ B) :=
+    fun A B x hA hB h => hB (h.1 hA)
+  refine ⟨langs, 2, stream, ?_, ?_, ?_⟩
+  · intro i j h
+    fin_cases i <;> fin_cases j
+    · exact absurd h (ssubset_irrefl _)
+    · exact absurd h (key _ _ 0 (by simp [langs]) (by simp [langs]))
+    · decide
+    · exact absurd h (key _ _ 1 (by simp [langs]) (by simp [langs]))
+    · exact absurd h (ssubset_irrefl _)
+    · exact absurd h (key _ _ 1 (by simp [langs]) (by simp [langs]))
+    · exact absurd h (key _ _ 2 (by simp [langs]) (by simp [langs]))
+    · exact absurd h (key _ _ 0 (by simp [langs]) (by simp [langs]))
+    · exact absurd h (ssubset_irrefl _)
+  · show Set.range stream = {n | n % 2 = 0}
+    ext n
+    constructor
+    · rintro ⟨t, rfl⟩
+      show 2 * t % 2 = 0
+      omega
+    · intro h
+      have h' : n % 2 = 0 := h
+      exact ⟨n / 2, by show 2 * (n / 2) = n; omega⟩
+  · set run := incrementalRun (orderedIncrementalLearner langs) 0 stream with hrun
+    have r1 : run 1 = 0 := by
+      show orderedIncrementalLearner langs 0 (stream 0) = 0
+      simp [orderedIncrementalLearner, langs, stream]
+    have r2 : run 2 = 1 := by
+      show orderedIncrementalLearner langs (run 1) (stream 1) = 1
+      rw [r1]
+      simp [orderedIncrementalLearner, langs, stream, nextIndex]
+    have hall : ∀ t, 2 ≤ t → run t = 1 := by
+      intro t ht
+      induction t with
+      | zero => omega
+      | succ t ih =>
+        rcases Nat.lt_or_ge t 2 with h | h
+        · have : t = 1 := by omega
+          subst this
+          exact r2
+        · show orderedIncrementalLearner langs (run t) (stream t) = 1
+          rw [ih h]
+          have hne : stream t ≠ 0 := by show 2 * t ≠ 0; omega
+          simp [orderedIncrementalLearner, langs, hne]
+    refine ⟨2, 1, fun t ht => ⟨hall t ht, ?_⟩⟩
+    have hsub : Set.range (fun n : ℕ => 2 * n + 1) ⊆ langs 1 \ langs 2 := by
+      rintro _ ⟨n, rfl⟩
+      simp only [langs]
+      simp
+    refine Set.Infinite.mono hsub (Set.infinite_range_of_injective ?_)
+    intro a b h
+    simp only at h
+    omega
 
 end GenLimit.SpaceEfficientGeneration.Proofs
