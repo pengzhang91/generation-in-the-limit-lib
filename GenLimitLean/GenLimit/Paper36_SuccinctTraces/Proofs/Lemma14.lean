@@ -37,7 +37,51 @@ theorem exists_split_data (M : FinDFA σ) {x : List σ} (hx : x ∈ M.language)
     ∃ (up ur : List σ) (a : σ), M.AvoidsBefore (M.dfa.eval up) up ∧
       M.AvoidsBefore (M.dfa.eval up) ur ∧ M.dfa.eval ur = M.dfa.step (M.dfa.eval up) a ∧
       M.IsLive (M.dfa.step (M.dfa.eval up) a) := by
-  sorry
+  classical
+  haveI := M.instFintype
+  set n := x.length with hn
+  let q : ℕ → M.State := fun m => M.dfa.eval (x.take m)
+  have hqlive : ∀ m, m ≤ n → M.IsLive (q m) := fun m _ =>
+    ⟨x.drop m, by
+      show M.dfa.evalFrom (M.dfa.evalFrom M.dfa.start (x.take m)) (x.drop m) ∈ M.dfa.accept
+      rw [← M.dfa.evalFrom_of_append, List.take_append_drop]
+      exact hx⟩
+  have hqreach : ∀ m, M.IsReachable (q m) := fun m => ⟨_, rfl⟩
+  have hex : ∃ s, s ≤ n ∧ ∃ i, i < s ∧ q i = q s := by
+    let f : Fin (n + 1) → {r : M.State // M.IsLive r ∧ M.IsReachable r} := fun m =>
+      ⟨q m.val, hqlive m.val (by omega), hqreach _⟩
+    have hcard : Fintype.card {r : M.State // M.IsLive r ∧ M.IsReachable r} <
+        Fintype.card (Fin (n + 1)) := by
+      rw [Fintype.card_fin, ← Nat.card_eq_fintype_card]
+      exact Nat.lt_succ_of_le hlen
+    obtain ⟨a, b, hab, hfab⟩ := Fintype.exists_ne_map_eq_of_card_lt f hcard
+    have hq : q a.val = q b.val := congrArg Subtype.val hfab
+    rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hab) with h | h
+    · exact ⟨b.val, by omega, a.val, h, hq⟩
+    · exact ⟨a.val, by omega, b.val, h, hq.symm⟩
+  obtain ⟨hsn, i, his, hqi⟩ := Nat.find_spec hex
+  have hmin : ∀ j, j < Nat.find hex → ∀ i, i < j → q i ≠ q j := by
+    intro j hj i hij heq
+    exact Nat.find_min hex hj ⟨by omega, i, hij, heq⟩
+  generalize Nat.find hex = s at hsn his hqi hmin
+  obtain ⟨s', rfl⟩ : ∃ s', s = s' + 1 := ⟨s - 1, by omega⟩
+  have hqs : q (s' + 1) = M.dfa.step (q s') (x[s']'(by omega)) := by
+    show M.dfa.eval (x.take (s' + 1)) = _
+    rw [List.take_succ, List.getElem?_eq_getElem (by omega), Option.toList_some,
+      DFA.eval_append_singleton]
+  have hinj : ∀ m, m < s' → q m ≠ q s' := fun m hm => hmin s' (by omega) m hm
+  refine ⟨x.take s', x.take i, x[s']'(by omega), ?_, ?_, ?_, ?_⟩
+  · intro m hm
+    have hm' : m < s' := by rw [List.length_take] at hm; omega
+    rw [List.take_take, Nat.min_eq_left (by omega)]
+    exact hinj m hm'
+  · intro m hm
+    have hm' : m < i := by rw [List.length_take] at hm; omega
+    rw [List.take_take, Nat.min_eq_left (by omega)]
+    exact hinj m (by omega)
+  · rw [← hqs, ← hqi]
+  · rw [← hqs]
+    exact hqlive _ hsn
 
 open Classical in
 /-- Split the transition `p --a--> δ(p, a)`: the new state `none` copies the
