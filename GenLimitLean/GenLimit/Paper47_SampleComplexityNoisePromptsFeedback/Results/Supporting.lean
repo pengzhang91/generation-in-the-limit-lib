@@ -244,8 +244,9 @@ theorem feedbackClosureDimension_antitone (C : Generic.LanguageClass α) {f f' :
   sorry
 
 /-- Proposition 5's proof (p. 22): `FC(C, 0)` is the closure dimension
-`C(C)` of Definition 6 (finite case). -/
-theorem feedbackClosureDimension_zero [Countable α] {C : Generic.LanguageClass α}
+`C(C)` of Definition 6 (finite case). The domain must be nonempty: over an
+empty type no feedback generator exists, so `FC(∅, 0) = ⊤`. -/
+theorem feedbackClosureDimension_zero [Countable α] [Nonempty α] {C : Generic.LanguageClass α}
     (hC : Generic.UUS C) {d : ℕ} (hd : Generic.HasClosureDimension C d) :
     feedbackClosureDimension C 0 = d := by
   sorry
