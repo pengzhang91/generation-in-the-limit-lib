@@ -47,12 +47,86 @@ theorem simulatedData_eq' [Inhabited α] (Lstar : Finset α) (Dgen : PMF α) (w 
       (samples (simOne Lstar Dgen w p hw hp) N₀).map keptMultiset := by
   sorry
 
+/-- The kernel of `filteredOne`. -/
+def filtK [DecidableEq α] (Lstar : Finset α) (p : ℝ≥0) (hp : p ≤ 1) (x : α) :
+    PMF (Option (α × Bool)) :=
+  if x ∈ Lstar then PMF.pure (some (x, true))
+  else (PMF.bernoulli p hp).map fun keep => if keep then some (x, false) else none
+
+/-- Add one outcome to a kept multiset. -/
+def keptCons (o : Option (α × Bool)) (T : Multiset (α × Bool)) : Multiset (α × Bool) :=
+  match o with
+  | some e => e ::ₘ T
+  | none => T
+
+theorem keptMultiset_cons (o : Option (α × Bool)) (l : List (Option (α × Bool))) :
+    keptMultiset (o :: l) = keptCons o (keptMultiset l) := by
+  cases o <;> simp [keptMultiset, keptCons]
+
+theorem negFilter_cons_label [DecidableEq α] (Lstar : Finset α) (p : ℝ≥0) (hp : p ≤ 1) (x : α)
+    (rest : List (α × Bool)) :
+    negFilter p hp ((x, decide (x ∈ Lstar)) :: rest) =
+      (negFilter p hp rest).bind fun T => (filtK Lstar p hp x).map fun o => keptCons o T := by
+  rw [negFilter]
+  congr 1
+  funext T
+  by_cases hx : x ∈ Lstar
+  · simp only [hx, decide_true, if_true, filtK, PMF.pure_map, keptCons]
+  · simp only [hx, decide_false, filtK, if_false, PMF.map_comp, Bool.false_eq_true]
+    congr 1
+    funext keep
+    cases keep <;> rfl
+
+theorem bind_map_comm {β γ δ : Type*} (S : PMF β) (Q : PMF γ) (f : γ → β → δ) :
+    (S.bind fun T => Q.map fun o => f o T) = Q.bind fun o => S.map (f o) := by
+  simp only [← PMF.bind_pure_comp]
+  exact PMF.bind_comm S Q _
+
 /-- NF2: the filtered data is the kept multiset of `N₀` i.i.d. ideal draws. -/
 theorem filteredData_eq [Inhabited α] [DecidableEq α] (Lstar g : Finset α) (w p : ℝ≥0)
     (hw : w ≤ 1) (hp : p ≤ 1) (N₀ : ℕ) :
     filteredData Lstar g w p hw hp N₀ =
       (samples (filteredOne Lstar g w p hw hp) N₀).map keptMultiset := by
-  sorry
+  have hfo : filteredOne Lstar g w p hw hp =
+      (mixture w hw (uniformOn Lstar) (uniformOn g)).bind (filtK Lstar p hp) := rfl
+  set M := mixture w hw (uniformOn Lstar) (uniformOn g) with hM
+  set F := filteredOne Lstar g w p hw hp with hF
+  unfold filteredData
+  induction N₀ with
+  | zero =>
+    simp [samples, keptMultiset, negFilter, PMF.pure_map]
+  | succ n ih =>
+    rw [samples, samples, PMF.bind_bind, PMF.map_bind]
+    calc (M.bind fun x => ((samples M n).map (List.cons x)).bind
+            fun xs => negFilter p hp (xs.map fun x => (x, decide (x ∈ Lstar))))
+        = M.bind fun x => ((samples M n).bind
+            fun xs => negFilter p hp (xs.map fun x => (x, decide (x ∈ Lstar)))).bind
+              fun T => (filtK Lstar p hp x).map fun o => keptCons o T := by
+          congr 1
+          funext x
+          rw [PMF.bind_map, PMF.bind_bind]
+          congr 1
+          funext xs
+          simp only [Function.comp_apply, List.map_cons]
+          exact negFilter_cons_label Lstar p hp x _
+      _ = M.bind fun x => ((samples F n).map keptMultiset).bind
+              fun T => (filtK Lstar p hp x).map fun o => keptCons o T := by
+          rw [ih]
+      _ = M.bind fun x => (filtK Lstar p hp x).bind
+              fun o => ((samples F n).map keptMultiset).map (keptCons o) := by
+          congr 1
+          funext x
+          exact bind_map_comm _ _ _
+      _ = F.bind fun o => ((samples F n).map (List.cons o)).map keptMultiset := by
+          rw [hfo, PMF.bind_bind]
+          congr 1
+          funext x
+          congr 1
+          funext o
+          rw [PMF.map_comp, PMF.map_comp]
+          congr 1
+          funext l
+          exact (keptMultiset_cons o l).symm
 
 theorem tvDist_self' {β : Type*} (q : PMF β) : tvDist q q = 0 := by
   simp [tvDist]
