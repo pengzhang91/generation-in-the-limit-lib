@@ -1,4 +1,6 @@
 import GenLimit.Paper36_SuccinctTraces.Results.Supporting
+import GenLimit.Paper36_SuccinctTraces.Proofs.LengthCode
+import GenLimit.Paper36_SuccinctTraces.Proofs.Claim13
 
 /-!
 # Succinct machine-independent traces: main results
@@ -67,11 +69,19 @@ theorem lemma_4 [Fintype σ] :
       fun P _ c h => lemma_4_lower_witness k P c h⟩⟩
 
 /-- Theorem 5 (p. 5; proof pp. 12–13). A countable collection of infinite
-regular languages is identifiable in the limit with two-color traces. -/
+regular languages is identifiable in the limit with two-color traces.
+
+Note (Level 1, 9 Dec 2026). As printed, the theorem is trivial: the length code
+`c_L(w) = [|w| = m(L)]`, where `m(L)` is the least index of `L` in the family,
+already identifies every countable collection of infinite languages over a
+finite alphabet, and regularity is never used. The proof below is that length
+code (`lengthCode_identifiable`); the hypothesis `hreg` is kept only because
+the statement is the printed one. The paper's own proof (Lemma 14 and state
+colorings) is not needed. -/
 theorem theorem_5 [Fintype σ] (F : Generic.LanguageFamily (List σ))
     (hreg : ∀ i, Language.IsRegular (F i)) (hinf : ∀ i, (F i).Infinite) :
-    ∃ c : ColoringScheme σ Bool, IdentifiableWithTraces F c := by
-  sorry
+    ∃ c : ColoringScheme σ Bool, IdentifiableWithTraces F c :=
+  ⟨lengthCode F, lengthCode_identifiable F hinf⟩
 
 /-- Proposition 6 (p. 7). A countable collection of reject-extendable languages
 is identifiable in the limit with the accept-reject coloring. -/
@@ -112,7 +122,8 @@ theorem claim_13 (k ℓ : ℕ) (hk : 1 ≤ k) (hℓ : 0 < ℓ) :
     ∃ (n : ℕ) (M : Fin n → FinDFA (Fin k)),
       (∀ i, ∃ x ∈ (M i).language, 2 * ℓ ≤ x.length) ∧
       ∀ (P : Type) [Fintype P] (c : ∀ i, (M i).State → P),
-        RobustStateDistinguishable ℓ M c → k ^ (2 * ℓ - 1) ≤ Fintype.card P := by
-  sorry
+        RobustStateDistinguishable ℓ M c → k ^ (2 * ℓ - 1) ≤ Fintype.card P :=
+  ⟨k ^ (2 * ℓ - 1), claimThirteenDFA k ℓ, claimThirteenDFA_long k ℓ hk hℓ,
+    fun P _ c h => claimThirteenDFA_card k ℓ hk hℓ P c h⟩
 
 end GenLimit.SuccinctTraces.Results

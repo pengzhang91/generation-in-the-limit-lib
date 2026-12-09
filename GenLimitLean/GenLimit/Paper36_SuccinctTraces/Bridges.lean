@@ -1,4 +1,4 @@
-import GenLimit.Paper36_SuccinctTraces.Examples
+import GenLimit.Paper36_SuccinctTraces.Proofs.ListIdentification
 import GenLimit.Paper00A_PositiveDataInference.Semantic.Characterization
 import GenLimit.Paper00_LanguageIdentification.Text.Superfinite
 import GenLimit.Paper14_ListLanguageIdentification.Definitions
@@ -287,14 +287,23 @@ theorem identifiableWithTraces_of_listIdentifiable
     (hpres : ∀ i, ∃ x : Generic.Stream (List σ), Generic.Presents x (F i)) (k : ℕ)
     (h : ListIdentification.ListIdentifiable F k) :
     ∃ c : ColoringScheme σ (Fin k), IdentifiableWithTraces F c := by
-  sorry
+  classical
+  obtain ⟨c, hc⟩ := traceTellTaleCondition_of_stratification F
+    (fun i => (hpres i).elim fun _ hx => nonempty_of_presents hx)
+    ((ListIdentification.listIdentifiable_iff_stratification hpres k).mp h)
+  exact ⟨c, (identifiableWithTraces_iff_semanticallyInferrable F c).mpr
+    (Angluin.semanticallyInferrable_of_conditionTwo _
+      ((traceTellTaleCondition_iff_conditionTwo F c).mp hc))⟩
 
 /-- CPT25, Remark 3 (quoted on p. 7): over a nonempty alphabet, the cofinite
 collection `{Σ* ∖ F : F finite}` is not `k`-list identifiable for any `k`. -/
 theorem cofinite_not_listIdentifiable [Nonempty σ]
     (F : Generic.LanguageFamily (List σ)) (hF : Set.range F = cofiniteCollection σ)
     (k : ℕ) : ¬ ListIdentification.ListIdentifiable F k := by
-  sorry
+  classical
+  intro h
+  exact not_stratification_cofinite F hF k
+    ((ListIdentification.listIdentifiable_iff_stratification (cofinite_presentable F hF) k).mp h)
 
 /-! ## P26: computational traces of a DFA -/
 
