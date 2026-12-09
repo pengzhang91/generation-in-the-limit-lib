@@ -5,8 +5,10 @@ Its primary entity is a mathematical claim from a pinned source edition, not
 a Lean declaration.  A claim may have several Lean realizations, a partial
 realization, a counterexample, a correction, or no Lean counterpart at all.
 
-The current `0.2.0` registry covers all 37 paper umbrellas imported by
+The current `0.2.0` registry covers all 38 paper umbrellas imported by
 `GenLimit.lean`. P43 has an identity card and a theorem-by-theorem PaperMap.
+P44 has a claim card for each numbered result, with the two Reidenbach-dependent
+non-identifiability components recorded as open.
 The other papers have claim inventories for their declared scopes.
 [`registry.json`](registry.json) declares `umbrella-complete`, and CI enforces
 exact agreement with those imports.

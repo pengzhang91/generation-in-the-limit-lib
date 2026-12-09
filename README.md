@@ -76,6 +76,7 @@ We follow the order in the
 | **#38&nbsp;—&nbsp;Hallucination&nbsp;Rates** [\[PWZ 26\]](https://arxiv.org/abs/2607.23361v1) | [Theorems 1.1–1.7](GenLimitLean/GenLimit/Paper38_HallucinationRates/Results/Overview.lean) cover hallucination rates and breadth, including joint hierarchies with and without repeated outputs. [Paper map](GenLimitLean/PaperMaps/Paper38_HallucinationRates.md). |
 | **#39&nbsp;—&nbsp;Dense&nbsp;Generation** [\[CLSWZ 26\]](https://arxiv.org/abs/2608.01320v2) | [Optimal lower densities](GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean) are `1/2` for deterministic generators and `1−1/e` in expectation for randomized generators against oblivious presentations, even for finitely many orders at once. [Paper map](GenLimitLean/PaperMaps/Paper39_DenseGeneration.md). |
 | **#43&nbsp;—&nbsp;No-Regret&nbsp;Language&nbsp;Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1) | [Finite-horizon and anytime no-regret generation](GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Results/Overview.lean) in the realizable and agnostic settings. [Paper map](GenLimitLean/PaperMaps/Paper43_NoRegretLanguageGeneration.md). |
+| **#44&nbsp;—&nbsp;Stable&nbsp;and&nbsp;Certifiable&nbsp;Generation** [\[MPVZ 26\]](https://arxiv.org/abs/2610.28918v1) | [Stable and certifiable generation with and without query feedback](GenLimitLean/GenLimit/Paper44_StableCertifiableGeneration/Results/Overview.lean), the Figure 1 hierarchy, and generation teaching dimensions. The non-identifiability conjuncts of Theorems 3.7 and 3.8 depend on cited Reidenbach results that are not yet proved. [Paper map](GenLimitLean/PaperMaps/Paper44_StableCertifiableGeneration.md). |
 
 The Lean formalization for this research topic is surprisingly short. Building
 on the shared definitions in [`Core`](GenLimitLean/GenLimit/Core/), the
@@ -320,6 +321,9 @@ points and module-level reading order.
 
 - **#43 — No-Regret Language Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1).
   Jiaxun Li, Vinod Raman, and Ambuj Tewari. arXiv:2610.23641v1, 2026.
+
+- **#44 — Query Feedback and Teaching for Stable and Certifiable Language Generation** [\[MPVZ 26\]](https://arxiv.org/abs/2610.28918v1).
+  Farnam Mansouri, Alireza F. Pour, Grigoris Velegkas, and Sandra Zilles. arXiv:2610.28918v1, 2026.
 
 Bibliographic entries for the source papers are collected in
 [`GenLimitLean/CITATION.bib`](GenLimitLean/CITATION.bib).

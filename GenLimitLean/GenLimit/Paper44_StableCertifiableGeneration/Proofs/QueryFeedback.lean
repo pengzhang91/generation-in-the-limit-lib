@@ -1,5 +1,6 @@
 import GenLimit.Paper44_StableCertifiableGeneration.Proofs.Certifiable
 import GenLimit.Paper44_StableCertifiableGeneration.QueryFeedback
+import GenLimit.Support.SubclassCore
 
 /-!
 # Section 4: Theorems 4.5, 4.6 and Proposition B.1
@@ -321,10 +322,6 @@ theorem signedCoreOut_infinite [Infinite X] (H : Set (Set X)) (Q₀ : QueryFeedb
   · exact h
   · exact Set.infinite_univ
 
-theorem subclassCore_mono {V W : Set (Set X)} (h : V ⊆ W) :
-    Generic.subclassCore W ⊆ Generic.subclassCore V :=
-  fun _ hx L hL => hx L (h hL)
-
 theorem certQ_of_signedWitnesses [Countable X] [Infinite X] {H : Set (Set X)}
     (h : HasSignedCertifyingWitnesses H) : CertifiablyGeneratableWithQueries H := by
   classical
@@ -377,7 +374,7 @@ theorem certQ_of_signedWitnesses [Countable X] [Infinite X] {H : Set (Set X)}
         simp only at this
         rw [← hq x (hlt x (Finset.mem_union_right _ hxN')), ht] at this
         exact Set.disjoint_left.1 hLN hxL (this hxK)
-    have hinf := hcore.mono (subclassCore_mono hsub)
+    have hinf := hcore.mono (Support.subclassCore_anti hsub)
     exact decide_eq_true hinf
 
 /-! ## Proposition B.1 and the arrows into and out of the query notions -/

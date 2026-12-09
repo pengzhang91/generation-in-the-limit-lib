@@ -40,6 +40,11 @@ jobs:
           lake build GenLimit.Paper43_NoRegretLanguageGeneration
           lake env lean GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean
 
+      - name: Build and audit Stable and Certifiable Generation
+        run: |
+          lake build GenLimit.Paper44_StableCertifiableGeneration GenLimit.Bridges.Paper44ToPaper00A GenLimit.Bridges.Paper44ToPaper04 GenLimit.Bridges.Paper44ToPaper05 GenLimit.Bridges.Paper44ToPaper27
+          lake env lean GenLimit/Paper44_StableCertifiableGeneration/Audit.lean
+
       - name: Build
         run: lake build
 

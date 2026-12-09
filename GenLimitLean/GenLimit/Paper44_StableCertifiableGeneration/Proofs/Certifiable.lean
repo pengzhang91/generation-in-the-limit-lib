@@ -1,4 +1,5 @@
 import GenLimit.Paper44_StableCertifiableGeneration.Proofs.StableWitness
+import GenLimit.Paper02_LearningTheory.EventuallyUnboundedClosure
 
 /-!
 # Theorem 3.5, Remark 3.3 and the implications of Theorem 3.6
@@ -35,12 +36,6 @@ noncomputable def coreGenerator [Infinite X] (H : Set (Set X)) : Generator X :=
     exact Generic.commonCore H σ.toFinset
 
 open Classical in
-theorem commonCore_mono {H : Set (Set X)} {S S' : Finset X} (h : S ⊆ S') :
-    Generic.commonCore H S ⊆ Generic.commonCore H S' := by
-  intro x hx L hL
-  exact hx L ⟨hL.1, fun y hy => hL.2 (Finset.coe_subset.2 h hy)⟩
-
-open Classical in
 theorem coreCertificate_eq_true {H : Set (Set X)} {σ : List X} :
     coreCertificate H σ = true ↔ (Generic.commonCore H σ.toFinset).Infinite := by
   classical
@@ -72,7 +67,7 @@ theorem certifiable_of_witnesses [Infinite X] {H : Set (Set X)}
     obtain ⟨T, hTK, hinf⟩ := h K hK
     obtain ⟨n, hn⟩ := he.eventually_subset T hTK
     refine ⟨n, coreCertificate_eq_true.2 ?_⟩
-    refine hinf.mono (commonCore_mono ?_)
+    refine hinf.mono (LiRamanTewari.commonCore_mono_sample ?_)
     intro x hx
     exact List.mem_toFinset.2 (hn n le_rfl hx)
 

@@ -41,6 +41,7 @@ GenLimit.Paper32_InfinitelyManyHallucinations
 GenLimit.Paper38_HallucinationRates
 GenLimit.Paper39_DenseGeneration
 GenLimit.Paper43_NoRegretLanguageGeneration
+GenLimit.Paper44_StableCertifiableGeneration
 
 GenLimit.Bridges  (explicit cross-paper results)
 ```
@@ -133,6 +134,7 @@ GenLimit/Bridges/                           explicit cross-paper comparisons
 | **#32 Infinitely Many Hallucinations** | Precision, strict and fractional novelty, batched recall, and appendix sharpness | `GenLimit.Paper32_InfinitelyManyHallucinations` | [#32 map](PaperMaps/Paper32_InfinitelyManyHallucinations.md) | Algorithm 7 proves 4.9. Counterexamples to the recall of Algorithms 2 and 6 in 4.5 and 4.8, and to the raw-batch reading of 3.3. An independent generator attains the 4.8 guarantee. |
 | **#39 Dense Generation** | Earlier-manuscript patient-scope Lemma 3.11 and Theorem 3.14; partial-enumeration Example 3.15, Lemma 3.16, and Theorem 3.17 (arXiv v1 Example 3.17, Lemma 3.18, and Theorem 3.19) | `GenLimit.Paper39_DenseGeneration` | [#39 map](PaperMaps/Paper39_DenseGeneration.md) | Complete for the listed earlier-manuscript theorem paths; public arXiv v1 has a different criticality definition and is not yet formalized |
 | **#43 No-Regret Language Generation** | Realizable and agnostic minimax characterizations, anytime generation, and prediction comparisons | `GenLimit.Paper43_NoRegretLanguageGeneration` | [#43 map](PaperMaps/Paper43_NoRegretLanguageGeneration.md) | The map records the authors’ checked results and qualifications. |
+| **#44 Stable and Certifiable Generation** | Stable and certifiable generation with and without query feedback, the Figure 1 hierarchy, and generation teaching dimensions | `GenLimit.Paper44_StableCertifiableGeneration` | [#44 map](PaperMaps/Paper44_StableCertifiableGeneration.md) | Everything is proved except the non-identifiability conjuncts of Theorems 3.7 and 3.8, which depend on two cited Reidenbach results still stated with `sorry`. The printed certificate in Theorem 3.6 is unsound on repeated input and is repaired. |
 
 Human correspondence status does not live in this paper registry. The
 authoritative completed-audit ledger and pending ChatGPT Pro checks are in

@@ -36,6 +36,7 @@ import GenLimit.Paper32_InfinitelyManyHallucinations
 import GenLimit.Paper38_HallucinationRates
 import GenLimit.Paper39_DenseGeneration
 import GenLimit.Paper43_NoRegretLanguageGeneration
+import GenLimit.Paper44_StableCertifiableGeneration
 import GenLimit.Bridges
 
 /-!

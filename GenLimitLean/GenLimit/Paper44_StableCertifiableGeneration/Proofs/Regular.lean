@@ -22,7 +22,10 @@ open Examples
 /-! ## Part (ii) -/
 
 /-- The short words `W = {w : |w| < ℓ}`. -/
-def shortWords (ℓ : ℕ) : Set (List Bool) := {w | w.length < ℓ}
+def shortWords (ℓ : ℕ) : Set (List Bool) := ↑(ComplexityBarriers.shortWords Bool ℓ)
+
+theorem mem_shortWords_iff {ℓ : ℕ} {w : List Bool} : w ∈ shortWords ℓ ↔ w.length < ℓ := by
+  simp [shortWords]
 
 /-- A collection with an infinite common intersection is `0`-uniformly
 generatable. -/
@@ -36,7 +39,7 @@ theorem uniformAt_zero_of_core_infinite {X : Type*} {H : Set (Set X)}
 theorem shortWords_succ (ℓ : ℕ) :
     shortWords (ℓ + 1) = shortWords ℓ ∪ {w | w.length = ℓ} := by
   ext w
-  simp only [shortWords, Set.mem_setOf_eq, Set.mem_union]
+  simp only [mem_shortWords_iff, Set.mem_setOf_eq, Set.mem_union]
   omega
 
 theorem length_eq_set_eq_image (ℓ : ℕ) :
@@ -58,14 +61,12 @@ theorem length_eq_ncard (ℓ : ℕ) : {w : List Bool | w.length = ℓ}.ncard = 2
     Set.ncard_univ, Nat.card_eq_fintype_card, card_vector]
   simp
 
-theorem shortWords_finite (ℓ : ℕ) : (shortWords ℓ).Finite := by
-  induction ℓ with
-  | zero => simp [shortWords]
-  | succ n ih => rw [shortWords_succ]; exact ih.union (length_eq_finite n)
+theorem shortWords_finite (ℓ : ℕ) : (shortWords ℓ).Finite :=
+  (ComplexityBarriers.shortWords Bool ℓ).finite_toSet
 
 theorem shortWords_ncard (ℓ : ℕ) : (shortWords ℓ).ncard = 2 ^ ℓ - 1 := by
   induction ℓ with
-  | zero => simp [shortWords]
+  | zero => simp [shortWords, ComplexityBarriers.shortWords]
   | succ n ih =>
     rw [shortWords_succ, Set.ncard_union_eq _ (shortWords_finite n) (length_eq_finite n),
       ih, length_eq_ncard]
@@ -73,7 +74,7 @@ theorem shortWords_ncard (ℓ : ℕ) : (shortWords ℓ).ncard = 2 ^ ℓ - 1 := b
       rw [pow_succ]; omega
     · rw [Set.disjoint_left]
       intro w hw hw'
-      simp only [shortWords, Set.mem_setOf_eq] at hw hw'
+      simp only [mem_shortWords_iff, Set.mem_setOf_eq] at hw hw'
       omega
 
 theorem punctureShortWordsFamily_eq (ℓ : ℕ) :
@@ -81,7 +82,7 @@ theorem punctureShortWordsFamily_eq (ℓ : ℕ) :
       insert Set.univ ((fun w : List Bool => (Set.univ : Set (List Bool)) \ {w}) '' shortWords ℓ) := by
   ext L
   simp only [punctureShortWordsFamily, Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_image,
-    shortWords]
+    mem_shortWords_iff]
   exact or_congr Iff.rfl (exists_congr fun w => and_congr Iff.rfl eq_comm)
 
 theorem punctureShortWordsFamily_ncard (ℓ : ℕ) :
@@ -207,7 +208,7 @@ theorem punctureShortWordsFamily_itd (ℓ : ℕ) :
     by_contra hwT
     have hTT := hT _ huniv
     have hmem : (Set.univ : Set (List Bool)) \ {w} ∈ punctureShortWordsFamily ℓ :=
-      Or.inr ⟨w, hw, rfl⟩
+      Or.inr ⟨w, mem_shortWords_iff.1 hw, rfl⟩
     have := hTT.2 _ hmem (fun x hx => ⟨Set.mem_univ _, fun h => hwT (by rw [Set.mem_singleton_iff] at h; rw [← h]; exact hx)⟩)
       Set.diff_subset
     have h2 : w ∈ (Set.univ : Set (List Bool)) := Set.mem_univ _
@@ -224,7 +225,7 @@ theorem punctureShortWordsFamily_core (ℓ : ℕ) :
     Generic.subclassCore (punctureShortWordsFamily ℓ) = Set.univ \ shortWords ℓ := by
   ext x
   simp only [Generic.subclassCore, Set.mem_setOf_eq, Set.mem_diff, Set.mem_univ, true_and,
-    shortWords]
+    mem_shortWords_iff]
   constructor
   · intro h hx
     have := h (Set.univ \ {x}) (Or.inr ⟨x, hx, rfl⟩)

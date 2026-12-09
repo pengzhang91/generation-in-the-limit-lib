@@ -7,6 +7,8 @@ import GenLimit.Paper05_HallucinationsBreadthAndStability.IncreasingCoverage
 import GenLimit.Paper12_NoiseLossAndFeedback.Repetitions
 import GenLimit.Paper16_ComplexityBarriers.Threshold
 import GenLimit.Paper27_FeedbackQueriesAndMistakes.Results.Overview
+import GenLimit.Support.ListDedupLeft
+import GenLimit.Support.IteratedFreshChoice
 
 /-!
 # Proofs of the bridges to library notions
@@ -33,29 +35,14 @@ universe u
 
 variable {X : Type u}
 
+export GenLimit.Support (dedupLeft dedupLeft_nodup dedupLeft_eq_self iterateSets
+  iterate_subset_infinite)
+
 /-! ## Deduplication -/
 
-/-- Remove all but the first occurrence of every element. -/
-noncomputable def dedupLeft (σ : List X) : List X := by
-  classical
-  exact σ.reverse.dedup.reverse
-
-theorem dedupLeft_nodup (σ : List X) : (dedupLeft σ).Nodup := by
-  classical
-  unfold dedupLeft
-  exact List.nodup_reverse.mpr (List.nodup_dedup _)
-
 theorem supp_dedupLeft (σ : List X) : supp (dedupLeft σ) = supp σ := by
-  classical
   ext x
-  unfold dedupLeft
-  simp [supp]
-
-theorem dedupLeft_eq_self {σ : List X} (hσ : σ.Nodup) : dedupLeft σ = σ := by
-  classical
-  unfold dedupLeft
-  rw [List.dedup_eq_self.mpr (List.nodup_reverse.mpr hσ)]
-  simp
+  exact Support.mem_dedupLeft σ x
 
 /-- On a presentation of an infinite language, the deduplicated prefixes are
 prefixes of one repetition-free enumeration, and their lengths are
@@ -78,59 +65,10 @@ theorem exists_dedup_enumeration {p : ℕ → X} {K : Set X} (hK : K.Infinite)
     rw [textPrefix_eq_ofFn, textPrefix_eq_ofFn]
     exact NoiseLossFeedback.firstOccurrences_eq_firstOccurrenceStream_prefix n
 
-/-! ## Iterated set-driven generators -/
+/-! ## Iterated set-driven generators
 
-/-- The orbit `S₀ = supp σ`, `S_{k+1} = S_k ∪ {g S_k}` of a set-driven
-element generator. -/
-noncomputable def iterateSets [DecidableEq X] (g : Finset X → X) (S : Finset X) : ℕ → Finset X
-  | 0 => S
-  | k + 1 => insert (g (iterateSets g S k)) (iterateSets g S k)
-
-/-- If `g` produces a fresh element of `L` on every finite set between a lock
-`T` and `L`, the iterated outputs form an infinite subset of `L`. -/
-theorem iterate_subset_infinite [DecidableEq X] {g : Finset X → X} {L : Set X}
-    {T S : Finset X} (hg : ∀ S' : Finset X, T ⊆ S' → (↑S' : Set X) ⊆ L → g S' ∈ L ∧ g S' ∉ S')
-    (hTS : T ⊆ S) (hSL : (↑S : Set X) ⊆ L) :
-    {x | ∃ k, x = g (iterateSets g S k)} ⊆ L ∧
-      {x | ∃ k, x = g (iterateSets g S k)}.Infinite := by
-  have hinv : ∀ k, T ⊆ iterateSets g S k ∧ (↑(iterateSets g S k) : Set X) ⊆ L := by
-    intro k
-    induction k with
-    | zero => exact ⟨hTS, hSL⟩
-    | succ k ih =>
-        obtain ⟨h1, h2⟩ := ih
-        have hg := hg _ h1 h2
-        refine ⟨h1.trans (Finset.subset_insert _ _), ?_⟩
-        intro x hx
-        have : x ∈ insert (g (iterateSets g S k)) (iterateSets g S k) := hx
-        rcases Finset.mem_insert.mp this with rfl | h
-        · exact hg.1
-        · exact h2 h
-  have hfresh : ∀ k, g (iterateSets g S k) ∈ L ∧ g (iterateSets g S k) ∉ iterateSets g S k :=
-    fun k => hg _ (hinv k).1 (hinv k).2
-  have hmono : ∀ k m, k ≤ m → iterateSets g S k ⊆ iterateSets g S m := by
-    intro k m hkm
-    induction m, hkm using Nat.le_induction with
-    | base => exact Finset.Subset.refl _
-    | succ m _ ih => exact ih.trans (Finset.subset_insert _ _)
-  have hrange : {x | ∃ k, x = g (iterateSets g S k)} = Set.range (fun k => g (iterateSets g S k)) := by
-    ext x
-    simp [eq_comm]
-  rw [hrange]
-  refine ⟨?_, ?_⟩
-  · rintro _ ⟨k, rfl⟩
-    exact (hfresh k).1
-  · apply Set.infinite_range_of_injective
-    have key : ∀ k m, k < m → g (iterateSets g S k) ≠ g (iterateSets g S m) := by
-      intro k m hkm heq
-      apply (hfresh m).2
-      rw [← heq]
-      exact hmono (k + 1) m hkm (Finset.mem_insert_self _ _)
-    intro a b hab
-    by_contra hne
-    rcases lt_or_gt_of_ne hne with h | h
-    · exact key a b h hab
-    · exact key b a h hab.symm
+`iterateSets` and `iterate_subset_infinite` live in
+`GenLimit.Support.IteratedFreshChoice`. -/
 
 /-! ## Generation in the limit -/
 

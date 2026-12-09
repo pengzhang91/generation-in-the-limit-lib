@@ -1,0 +1,1781 @@
+{
+  "schema_version": "0.2.0",
+  "paper": {
+    "id": "paper:mansouri-pour-velegkas-zilles-stable-certifiable-generation",
+    "inventory_label": "#44",
+    "aliases": [
+      "MPVZ26StableCertifiable",
+      "Paper44_StableCertifiableGeneration",
+      "GENLIMIT-P44"
+    ],
+    "title": "Query Feedback and Teaching for Stable and Certifiable Language Generation",
+    "authors": [
+      "Farnam Mansouri",
+      "Alireza F. Pour",
+      "Grigoris Velegkas",
+      "Sandra Zilles"
+    ],
+    "year": 2026,
+    "citation_key": "MPVZ26StableCertifiable",
+    "summary": "Characterizes stable and certifiable generation by finite witnesses, with and without membership-query feedback, places them in a hierarchy with uniform generation and identification, and introduces generation teaching dimensions (GTD, SGTD, SNC+, CGTD) with separations on regular and erasing pattern languages.",
+    "topics": [
+      "stable-generation",
+      "certifiable-generation",
+      "query-feedback",
+      "teaching-dimension",
+      "pattern-languages",
+      "identification"
+    ],
+    "paper_map": "GenLimitLean/PaperMaps/Paper44_StableCertifiableGeneration.md",
+    "umbrella_module": "GenLimit.Paper44_StableCertifiableGeneration",
+    "declaration_namespaces": [
+      "GenLimit.StableCertifiableGeneration",
+      "GenLimit.StableCertifiableGeneration.Results"
+    ],
+    "formalization_scope": {
+      "coverage": "partial",
+      "summary": "All numbered results of Sections 2 to 5 and Appendices B and C are formalized, including the phase construction for the only-if direction of Theorem 3.4 and the counting bound of Theorem C.2. Everything is proved except the non-identifiability conjuncts of Theorems 3.7 and 3.8, which depend on two cited results of Reidenbach (2006 and 2008) that are stated in Proofs/Reidenbach.lean and not yet proved.",
+      "specializations": [
+        "Countable domain and infinite languages become Countable X and Generic.UUS; Infinite X is added where a generator must exist, because B_X is empty for finite X.",
+        "Enumerations are repetition-free and exact; finite sequences are lists with repetitions allowed.",
+        "Definition 2.3 uses the codomain Set X instead of the collection, since A : X* -> L has no inhabitant for L empty.",
+        "Realizable finite interaction (Definition 4.3) is read as the history the generator produces on an enumeration of some target.",
+        "Theorem 3.6 separations, Theorem 5.7 witnesses and Theorem 5.8 are stated with countable witness collections, which is stronger than printed."
+      ],
+      "gaps": [
+        "Results.theorem_3_7 and Results.theorem_3_8 are proved except their last conjunct (non-identifiability); it depends on eTFPClass_not_identifiable_binary (Reidenbach 2006) and ePClass_not_identifiable_three_four (Reidenbach 2008), both still unproved. The proved conjuncts are registered through Proofs.PatternSummary.",
+        "Theorem 3.8 also relies on the paper's unproved remark that Reidenbach's argument survives removing variable-free patterns.",
+        "No human correspondence audit has been recorded."
+      ]
+    },
+    "audit_refs": [
+      {
+        "kind": "kernel-audit",
+        "path": "GenLimitLean/GenLimit/Paper44_StableCertifiableGeneration/Audit.lean",
+        "scope": "Checks every public and private Paper 44 theorem and the four Paper 44 bridge modules against the standard logical allowlist. It currently fails on exactly five declarations that depend on the two open Reidenbach lemmas (Results.theorem_3_7, Results.theorem_3_8, ePClass_not_identifiable and the two lemmas themselves); none of them is registered."
+      }
+    ]
+  },
+  "source_editions": [
+    {
+      "id": "arxiv-2610-28918-v1",
+      "kind": "arxiv",
+      "label": "arXiv:2610.28918v1",
+      "identifier": "arXiv:2610.28918v1",
+      "url": "https://arxiv.org/abs/2610.28918v1",
+      "version_date": "2026-10-20",
+      "pdf_sha256": "a54d5be317279636c44bf226f837ec9d920773eb10da99e7a6f8b63e8f11563a",
+      "relations": []
+    }
+  ],
+  "claim_inventory": [
+    {
+      "source_edition": "arxiv-2610-28918-v1",
+      "scope": "all-numbered-results",
+      "scope_description": "Numbered theorems, propositions, corollaries and Remark 3.3 of Sections 2 to 5 and Appendices B and C of arXiv v1 (definitions and lemmas without numbers are documented in the PaperMap).",
+      "completeness": "complete",
+      "exclusions": [
+        "Definitions and proof-internal lemmas are documented in the PaperMap rather than as claim cards."
+      ],
+      "notes": "The non-identifiability parts of Theorems 3.7 and 3.8 are recorded as open components."
+    }
+  ],
+  "lean_declaration_inventory": {
+    "scope": "claim-linked",
+    "scope_description": "Overview and Supporting results, the cross-library bridges and the certificate correction lemmas.",
+    "completeness": "partial",
+    "exclusions": [
+      "Proof-internal lemmas in the Proofs directory other than the two certificate correction lemmas are not inventoried."
+    ],
+    "notes": "Proofs/Reidenbach.lean contains the two cited results, which are not yet proved."
+  },
+  "claims": [
+    {
+      "id": "claim:mpvz26:tell-tale-equivalence",
+      "kind": "theorem",
+      "title": "Identification, tell-tale and non-clashing assignments coincide",
+      "statement_summary": "For a countable collection of infinite languages, identifiability in the limit, existence of a tell-tale assignment and existence of a non-clashing assignment are equivalent.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 2.5",
+          "item_kind": "theorem",
+          "pages": "4"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Cited background (Angluin 1980; Mansouri and Zilles 2024). Definition 2.3 types the learner as A : X* -> L, which has no inhabitant for L empty; Lean uses Set X as codomain, which agrees for nonempty L."
+      },
+      "result_kinds": [
+        "equivalence",
+        "characterization"
+      ],
+      "assumptions": [
+        "countable-collection",
+        "infinite-language-class"
+      ],
+      "tags": [
+        "identification",
+        "tell-tale",
+        "non-clashing"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_2_5",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Learner codomain is Set X rather than the collection.",
+          "interface": {
+            "universe": "countable-type",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.identifiableInLimit_iff_extensionallyIdentifiable",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Connects the local identification notion to Angluin.ExtensionallyIdentifiable in the shared library."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 2.5."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:freeze-at-certification",
+      "kind": "claim",
+      "title": "Freezing at the first certified prefix preserves certification and gives stability",
+      "statement_summary": "If G with certificate c certifiably generates a collection, then the generator that freezes its output at the first certified prefix is still certifiable and is stable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Remark 3.3",
+          "item_kind": "prose",
+          "pages": "5"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "construction",
+        "implication"
+      ],
+      "assumptions": [
+        "infinite-language-class"
+      ],
+      "tags": [
+        "certifiable-generation",
+        "stability"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.remark_3_3",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Stated for an arbitrary generator and certificate."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Remark 3.3."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:stable-generation-characterization",
+      "kind": "theorem",
+      "title": "Stable generation is characterized by stable finite witnesses",
+      "statement_summary": "A collection of infinite languages is stably generatable if and only if finite witnesses T_L subset L exist with infinite common part for each witness value and the stated mutual-containment consistency condition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 3.4",
+          "item_kind": "theorem",
+          "pages": "6, 16"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The statement needs an infinite domain: for finite X there is no generator at all, and the probe theorem_3_4_needs_infinite_domain exhibits the failure over Unit with the empty collection."
+      },
+      "result_kinds": [
+        "characterization",
+        "equivalence"
+      ],
+      "assumptions": [
+        "countable-infinite-universe",
+        "infinite-language-class",
+        "infinite-domain-needed"
+      ],
+      "tags": [
+        "stable-generation",
+        "finite-witness",
+        "tell-tale"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_3_4",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Both directions are proved in full. The only-if direction formalizes the phase construction (least unseen element, then least repetition-free output-changing continuation).",
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "arbitrary-exact-enumeration",
+            "computability": "classical-semantic",
+            "output": "eventually-constant-infinite-subset-of-target"
+          }
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Probes.theorem_3_4_needs_infinite_domain",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Probes",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Shows why [Infinite X] is an explicit hypothesis."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.stablyGeneratable_range_iff_p05",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Identifies the local stable generation notion with the P05 notion of stable generator with sample-allowing infinite coverage."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3.4."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:certifiable-generation-characterization",
+      "kind": "theorem",
+      "title": "Certifiable generation is characterized by certifying witnesses",
+      "statement_summary": "A collection of infinite languages is certifiably generatable if and only if every member contains a finite set whose consistent languages share infinitely many elements.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 3.5",
+          "item_kind": "theorem",
+          "pages": "7"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Needs an infinite domain, like Theorem 3.4. Soundness is quantified over all lists including repetitions, as printed."
+      },
+      "result_kinds": [
+        "characterization",
+        "equivalence"
+      ],
+      "assumptions": [
+        "countable-infinite-universe",
+        "infinite-language-class",
+        "infinite-domain-needed"
+      ],
+      "tags": [
+        "certifiable-generation",
+        "finite-witness"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_3_5",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Certificates are Boolean functions on lists.",
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "arbitrary-exact-enumeration",
+            "computability": "classical-semantic",
+            "output": "sound-eventually-certified-infinite-output"
+          }
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3.5."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:generation-hierarchy",
+      "kind": "theorem",
+      "title": "Uniform, certifiable, stable and limit generation form a strict hierarchy",
+      "statement_summary": "For collections of infinite languages, uniform generation implies certifiable generation, which implies stable generation, which implies generation in the limit, and none of these implications reverses.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 3.6",
+          "item_kind": "theorem",
+          "pages": "7, 16-17"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Printed error in the proof of uniform implies certifiable: the certificate c(sigma)=1 iff |sigma| >= i is unsound on lists with repetitions, since Definition 3.2 quantifies over all of X*. The repaired certificate (repetition-free and length at least i) is used. The statement is unaffected."
+      },
+      "result_kinds": [
+        "implication",
+        "separation",
+        "strict-hierarchy"
+      ],
+      "assumptions": [
+        "countable-infinite-universe",
+        "infinite-language-class",
+        "infinite-domain-needed"
+      ],
+      "tags": [
+        "uniform-generation",
+        "certifiable-generation",
+        "stable-generation",
+        "limit-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_3_6",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "Each separating collection is additionally countable. The concrete witnesses are theorem_3_6_dyadic, theorem_3_6_coSingleton and theorem_3_6_coSingletonNat.",
+          "interface": {
+            "universe": "natural-numbers-and-countably-infinite-types",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_3_6_dyadic",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "First separation: certifiable but not uniform (dyadic collection)."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_3_6_coSingleton",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Second separation: stable and identifiable but not certifiable (cofinite-singleton collection)."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_3_6_coSingletonNat",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Third separation: limit but not stable (Kalavasis, Mehrotra and Velegkas, Theorem 8.7)."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.certifiable_of_uniformAt",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Proofs.Certifiable",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "corrected",
+          "covers_components": [],
+          "notes": "Uses the repaired certificate thresholdCertificate (repetition-free and length at least i)."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.printed_threshold_certificate_unsound",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Proofs.Certifiable",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "corrected",
+          "covers_components": [],
+          "notes": "Counterexample on {N minus {0}}: the printed length-2 certificate accepts [1, 1] for a 2-uniform generator that outputs N on repeated input."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.uniformlyGeneratable_iff_generic",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Connects local uniform generation to Generic.UniformlyGeneratable."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.limitGeneratable_iff_setGeneratableInLimit",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Connects local limit generation to Generic.SetGeneratableInLimit."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.limitGeneratable_iff_generatableInLimit",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Connects local limit generation to Generic.GeneratableInLimit."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:mpvz26:certifiable-generation-characterization",
+          "provenance": "lean-derived",
+          "notes": "Certifiable generation is the middle notion of the hierarchy."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:mpvz26:stable-generation-characterization",
+          "provenance": "lean-derived",
+          "notes": "The separation of limit from stable generation uses the stable witness characterization."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:mpvz26:freeze-at-certification",
+          "provenance": "lean-derived",
+          "notes": "Certifiable implies stable by freezing at the first certified prefix."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3.6."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:erasing-terminal-free-patterns",
+      "kind": "theorem",
+      "title": "Erasing terminal-free pattern languages: certifiable, 2-uniform, not 1-uniform, not identifiable",
+      "statement_summary": "The class of erasing languages of nonempty terminal-free patterns over a finite alphabet with at least two letters is certifiably generatable, 2-uniformly but not 1-uniformly generatable, and over a binary alphabet not identifiable in the limit.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 3.7",
+          "item_kind": "theorem",
+          "pages": "8, 17"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The non-identifiability conjunct is Reidenbach (2006, Theoretical Computer Science 350(1):91-102), cited by the paper."
+      },
+      "result_kinds": [
+        "membership",
+        "separation"
+      ],
+      "assumptions": [
+        "finite-alphabet-at-least-two",
+        "erasing-patterns"
+      ],
+      "tags": [
+        "pattern-languages",
+        "certifiable-generation",
+        "uniform-generation",
+        "identification"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "in-progress",
+        "reason_codes": [
+          "cited-external-result",
+          "proof-pending"
+        ],
+        "notes": "Open: the cited non-identifiability result is stated in Lean as an assumption-free theorem that is not yet proved, so the last conjunct of Results.theorem_3_7 is not yet proved.",
+        "components": [
+          {
+            "id": "certifiable-and-uniform-parts",
+            "summary": "Certifiable generation, 2-uniform generation and failure of 1-uniform generation.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "non-identifiability-binary",
+            "summary": "Non-identifiability in the limit over a binary alphabet (Reidenbach 2006).",
+            "coverage": "none",
+            "disposition": "in-progress",
+            "reason_codes": [
+              "cited-external-result",
+              "proof-pending"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.eTFPClass_certifiable_uniform_two_not_one",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Proofs.PatternSummary",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "certifiable-and-uniform-parts"
+          ],
+          "notes": "Proves the first three conjuncts of Theorem 3.7. The full statement Results.theorem_3_7 is in Results.Overview, but its last conjunct (binary non-identifiability, Reidenbach 2006) rests on eTFPClass_not_identifiable_binary in Proofs.Reidenbach, which is still open, so the full theorem is not registered.",
+          "interface": {
+            "universe": "finite-alphabet-patterns",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.eraseSubst_eq_patterns_eval",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Erasing substitutions agree with the pattern evaluation of the shared library."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3.7."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:erasing-patterns",
+      "kind": "theorem",
+      "title": "Erasing pattern languages: stable, not uniform, not identifiable for small alphabets",
+      "statement_summary": "The class of erasing languages of patterns with at least one variable is stably generatable and not uniformly generatable, and for alphabets of size 2, 3 or 4 not identifiable in the limit.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 3.8",
+          "item_kind": "theorem",
+          "pages": "8, 17-18"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The non-identifiability conjunct is Reidenbach (2008, Theoretical Computer Science 397(1):166-193). The paper asserts without proof that Reidenbach's argument survives removing variable-free patterns (footnote 3); removing languages can make identification easier, so the transfer is not automatic."
+      },
+      "result_kinds": [
+        "membership",
+        "separation"
+      ],
+      "assumptions": [
+        "finite-alphabet-at-least-two",
+        "erasing-patterns",
+        "variable-patterns-only"
+      ],
+      "tags": [
+        "pattern-languages",
+        "stable-generation",
+        "uniform-generation",
+        "identification"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "in-progress",
+        "reason_codes": [
+          "cited-external-result",
+          "proof-pending"
+        ],
+        "notes": "Open: the two cited non-identifiability lemmas are not yet proved, so the last conjunct of Results.theorem_3_8 is not yet proved.",
+        "components": [
+          {
+            "id": "stable-and-not-uniform-parts",
+            "summary": "Stable generation and failure of uniform generation.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "non-identifiability-small-alphabets",
+            "summary": "Non-identifiability in the limit for alphabets of size 2, 3 and 4 (Reidenbach 2008, plus the unproved variable-free removal remark).",
+            "coverage": "none",
+            "disposition": "in-progress",
+            "reason_codes": [
+              "cited-external-result",
+              "proof-pending",
+              "source-remark-unproved"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.ePClass_stable_not_uniform",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Proofs.PatternSummary",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "stable-and-not-uniform-parts"
+          ],
+          "notes": "Proves the stability and non-uniformity conjuncts of Theorem 3.8. The full statement Results.theorem_3_8 is in Results.Overview, but its last conjunct (non-identifiability for alphabet sizes 2, 3, 4, Reidenbach 2006/2008) rests on the two open lemmas in Proofs.Reidenbach, so the full theorem is not registered.",
+          "interface": {
+            "universe": "finite-alphabet-patterns",
+            "computability": "classical-semantic"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:mpvz26:erasing-terminal-free-patterns",
+          "provenance": "lean-derived",
+          "notes": "The binary non-identifiability case reduces to Theorem 3.7 since the terminal-free class is a subclass."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3.8."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:stable-with-queries-characterization",
+      "kind": "theorem",
+      "title": "Stable and limit generation with query feedback equal countable inner cover",
+      "statement_summary": "For a collection of infinite languages, stable generation with query feedback, generation in the limit with query feedback and the existence of a countable inner cover are equivalent.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 4.5",
+          "item_kind": "theorem",
+          "pages": "9, 19"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Needs an infinite domain. The inner cover is indexed by N, matching the paper's countable family whenever X is infinite."
+      },
+      "result_kinds": [
+        "characterization",
+        "equivalence"
+      ],
+      "assumptions": [
+        "countable-infinite-universe",
+        "infinite-language-class",
+        "infinite-domain-needed",
+        "one-membership-query-per-round"
+      ],
+      "tags": [
+        "query-feedback",
+        "stable-generation",
+        "countable-inner-cover"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_4_5",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Query timing: in round n the query sees the prefix and the first n-1 answers; the output sees the first n answers.",
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "arbitrary-exact-enumeration",
+            "access": "one-membership-query-per-round",
+            "computability": "classical-semantic",
+            "output": "eventually-valid-infinite-set"
+          }
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.limitGeneratableWithQueries_iff_sourceSetQueryGeneratable",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Connects to the P27 set-valued query model."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 4.5."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:certifiable-with-queries-characterization",
+      "kind": "theorem",
+      "title": "Certifiable generation with query feedback is characterized by signed witnesses",
+      "statement_summary": "A collection of infinite languages is certifiably generatable with query feedback if and only if every member has finite positive and negative evidence whose version space has infinite common part.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 4.6",
+          "item_kind": "theorem",
+          "pages": "9, 19-20"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Definition 4.3 does not define a realizable finite interaction. Lean reads it as the history the generator itself produces on an enumeration of some target; the proofs also work for the broader reading. Needs an infinite domain."
+      },
+      "result_kinds": [
+        "characterization",
+        "equivalence"
+      ],
+      "assumptions": [
+        "countable-infinite-universe",
+        "infinite-language-class",
+        "infinite-domain-needed",
+        "one-membership-query-per-round"
+      ],
+      "tags": [
+        "query-feedback",
+        "certifiable-generation",
+        "signed-version-space"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_4_6",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Positive and negative information are rebuilt from the interaction history.",
+          "interface": {
+            "universe": "countably-infinite-type",
+            "presentation": "arbitrary-exact-enumeration",
+            "access": "one-membership-query-per-round",
+            "computability": "classical-semantic",
+            "output": "sound-eventually-certified-infinite-output"
+          }
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.signedVersionSpace_eq_feedbackVersionSpace",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Identifies the signed version space with the P04 feedback version space."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:mpvz26:stable-with-queries-characterization",
+          "provenance": "lean-derived",
+          "notes": "Shares the query-feedback generator model."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 4.6."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:figure-1-hierarchy",
+      "kind": "theorem",
+      "title": "Figure 1 is exactly the implication diagram among the generation notions",
+      "statement_summary": "For any two notions of Figure 1, there is a directed path from one to the other exactly when every language family with the first property also has the second.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 4.7",
+          "item_kind": "theorem",
+          "pages": "9, 20"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Needs an infinite domain (over a one-point domain the empty collection is identifiable but not stable). Proved without Theorem 3.7: the uniform-but-not-identifiable witness is the explicit class evenCoreClass."
+      },
+      "result_kinds": [
+        "characterization",
+        "equivalence",
+        "strict-hierarchy"
+      ],
+      "assumptions": [
+        "countable-infinite-universe",
+        "infinite-language-class",
+        "infinite-domain-needed"
+      ],
+      "tags": [
+        "figure-1",
+        "identification",
+        "query-feedback",
+        "uniform-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_4_7",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Figure 1 is encoded literally (seven boxes, six arrows, reflexive transitive paths). Families need not be countable.",
+          "interface": {
+            "universe": "countably-infinite-type-in-universe-0",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_4_7_coSingleton_withQueries",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The cofinite-singleton collection is certifiably generatable with query feedback."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:mpvz26:generation-hierarchy",
+          "provenance": "lean-derived",
+          "notes": "Reuses the hierarchy of Theorem 3.6."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:mpvz26:stable-with-queries-characterization",
+          "provenance": "lean-derived",
+          "notes": "The query box identifies stable and limit generation with queries."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 4.7."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:generation-teaching-sets",
+      "kind": "theorem",
+      "title": "Limit generation equals finite generation teaching sets; GTD of countable collections is at most 1",
+      "statement_summary": "Generation in the limit is equivalent to the existence of a generator with finite generation teaching sets, and every countable collection has generation teaching dimension at most one.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 5.2",
+          "item_kind": "theorem",
+          "pages": "10"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cited (Li, Huang, Jiang and Gao 2026). The countable GTD bound is proved directly in Lean (Venn regions, gtd_le_one_of_countable) rather than imported."
+      },
+      "result_kinds": [
+        "characterization",
+        "bound"
+      ],
+      "assumptions": [
+        "countable-infinite-universe",
+        "infinite-language-class",
+        "infinite-domain-needed"
+      ],
+      "tags": [
+        "teaching-dimension",
+        "limit-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_5_2",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Both parts are proved in full."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 5.2."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:teaching-dimension-chain",
+      "kind": "theorem",
+      "title": "GTD <= SGTD <= SNC+ <= CGTD with separations",
+      "statement_summary": "The four teaching dimensions are ordered for every collection, and each gap can be as large as at most one versus infinite.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 5.7",
+          "item_kind": "theorem",
+          "pages": "11, 22-25"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Needs an infinite domain for the generator built from a teaching assignment. The chain is stated without the infinite-language hypothesis; the separating collections are countable and UUS."
+      },
+      "result_kinds": [
+        "inequality",
+        "separation"
+      ],
+      "assumptions": [
+        "countable-infinite-universe",
+        "infinite-domain-needed"
+      ],
+      "tags": [
+        "teaching-dimension",
+        "stable-generation",
+        "certifiable-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_5_7",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "Concrete forms are theorem_5_7_coSingletonNat, proposition_C_1_witness and corollary_C_3.",
+          "interface": {
+            "universe": "countable-types",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_5_7_coSingletonNat",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "First separation: GTD at most 1 and SGTD infinite."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.proposition_C_1_witness",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Third separation: SNC+ at most 1 and CGTD infinite."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.corollary_C_3",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Second separation: SGTD at most 1 and SNC+ infinite."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:mpvz26:generation-teaching-sets",
+          "provenance": "lean-derived",
+          "notes": "Uses the countable GTD bound."
+        },
+        {
+          "type": "shares-witness-with",
+          "target": "claim:mpvz26:snc-plus-infinite-gap",
+          "provenance": "lean-derived",
+          "notes": "Second separation is Corollary C.3."
+        },
+        {
+          "type": "shares-witness-with",
+          "target": "claim:mpvz26:odd-tail-gap",
+          "provenance": "lean-derived",
+          "notes": "Third separation is Proposition C.1."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 5.7."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:every-value-attained",
+      "kind": "theorem",
+      "title": "Every positive value is attained by SGTD, SNC+ and CGTD simultaneously",
+      "statement_summary": "For every n at least 1 there is a countable collection of infinite languages over a countable domain with SGTD, SNC+ and CGTD all equal to n.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 5.8",
+          "item_kind": "theorem",
+          "pages": "11, 26-27"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "construction",
+        "equality"
+      ],
+      "assumptions": [
+        "infinite-language-class"
+      ],
+      "tags": [
+        "teaching-dimension"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_5_8",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The domain is fixed to the disjoint union of two copies of N (the paper's A union B).",
+          "interface": {
+            "universe": "natural-numbers-disjoint-union",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_5_8_witness",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The paper's witness {X} union {A union F} union {B union F} for |F| below n."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 5.8."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:finite-collections-teaching",
+      "kind": "theorem",
+      "title": "Finite collections have teaching dimension 0 or 1",
+      "statement_summary": "For a finite collection of infinite languages all four teaching dimensions equal 0 if the intersection is infinite and 1 otherwise.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 5.9",
+          "item_kind": "theorem",
+          "pages": "12, 27"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Needs an infinite domain. Stated as a case split on the intersection being infinite or finite; the empty collection has infinite intersection and dimension 0."
+      },
+      "result_kinds": [
+        "equality"
+      ],
+      "assumptions": [
+        "countable-infinite-universe",
+        "infinite-language-class",
+        "infinite-domain-needed",
+        "finite-collection"
+      ],
+      "tags": [
+        "teaching-dimension"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_5_9",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The case split avoids a decidability instance."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 5.9."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:regular-language-separations",
+      "kind": "theorem",
+      "title": "Regular language families: uniform generation versus teaching and identification",
+      "statement_summary": "Part (i): finite families of binary regular languages with small DFAs that are not uniformly generatable at a doubly exponential threshold although CGTD is 1. Part (ii): families with identification teaching dimension at least |F| minus 1 while CGTD is 0.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem 5.10",
+          "item_kind": "theorem",
+          "pages": "12, 27-28"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Text-extraction artifacts in the plain-text source (2^l, 2^{n^{|F|}}) are not paper errors; the PDF is correct. Parameters l and n are read as positive."
+      },
+      "result_kinds": [
+        "separation",
+        "construction"
+      ],
+      "assumptions": [
+        "binary-regular-languages",
+        "finite-collection"
+      ],
+      "tags": [
+        "teaching-dimension",
+        "regular-languages",
+        "identification"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": [
+          {
+            "id": "part-i",
+            "summary": "Doubly exponential uniform threshold lower bound with CGTD 1.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "part-ii",
+            "summary": "Identification teaching dimension lower bound with CGTD 0.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_5_10_i",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "part-i"
+          ],
+          "notes": "Transports the lower bound of P16 Theorem 4.1 through the bridge uniformlyGeneratableAt_iff_mGeneratable and uses Theorem 5.9 for CGTD = 1.",
+          "interface": {
+            "universe": "binary-words",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_5_10_ii",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "part-ii"
+          ],
+          "notes": "Witness: the full language together with the languages missing one short word.",
+          "interface": {
+            "universe": "binary-words",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_5_10_ii_witness",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "part-ii"
+          ],
+          "notes": "Holds for every l including 0."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.uniformlyGeneratableAt_iff_mGeneratable",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Connects local uniform generation to the P16 MGeneratable notion."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:mpvz26:finite-collections-teaching",
+          "provenance": "lean-derived",
+          "notes": "Part (i) uses Theorem 5.9 for CGTD = 1."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:mpvz26:tell-tale-equivalence",
+          "provenance": "lean-derived",
+          "notes": "ITD and NCTD+ are the identification-side dimensions of Theorem 2.5."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 5.10."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:certifiable-queries-implies-stable",
+      "kind": "proposition",
+      "title": "Certifiable generation with query feedback implies stable generation without feedback",
+      "statement_summary": "If a collection is certifiably generatable with query feedback then it is stably generatable without feedback.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Proposition B.1",
+          "item_kind": "proposition",
+          "pages": "20"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Needs an infinite domain."
+      },
+      "result_kinds": [
+        "implication"
+      ],
+      "assumptions": [
+        "countable-infinite-universe",
+        "infinite-language-class",
+        "infinite-domain-needed"
+      ],
+      "tags": [
+        "query-feedback",
+        "certifiable-generation",
+        "stable-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.proposition_B_1",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:mpvz26:certifiable-with-queries-characterization",
+          "provenance": "lean-derived",
+          "notes": "Uses the signed-witness characterization."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition B.1."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:marked-deletion-separation",
+      "kind": "proposition",
+      "title": "Stable and identifiable but not certifiable with query feedback",
+      "statement_summary": "Some countable collection of infinite languages is stably generatable and identifiable in the limit but not certifiably generatable with query feedback.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Proposition B.2",
+          "item_kind": "proposition",
+          "pages": "21"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "separation",
+        "construction"
+      ],
+      "assumptions": [
+        "infinite-language-class"
+      ],
+      "tags": [
+        "query-feedback",
+        "identification",
+        "stable-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.proposition_B_2",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Existential form."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.proposition_B_2_witness",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The paper's witness {A} union {(A minus {a_j}) union {m_j}}."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition B.2."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:odd-tail-gap",
+      "kind": "proposition",
+      "title": "SNC+ equal to 1 while CGTD is infinite",
+      "statement_summary": "Some countable collection of infinite languages has SNC+ equal to 1 and CGTD infinite.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Proposition C.1",
+          "item_kind": "proposition",
+          "pages": "22"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "separation",
+        "construction"
+      ],
+      "assumptions": [
+        "infinite-language-class"
+      ],
+      "tags": [
+        "teaching-dimension",
+        "certifiable-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.proposition_C_1",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Existential form."
+        },
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.proposition_C_1_witness",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The paper's witness {L_{i,j}}."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition C.1."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:marker-class-counting-bound",
+      "kind": "theorem",
+      "title": "Cofinite collection with SGTD 1 and SNC+ equal to n, with a two-output set-driven generator",
+      "statement_summary": "For every n at least 1 there is a countably infinite collection of infinite cofinite languages with SGTD 1 and SNC+ n, where the SGTD generator depends only on the observed set and has exactly two outputs.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Theorem C.2",
+          "item_kind": "theorem",
+          "pages": "23"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The counting lower bound SNC+ at least n is formalized in full."
+      },
+      "result_kinds": [
+        "construction",
+        "equality"
+      ],
+      "assumptions": [
+        "infinite-language-class"
+      ],
+      "tags": [
+        "teaching-dimension",
+        "stable-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.theorem_C_2",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Including set-driven dependence and the two-output property."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem C.2."
+        }
+      ]
+    },
+    {
+      "id": "claim:mpvz26:snc-plus-infinite-gap",
+      "kind": "corollary",
+      "title": "SGTD equal to 1 and SNC+ infinite",
+      "statement_summary": "Some countably infinite collection of infinite languages over a countable domain has SGTD 1 and SNC+ infinite.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-28918-v1",
+          "locator": "Corollary C.3",
+          "item_kind": "corollary",
+          "pages": "25"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "separation",
+        "construction"
+      ],
+      "assumptions": [
+        "infinite-language-class"
+      ],
+      "tags": [
+        "teaching-dimension",
+        "stable-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.StableCertifiableGeneration.Results.corollary_C_3",
+          "module": "GenLimit.Paper44_StableCertifiableGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-28918-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:mpvz26:marker-class-counting-bound",
+          "provenance": "lean-derived",
+          "notes": "Disjoint union of the classes of Theorem C.2."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary C.3."
+        }
+      ]
+    }
+  ]
+}

@@ -18,6 +18,10 @@ import GenLimit.Bridges.Paper39ToPaper07
 import GenLimit.Bridges.Paper39ToPaper15
 import GenLimit.Bridges.Paper12ToPaper15
 import GenLimit.Bridges.Paper12ToPaper19
+import GenLimit.Bridges.Paper44ToPaper00A
+import GenLimit.Bridges.Paper44ToPaper04
+import GenLimit.Bridges.Paper44ToPaper05
+import GenLimit.Bridges.Paper44ToPaper27
 
 /-!
 # Cross-paper comparison theorems
