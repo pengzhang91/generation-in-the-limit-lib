@@ -223,10 +223,49 @@ theorem lemma_6_14' [Fintype α] [Inhabited α] (C : Set (Concept α)) (g : Fins
       exact hN
     linarith
 
+theorem tsum_bind_mul {β γ : Type*} (p : PMF β) (f : β → PMF γ) (g : γ → ℝ≥0∞) :
+    ∑' b, p.bind f b * g b = ∑' a, p a * ∑' b, f a b * g b := by
+  simp_rw [PMF.bind_apply, ← ENNReal.tsum_mul_right]
+  rw [ENNReal.tsum_comm]
+  congr 1
+  funext a
+  rw [← ENNReal.tsum_mul_left]
+  congr 1
+  funext b
+  ring
+
+theorem tsum_map_mul {β γ : Type*} (p : PMF β) (h : β → γ) (g : γ → ℝ≥0∞) :
+    ∑' b, p.map h b * g b = ∑' a, p a * g (h a) := by
+  rw [← PMF.bind_pure_comp, tsum_bind_mul]
+  congr 1
+  funext a
+  congr 1
+  rw [tsum_eq_single (h a) (fun b hb => by simp [PMF.pure_apply, hb])]
+  simp
+
 /-- SA6: the expected number of copies of `y` in `n` draws is `n · p(y)`. -/
 theorem tsum_samples_count [DecidableEq α] (p : PMF α) (n : ℕ) (y : α) :
     ∑' xs, samples p n xs * (xs.count y : ℝ≥0∞) = n * p y := by
-  sorry
+  induction n with
+  | zero => simp [samples, PMF.pure_apply]
+  | succ n ih =>
+    rw [samples, tsum_bind_mul]
+    have hin : ∀ x, ∑' b, ((samples p n).map (List.cons x)) b * ((b.count y : ℕ) : ℝ≥0∞) =
+        n * p y + if x = y then 1 else 0 := by
+      intro x
+      rw [tsum_map_mul]
+      simp_rw [List.count_cons, Nat.cast_add, mul_add]
+      rw [ENNReal.tsum_add, ih, ENNReal.tsum_mul_right, PMF.tsum_coe, one_mul]
+      congr 1
+      by_cases hxy : x = y
+      · simp [hxy]
+      · simp [hxy]
+    simp_rw [hin, mul_add]
+    rw [ENNReal.tsum_add, ENNReal.tsum_mul_right, PMF.tsum_coe, one_mul]
+    rw [tsum_eq_single y (fun b hb => by simp [hb])]
+    simp only [if_true, mul_one]
+    push_cast
+    ring
 
 /-- The empirical distribution of a nonempty sample (the same function as
 `Results.empirical`, which is stated after this file). -/
@@ -237,7 +276,24 @@ def empiricalLaw [Inhabited α] : List α → PMF α
 /-- SA7 (`remark_1_unconditional`). -/
 theorem remark_1_unconditional' [Inhabited α] (p : PMF α) (N : ℕ) :
     (samples p (N + 1)).bind empiricalLaw = p := by
-  sorry
+  classical
+  ext y
+  rw [PMF.bind_apply]
+  have hterm : ∀ xs, samples p (N + 1) xs * empiricalLaw xs y =
+      samples p (N + 1) xs * ((xs.count y : ℝ≥0∞) / ((N + 1 : ℕ) : ℝ≥0∞)) := by
+    intro xs
+    by_cases h : samples p (N + 1) xs = 0
+    · simp [h]
+    · have hmem : xs ∈ (samples p (N + 1)).support := (PMF.mem_support_iff _ _).mpr h
+      have hlen := ((samples_support _ _ _).mp hmem).1
+      cases xs with
+      | nil => simp at hlen
+      | cons x xs =>
+        congr 1
+        rw [empiricalLaw, PMF.ofMultiset_apply, Multiset.coe_count, Multiset.coe_card, hlen]
+  simp_rw [hterm, div_eq_mul_inv, ← mul_assoc]
+  rw [ENNReal.tsum_mul_right, tsum_samples_count]
+  rw [mul_comm, ← mul_assoc, ENNReal.inv_mul_cancel (by simp) (by simp), one_mul]
 
 end
 
