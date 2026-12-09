@@ -9,6 +9,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Set.Finite.List
+import Mathlib.Computability.DFA
 
 /-!
 # P35 proofs: automata facts
@@ -169,7 +171,29 @@ theorem card_dfa_fin_le [Fintype σ] (s : ℕ) :
 /-- A11. p. 5: `C_{s,k}` is finite with at most `2^s s^{ks}` languages. -/
 theorem dfaClass_finite_card (σ : Type u) [Fintype σ] [DecidableEq σ] (s : ℕ) :
     (dfaClass σ s).Finite ∧ (dfaClass σ s).ncard ≤ 2 ^ s * s ^ (Fintype.card σ * s) := by
-  sorry
+  classical
+  let F : (Fin s → σ → Fin s) × Set (Fin s) → Set (List σ) := fun p =>
+    if h : 0 < s then langOf (⟨p.1, ⟨0, h⟩, p.2⟩ : DFA σ (Fin s)) else ∅
+  have hsub : dfaClass σ s ⊆ Set.range F := by
+    intro L hL
+    obtain ⟨M, hM0, rfl⟩ := exists_dfa_fin_start_zero hL
+    have hs : 0 < s := Fin.pos M.start
+    refine ⟨(M.step, M.accept), ?_⟩
+    simp only [F, dif_pos hs]
+    congr 1
+    obtain ⟨step, start, accept⟩ := M
+    have : start = ⟨0, hs⟩ := Fin.ext hM0
+    subst this
+    rfl
+  refine ⟨(Set.finite_range F).subset hsub, ?_⟩
+  calc (dfaClass σ s).ncard ≤ (Set.range F).ncard := Set.ncard_le_ncard hsub (Set.finite_range F)
+    _ = (F '' Set.univ).ncard := by rw [Set.image_univ]
+    _ ≤ (Set.univ : Set ((Fin s → σ → Fin s) × Set (Fin s))).ncard := Set.ncard_image_le
+    _ = 2 ^ s * s ^ (Fintype.card σ * s) := by
+      rw [Set.ncard_univ, Nat.card_eq_fintype_card]
+      simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, Fintype.card_set]
+      rw [pow_mul]
+      ring
 
 end Padding
 
@@ -244,7 +268,34 @@ variable {σ : Type u}
 contains a string at least as long as the number of states. -/
 theorem dfa_language_infinite_iff [Finite σ] {Q : Type v} [Fintype Q] (M : DFA σ Q) :
     (langOf M).Infinite ↔ ∃ x ∈ langOf M, Fintype.card Q ≤ x.length := by
-  sorry
+  constructor
+  · intro hinf
+    by_contra hno
+    push_neg at hno
+    apply hinf
+    refine (List.finite_length_lt σ (Fintype.card Q)).subset ?_
+    intro x hx
+    exact hno x hx
+  · rintro ⟨x, hx, hlen⟩
+    obtain ⟨a, b, c, -, -, hb, hsub⟩ := M.pumping_lemma hx hlen
+    have hmem : ∀ n, a ++ (List.replicate n b).flatten ++ c ∈ langOf M := by
+      intro n
+      apply hsub
+      rw [Language.mem_mul]
+      refine ⟨a ++ (List.replicate n b).flatten, ?_, c, rfl, rfl⟩
+      rw [Language.mem_mul]
+      refine ⟨a, rfl, (List.replicate n b).flatten, ?_, rfl⟩
+      rw [Language.mem_kstar]
+      exact ⟨List.replicate n b, rfl, fun y hy => (List.eq_of_mem_replicate hy) ▸ rfl⟩
+    have hbpos : 0 < b.length := List.length_pos_iff.mpr hb
+    have hinj : Function.Injective fun n => a ++ (List.replicate n b).flatten ++ c := by
+      intro m n h
+      have hl := congrArg List.length h
+      simp only [List.length_append, List.length_flatten, List.map_replicate,
+        List.sum_replicate, nsmul_eq_mul, Nat.cast_id] at hl
+      have : m * b.length = n * b.length := by omega
+      exact Nat.eq_of_mul_eq_mul_right hbpos this
+    exact Set.infinite_of_injective_forall_mem hinj hmem
 
 end Pumping
 
