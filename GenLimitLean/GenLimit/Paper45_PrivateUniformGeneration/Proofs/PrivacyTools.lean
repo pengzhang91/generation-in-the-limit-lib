@@ -26,26 +26,31 @@ theorem dp_map {ι Z Y W : Type*} [MeasurableSpace Y] [MeasurableSpace W]
     {law : (ι → Z) → Measure Y} {ε : ℝ} {δ : ℝ≥0∞}
     (dp : Privacy.DifferentiallyPrivate ε δ law) {f : Y → W} (hf : Measurable f) :
     Privacy.DifferentiallyPrivate ε δ (fun u => (law u).map f) := by
-  sorry
+  intro u v adj E hE
+  simp only [Measure.map_apply hf hE]
+  exact dp u v adj _ (hf hE)
 
 /-- PT2. Re-encoding the input by a map that sends neighbours to neighbours. -/
 theorem dp_comp {ι ι' Z Z' Y : Type*} [MeasurableSpace Y]
     {law : (ι → Z) → Measure Y} {ε : ℝ} {δ : ℝ≥0∞}
     (dp : Privacy.DifferentiallyPrivate ε δ law) (g : (ι' → Z') → (ι → Z))
     (hg : ∀ u v, Privacy.Neighbors u v → Privacy.Neighbors (g u) (g v)) :
-    Privacy.DifferentiallyPrivate ε δ (fun u => law (g u)) := by
-  sorry
+    Privacy.DifferentiallyPrivate ε δ (fun u => law (g u)) :=
+  fun u v huv E hE => dp _ _ (hg u v huv) E hE
 
 /-- PT3. Privacy is monotone in both parameters. -/
 theorem dp_mono {ι Z Y : Type*} [MeasurableSpace Y] {law : (ι → Z) → Measure Y}
     {ε ε' : ℝ} {δ δ' : ℝ≥0∞} (hε : ε ≤ ε') (hδ : δ ≤ δ')
     (dp : Privacy.DifferentiallyPrivate ε δ law) : Privacy.DifferentiallyPrivate ε' δ' law := by
-  sorry
+  intro u v huv E hE
+  calc law u E ≤ ENNReal.ofReal (Real.exp ε) * law v E + δ := dp u v huv E hE
+    _ ≤ ENNReal.ofReal (Real.exp ε') * law v E + δ' := by
+      gcongr
 
 /-- PT4. `IsPrivate` is monotone in both (real) parameters. -/
 theorem IsPrivate.mono {X : Type*} {n : ℕ} {A : SetMechanism X n} {ε ε' δ δ' : ℝ}
-    (h : IsPrivate ε δ A) (hε : ε ≤ ε') (hδ : δ ≤ δ') : IsPrivate ε' δ' A := by
-  sorry
+    (h : IsPrivate ε δ A) (hε : ε ≤ ε') (hδ : δ ≤ δ') : IsPrivate ε' δ' A :=
+  dp_mono hε (ENNReal.ofReal_le_ofReal hδ) h
 
 /-- PT5. Privacy bounds expectations of measurable `[0, 1]`-valued functions
 (integrate the event inequality over the level sets `{f > t}`, `t ∈ [0, 1]`). -/
@@ -73,6 +78,14 @@ theorem dp_mixture {ι Z Y Θ : Type*} [Fintype Θ] [MeasurableSpace Y]
     {law : Θ → (ι → Z) → Measure Y} {ε : ℝ} {δ : ℝ≥0∞}
     (dp : ∀ θ, Privacy.DifferentiallyPrivate ε δ (law θ)) {w : Θ → ℝ≥0∞} (hw : ∑ θ, w θ = 1) :
     Privacy.DifferentiallyPrivate ε δ (fun u => ∑ θ, w θ • law θ u) := by
-  sorry
+  intro u v huv E hE
+  simp only [Measure.coe_finset_sum, Finset.sum_apply, Measure.smul_apply, smul_eq_mul]
+  calc ∑ θ, w θ * law θ u E
+      ≤ ∑ θ, w θ * (ENNReal.ofReal (Real.exp ε) * law θ v E + δ) :=
+        Finset.sum_le_sum fun θ _ => by gcongr; exact dp θ u v huv E hE
+    _ = ENNReal.ofReal (Real.exp ε) * ∑ θ, w θ * law θ v E + δ * ∑ θ, w θ := by
+        rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun θ _ => by ring
+    _ = _ := by rw [hw, mul_one]
 
 end GenLimit.PrivateUniformGeneration
