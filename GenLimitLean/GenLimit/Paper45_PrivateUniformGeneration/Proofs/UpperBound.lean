@@ -59,8 +59,7 @@ theorem isProbabilityMeasure_selectionLaw (C : LanguageClass X) {c h D m : ℕ}
       normalizer C c h D m ε S from rfl, div_self hZ.ne', ENNReal.ofReal_one]
 
 /-- UB2. Occurring profiles lie in `Ξ = Ξ_D ∪ {(D + 1)}`. -/
-theorem occurring_subset_XiAug {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
-    {c h D : ℕ} (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
+theorem occurring_subset_XiAug {C : LanguageClass X} {c h D : ℕ}
     (hD : NBDim C = D) (m : ℕ) {n : ℕ} (S : Fin n → X) :
     ∀ σ ∈ occurring C c h D m S, σ ∈ XiAug D := by
   intro σ hσ
@@ -202,7 +201,62 @@ theorem private_generator_exists : ∃ K : ℝ, 0 < K ∧
     ∀ ε δ : ℝ, 0 < ε → ε < 1 → 0 < δ → δ < 1 →
     ∀ n : ℕ, (c : ℝ) + K * ((D : ℝ) * 2 ^ D / ε) * ((D : ℝ) + Real.logb 2 (1 / (ε * δ))) ≤ n →
       ∃ A : SetMechanism X n, IsPrivate ε δ A ∧ IsUniformGenerator C n A := by
-  sorry
+  obtain ⟨K, hK, hthr⟩ := threshold_of_theorem_1_2
+  refine ⟨K, hK, ?_⟩
+  intro X _ C hne hU c D hcC hD ε δ hε hε1 hδ hδ1 n hn
+  by_cases hinf : (⋂₀ C).Infinite
+  · obtain ⟨A, hp, hA⟩ := Results.private_generator_of_infinite_intersection hne hU hinf n hδ
+    exact ⟨A, hp.mono hε.le le_rfl, hA⟩
+  have hfin0 : (⋂₀ C).Finite := Set.not_infinite.1 hinf
+  obtain ⟨c', hc'⟩ := hasFiniteClosureDimension_iff_exists_cdimLT'.2 ⟨c, hcC⟩
+  have hcc : c' ≤ c := by
+    rcases hc'.2 with h0 | ⟨T, hT, hTV, hTfin⟩
+    · omega
+    · by_contra hlt
+      exact hcC T (by omega) hTV hTfin
+  have hhD : hfin C ≤ NBDim C + 1 := hfin_le_NBDim_add_one hU
+  rw [hD] at hhD
+  have hhtop : hfin C ≠ ⊤ :=
+    ne_top_of_le_ne_top (by exact_mod_cast ENat.coe_ne_top (D + 1)) hhD
+  obtain ⟨h, hh⟩ := ENat.ne_top_iff_exists.1 hhtop
+  have hhD' : h ≤ D + 1 := by
+    rw [← hh] at hhD
+    exact_mod_cast hhD
+  have hD1 : 1 ≤ D := by
+    have := one_le_NBDimK hne hU ⊤
+    change 1 ≤ NBDim C at this
+    rw [hD] at this
+    exact_mod_cast this
+  have hm := hthr c c' h D hcc hD1 hhD' ε δ hε hε1 hδ hδ1 n hn
+  obtain ⟨A₀, hp₀, hinf₀, hutil⟩ := selection_exists hne hU hc' hfin0 hh.symm hD hε hε1
+    (by positivity) (by linarith) n hm n
+  obtain ⟨κ, B, hκ, hBlaw, hgood, hpB⟩ :=
+    exclusion_exists A₀ (by positivity) hp₀ hinf₀ (η := δ / 2) (by positivity)
+  refine ⟨B, by rwa [add_halves] at hpB, ?_⟩
+  intro L hL S hinj hSL
+  have hcard : n ≤ (sequenceSample S).card := (sequenceSample_card_of_injective S hinj).ge
+  have hG1 := hutil S ⟨L, hL, hSL⟩ hcard
+  have hcoreL : commonCore C (sequenceSample S) ⊆ L :=
+    commonCore_subset_of_mem_versionSpace (show L ∈ versionSpace C (sequenceSample S) from
+      ⟨hL, by rw [coe_sequenceSample]; exact hSL⟩)
+  haveI := A₀.prob S
+  have hGc : A₀.law S {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)}ᶜ = 0 :=
+    (prob_compl_eq_zero_iff (measurableSet_infinite_subset _)).2 hG1
+  have hae : {Z : Set X | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)} ∈
+      ae (A₀.law S) := mem_ae_iff.2 hGc
+  rw [hBlaw S, Measure.bind_apply (measurableSet_infinite_subset _)
+    (κ S).measurable.aemeasurable]
+  have heq : ∫⁻ K, κ S K {Z | Z.Infinite ∧ Z ⊆ L \ Set.range S} ∂(A₀.law S) =
+      ∫⁻ _, 1 ∂(A₀.law S) := by
+    refine lintegral_congr_ae ?_
+    filter_upwards [hae] with K hK
+    haveI := hκ S
+    apply le_antisymm prob_le_one
+    calc (1 : ℝ≥0∞) = κ S K {Z | Z.Infinite ∧ Z ⊆ K \ Set.range S} := (hgood S K hK.1).symm
+      _ ≤ κ S K {Z | Z.Infinite ∧ Z ⊆ L \ Set.range S} := by
+          refine measure_mono fun Z hZ => ?_
+          exact ⟨hZ.1, hZ.2.trans (Set.diff_subset_diff_left (hK.2.trans hcoreL))⟩
+  rw [heq, lintegral_const, measure_univ, one_mul]
 
 /-- UB14. For fixed `a, b`, `a + b log₂(2n²) ≤ n` for all large `n`. -/
 theorem eventually_add_mul_logb_le (a b : ℝ) :
