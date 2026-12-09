@@ -1,4 +1,12 @@
 import GenLimit.Paper34_PolynomialTimeMistakeBounded.Examples
+import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.Plays
+import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.Game
+import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.Maxterms
+import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.Families
+import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.ParityAlgebra
+import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.KPR
+import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.RichAdversary
+import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.Analysis
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Nat.Totient
 import Mathlib.Data.Nat.Log
@@ -77,7 +85,24 @@ are trivial without a time bound: when the language is known, outputting an
 unseen member of it makes no mistakes. -/
 theorem open_regime_zero_mistakes [Nonempty α] (L : Generic.Language α) :
     ∃ G : Generic.Generator α, MistakeBoundedOn G {L} 0 := by
-  sorry
+  classical
+  refine ⟨fun t xs => if h : ∃ y ∈ L, y ∉ sequenceSample xs then h.choose
+    else Classical.arbitrary α, ?_⟩
+  intro L' hL' x m hx
+  rw [Set.mem_singleton_iff] at hL'
+  subst hL'
+  have key := Proofs.mistakes_le_card_filter (G := fun t xs =>
+      if h : ∃ y ∈ L', y ∉ sequenceSample xs then h.choose else Classical.arbitrary α)
+    (L := L') (x := x) (m := m) (fun _ => False) ?_
+  · simpa using key
+  · intro i hi _
+    have hex : ∃ y ∈ L', y ∉ sequenceSample (fun j : Fin i => x j) := by
+      rw [sequenceSample_prefix]
+      exact ⟨x i, Proofs.listsExactly_mem hx hi, Proofs.listsExactly_not_mem_sample hx hi⟩
+    unfold Generic.CorrectAt output
+    simp only [dif_pos hex]
+    rw [← sequenceSample_prefix]
+    exact hex.choose_spec
 
 /-! ## The safe-guess rule (Propositions 7–10) -/
 
@@ -112,14 +137,31 @@ theorem versionSpaceGuess_mistakes_le_exhausted {F : Generic.LanguageClass α}
     (hG : VersionSpaceGuess F G) (hL : L ∈ F) (hx : ListsExactly x L m) :
     mistakes G L x m ≤
       ((Finset.range m).filter fun i => commonCore F (sample x i) ⊆ ↑(sample x i)).card := by
-  sorry
+  refine Proofs.mistakes_le_card_filter _ fun i hi hne => ?_
+  refine versionSpaceGuess_correctAt hG hL (Proofs.listsExactly_sample_subset hx hi.le) ?_
+  by_contra hfree
+  push_neg at hfree
+  exact hne fun y hy => Finset.mem_coe.2 (hfree y hy)
 
 /-- Proposition 7's search set: the core of the seen words in the conjunction
 family is the set of words that agree with all of them wherever they all agree
 (for no seen words and `n ≥ 1` it is empty). -/
 theorem commonCore_conjunctionFamily (S : Finset (Word n)) :
     commonCore (conjunctionFamily n) S = {y | ∀ j b, (∀ s ∈ S, s j = b) → y j = b} := by
-  sorry
+  ext y
+  constructor
+  · intro hy j b hall
+    have hmem := hy (subcube fun i => if i = j then some b else none) ⟨⟨_, rfl⟩, ?_⟩
+    · exact hmem j b (by simp)
+    · intro s hs i b' hi
+      by_cases hij : i = j
+      · subst hij
+        simp only [if_true, Option.some.injEq] at hi
+        rw [← hi]
+        exact hall s hs
+      · simp [hij] at hi
+  · rintro hy L ⟨⟨ρ, rfl⟩, hSL⟩ j b hj
+    exact hy j b fun s hs => hSL hs j b hj
 
 /-- Proposition 8's search set: for `n ≥ 1` the core of the seen words in the
 parity family is their affine span over `𝔽₂`, the sums of an odd number of
@@ -127,19 +169,46 @@ seen words. -/
 theorem commonCore_parityFamily (hn : 1 ≤ n) (S : Finset (Word n)) (y : Word n) :
     y ∈ commonCore (parityFamily n) S ↔
       ∃ T ⊆ S, Odd T.card ∧ y = fun j => decide (Odd (T.filter fun s => s j = true).card) := by
-  sorry
+  constructor
+  · intro hy
+    by_contra hno
+    obtain ⟨I, c, hI, hS, hyL⟩ := Proofs.exists_parity_separating hn hno
+    exact hyL (hy _ ⟨⟨I, c, hI, rfl⟩, hS⟩)
+  · rintro ⟨T, hT, hodd, rfl⟩ L ⟨⟨I, c, hI, rfl⟩, hS⟩
+    exact Proofs.oddSumWord_mem hS hT hodd
 
 /-- Symmetric functions are the functions of the weight. -/
 theorem mem_symmetricFamily_iff (L : Generic.Language (Word n)) :
     L ∈ symmetricFamily n ↔ ∃ W : Set ℕ, L = {x | weight x ∈ W} := by
-  sorry
+  constructor
+  · intro hL
+    refine ⟨{k | ∃ x ∈ L, weight x = k}, ?_⟩
+    ext y
+    simp only [Set.mem_setOf_eq]
+    constructor
+    · intro hy
+      exact ⟨y, hy, rfl⟩
+    · rintro ⟨x, hx, hxy⟩
+      obtain ⟨σ, rfl⟩ := Proofs.exists_perm_of_weight_eq hxy
+      exact (hL σ x).2 hx
+  · rintro ⟨W, rfl⟩ σ x
+    simp only [Set.mem_setOf_eq, Proofs.weight_comp_perm]
 
 /-- Proposition 9's search set: the core of the seen words in the symmetric
 family is the union of the weight levels they occupy (the connected components
 of the swap graph in the paper's proof). -/
 theorem commonCore_symmetricFamily (S : Finset (Word n)) :
     commonCore (symmetricFamily n) S = {y | ∃ s ∈ S, weight s = weight y} := by
-  sorry
+  ext y
+  constructor
+  · intro hy
+    apply hy
+    refine ⟨?_, fun s hs => ⟨s, hs, rfl⟩⟩
+    rw [mem_symmetricFamily_iff]
+    exact ⟨{k | ∃ s ∈ S, weight s = k}, rfl⟩
+  · rintro ⟨s, hs, hsy⟩ L ⟨hL, hSL⟩
+    obtain ⟨σ, rfl⟩ := Proofs.exists_perm_of_weight_eq hsy
+    exact (hL σ s).2 (hSL hs)
 
 open Classical in
 /-- Proposition 10's search set: the core of the seen words in the 2-CNF family is
@@ -148,7 +217,18 @@ true on every seen word. -/
 theorem commonCore_twoCNFFamily (S : Finset (Word n)) :
     commonCore (twoCNFFamily n) S =
       twoCNFLanguage (Finset.univ.filter fun c : Clause2 n => ∀ s ∈ S, c.Holds s) := by
-  sorry
+  ext y
+  constructor
+  · intro hy
+    apply hy
+    refine ⟨⟨_, rfl⟩, fun s hs c hc => ?_⟩
+    simp only [Finset.mem_filter] at hc
+    exact hc.2 s hs
+  · rintro hy L ⟨⟨φ, rfl⟩, hSL⟩ c hc
+    apply hy
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    intro s hs
+    exact hSL hs c hc
 
 /-! ## Theorem 11, Lemma 12 and Corollary 2 -/
 
@@ -162,20 +242,39 @@ at step `j + 1` (one-based) needs at least `2 ^ pick j` steps; equivalently a
 number `k ≥ 1` first appears after at least `2^(k-1)` steps. -/
 theorem lemma_12 {B : ℕ → Multiset ℕ} {pick : ℕ → ℕ} {s : ℕ} (h : IsGamePlay B pick s)
     {j : ℕ} (hj : j < s) : 2 ^ pick j ≤ j + 1 := by
-  sorry
+  have h1 := Proofs.le_gamePotential_of_mem (h.2 j hj).1
+  have h2 := Proofs.gamePlay_potential_le h j hj.le
+  have h3 : 1 ≤ 2 ^ pick j := Nat.one_le_two_pow
+  omega
 
 /-- Lemma 12, board form: a number `k ≥ 1` on the board after `s` steps forces
 `s ≥ 2^(k-1)`. -/
 theorem lemma_12_board {B : ℕ → Multiset ℕ} {pick : ℕ → ℕ} {s : ℕ} (h : IsGamePlay B pick s)
     {k : ℕ} (hk : k ∈ B s) (hk1 : 1 ≤ k) : 2 ^ (k - 1) ≤ s := by
-  sorry
+  have h1 := Proofs.le_gamePotential_of_mem hk
+  have h2 := Proofs.gamePlay_potential_le h s le_rfl
+  obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+  have h3 : 2 ^ (k' + 1) = 2 * 2 ^ k' := by rw [Nat.pow_succ, Nat.mul_comm]
+  have h4 : 1 ≤ 2 ^ k' := Nat.one_le_two_pow
+  rw [Nat.add_sub_cancel]
+  omega
 
 /-- p. 4: a monotone function computed by a decision tree has at most as many
 maxterms as the tree has 0-leaves. -/
 theorem maxterms_ncard_le_zeroLeaves (T : DecisionTree n)
     (hT : IsUpperSet {x : Word n | T.eval x = true}) :
     (maxterms {x : Word n | T.eval x = true}).ncard ≤ T.zeroLeaves := by
-  sorry
+  refine le_trans (le_of_eq (congrArg Set.ncard ?_)) (Proofs.zeroMaximal_ncard_le T Set.univ supClosed_univ)
+  ext z
+  simp only [maxterms, Maximal, Set.mem_setOf_eq, Set.mem_univ, true_and, true_implies,
+    Bool.not_eq_true]
+  constructor
+  · rintro ⟨hz, hmax⟩
+    exact ⟨hz, fun y hy hzy => le_antisymm (hmax hy hzy) hzy⟩
+  · rintro ⟨hz, hmax⟩
+    refine ⟨hz, ?_⟩
+    intro y hy hzy
+    exact (hmax y hy hzy).le
 
 theorem zeroLeaves_le_leaves (T : DecisionTree n) : T.zeroLeaves ≤ T.leaves := by
   induction T with
@@ -194,7 +293,13 @@ theorem decisionTreeMonotoneFamily_subset (n s : ℕ) :
 variables. -/
 theorem monotone_one_maxterm_iff (L : Generic.Language (Word n)) :
     (IsUpperSet L ∧ (maxterms L).ncard = 1) ↔ ∃ T : Finset (Fin n), L = variableDisjunction T := by
-  sorry
+  constructor
+  · rintro ⟨hup, h1⟩
+    obtain ⟨u, hu⟩ := Set.ncard_eq_one.mp h1
+    exact ⟨_, Proofs.eq_variableDisjunction_of_maxterms hup hu⟩
+  · rintro ⟨T, rfl⟩
+    exact ⟨Proofs.isUpperSet_variableDisjunction T, by
+      rw [Proofs.maxterms_variableDisjunction, Set.ncard_singleton]⟩
 
 /-! ## Lemma 13 (combinatorial core) -/
 
@@ -212,7 +317,12 @@ disjunctions of 3 literals makes at most `(2n)³ · e` mistakes on 3-CNFs
 theorem lemma_13 (G : Generic.Generator (Word n)) (e : ℕ)
     (hG : MistakeBoundedOn G (disjunction3Family n) e) :
     MistakeBoundedOn G (threeCNFFamily n) ((2 * n) ^ 3 * e) := by
-  sorry
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · exact mistakeBoundedOn_mono (Proofs.mistakeBoundedOn_word_zero G _) subset_rfl (Nat.zero_le _)
+  · rintro L ⟨φ, rfl⟩ x m hx
+    obtain ⟨k, hk0, hk, D, hD, hφ⟩ := Proofs.threeCNFLanguage_eq_iInter hn φ
+    rw [hφ] at hx ⊢
+    exact (mistakeBoundedOn_iInter hG hk0 D hD _ rfl x m hx).trans (Nat.mul_le_mul_right e hk)
 
 /-! ## Number-theoretic steps of Section 7 -/
 
@@ -248,8 +358,8 @@ theorem pow_bijective_of_coprime_totient (N : ℕ) [NeZero N] {p : ℕ} (h : Nat
 quotes `⌈log₂ s⌉`). Over a finite universe every family is finite. To be
 proved from P29's weighted-step algebra (`MistakeBounded.updated_active_weight_le`). -/
 theorem kpr_finite_mistake_bound [Fintype α] [Nonempty α] (F : Generic.LanguageClass α) :
-    ∃ G : Generic.Generator α, MistakeBoundedOn G F (Nat.log 2 F.ncard) := by
-  sorry
+    ∃ G : Generic.Generator α, MistakeBoundedOn G F (Nat.log 2 F.ncard) :=
+  ⟨_, Proofs.kprGenerator_mistakeBoundedOn F⟩
 
 /-- p. 3: without a time bound every family of size at most `2^q` has a
 generator with at most `q` mistakes. -/
@@ -298,8 +408,8 @@ theorem proposition_23_harmonic [Fintype α] (F : Generic.LanguageClass α) {p Q
 
 /-- `1/(p+1) + ⋯ + 1/Q ≥ ln(Q/p) / 2` for `1 ≤ p ≤ Q`. -/
 theorem harmonic_tail_ge_half_log {p Q : ℕ} (hp : 1 ≤ p) (hpQ : p ≤ Q) :
-    Real.log ((Q : ℝ) / p) / 2 ≤ ∑ j ∈ Finset.Ioc p Q, (1 : ℝ) / j := by
-  sorry
+    Real.log ((Q : ℝ) / p) / 2 ≤ ∑ j ∈ Finset.Ioc p Q, (1 : ℝ) / j :=
+  (Proofs.half_log_le_log_succ_ratio hp hpQ).trans (Proofs.log_succ_ratio_le_harmonic_tail hpQ)
 
 /-- `1/(p+1) + ⋯ + 1/Q ≥ (Q - p) / Q`. -/
 theorem harmonic_tail_ge_ratio {p Q : ℕ} (hpQ : p ≤ Q) :
