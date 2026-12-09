@@ -22,7 +22,11 @@ theorem theorem_4 :
           (m Δ : ℕ), A.UsesAtMostBits m → A.GeneratesWithGap (dfaClass σ s) Δ →
             (Δ : ℝ) ≤ (Fintype.card σ : ℝ) ^ ((1 - ε) * s) →
               (Fintype.card σ : ℝ) ^ (c * ε * s) ≤ m := by
-  sorry
+  refine ⟨1 / 4, by norm_num, fun ε hε hε1 => ⟨⌈20 / ε⌉₊, ?_⟩⟩
+  intro σ _ _ hk s hs Mem _ A m Δ hA hgen hΔ
+  have hs' : 20 / ε ≤ (s : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast hs)
+  exact theorem4_of_index_bound hk hε hε1 hs'
+    (fun n p ℓ hp hnp hsl hm => lemma_12 σ hk hp hnp hsl hm A hA hgen) hΔ
 
 /-- M7. Theorem 4, second part (Appendix D). -/
 theorem theorem_4_symmDiff :
@@ -32,6 +36,10 @@ theorem theorem_4_symmDiff :
           (m Δ : ℕ), A.UsesAtMostBits m → A.GeneratesWithSymmDiff (dfaClass σ s) Δ →
             (Δ : ℝ) ≤ (Fintype.card σ : ℝ) ^ ((1 - ε) * s) →
               (Fintype.card σ : ℝ) ^ (c * ε * s) ≤ m := by
-  sorry
+  refine ⟨1 / 4, by norm_num, fun ε hε hε1 => ⟨⌈20 / ε⌉₊, ?_⟩⟩
+  intro σ _ _ hk s hs Mem _ A m Δ hA hgen hΔ
+  have hs' : 20 / ε ≤ (s : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast hs)
+  exact theorem4_of_index_bound hk hε hε1 hs'
+    (fun n p ℓ hp hnp hsl hm => lemma_12_symmDiff σ hk hp hnp hsl hm A hA hgen) hΔ
 
 end GenLimit.SpaceEfficientGeneration.Proofs
