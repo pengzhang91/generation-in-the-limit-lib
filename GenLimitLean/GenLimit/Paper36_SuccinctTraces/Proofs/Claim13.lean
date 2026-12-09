@@ -78,16 +78,16 @@ finitely many left quotients: by `u` with `|u| < n`, or `Σ*`, or `∅`. -/
 theorem blockPrefixLanguage_leftQuotient_finite [Finite σ] {S : List (List σ)} {n : ℕ}
     (hS : ∀ s ∈ S, s.length = n) (i : ℕ) :
     (Set.range (Language.leftQuotient (blockPrefixLanguage S i))).Finite := by
-  refine finite_range_leftQuotient_of_take (n := n) fun x y hxy => ?_
+  refine GenLimit.Support.StringLanguages.finite_range_leftQuotient_of_take (n := n) fun x y hxy => ?_
   simp only [blockPrefixLanguage, Set.mem_setOf_eq]
   constructor
   · rintro ⟨w, hw, hp⟩
     refine ⟨w, hw, ?_⟩
-    rw [prefix_iff_take_eq (hS w (List.mem_of_mem_take hw))] at hp ⊢
+    rw [GenLimit.Support.StringLanguages.prefix_iff_take_eq (hS w (List.mem_of_mem_take hw))] at hp ⊢
     rwa [← hxy]
   · rintro ⟨w, hw, hp⟩
     refine ⟨w, hw, ?_⟩
-    rw [prefix_iff_take_eq (hS w (List.mem_of_mem_take hw))] at hp ⊢
+    rw [GenLimit.Support.StringLanguages.prefix_iff_take_eq (hS w (List.mem_of_mem_take hw))] at hp ⊢
     rwa [hxy]
 
 /-- After reading some `s ∈ {s₁, …, s_i}`, the left quotient is `Σ*`. -/
@@ -178,8 +178,8 @@ theorem claimThirteenDFA_card (k ℓ : ℕ) (hk : 1 ≤ k) (hℓ : 0 < ℓ) (P :
           c j ((claimThirteenDFA k ℓ j).dfa.eval (x.take p)) := by
       intro p hp _
       have hpre : s <+: x.take p := by
-        rw [prefix_iff_take_eq hslen, List.take_take, min_eq_left hp]
-        exact (prefix_iff_take_eq hslen).mp hsx
+        rw [GenLimit.Support.StringLanguages.prefix_iff_take_eq hslen, List.take_take, min_eq_left hp]
+        exact (GenLimit.Support.StringLanguages.prefix_iff_take_eq hslen).mp hsx
       have ei : (claimThirteenDFA k ℓ i).dfa.eval (x.take p) = ⟨Set.univ, huniv i⟩ :=
         Subtype.ext ((quotientFinDFA_eval _ _ _).trans
           (leftQuotient_blockPrefixLanguage_eq_univ hs hpre))

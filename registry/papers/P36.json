@@ -1,0 +1,2255 @@
+{
+  "schema_version": "0.2.0",
+  "paper": {
+    "id": "paper:charikar-kleinberg-pabbaraju-succinct-traces",
+    "inventory_label": "#36",
+    "aliases": [
+      "CKP26SuccinctTraces",
+      "Paper36_SuccinctTraces",
+      "GENLIMIT-P36"
+    ],
+    "title": "Language Identification with Succinct Machine-Independent Traces",
+    "authors": [
+      "Moses Charikar",
+      "Jon Kleinberg",
+      "Chirag Pabbaraju"
+    ],
+    "year": 2026,
+    "citation_key": "CKP26SuccinctTraces",
+    "summary": "Studies identification in the limit when every example carries a color trace, one color per prefix, from a coloring that depends only on the language. Over a k-letter alphabet, k + 1 colors make every countable collection identifiable (tight, also for state colorings of DFAs), two colors suffice for infinite regular languages, and max(8ℓ + 4, 8k^{2ℓ+1}) colors give robustness to ℓ corrupted colors per trace, with a k^{2ℓ−1} lower bound for state colorings.",
+    "topics": [
+      "identification",
+      "trace-coloring",
+      "annotation",
+      "automata",
+      "corrupted-traces",
+      "list-identification"
+    ],
+    "paper_map": "GenLimitLean/PaperMaps/Paper36_SuccinctTraces.md",
+    "umbrella_module": "GenLimit.Paper36_SuccinctTraces",
+    "declaration_namespaces": [
+      "GenLimit.SuccinctTraces",
+      "GenLimit.SuccinctTraces.Results",
+      "GenLimit.SuccinctTraces.Bridges",
+      "GenLimit.SuccinctTraces.Probes"
+    ],
+    "formalization_scope": {
+      "coverage": "partial",
+      "summary": "Every numbered result of arXiv v1 (Theorems 1, 3 and 5, Lemmas 2, 4, 9 and 14, Propositions 6 and 8, Example 1, Observations 7 and 11, Remark 10, Claim 13) and the unnumbered claims of Sections 2, 3.1, Appendix B.1 and the Conclusion are formalized and proved with no sorry and no assumed results. Two printed claims are false as printed and recorded with a refutation and a correction: the last sentence of Appendix B.1 (missing length hypothesis) and Lemma 4 read without footnote 2 (empty languages). These two cards have none coverage, which makes the paper aggregate partial.",
+      "specializations": [
+        "Strings are List σ over an alphabet type σ, finite where a statement needs it; a language is a Set (List σ), and a countable collection is an indexed family ℕ → Set (List σ) with repetitions allowed.",
+        "A family of trace colorings is a ColoringScheme σ P = Set (List σ) → List σ → P: colors depend on the language and the string only. The paper's palette {1, …, m} is Fin m with colors shifted down by one.",
+        "Identification is semantic: from some time on every guessed index denotes the target. It is P00A's SemanticallyInferrable of the annotated family (identifiableWithTraces_iff_semanticallyInferrable).",
+        "Nonempty languages (footnote 2) are assumed exactly in Lemmas 2, 4 and 9; Theorems 1 and 3 hold without them.",
+        "Automata are FinDFA, a Mathlib DFA with a finite state type, so that a collection of automata may have different state sets.",
+        "Corrupted traces keep their true length, and a repeated string may carry a fresh corruption at each occurrence, a stronger adversary than the paper's (Level 1 decision, 9 December 2026).",
+        "Theorem 5 is registered as printed and proved by the length code, which identifies every countable collection of infinite languages without regularity (Level 1 decision, 9 December 2026); Lemma 14, the paper's route, is formalized separately.",
+        "Claim 13 additionally asserts that every language of the witness collection has a string of length at least 2ℓ (Level 1 decision, 9 December 2026)."
+      ],
+      "gaps": [
+        "The last sentence of Appendix B.1 is false as printed (refuted by Probes.section_B_1_literal_false); the corrected statement section_B_1_corrected is a correction, not coverage.",
+        "Lemma 4 read without footnote 2 is false (refuted by Probes.lemma_4_needs_nonempty); the registered Lemma 4 assumes nonempty languages.",
+        "The informal algorithm-first reading on p. 3, implementability on p. 6, the prose comparisons with Bhattamishra et al. and P26 (the P26 comparison is bridged for binary DFAs only), and the Conclusion's announced #37 results and open problems are not claim cards.",
+        "No human correspondence audit has been recorded."
+      ]
+    },
+    "audit_refs": [
+      {
+        "kind": "kernel-audit",
+        "path": "GenLimitLean/GenLimit/Paper36_SuccinctTraces/Audit.lean",
+        "scope": "Checks every public and private Paper 36 theorem, the bridges to P00, P00A, P14 and P26 and the probes included, and the two support files it introduced, against the standard logical allowlist."
+      }
+    ]
+  },
+  "source_editions": [
+    {
+      "id": "arxiv-2607-12443-v1",
+      "kind": "arxiv",
+      "label": "arXiv:2607.12443v1",
+      "identifier": "arXiv:2607.12443v1",
+      "url": "https://arxiv.org/abs/2607.12443v1",
+      "version_date": "2026-07-14",
+      "pdf_sha256": "32720646b56bab5e386c52605af8594fbb3e9b858364c96d572cf1a773be53a1",
+      "relations": []
+    }
+  ],
+  "claim_inventory": [
+    {
+      "source_edition": "arxiv-2607-12443-v1",
+      "scope": "all-numbered-results",
+      "scope_description": "Theorems 1, 3 and 5, Lemmas 2, 4, 9 and 14, Propositions 6 and 8, Example 1, Observations 7 and 11, Remark 10 and Claim 13 of arXiv v1, with Lemma 4's two bounds on one card; the unnumbered claims of Section 2 (one color, two colors optimal, list identification, the cofinite collection), Section 3.1 (palette bounds, corrupted traces), Appendix B.1 and the Conclusion (collection-independent colorings); and two printed claims that are false as printed (Appendix B.1's last sentence, Lemma 4 read without footnote 2).",
+      "completeness": "complete",
+      "exclusions": [
+        "Definition 12 (DFA) and the definitions of Sections 1-3 are documented in the PaperMap rather than as claim cards.",
+        "Proof-internal steps (property (⋆) of Theorem 5's proof, equations (14)-(15), the bounds of the counts in (12)) are not claim cards.",
+        "The informal algorithm-first reading on p. 3, implementability on p. 6, the prose comparisons with Bhattamishra et al. and P26, and the Conclusion's announced #37 results and open problems are not claim cards."
+      ],
+      "notes": "Appendix B.1's last sentence and Lemma 4 without footnote 2 are recorded as refuted, each with its correction. Theorem 5 is recorded as trivial as printed (Level 1 decision, 9 December 2026)."
+    }
+  ],
+  "lean_declaration_inventory": {
+    "scope": "claim-linked",
+    "scope_description": "Overview and Supporting results, the bridges to P00A, P14 and P26, the length code, the robust tell-tales, Claim 13's sink coloring and the two refutation probes.",
+    "completeness": "partial",
+    "exclusions": [
+      "Proof-internal lemmas in the Proofs directory (other than lengthCode_identifiable, robustColoring_corruptedCondition and claimThirteenDFA_card), the remaining probes and bridges, and the two general Support files are not inventoried."
+    ],
+    "notes": "The general lemmas moved to GenLimit.Support are StringLanguages.inits_eq_map_take, exists_mem_length_ge, finite_of_forall_length_lt, prefix_iff_take_eq, finite_range_leftQuotient_of_take and isRegular_of_take, and LeastPassing.leastPassing and eventually_leastPassing_eq. Least indices reuse Support.leastEquivalentIndex."
+  },
+  "claims": [
+    {
+      "id": "claim:ckp26a:trace-tell-tale-characterization",
+      "kind": "theorem",
+      "title": "Identification with color traces is characterized by trace tell-tales",
+      "statement_summary": "A countable collection is identifiable in the limit with the color traces of {c_L} if and only if every L has a finite T_L ⊆ L such that every proper sublanguage L' ⊊ L in the collection misses part of T_L or has some x ∈ L' with trace_{c_{L'}}(x) ≠ trace_{c_L}(x).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Theorem 1",
+          "item_kind": "theorem",
+          "pages": "4, 15-16"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Angluin's argument run on annotated strings. Holds without the nonemptiness convention of footnote 2."
+      },
+      "result_kinds": [
+        "characterization",
+        "equivalence"
+      ],
+      "assumptions": [
+        "countable-collection",
+        "finite-alphabet",
+        "finite-palette"
+      ],
+      "tags": [
+        "trace-coloring",
+        "identification",
+        "tell-tale",
+        "annotation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.theorem_1",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "[Finite σ] [Finite P]: the paper's alphabet and palette are finite. Empty languages are allowed. Success is semantic: from some time on every guessed index denotes the target.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.identifiable_of_traceTellTaleCondition",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "The \"if\" direction, with no hypothesis on the alphabet or the palette."
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.traceTellTaleCondition_of_identifiable",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes-direction",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "The \"only if\" direction, for a finite alphabet and a finite palette."
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Bridges.identifiableWithTraces_iff_semanticallyInferrable",
+          "module": "GenLimit.Paper36_SuccinctTraces.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Identification with traces is P00A's semantic identification of the annotated family {(x, trace_{c_L}(x)) : x ∈ L}; the paper's semantic success and P00A's one-index success agree by least-index normalization."
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Bridges.traceTellTaleCondition_iff_conditionTwo",
+          "module": "GenLimit.Paper36_SuccinctTraces.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Theorem 1's condition is Angluin's Condition 2 for the annotated family (P00A)."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:a80:effective-positive-data-characterization",
+          "provenance": "lean-derived",
+          "notes": "The proof applies P00A's semantic characterization semanticallyInferrable_iff_conditionTwo to the annotated family."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 1."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:coloring-lemma",
+      "kind": "lemma",
+      "title": "k + 1 trace colors satisfy the distinguishable coloring condition",
+      "statement_summary": "Over an alphabet of size k, for any collection of nonempty languages there are trace colorings {c_L} into k + 1 colors such that L ⊊ L' in the collection implies trace_{c_L}(x) ≠ trace_{c_{L'}}(x) for some x ∈ L.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Lemma 2",
+          "item_kind": "lemma",
+          "pages": "4, 9-10"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Uses footnote 2 (nonempty languages); without it ∅ ⊊ L' has no witness."
+      },
+      "result_kinds": [
+        "existence",
+        "distinguishability"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "nonempty-languages"
+      ],
+      "tags": [
+        "trace-coloring",
+        "distinguishable-coloring",
+        "palette-size"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.lemma_2",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Palette Fin (card σ + 1) (colors shifted to start at 0); C is any set of nonempty languages.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.lemma_2_explicit",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The explicit coloring (6), c_L(x) = IsAccept_L(x) + NextLive_L(x) on Pref(L) and 1 elsewhere, which depends on the language only."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:observation-7-monotonicity",
+          "provenance": "paper-explicit",
+          "notes": "The proof compares colors through Observation 7."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:coloring-palette-bound",
+          "provenance": "paper-explicit",
+          "notes": "The colors lie in {1, …, k + 1}."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 2."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:k-plus-one-colors-identify",
+      "kind": "theorem",
+      "title": "Every countable collection is identifiable with k + 1 trace colors",
+      "statement_summary": "Every countable collection over an alphabet of size k is identifiable in the limit with trace colorings into a palette of size k + 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Theorem 3",
+          "item_kind": "theorem",
+          "pages": "4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Lemma 2 plus Theorem 1 with empty tell-tales."
+      },
+      "result_kinds": [
+        "identifiability",
+        "existence",
+        "upper-bound"
+      ],
+      "assumptions": [
+        "countable-collection",
+        "finite-alphabet"
+      ],
+      "tags": [
+        "trace-coloring",
+        "identification",
+        "palette-size"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.theorem_3",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "No nonemptiness hypothesis: empty languages are never presented and are excluded by a one-element tell-tale.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:trace-tell-tale-characterization",
+          "provenance": "paper-explicit",
+          "notes": "Theorem 1's \"if\" direction."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:coloring-lemma",
+          "provenance": "paper-explicit",
+          "notes": "Lemma 2 gives condition (2) for every proper sublanguage."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:state-coloring-lemma",
+      "kind": "lemma",
+      "title": "k + 1 state colors separate DFA languages, and k + 1 are needed",
+      "statement_summary": "(1) For a collection of automata over an alphabet of size k there are state colorings {c_M} into k + 1 colors such that L(M) ⊊ L(M') implies different state color traces on some x ∈ L(M). (2) For every k some collection of automata needs k + 1 colors.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Lemma 4",
+          "item_kind": "lemma",
+          "pages": "5, 11-12"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The upper bound needs nonempty languages, which Lemma 4 does not restate: footnote 2 (p. 4) assumes it for language collections, and the proof reduces to Lemma 2. Read without it the upper bound is false (recorded on claim:ckp26a:state-coloring-lemma-empty-language)."
+      },
+      "result_kinds": [
+        "existence",
+        "lower-bound",
+        "distinguishability"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "nonempty-languages",
+        "dfa"
+      ],
+      "tags": [
+        "state-coloring",
+        "automata",
+        "palette-size",
+        "tightness"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.lemma_4",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Automata are FinDFA (a Mathlib DFA with a finite state type); nonempty languages are explicit in the upper bound. Lower bound: the chain {ε} ⊊ {1}* ⊊ {1,2}* ⊊ … over Fin k, with nonempty languages.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.lemma_4_explicit",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The state coloring (7), IsAccept_M(q) + NextLive_M(q) on live states and 1 elsewhere."
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.lemma_4_lower_witness",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Pigeonhole on the start-state colors of the k + 1 automata of the chain."
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.paperStateColoring_eval",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "c_M(δ(q₀, w)) = c_{L(M)}(w): the state coloring (7) is the trace coloring (6) along runs (pp. 11-12)."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:coloring-lemma",
+          "provenance": "paper-explicit",
+          "notes": "The upper bound transfers Lemma 2 along runs."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 4."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:state-coloring-lemma-empty-language",
+      "kind": "claim",
+      "title": "Lemma 4 read without footnote 2",
+      "statement_summary": "Lemma 4's upper bound read for arbitrary automata collections, where some L(M) may be empty.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Lemma 4",
+          "item_kind": "lemma",
+          "pages": "5"
+        },
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Footnote 2",
+          "item_kind": "prose",
+          "pages": "4"
+        }
+      ],
+      "source_assessment": {
+        "status": "refuted",
+        "notes": "False without nonemptiness: for L(M₀) = ∅ ⊊ L(M₁) = {1}* no state colorings separate the pair, since L(M₀) has no string. Footnote 2 states nonemptiness for language collections; the paper's proof of Lemma 4 reduces to Lemma 2, whose proof uses it (p. 9). So this is footnote 2's standing convention extended to automata."
+      },
+      "result_kinds": [
+        "distinguishability"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "dfa"
+      ],
+      "tags": [
+        "state-coloring",
+        "source-slip",
+        "empty-language"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "empty-language-counterexample"
+        ],
+        "notes": "The literal reading is refuted; Lemma 4 with nonempty languages is proved and registered on claim:ckp26a:state-coloring-lemma. The refutation is not coverage.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Probes.lemma_4_needs_nonempty",
+          "module": "GenLimit.Paper36_SuccinctTraces.Probes",
+          "role": "refutes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "refutation",
+          "covers_components": [],
+          "notes": "Two one-letter automata with languages ∅ and {1}*: no state colorings into any palette satisfy the condition."
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.lemma_4",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Overview",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "corrected",
+          "covers_components": [],
+          "notes": "The upper bound with nonempty languages."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:ckp26a:state-coloring-lemma",
+          "provenance": "paper-explicit",
+          "notes": "The registered Lemma 4 assumes nonempty languages."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 4 without footnote 2."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:two-colors-infinite-regular",
+      "kind": "theorem",
+      "title": "Two trace colors identify countable collections of infinite regular languages",
+      "statement_summary": "A countable collection of infinite regular languages is identifiable in the limit with color traces using two colors.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Theorem 5",
+          "item_kind": "theorem",
+          "pages": "5, 12-13"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "True but trivial as printed (Level 1 decision, 9 December 2026): the length code c_L(w) = [|w| = m(L)], with m(L) the least index of L, identifies every countable collection of infinite languages over a finite alphabet, and regularity is never used. The paper's proof (Lemma 14 and state colorings) is not needed."
+      },
+      "result_kinds": [
+        "identifiability",
+        "existence"
+      ],
+      "assumptions": [
+        "countable-collection",
+        "finite-alphabet",
+        "infinite-languages",
+        "regular-languages"
+      ],
+      "tags": [
+        "trace-coloring",
+        "two-colors",
+        "regular-languages",
+        "length-code"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.theorem_5",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The printed statement, with the unused hypothesis hreg kept; the docstring records the Level 1 note. Proved by the length code.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.lengthCode_identifiable",
+          "module": "GenLimit.Paper36_SuccinctTraces.Proofs.LengthCode",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "Without regularity: the length code identifies every countable family of infinite languages over a finite alphabet. The learner outputs the position of the first 1 it has seen."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:lemma-14-live-reachable-states",
+          "provenance": "paper-explicit",
+          "notes": "The paper's proof uses Lemma 14; the Lean proof does not."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:remark-10-later-tell-tales",
+          "provenance": "paper-explicit",
+          "notes": "The paper's proof uses Remark 10; the Lean proof does not."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 5."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:reject-extendable-accept-reject",
+      "kind": "proposition",
+      "title": "The accept-reject coloring identifies reject-extendable languages",
+      "statement_summary": "If every language of a countable collection is reject-extendable (w ∉ L implies wy ∈ L for some y), the collection is identifiable with the accept-reject coloring c_L(x) = 1[x ∈ L].",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Proposition 6",
+          "item_kind": "proposition",
+          "pages": "7"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "identifiability"
+      ],
+      "assumptions": [
+        "countable-collection",
+        "reject-extendable"
+      ],
+      "tags": [
+        "accept-reject-coloring",
+        "two-colors",
+        "identification"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.proposition_6",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "No alphabet hypothesis, as printed.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.rejectExtendable_traceTellTaleCondition",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Theorem 1's condition with empty tell-tales."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:trace-tell-tale-characterization",
+          "provenance": "paper-explicit",
+          "notes": "Theorem 1's \"if\" direction."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 6."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:example-1-accept-reject-fails",
+      "kind": "example",
+      "title": "The accept-reject coloring fails on a chain of prefix-closed regular languages",
+      "statement_summary": "{0,1}* together with L_i = {0,1}* ∖ 1^i{0,1}* (i ≥ 1) is not identifiable with the accept-reject coloring.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Example 1",
+          "item_kind": "other",
+          "pages": "8"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "non-identifiability",
+        "counterexample"
+      ],
+      "assumptions": [
+        "binary-alphabet",
+        "regular-languages",
+        "infinite-languages"
+      ],
+      "tags": [
+        "accept-reject-coloring",
+        "prefix-closed",
+        "gold-obstruction"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.example_1",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Index 0 is {0,1}*, index i + 1 is the strings that do not start with i + 1 ones (1 = true).",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.exampleOne_chain",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "L_i ⊊ L_{i+1} ⊊ L_∞ and ⋃ L_i = L_∞."
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.exampleOne_trace",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The languages are prefix-closed, so every trace is (1, …, 1)."
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.exampleOne_regular_infinite",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The languages are regular and infinite."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:trace-tell-tale-characterization",
+          "provenance": "paper-explicit",
+          "notes": "Theorem 1's \"only if\" direction."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Example 1."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:observation-7-monotonicity",
+      "kind": "other",
+      "title": "IsAccept, NextLive and the coloring (6) are monotone in the language",
+      "statement_summary": "For L ⊆ L' and any x: IsAccept_L(x) ≤ IsAccept_{L'}(x), NextLive_L(x) ≤ NextLive_{L'}(x) and c_L(x) ≤ c_{L'}(x).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Observation 7",
+          "item_kind": "other",
+          "pages": "9"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "monotonicity"
+      ],
+      "assumptions": [
+        "finite-alphabet"
+      ],
+      "tags": [
+        "trace-coloring",
+        "prefix-closure"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.observation_7",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "[Finite σ], as in the paper."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Observation 7."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:coloring-palette-bound",
+      "kind": "claim",
+      "title": "The coloring (6) takes values in {1, …, k + 1}",
+      "statement_summary": "Every color c_L(x) of the coloring (6) lies in {1, …, k + 1}.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Proof of Lemma 2, palette of (6)",
+          "item_kind": "prose",
+          "pages": "9"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "bound"
+      ],
+      "assumptions": [
+        "finite-alphabet"
+      ],
+      "tags": [
+        "trace-coloring",
+        "palette-size"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.paperColorValue_bounds",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "1 ≤ paperColorValue L x ≤ card σ + 1."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the palette of (6)."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:three-colors-needed-binary",
+      "kind": "proposition",
+      "title": "Three colors are needed for the distinguishable condition over a binary alphabet",
+      "statement_summary": "Some finite collection of nonempty languages over {0,1} forces every family of trace colorings satisfying the distinguishable coloring condition to use three colors.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Proposition 8",
+          "item_kind": "proposition",
+          "pages": "10"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "lower-bound"
+      ],
+      "assumptions": [
+        "binary-alphabet",
+        "nonempty-languages",
+        "finite-collection"
+      ],
+      "tags": [
+        "trace-coloring",
+        "palette-size",
+        "tightness"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.proposition_8",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "\"Must use 3 colors\" is read as 3 ≤ card P; this is equivalent to taking at least three values, by restricting to the image.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.proposition_8_witness",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The collection {ε}, {ε,0}, {ε,1}, {ε,0,1}, {ε,0,1,01}."
+        }
+      ],
+      "relations": [
+        {
+          "type": "limits",
+          "target": "claim:ckp26a:coloring-lemma",
+          "provenance": "paper-explicit",
+          "notes": "Lemma 2's k + 1 colors are tight for k = 2."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 8."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:finite-collections-no-traces",
+      "kind": "claim",
+      "title": "Finite collections need no trace information",
+      "statement_summary": "Every finite collection is identifiable in the limit without traces (Angluin 1980), so Proposition 8 does not preclude identification with two colors.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Remark after Proposition 8",
+          "item_kind": "prose",
+          "pages": "10"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cites Angluin (1980)."
+      },
+      "result_kinds": [
+        "identifiability"
+      ],
+      "assumptions": [
+        "finite-collection"
+      ],
+      "tags": [
+        "identification",
+        "one-color",
+        "angluin"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.finite_identifiable_oneColor",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "A family with finite range is identifiable with the one-color scheme (palette Unit)."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:ckp26a:three-colors-needed-binary",
+          "provenance": "paper-explicit",
+          "notes": "Proposition 8 concerns the distinguishable condition, not identifiability."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for finite collections."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:robust-coloring-lemma",
+      "kind": "lemma",
+      "title": "O(k^{2ℓ+1}) colors separate languages at trace distance more than 2ℓ",
+      "statement_summary": "For nonempty languages over an alphabet of size k and ℓ > 0 there are trace colorings into max(8ℓ + 4, 8k^{2ℓ+1}) colors such that, whenever L ⊊ L' and L contains a string of length at least 2ℓ, some x ∈ L has d(trace_{c_L}(x), trace_{c_{L'}}(x)) > 2ℓ.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Lemma 9",
+          "item_kind": "lemma",
+          "pages": "11, 17-18"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The statement is correct. The proof has slips (p. 18): in Subcase 2b, \"w_{0:n−i} y ∉ Pref(L′)\" should be \"∈ Pref(L′)\", and the string x is not named; in Case 1, c_L(x) < c_{L′}(x) is claimed \"for every x ∈ L\" but is needed (and given by Observation 11) for every x ∈ Pref(L). The derivation of equation (12) uses k ≥ 1 at one step; the bound holds for every k."
+      },
+      "result_kinds": [
+        "existence",
+        "distinguishability",
+        "robustness"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "nonempty-languages",
+        "positive-corruption-budget"
+      ],
+      "tags": [
+        "trace-coloring",
+        "corrupted-traces",
+        "hamming-distance",
+        "palette-size"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.lemma_9",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Palette Fin (robustPaletteSize ℓ (card σ)), colors shifted to start at 0; the witness x may differ from the long string.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.lemma_9_explicit",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The explicit coloring (13); the proof (robustColoring_distinguishes) follows the corrected argument."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:observation-11-monotonicity",
+          "provenance": "paper-explicit",
+          "notes": "Observation 11 makes the colors strictly larger."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:robust-palette-bound",
+          "provenance": "paper-explicit",
+          "notes": "Equation (12) keeps the colors in the palette."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 9."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:corrupted-sufficient-condition",
+      "kind": "claim",
+      "title": "Tell-tales with trace distance more than 2ℓ give identification from ℓ-corrupted traces",
+      "statement_summary": "If every L has a finite tell-tale T_L ⊆ L such that every proper sublanguage L' ⊊ L misses part of T_L or has x ∈ L' with d(trace_{c_{L'}}(x), trace_{c_L}(x)) > 2ℓ, then the collection is identifiable from traces with at most ℓ corruptions.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Section 3.1, sufficient condition",
+          "item_kind": "prose",
+          "pages": "10"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "identifiability",
+        "robustness"
+      ],
+      "assumptions": [
+        "countable-collection"
+      ],
+      "tags": [
+        "corrupted-traces",
+        "hamming-distance",
+        "tell-tale"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.corrupted_sufficient",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "Against per-occurrence corruption: a repeated string may carry a fresh corruption each time (Level 1 decision, 9 December 2026), a stronger adversary than one fixed corruption per string. Corrupted traces have the true length.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "per-occurrence-hamming-corrupted-traces",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Bridges.editScript_traceDist",
+          "module": "GenLimit.Paper36_SuccinctTraces.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Hamming corruption is a special case of P26's edit corruption: two traces of equal length at Hamming distance d are related by a P26 edit script of cost d."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:psv26trace:finite-automata-constant-rate",
+          "provenance": "paper-explicit",
+          "notes": "The paper contrasts its corrupted traces with P26's edit-corrupted machine traces."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the corrupted-trace sufficient condition."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:corrupted-identification",
+      "kind": "claim",
+      "title": "Lemma 9's colorings identify every collection from ℓ-corrupted traces",
+      "statement_summary": "With the trace colorings of Lemma 9, every countable collection is identifiable in the limit from traces with at most ℓ corruptions.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Section 3.1, after the sufficient condition",
+          "item_kind": "prose",
+          "pages": "11"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "True, but it does not follow from Lemma 9 alone, which says nothing about sublanguages all of whose strings are shorter than 2ℓ; the same page says the colorings \"always satisfy (2)\", the slip of Appendix B.1. Tell-tales close the gap: one string of L of length at least 2ℓ if there is one, and all of L otherwise (then L is finite)."
+      },
+      "result_kinds": [
+        "identifiability",
+        "robustness"
+      ],
+      "assumptions": [
+        "countable-collection",
+        "finite-alphabet",
+        "positive-corruption-budget"
+      ],
+      "tags": [
+        "corrupted-traces",
+        "hamming-distance",
+        "trace-coloring"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.corrupted_identification",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "Every countable collection, empty languages allowed, against per-occurrence corruption.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "per-occurrence-hamming-corrupted-traces",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.robustColoring_corruptedCondition",
+          "module": "GenLimit.Paper36_SuccinctTraces.Proofs.RobustColoring",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The tell-tales that close the gap for sublanguages of short strings."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:robust-coloring-lemma",
+          "provenance": "paper-explicit",
+          "notes": "Lemma 9 handles sublanguages containing a long string."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:corrupted-sufficient-condition",
+          "provenance": "paper-explicit",
+          "notes": "The sufficient condition of p. 10."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for corrupted-trace identification."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:remark-10-later-tell-tales",
+      "kind": "other",
+      "title": "Tell-tales against later sublanguages suffice",
+      "statement_summary": "The algorithm of Theorem 1 only needs, for each L_j, a finite tell-tale that handles proper sublanguages L_i ⊊ L_j with i > j.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Remark 10",
+          "item_kind": "other",
+          "pages": "16"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "identifiability"
+      ],
+      "assumptions": [
+        "countable-collection"
+      ],
+      "tags": [
+        "tell-tale",
+        "least-index-learner",
+        "trace-coloring"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.remark_10",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The index-ordered condition LaterTraceTellTaleCondition implies identifiability, by a least-index learner.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.traceTellTaleCondition_later",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Theorem 1's condition implies Remark 10's."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Remark 10."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:robust-palette-bound",
+      "kind": "claim",
+      "title": "The robust coloring (13) takes values in {1, …, max(8ℓ + 4, 8k^{2ℓ+1})}",
+      "statement_summary": "Every color of the robust coloring (13) lies in {1, …, B} with B = max(8ℓ + 4, 8k^{2ℓ+1}).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Equation (12) and the line after (13)",
+          "item_kind": "equation",
+          "pages": "17"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The derivation of (12) uses k ≥ 1 at one intermediate step; the bound also holds for k = 0, where each of the four counts is at most 1."
+      },
+      "result_kinds": [
+        "bound"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "positive-corruption-budget"
+      ],
+      "tags": [
+        "trace-coloring",
+        "palette-size",
+        "corrupted-traces"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.robustColorValue_bounds",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "For every k, with ℓ > 0."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the palette bound (12)."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:observation-11-monotonicity",
+      "kind": "other",
+      "title": "The quantities (8)–(11) and the robust coloring (13) are monotone in the language",
+      "statement_summary": "For L ⊆ L': IsAccept, NextLive, ShortAccept, ShortPrefix and the robust color are at most their values for L'.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Observation 11",
+          "item_kind": "other",
+          "pages": "18"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "monotonicity"
+      ],
+      "assumptions": [
+        "finite-alphabet"
+      ],
+      "tags": [
+        "trace-coloring",
+        "corrupted-traces"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.observation_11",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Observation 11."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:appendix-b1-robust-state-colorings",
+      "kind": "claim",
+      "title": "The robust state coloring (20) agrees with the robust trace coloring (13) along runs",
+      "statement_summary": "For a DFA M and x ∈ L(M) traversing q₀, …, q_n, the state coloring (20) satisfies c_M(q_i) = c_{L(M)}(x₀…x_i), with c_{L(M)} the trace coloring (13).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Appendix B.1, equations (16)-(20)",
+          "item_kind": "appendix",
+          "pages": "19"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "equivalence"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "dfa"
+      ],
+      "tags": [
+        "state-coloring",
+        "automata",
+        "corrupted-traces"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.robustStateColoring_eval",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "For every string w, reached state δ(q₀, w), not only for accepted strings."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Appendix B.1 equations (16)-(20)."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:appendix-b1-separation-literal",
+      "kind": "claim",
+      "title": "Appendix B.1: the robust state colorings separate every L(M) ⊊ L(M') at distance more than 2ℓ",
+      "statement_summary": "Appendix B.1 concludes that for any M, M' in the collection with L(M) ⊊ L(M') there is x ∈ L(M) with d(trace_{c_M}(x), trace_{c_{M'}}(x)) > 2ℓ.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Appendix B.1, last paragraph",
+          "item_kind": "appendix",
+          "pages": "19"
+        }
+      ],
+      "source_assessment": {
+        "status": "refuted",
+        "notes": "False as printed: it drops Lemma 9's hypothesis that L(M) contains a string of length at least 2ℓ. For L(M) = {ε} ⊊ L(M') = {1}* the only trace has length one, so the distance is at most 1 ≤ 2ℓ for every pair of state colorings. The corrected statement, with the hypothesis, holds. The section's final claim (identification from ℓ-corrupted state traces) is still true through tell-tales."
+      },
+      "result_kinds": [
+        "distinguishability",
+        "robustness"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "dfa",
+        "positive-corruption-budget"
+      ],
+      "tags": [
+        "state-coloring",
+        "corrupted-traces",
+        "source-slip",
+        "short-strings"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "missing-length-hypothesis-counterexample"
+        ],
+        "notes": "The literal claim is refuted; the corrected claim with Lemma 9's length hypothesis is proved and recorded as a correction, which is not coverage.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Probes.section_B_1_literal_false",
+          "module": "GenLimit.Paper36_SuccinctTraces.Probes",
+          "role": "refutes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "refutation",
+          "covers_components": [],
+          "notes": "For every ℓ > 0: the automata for {ε} and {1}* over a one-letter alphabet, any palette and any state colorings."
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.section_B_1_corrected",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "corrected",
+          "covers_components": [],
+          "notes": "With the hypothesis that L(M) has a string of length at least 2ℓ, the robust state colorings (20) separate L(M) ⊊ L(M') at distance more than 2ℓ."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:ckp26a:robust-coloring-lemma",
+          "provenance": "paper-explicit",
+          "notes": "The corrected statement is Lemma 9 transported to state colorings."
+        },
+        {
+          "type": "related-to",
+          "target": "claim:ckp26a:corrupted-identification",
+          "provenance": "paper-explicit",
+          "notes": "The same slip appears on p. 11."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Appendix B.1."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:robust-state-coloring-lower-bound",
+      "kind": "claim",
+      "title": "k^{2ℓ−1} state colors are necessary for robust separation",
+      "statement_summary": "For k ≥ 1 and ℓ > 0 some finite collection of DFAs over {1, …, k} forces every family of state colorings that separates each L(M) ⊊ L(M') at trace distance more than 2ℓ to use a palette of size k^{2ℓ−1}.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Claim 13",
+          "item_kind": "other",
+          "pages": "20"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The claim is correct. In the proof, equation (22) is off by one: a string of L(M_i) reaches the accepting sink after its first 2ℓ − 1 letters, so the prefix tree contributes 2ℓ − 1 states before q_F, not 2ℓ. The conclusion is unaffected."
+      },
+      "result_kinds": [
+        "lower-bound"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "dfa",
+        "positive-corruption-budget"
+      ],
+      "tags": [
+        "state-coloring",
+        "corrupted-traces",
+        "palette-size",
+        "tightness"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.claim_13",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "Adds the conjunct that every language of the witness collection has a string of length at least 2ℓ (Level 1 decision, 9 December 2026), so the bound is not an artifact of Appendix B.1's missing hypothesis. \"Requires a palette of size N\" is read as N ≤ card P. The witnesses are Myhill–Nerode automata of {s₁, …, s_i}Σ*.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.claimThirteenDFA_card",
+          "module": "GenLimit.Paper36_SuccinctTraces.Proofs.Claim13",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The accepting sinks of the chain need pairwise distinct colors."
+        }
+      ],
+      "relations": [
+        {
+          "type": "limits",
+          "target": "claim:ckp26a:appendix-b1-robust-state-colorings",
+          "provenance": "paper-explicit",
+          "notes": "Lower bound for the palette of B.1's state colorings."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Claim 13."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:lemma-14-live-reachable-states",
+      "kind": "lemma",
+      "title": "An infinite regular language has DFAs with any larger number of live reachable states",
+      "statement_summary": "If L(M) is infinite and M has n live and reachable states, then for every k > 0 some DFA M' with L(M') = L(M) has exactly n + k live and reachable states.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Lemma 14",
+          "item_kind": "lemma",
+          "pages": "20-21"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "existence"
+      ],
+      "assumptions": [
+        "finite-alphabet",
+        "dfa",
+        "infinite-languages"
+      ],
+      "tags": [
+        "automata",
+        "live-states",
+        "state-duplication"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.lemma_14",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "[Finite σ]; exactly n + k live reachable states. The proof splits one transition at the first repeated state of a long accepted run (FinDFA.split). No main result uses it (Theorem 5 is proved by the length code)."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 14."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:two-colors-optimal",
+      "kind": "claim",
+      "title": "One color carries no trace information, so two colors are optimal for Theorem 5",
+      "statement_summary": "With one color the traces carry no information, and by Gold's results some simple collections of infinite regular languages are not identifiable, so the two colors of Theorem 5 are optimal.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Discussion after Theorem 5",
+          "item_kind": "prose",
+          "pages": "5"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cites Gold (1967)."
+      },
+      "result_kinds": [
+        "non-identifiability",
+        "lower-bound"
+      ],
+      "assumptions": [
+        "regular-languages",
+        "infinite-languages"
+      ],
+      "tags": [
+        "one-color",
+        "two-colors",
+        "gold-obstruction"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.two_colors_optimal_regular",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Example 1's collection of infinite regular languages over {0,1} is not identifiable with any one-color scheme."
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Bridges.identifiableWithTraces_subsingleton_iff",
+          "module": "GenLimit.Paper36_SuccinctTraces.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "With at most one color, identification with traces is P00A's semantic identification of the family itself."
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.gold_superfinite_two_colors",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Over a one-letter alphabet, P00's superfinite obstruction holds with one color and disappears with the k + 1 = 2 colors of Theorem 3."
+        }
+      ],
+      "relations": [
+        {
+          "type": "limits",
+          "target": "claim:ckp26a:two-colors-infinite-regular",
+          "provenance": "paper-explicit",
+          "notes": "Two colors cannot be lowered to one."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for two colors optimal."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:list-identifiable-implies-k-colors",
+      "kind": "claim",
+      "title": "k-list identifiable collections are identifiable with k colors",
+      "statement_summary": "A k-list identifiable collection is identifiable in the limit with k trace colors: by CPT25's Theorem 2 it is a union of k identifiable collections, and a language is colored by its part.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Section 2, list identification",
+          "item_kind": "prose",
+          "pages": "6-7"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cites Charikar, Pabbaraju and Tewari (2025), Theorem 2."
+      },
+      "result_kinds": [
+        "identifiability",
+        "existence"
+      ],
+      "assumptions": [
+        "countable-collection",
+        "nonempty-languages"
+      ],
+      "tags": [
+        "list-identification",
+        "trace-coloring",
+        "stratification"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Bridges.identifiableWithTraces_of_listIdentifiable",
+          "module": "GenLimit.Paper36_SuccinctTraces.Bridges",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Each language must have a presentation (nonempty), as P14's characterization requires.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:cpt25:stratification",
+          "provenance": "paper-explicit",
+          "notes": "CPT25's Theorem 2 (P14 listIdentifiable_iff_stratification)."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for k-list identification to k colors."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:cofinite-not-list-identifiable",
+      "kind": "claim",
+      "title": "The cofinite collection is not k-list identifiable for any k",
+      "statement_summary": "The collection {Σ* ∖ F : F finite} is not identifiable with a list of any finite size.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Section 2, cofinite collection (citing CPT25, Remark 3)",
+          "item_kind": "prose",
+          "pages": "7"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cites Charikar, Pabbaraju and Tewari (2025), Remark 3; not in P14, proved here."
+      },
+      "result_kinds": [
+        "non-identifiability"
+      ],
+      "assumptions": [
+        "nonempty-alphabet"
+      ],
+      "tags": [
+        "list-identification",
+        "cofinite-languages"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Bridges.cofinite_not_listIdentifiable",
+          "module": "GenLimit.Paper36_SuccinctTraces.Bridges",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Any family enumerating exactly the cofinite languages, over a nonempty alphabet. The proof is a diagonal argument over k + 1 nested cofinite languages that avoid all relative tell-tales.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:cpt25:list-identification-characterization",
+          "provenance": "paper-explicit",
+          "notes": "CPT25's Remark 3."
+        },
+        {
+          "type": "related-to",
+          "target": "claim:ckp26a:cofinite-two-colors",
+          "provenance": "paper-explicit",
+          "notes": "The same collection is identifiable with two colors."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for CPT25 Remark 3."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:cofinite-two-colors",
+      "kind": "claim",
+      "title": "The cofinite collection is identifiable with the accept-reject coloring",
+      "statement_summary": "The collection {Σ* ∖ F : F finite} is identifiable in the limit with the two-color accept-reject coloring.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Section 2, cofinite collection",
+          "item_kind": "prose",
+          "pages": "7"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "identifiability"
+      ],
+      "assumptions": [
+        "nonempty-alphabet"
+      ],
+      "tags": [
+        "accept-reject-coloring",
+        "two-colors",
+        "cofinite-languages"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.cofinite_identifiable_acceptReject",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Any family enumerating exactly the cofinite languages, over a nonempty alphabet.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        },
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.cofinite_rejectExtendable",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Cofinite languages are reject-extendable."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:ckp26a:reject-extendable-accept-reject",
+          "provenance": "paper-explicit",
+          "notes": "Follows from Proposition 6."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the cofinite collection with two colors."
+        }
+      ]
+    },
+    {
+      "id": "claim:ckp26a:collection-independent-colorings",
+      "kind": "claim",
+      "title": "Theorem 3's colorings do not depend on the collection",
+      "statement_summary": "The trace colorings of Theorem 3 are collection-independent: one fixed coloring of every language works for every countable collection.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2607-12443-v1",
+          "locator": "Conclusion",
+          "item_kind": "prose",
+          "pages": "13-14"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "identifiability",
+        "uniformity"
+      ],
+      "assumptions": [
+        "countable-collection",
+        "finite-alphabet"
+      ],
+      "tags": [
+        "trace-coloring",
+        "collection-independent"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SuccinctTraces.Results.theorem_3_uniform",
+          "module": "GenLimit.Paper36_SuccinctTraces.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2607-12443-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The single scheme paperColoring identifies every countable collection over a finite alphabet, empty languages allowed.",
+          "interface": {
+            "universe": "finite-alphabet-strings",
+            "presentation": "exact-enumeration-with-repetitions",
+            "computability": "classical-semantic"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "implies",
+          "target": "claim:ckp26a:k-plus-one-colors-identify",
+          "provenance": "lean-derived",
+          "notes": "Theorem 3 is derived from it."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for collection-independent colorings."
+        }
+      ]
+    }
+  ]
+}

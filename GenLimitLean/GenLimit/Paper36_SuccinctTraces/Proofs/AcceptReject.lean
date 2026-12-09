@@ -78,12 +78,14 @@ counter of leading `1`s that saturates (accepting sink after a `0`, rejecting
 sink after `i + 1` ones). -/
 theorem exampleOneFamily_regular (i : ℕ) : Language.IsRegular (exampleOneFamily i) := by
   cases i with
-  | zero => exact isRegular_of_take (n := 0) fun _ _ _ => ⟨fun _ => trivial, fun _ => trivial⟩
+  | zero =>
+    exact GenLimit.Support.StringLanguages.isRegular_of_take (n := 0) fun _ _ _ =>
+      ⟨fun _ => trivial, fun _ => trivial⟩
   | succ j =>
-    refine isRegular_of_take (n := j + 1) fun x y hxy => ?_
+    refine GenLimit.Support.StringLanguages.isRegular_of_take (n := j + 1) fun x y hxy => ?_
     show ¬ _ <+: x ↔ ¬ _ <+: y
-    rw [prefix_iff_take_eq (List.length_replicate ..), prefix_iff_take_eq (List.length_replicate ..),
-      hxy]
+    rw [GenLimit.Support.StringLanguages.prefix_iff_take_eq (List.length_replicate ..),
+      GenLimit.Support.StringLanguages.prefix_iff_take_eq (List.length_replicate ..), hxy]
 
 /-- Example 1's languages are infinite: they contain every `0ⁿ`. -/
 theorem exampleOneFamily_infinite (i : ℕ) : (exampleOneFamily i).Infinite := by

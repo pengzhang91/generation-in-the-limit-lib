@@ -34,20 +34,20 @@ def corruptedCandidate (ℓ : ℕ) (F : Generic.LanguageFamily (List σ)) (c : C
     ∀ y ∈ T i, ∃ p ∈ h, p.1 = y
 
 /-- Remark 10 (p. 16): the index-ordered tell-tale condition suffices; the
-least-index learner `leastPassing (exactCandidate F c T)` converges to the least
+least-index learner `LeastPassing.leastPassing (exactCandidate F c T)` converges to the least
 index of the target. -/
 theorem identifiable_of_laterCondition (F : Generic.LanguageFamily (List σ))
     (c : ColoringScheme σ P) (h : LaterTraceTellTaleCondition F c) :
     IdentifiableWithTraces F c := by
   classical
   choose T hT hT' using h
-  refine ⟨leastPassing (exactCandidate F c T), fun z x hx => ?_⟩
+  refine ⟨GenLimit.Support.LeastPassing.leastPassing (exactCandidate F c T), fun z x hx => ?_⟩
   obtain ⟨z₀, hz₀, hmin⟩ := exists_least_index F z
   have hxz₀ : ∀ n, x n ∈ F z₀ := fun n => by rw [hz₀]; exact mem_of_presents hx n
   have hmemp : ∀ n t, n < t → annotate (c (F z)) (x n) ∈
       textPrefix (annotatedStream (c (F z)) x) t :=
     fun n t hnt => mem_textPrefix_iff.mpr ⟨n, hnt, rfl⟩
-  have key := eventually_leastPassing_eq (C := exactCandidate F c T)
+  have key := GenLimit.Support.LeastPassing.eventually_leastPassing_eq (C := exactCandidate F c T)
     (fun t => textPrefix (annotatedStream (c (F z)) x) t) (z := z₀)
   refine (fun hA hB => ?_) (?_ : ∃ T', ∀ t, T' ≤ t → exactCandidate F c T
       (textPrefix (annotatedStream (c (F z)) x) t) z₀)
@@ -83,19 +83,19 @@ theorem identifiable_of_laterCondition (F : Generic.LanguageFamily (List σ))
 
 /-- Section 3.1 (p. 10): finite tell-tales with trace distance more than `2ℓ`
 give identification from `ℓ`-corrupted traces, by the least-index learner
-`leastPassing (corruptedCandidate ℓ F c T)` and the triangle inequality. -/
+`LeastPassing.leastPassing (corruptedCandidate ℓ F c T)` and the triangle inequality. -/
 theorem corruptedIdentifiable_of_condition (ℓ : ℕ) (F : Generic.LanguageFamily (List σ))
     (c : ColoringScheme σ P) (h : CorruptedTraceTellTaleCondition ℓ F c) :
     IdentifiableWithCorruptedTraces ℓ F c := by
   classical
   choose T hT hT' using h
-  refine ⟨leastPassing (corruptedCandidate ℓ F c T), fun z s hs => ?_⟩
+  refine ⟨GenLimit.Support.LeastPassing.leastPassing (corruptedCandidate ℓ F c T), fun z s hs => ?_⟩
   obtain ⟨hpres, hlen⟩ := hs
   obtain ⟨z₀, hz₀, hmin⟩ := exists_least_index F z
   have hsz₀ : ∀ n, (s n).1 ∈ F z₀ := fun n => by rw [hz₀]; exact mem_of_presents hpres n
   have hmemp : ∀ n t, n < t → s n ∈ textPrefix s t :=
     fun n t hnt => mem_textPrefix_iff.mpr ⟨n, hnt, rfl⟩
-  have key := eventually_leastPassing_eq (C := corruptedCandidate ℓ F c T)
+  have key := GenLimit.Support.LeastPassing.eventually_leastPassing_eq (C := corruptedCandidate ℓ F c T)
     (fun t => textPrefix s t) (z := z₀)
   refine (fun hA hB => ?_) (?_ : ∃ T', ∀ t, T' ≤ t → corruptedCandidate ℓ F c T
       (textPrefix s t) z₀)

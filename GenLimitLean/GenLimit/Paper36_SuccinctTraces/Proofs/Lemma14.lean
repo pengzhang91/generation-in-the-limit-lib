@@ -236,7 +236,8 @@ theorem exists_finDFA_liveReachableCount_add [Finite σ] (M : FinDFA σ)
   | zero => exact ⟨M, rfl, rfl⟩
   | succ k ih =>
     obtain ⟨M', hlang, hcount⟩ := ih
-    obtain ⟨x, hx, hlen⟩ := exists_mem_length_ge (hlang ▸ hinf) M'.liveReachableCount
+    obtain ⟨x, hx, hlen⟩ :=
+      GenLimit.Support.StringLanguages.exists_mem_length_ge (hlang ▸ hinf) M'.liveReachableCount
     obtain ⟨up, ur, a, hup, hur, hr, hlive⟩ := M'.exists_split_data hx hlen
     refine ⟨M'.split (M'.dfa.eval up) a, (M'.split_language _ a).trans hlang, ?_⟩
     rw [M'.split_liveReachableCount hup hur hr hlive, hcount, Nat.add_assoc]

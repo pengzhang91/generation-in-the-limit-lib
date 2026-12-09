@@ -86,7 +86,8 @@ theorem lengthCode_identifiable [Finite σ] (F : Generic.LanguageFamily (List σ
     (hinf : ∀ i, (F i).Infinite) : IdentifiableWithTraces F (lengthCode F) := by
   classical
   refine ⟨lengthCodeLearner, fun z x hx => ?_⟩
-  obtain ⟨y, hy, hlen⟩ := exists_mem_length_ge (hinf z) (leastIndexOf F (F z))
+  obtain ⟨y, hy, hlen⟩ :=
+    GenLimit.Support.StringLanguages.exists_mem_length_ge (hinf z) (leastIndexOf F (F z))
   obtain ⟨n, rfl⟩ := exists_eq_of_presents hx hy
   refine ⟨n + 1, fun t ht => ?_⟩
   have key : lengthCodeLearner (textPrefix (annotatedStream (lengthCode F (F z)) x) t) =

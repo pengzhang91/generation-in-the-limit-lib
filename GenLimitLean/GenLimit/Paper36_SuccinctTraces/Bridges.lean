@@ -4,6 +4,7 @@ import GenLimit.Paper00_LanguageIdentification.Text.Superfinite
 import GenLimit.Paper14_ListLanguageIdentification.Definitions
 import GenLimit.Paper26_IdentificationWithComputationalTrace.DFA
 import GenLimit.Paper26_IdentificationWithComputationalTrace.Edits
+import GenLimit.Support.LeastCandidate
 import Mathlib.Logic.Equiv.List
 
 /-!
@@ -59,25 +60,23 @@ theorem eq_of_annotatedFamily_eq {F : Generic.LanguageFamily (List σ)} {c : Col
     {i j : ℕ} (h : annotatedFamily F c i = annotatedFamily F c j) : F i = F j := by
   rw [← fst_image_annotatedFamily F c i, ← fst_image_annotatedFamily F c j, h]
 
-/-- The least index of the language `F i`; used to turn the paper's semantic
+/-- The least index of the language `F i`, the library's
+`GenLimit.Support.leastEquivalentIndex`; used to turn the paper's semantic
 convergence into convergence to one fixed index. -/
-noncomputable def canonicalIndex (F : Generic.LanguageFamily (List σ)) (i : ℕ) : ℕ := by
-  classical
-  exact Nat.find (⟨i, rfl⟩ : ∃ j, F j = F i)
+noncomputable def canonicalIndex (F : Generic.LanguageFamily (List σ)) (i : ℕ) : ℕ :=
+  GenLimit.Support.leastEquivalentIndex F i
 
 theorem canonicalIndex_spec (F : Generic.LanguageFamily (List σ)) (i : ℕ) :
-    F (canonicalIndex F i) = F i := by
-  classical
-  unfold canonicalIndex
-  exact Nat.find_spec (⟨i, rfl⟩ : ∃ j, F j = F i)
+    F (canonicalIndex F i) = F i :=
+  GenLimit.Support.leastEquivalentIndex_spec F i
 
 theorem canonicalIndex_congr (F : Generic.LanguageFamily (List σ)) {i j : ℕ} (h : F i = F j) :
-    canonicalIndex F i = canonicalIndex F j := by
-  classical
-  unfold canonicalIndex
-  apply le_antisymm
-  · exact Nat.find_mono (fun n hn => hn.trans h.symm)
-  · exact Nat.find_mono (fun n hn => hn.trans h)
+    canonicalIndex F i = canonicalIndex F j :=
+  le_antisymm
+    (GenLimit.Support.leastEquivalentIndex_minimal F i _
+      ((GenLimit.Support.leastEquivalentIndex_spec F j).trans h.symm))
+    (GenLimit.Support.leastEquivalentIndex_minimal F j _
+      ((GenLimit.Support.leastEquivalentIndex_spec F i).trans h))
 
 /-- Identification with color traces is Angluin's semantic identification of
 the annotated family. The paper's success criterion (eventually every guess

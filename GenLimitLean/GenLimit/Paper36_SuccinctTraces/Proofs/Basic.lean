@@ -1,5 +1,8 @@
 import GenLimit.Paper36_SuccinctTraces.Examples
-import GenLimit.Support.Stabilization
+import GenLimit.Support.LeastCandidate
+import GenLimit.Support.LeastPassingIndex
+import GenLimit.Support.Presentations
+import GenLimit.Support.StringLanguages
 import Mathlib.Data.Set.Finite.List
 import Mathlib.Computability.MyhillNerode
 
@@ -10,9 +13,15 @@ import Mathlib.Computability.MyhillNerode
 * The trace distance `traceDist`: cons rule, symmetry, triangle inequality on
   equal lengths, and upper and lower bounds for traces that agree from some
   prefix length on or disagree on a window of prefix lengths.
-* Long strings in infinite languages over a finite alphabet.
-* The least-index learner and its convergence criterion (Angluin's argument,
-  reused by Remark 10 and by the corrupted-trace learner).
+* Presentations and the least index of a language, through the library's
+  `Generic.streamIn_of_presents`, `Generic.eventually_mem_sample_of_presents`
+  and `Support.leastEquivalentIndex`.
+
+General facts on string languages (prefixes as initial segments, long strings,
+languages decided by a bounded prefix) are in `GenLimit.Support.StringLanguages`;
+the least-index learner's convergence criterion (Angluin's argument, reused by
+Remark 10 and by the corrupted-trace learner) is
+`GenLimit.Support.LeastPassing.eventually_leastPassing_eq`.
 -/
 
 namespace GenLimit.SuccinctTraces
@@ -23,16 +32,9 @@ variable {σ P : Type}
 
 /-! ## Traces as lists indexed by prefix length -/
 
-theorem inits_eq_map_take (x : List σ) :
-    x.inits = (List.range (x.length + 1)).map (fun p => x.take p) := by
-  apply List.ext_getElem
-  · simp [List.length_inits]
-  · intro n h₁ h₂
-    simp [List.getElem_inits]
-
 theorem trace_eq_map_take (c : List σ → P) (x : List σ) :
     trace c x = (List.range (x.length + 1)).map (fun p => c (x.take p)) := by
-  rw [trace, inits_eq_map_take, List.map_map]
+  rw [trace, GenLimit.Support.StringLanguages.inits_eq_map_take, List.map_map]
   rfl
 
 theorem length_trace (c : List σ → P) (x : List σ) : (trace c x).length = x.length + 1 := by
@@ -166,65 +168,11 @@ theorem le_traceDist_trace_of_window {f g : List σ → P} {x : List σ} {a b : 
   exact (le_traceDist_map_range_of_window h (b + 1) le_rfl).trans
     (traceDist_map_range_mono _ _ (by omega))
 
-/-! ## Long strings -/
-
-/-- An infinite language over a finite alphabet has strings of every length
-bound. -/
-theorem exists_mem_length_ge [Finite σ] {L : Set (List σ)} (hL : L.Infinite) (n : ℕ) :
-    ∃ x ∈ L, n ≤ x.length := by
-  by_contra h
-  push_neg at h
-  exact hL ((List.finite_length_lt σ n).subset fun x hx => h x hx)
-
-/-- A language of strings shorter than `n` over a finite alphabet is finite. -/
-theorem finite_of_forall_length_lt [Finite σ] {L : Set (List σ)} {n : ℕ}
-    (h : ∀ x ∈ L, x.length < n) : L.Finite :=
-  (List.finite_length_lt σ n).subset fun x hx => h x hx
-
-/-! ## Languages decided by a bounded prefix -/
-
-/-- A string `s` of length `n` is a prefix of `x` iff the first `n` letters of
-`x` are `s`. -/
-theorem prefix_iff_take_eq {s x : List σ} {n : ℕ} (hs : s.length = n) :
-    s <+: x ↔ x.take n = s := by
-  subst hs
-  constructor
-  · intro h
-    exact (List.prefix_iff_eq_take.mp h).symm
-  · intro h
-    rw [← h]
-    exact List.take_prefix _ _
-
-/-- If membership in `L` depends only on the first `n` letters, `L` has
-finitely many left quotients (over a finite alphabet): the quotient by `u`
-equals the quotient by the first `n` letters of `u`. -/
-theorem finite_range_leftQuotient_of_take [Finite σ] {L : Set (List σ)} {n : ℕ}
-    (h : ∀ x y : List σ, x.take n = y.take n → (x ∈ L ↔ y ∈ L)) :
-    (Set.range (Language.leftQuotient L)).Finite := by
-  apply ((List.finite_length_le σ n).image (Language.leftQuotient L)).subset
-  rintro _ ⟨u, rfl⟩
-  by_cases hu : u.length ≤ n
-  · exact ⟨u, hu, rfl⟩
-  · refine ⟨u.take n, by simp, ?_⟩
-    apply Set.ext
-    intro y
-    show u.take n ++ y ∈ L ↔ u ++ y ∈ L
-    apply h
-    have h1 : n ≤ (u.take n).length := by simp; omega
-    rw [List.take_append_of_le_length h1, List.take_append_of_le_length (by omega),
-      List.take_take, min_self]
-
-/-- A language decided by its first `n` letters is regular. -/
-theorem isRegular_of_take [Finite σ] {L : Set (List σ)} {n : ℕ}
-    (h : ∀ x y : List σ, x.take n = y.take n → (x ∈ L ↔ y ∈ L)) : Language.IsRegular L :=
-  Language.IsRegular.of_finite_range_leftQuotient (finite_range_leftQuotient_of_take h)
-
 /-! ## Presentations -/
 
 theorem mem_of_presents {α : Type} {x : Generic.Stream α} {K : Set α}
-    (hx : Generic.Presents x K) (n : ℕ) : x n ∈ K := by
-  have hx' : Set.range x = K := hx
-  exact hx' ▸ Set.mem_range_self n
+    (hx : Generic.Presents x K) (n : ℕ) : x n ∈ K :=
+  Generic.streamIn_of_presents hx (Set.mem_range_self n)
 
 theorem exists_eq_of_presents {α : Type} {x : Generic.Stream α} {K : Set α}
     (hx : Generic.Presents x K) {y : α} (hy : y ∈ K) : ∃ n, x n = y := by
@@ -236,48 +184,21 @@ theorem exists_eq_of_presents {α : Type} {x : Generic.Stream α} {K : Set α}
 theorem eventually_mem_textPrefix {α : Type} {x : Generic.Stream α} {K : Set α}
     (hx : Generic.Presents x K) {y : α} (hy : y ∈ K) :
     ∃ T, ∀ t, T ≤ t → y ∈ textPrefix x t := by
-  obtain ⟨n, rfl⟩ := exists_eq_of_presents hx hy
-  exact ⟨n + 1, fun t ht => mem_textPrefix_iff.mpr ⟨n, by omega, rfl⟩⟩
+  obtain ⟨T, hT⟩ := Generic.eventually_mem_sample_of_presents hx hy
+  exact ⟨T, fun t ht => mem_textPrefix_iff.mpr (Generic.mem_sample_iff.mp (hT t ht))⟩
 
 /-- Every finite subset of `K` eventually appears in a presentation of `K`. -/
 theorem eventually_finset_subset_textPrefix {α : Type} {x : Generic.Stream α} {K : Set α}
     (hx : Generic.Presents x K) {T : Finset α} (hT : (↑T : Set α) ⊆ K) :
     ∃ N, ∀ t, N ≤ t → ∀ y ∈ T, y ∈ textPrefix x t := by
-  classical
-  choose! N hN using fun y (hy : y ∈ K) => eventually_mem_textPrefix hx hy
-  exact ⟨T.sup N, fun t ht y hy => hN y (hT hy) t ((Finset.le_sup hy).trans ht)⟩
+  obtain ⟨N, hN⟩ := GenLimit.Support.finite_eventually_subset_sample hx T hT
+  exact ⟨N, fun t ht y hy => mem_textPrefix_iff.mpr (Generic.mem_sample_iff.mp (hN t ht hy))⟩
 
-/-- The least index of the language `F z`. -/
+/-- The least index of the language `F z` (the library's
+`Support.leastEquivalentIndex`). -/
 theorem exists_least_index (F : Generic.LanguageFamily (List σ)) (z : ℕ) :
-    ∃ z₀, F z₀ = F z ∧ ∀ j, j < z₀ → F j ≠ F z := by
-  classical
-  exact ⟨Nat.find (⟨z, rfl⟩ : ∃ j, F j = F z), Nat.find_spec (⟨z, rfl⟩ : ∃ j, F j = F z),
-    fun j hj => Nat.find_min (⟨z, rfl⟩ : ∃ j, F j = F z) hj⟩
-
-/-! ## Least-index learners -/
-
-/-- The least index passing the test `C h`, or `0` if none passes. -/
-noncomputable def leastPassing {H : Type} (C : H → ℕ → Prop) (h : H) : ℕ := by
-  classical
-  exact if hh : ∃ i, C h i then Nat.find hh else 0
-
-/-- If the index `z` eventually always passes and every smaller index eventually
-always fails, the least passing index is eventually `z`. -/
-theorem eventually_leastPassing_eq {H : Type} {C : H → ℕ → Prop} (hist : ℕ → H) {z : ℕ}
-    (hz : ∃ T, ∀ t, T ≤ t → C (hist t) z)
-    (hlt : ∀ j, j < z → ∃ T, ∀ t, T ≤ t → ¬ C (hist t) j) :
-    ∃ T, ∀ t, T ≤ t → leastPassing C (hist t) = z := by
-  classical
-  obtain ⟨T₁, h₁⟩ := hz
-  obtain ⟨T₂, h₂⟩ := GenLimit.Support.eventually_forall_lt hlt
-  refine ⟨max T₁ T₂, fun t ht => ?_⟩
-  have hz' : C (hist t) z := h₁ t (le_of_max_le_left ht)
-  have hex : ∃ i, C (hist t) i := ⟨z, hz'⟩
-  unfold leastPassing
-  rw [dif_pos hex]
-  apply le_antisymm (Nat.find_min' hex hz')
-  by_contra hcon
-  push_neg at hcon
-  exact h₂ t (le_of_max_le_right ht) _ hcon (Nat.find_spec hex)
+    ∃ z₀, F z₀ = F z ∧ ∀ j, j < z₀ → F j ≠ F z :=
+  ⟨GenLimit.Support.leastEquivalentIndex F z, GenLimit.Support.leastEquivalentIndex_spec F z,
+    fun _ hj => GenLimit.Support.leastEquivalentIndex_ne_of_lt F z hj⟩
 
 end GenLimit.SuccinctTraces

@@ -40,6 +40,11 @@ jobs:
           lake build GenLimit.Paper43_NoRegretLanguageGeneration
           lake env lean GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean
 
+      - name: Build and audit Succinct Machine-Independent Traces
+        run: |
+          lake build GenLimit.Paper36_SuccinctTraces
+          lake env lean GenLimit/Paper36_SuccinctTraces/Audit.lean
+
       - name: Build
         run: lake build
 

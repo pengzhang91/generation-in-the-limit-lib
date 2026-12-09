@@ -333,7 +333,7 @@ theorem robustColoring_corruptedCondition [Fintype σ] (ℓ : ℕ) (hℓ : 0 < �
     · exact Or.inr (robustColoring_distinguishes ℓ hℓ ⟨x, hxj⟩ hj ⟨x, hxj, hlen⟩)
     · exact Or.inl fun hsub => hxj (hsub (by simp))
   · push_neg at hlong
-    have hfin : (F i).Finite := finite_of_forall_length_lt hlong
+    have hfin : (F i).Finite := GenLimit.Support.StringLanguages.finite_of_forall_length_lt hlong
     refine ⟨hfin.toFinset, by simp, fun j hj => Or.inl fun hsub => hj.2 ?_⟩
     simpa using hsub
 
