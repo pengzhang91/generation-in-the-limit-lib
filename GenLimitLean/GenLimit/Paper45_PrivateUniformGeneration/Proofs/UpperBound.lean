@@ -48,7 +48,15 @@ measure. -/
 theorem isProbabilityMeasure_selectionLaw (C : LanguageClass X) {c h D m : ℕ}
     (hN : 0 < robustLength c h m) (ε : ℝ) {n : ℕ} (S : Fin n → X) :
     IsProbabilityMeasure (selectionLaw C c h D m ε S) := by
-  sorry
+  constructor
+  have hne : (occurring C c h D m S).Nonempty :=
+    (Finset.nonempty_range_iff.2 hN.ne').image _
+  have hZ : 0 < normalizer C c h D m ε S := Finset.sum_pos (fun _ _ => Real.exp_pos _) hne
+  simp only [selectionLaw, Measure.coe_finset_sum, Finset.sum_apply, Measure.smul_apply,
+    measure_univ, smul_eq_mul, mul_one]
+  rw [← ENNReal.ofReal_sum_of_nonneg (fun _ _ => by positivity), ← Finset.sum_div,
+    show (∑ σ ∈ occurring C c h D m S, Real.exp (ε * blockLength C c h D m S σ / 8)) =
+      normalizer C c h D m ε S from rfl, div_self hZ.ne', ENNReal.ofReal_one]
 
 /-- UB2. Occurring profiles lie in `Ξ = Ξ_D ∪ {(D + 1)}`. -/
 theorem occurring_subset_XiAug {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
@@ -130,7 +138,31 @@ theorem selection_exists [Countable X] {C : LanguageClass X} (hne : C.Nonempty) 
       (∀ S, A.law S {Z | Z.Infinite} = 1) ∧
       ∀ S : Fin n → X, (∃ L ∈ C, Set.range S ⊆ L) → m ≤ (sequenceSample S).card →
         A.law S {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)} = 1 := by
-  sorry
+  have h1 : 1 ≤ h := by
+    have : (1 : ℕ∞) ≤ hfin C := le_iInf₂ fun h' hP => by exact_mod_cast hP.1
+    rw [hh] at this
+    exact_mod_cast this
+  have hh0 : (0 : ℝ) < h := by exact_mod_cast h1
+  have hpos : 0 < 8 * (h : ℝ) * (2 ^ D + 1) / ε *
+      max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) := by
+    refine mul_pos (by positivity) (lt_max_of_lt_left (Real.log_pos ?_))
+    rw [lt_div_iff₀ hε]
+    have : (1 : ℝ) ≤ 2 ^ D := one_le_pow₀ (by norm_num)
+    linarith
+  have hcm : c < m := by
+    have : (c : ℝ) < m := by linarith
+    exact_mod_cast this
+  have hN : 0 < robustLength c h m := by
+    unfold robustLength
+    apply Nat.ceil_pos.2
+    apply div_pos _ hh0
+    have : (c : ℝ) < m := by exact_mod_cast hcm
+    linarith
+  exact ⟨⟨fun S => selectionLaw C c h D m ε S,
+      fun S => isProbabilityMeasure_selectionLaw C hN ε S⟩,
+    selection_private hne hU hc hfin0 hh hD hε hε1 hδ hδ1 hm n,
+    fun S => selection_infinite hne hU hc hfin0 hh hD hN ε S,
+    fun S hS hmS => selection_utility hne hU hc hfin0 hh hD hcm ε S hS hmS⟩
 
 /-- UB10 (Theorem 5.16, "in particular"). -/
 theorem threshold_sufficient : ∃ K : ℝ, 0 < K ∧
@@ -168,7 +200,42 @@ theorem private_generator_exists : ∃ K : ℝ, 0 < K ∧
 /-- UB14. For fixed `a, b`, `a + b log₂(2n²) ≤ n` for all large `n`. -/
 theorem eventually_add_mul_logb_le (a b : ℝ) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → a + b * Real.logb 2 (2 * (n : ℝ) ^ 2) ≤ n := by
-  sorry
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  set K : ℝ := 2 * |b| / Real.log 2 with hK
+  have hK0 : 0 ≤ K := by positivity
+  have hK1 : 0 < K + 1 := by linarith
+  have h1 : ∀ᶠ x : ℝ in atTop, ‖Real.log x‖ ≤ (1 / (2 * (K + 1))) * ‖x‖ :=
+    Real.isLittleO_log_id_atTop.bound (by positivity)
+  have h2 : ∀ᶠ n : ℕ in atTop, ‖Real.log n‖ ≤ (1 / (2 * (K + 1))) * ‖(n : ℝ)‖ :=
+    tendsto_natCast_atTop_atTop.eventually h1
+  have h3 : ∀ᶠ n : ℕ in atTop, 2 * (|a| + |b| + 1) ≤ (n : ℝ) :=
+    tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop _)
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (h2.and h3)
+  refine ⟨N, fun n hn => ?_⟩
+  obtain ⟨hlog, hbig⟩ := hN n hn
+  have hnpos : (0 : ℝ) < n := by linarith [abs_nonneg a, abs_nonneg b]
+  have hlogb : Real.logb 2 (2 * (n : ℝ) ^ 2) = 1 + 2 * Real.log n / Real.log 2 := by
+    rw [Real.logb, Real.log_mul (by norm_num) (by positivity), Real.log_pow]
+    field_simp
+    push_cast
+    ring
+  rw [hlogb]
+  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hnpos] at hlog
+  have e1 : b * (1 + 2 * Real.log n / Real.log 2) ≤ |b| + K * |Real.log n| := by
+    have : b * (2 * Real.log n / Real.log 2) ≤ K * |Real.log n| := by
+      calc b * (2 * Real.log n / Real.log 2) ≤ |b * (2 * Real.log n / Real.log 2)| :=
+            le_abs_self _
+        _ = K * |Real.log n| := by
+          rw [hK, abs_mul, abs_div, abs_mul, abs_of_pos hl2, abs_two]
+          ring
+    nlinarith [le_abs_self b]
+  have e2 : K * |Real.log n| ≤ n / 2 := by
+    calc K * |Real.log n| ≤ K * (1 / (2 * (K + 1)) * n) := mul_le_mul_of_nonneg_left hlog hK0
+      _ = n / 2 * (K / (K + 1)) := by field_simp
+      _ ≤ n / 2 * 1 :=
+          mul_le_mul_of_nonneg_left ((div_le_one hK1).2 (by linarith)) (by positivity)
+      _ = n / 2 := mul_one _
+  linarith [le_abs_self a]
 
 /-- UB15 (Theorem 1.1, ⇐). -/
 theorem privatelyUniformlyGeneratable_of_finite_dims [Countable X] {C : LanguageClass X}

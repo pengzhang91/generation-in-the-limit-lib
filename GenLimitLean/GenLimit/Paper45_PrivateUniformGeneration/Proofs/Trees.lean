@@ -208,13 +208,113 @@ theorem hfin_le_of_hellyAtMost {C : Set (Set X)} {h : ℕ} (h1 : 1 ≤ h) (hH : 
     hfin C ≤ h :=
   iInf₂_le (f := fun (h : ℕ) (_ : 1 ≤ h ∧ HellyAtMost C h) => (h : ℕ∞)) h ⟨h1, hH⟩
 
+/-- The tree of Lemma 4.7: children indexed by `F`, child `G ↦ G ∩ K`. -/
+def hellyTree (F : Set (Set X)) : ℕ → Set X → LTree X
+  | 0, K => LTree.leaf K
+  | r + 1, K => LTree.mk K F (fun G => hellyTree F r ((G : Set X) ∩ K))
+
+theorem hellyTree_label (F : Set (Set X)) (r : ℕ) (K : Set X) :
+    (hellyTree F r K).label = K := by
+  cases r <;> rfl
+
+/-- If every subfamily of `F` with at most `D + 1` members has infinite
+intersection, intersections of `G₀ ⊆ F` root trees of depth `D + 2 - |G₀|`. -/
+theorem isNBTree_hellyTree {C F : Set (Set X)} (hF : F ⊆ infClosure C) (hFne : F.Nonempty)
+    (hFfin : (⋂₀ F).Finite) {D : ℕ}
+    (hinf : ∀ G ⊆ F, G.Nonempty → G.encard ≤ D + 1 → (⋂₀ G).Infinite) :
+    ∀ (r : ℕ) (G₀ : Set (Set X)), G₀ ⊆ F → G₀.Nonempty → G₀.encard + r ≤ D + 1 →
+      IsNBTree C ⊤ (r + 1) (hellyTree F r (⋂₀ G₀)) := by
+  intro r
+  induction r with
+  | zero =>
+    intro G₀ hG hne hc
+    exact isNBTree_leaf
+      (sInter_mem_infClosure' (hG.trans hF) hne (hinf G₀ hG hne (by simpa using hc)))
+  | succ r ih =>
+    intro G₀ hG hne hc
+    have hc' : G₀.encard ≤ D + 1 := le_self_add.trans hc
+    refine ⟨sInter_mem_infClosure' (hG.trans hF) hne (hinf G₀ hG hne hc'), ?_, le_top,
+      fun (G : F) => ?_, ?_, fun (G : F) => ?_⟩
+    · obtain ⟨G, hG⟩ := hFne
+      exact ⟨⟨G, hG⟩⟩
+    · change (hellyTree F r ((G : Set X) ∩ ⋂₀ G₀)).label ⊆ ⋂₀ G₀
+      rw [hellyTree_label]
+      exact Set.inter_subset_right
+    · change (⋂ G : F, (hellyTree F r ((G : Set X) ∩ ⋂₀ G₀)).label).Finite
+      simp only [hellyTree_label]
+      refine hFfin.subset fun x hx => Set.mem_sInter.2 fun G hGF => ?_
+      exact (Set.mem_iInter.1 hx ⟨G, hGF⟩).1
+    · change IsNBTree C ⊤ (r + 1) (hellyTree F r ((G : Set X) ∩ ⋂₀ G₀))
+      rw [← Set.sInter_insert]
+      refine ih (insert (G : Set X) G₀) (Set.insert_subset G.2 hG) (Set.insert_nonempty _ _) ?_
+      calc (insert (G : Set X) G₀).encard + r ≤ G₀.encard + 1 + r :=
+            add_le_add_right (Set.encard_insert_le _ _) _
+        _ = G₀.encard + ((r + 1 : ℕ) : ℕ∞) := by push_cast; ring
+        _ ≤ D + 1 := hc
+
 /-- TR19 (Lemma 4.7). -/
 theorem hfin_infClosure_le (C : Set (Set X)) : hfin (infClosure C) ≤ NBDim C + 1 := by
-  sorry
+  by_cases htop : NBDim C = ⊤
+  · simp [htop]
+  obtain ⟨D, hD⟩ := ENat.ne_top_iff_exists.1 htop
+  have hH : HellyAtMost (infClosure C) (D + 1) := by
+    intro F hF hne hfinF
+    by_contra hno
+    push_neg at hno
+    obtain ⟨G1, hG1⟩ := hne
+    have hT := isNBTree_hellyTree hF ⟨G1, hG1⟩ hfinF (D := D)
+      (fun G hG hGne hGc => hno G hG hGne (by exact_mod_cast hGc)) D {G1}
+      (Set.singleton_subset_iff.2 hG1) (Set.singleton_nonempty _)
+      (by rw [Set.encard_singleton, add_comm])
+    have h1 := (le_krank_of_isNBTree hT).trans (krank_le_NBDimK hT.label_mem)
+    change _ ≤ NBDim C at h1
+    rw [← hD] at h1
+    have : D + 1 ≤ D := by exact_mod_cast h1
+    omega
+  rw [← hD]
+  calc hfin (infClosure C) ≤ ((D + 1 : ℕ) : ℕ∞) := hfin_le_of_hellyAtMost (by omega) hH
+    _ = (D : ℕ∞) + 1 := by push_cast; rfl
+
+/-- The Helly property passes to subclasses. -/
+theorem hellyAtMost_mono {C C' : Set (Set X)} (hCC : C ⊆ C') {h : ℕ}
+    (hH : HellyAtMost C' h) : HellyAtMost C h :=
+  fun F hF => hH F (hF.trans hCC)
+
+/-- The Helly property passes from `C` to `C∞∩` (proof of Lemma 4.8). -/
+theorem hellyAtMost_infClosure {C : Set (Set X)} {h : ℕ} (hH : HellyAtMost C h) :
+    HellyAtMost (infClosure C) h := by
+  intro F hF hne hfinF
+  set C' : Set (Set X) := {L | L ∈ C ∧ ∃ K ∈ F, K ⊆ L} with hC'
+  have hsub : ⋂₀ C' ⊆ ⋂₀ F := by
+    refine Set.subset_sInter fun K hK => ?_
+    obtain ⟨-, hKeq⟩ := infClosure_eq_sInter_supersets (hF hK)
+    calc ⋂₀ C' ⊆ ⋂₀ {L | L ∈ C ∧ K ⊆ L} :=
+          Set.sInter_subset_sInter fun L hL => ⟨hL.1, K, hK, hL.2⟩
+      _ = K := hKeq
+  have hC'ne : C'.Nonempty := by
+    obtain ⟨K, hK⟩ := hne
+    obtain ⟨⟨L, hL⟩, -⟩ := infClosure_eq_sInter_supersets (hF hK)
+    exact ⟨L, hL.1, K, hK, hL.2⟩
+  obtain ⟨G, hGC', hGne, hGc, hGfin⟩ := hH C' (fun L hL => hL.1) hC'ne (hfinF.subset hsub)
+  have hpick : ∀ L : G, ∃ K ∈ F, K ⊆ (L : Set X) := fun L => (hGC' L.2).2
+  choose k hkF hkL using hpick
+  refine ⟨Set.range k, Set.range_subset_iff.2 hkF, ?_, ?_, ?_⟩
+  · obtain ⟨L, hL⟩ := hGne
+    exact ⟨k ⟨L, hL⟩, Set.mem_range_self _⟩
+  · calc (Set.range k).encard ≤ (Set.univ : Set G).encard := by
+          rw [← Set.image_univ]
+          exact Set.encard_image_le _ _
+      _ = G.encard := by simp
+      _ ≤ h := hGc
+  · refine hGfin.subset (Set.subset_sInter fun L hL => ?_)
+    exact (Set.sInter_subset_of_mem (Set.mem_range_self ⟨L, hL⟩)).trans (hkL ⟨L, hL⟩)
 
 /-- TR20 (Lemma 4.8). -/
 theorem hfin_eq_hfin_infClosure {C : LanguageClass X} (hU : UUS C) :
     hfin C = hfin (infClosure C) := by
-  sorry
+  apply le_antisymm
+  · exact le_iInf₂ fun h hP =>
+      hfin_le_of_hellyAtMost hP.1 (hellyAtMost_mono (subset_infClosure' hU) hP.2)
+  · exact le_iInf₂ fun h hP => hfin_le_of_hellyAtMost hP.1 (hellyAtMost_infClosure hP.2)
 
 end GenLimit.PrivateUniformGeneration

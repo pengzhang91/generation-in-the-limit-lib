@@ -163,9 +163,70 @@ theorem iteratedCore_mem {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {K : Set X
       obtain ⟨h1, h2⟩ := ih _ hlt (core C K) hcK rfl
       exact ⟨h1, h2.trans (core_subset hK)⟩
 
+theorem Xi_zero : Xi 0 = {[]} := by
+  ext σ
+  simp only [Xi, Set.mem_setOf_eq, Set.mem_singleton_iff]
+  constructor
+  · rintro ⟨-, h⟩
+    rcases σ with _ | ⟨a, σ⟩
+    · rfl
+    · have := h a (by simp)
+      omega
+  · rintro rfl
+    simp
+
+theorem Xi_succ (d : ℕ) : Xi (d + 1) = Xi d ∪ (List.cons (d + 1)) '' Xi d := by
+  ext σ
+  simp only [Xi, Set.mem_setOf_eq, Set.mem_union, Set.mem_image]
+  constructor
+  · rintro ⟨hp, hb⟩
+    by_cases hmem : d + 1 ∈ σ
+    · right
+      rcases σ with _ | ⟨a, τ⟩
+      · simp at hmem
+      · rw [List.pairwise_cons] at hp
+        have ha : a = d + 1 := by
+          rcases List.mem_cons.1 hmem with h | h
+          · exact h.symm
+          · have h1 := hp.1 _ h
+            have h2 := (hb a (by simp)).2
+            omega
+        subst ha
+        refine ⟨τ, ⟨hp.2, fun x hx => ⟨(hb x (by simp [hx])).1, ?_⟩⟩, rfl⟩
+        have := hp.1 x hx
+        omega
+    · left
+      refine ⟨hp, fun x hx => ⟨(hb x hx).1, ?_⟩⟩
+      have := (hb x hx).2
+      have : x ≠ d + 1 := fun h => hmem (h ▸ hx)
+      omega
+  · rintro (⟨hp, hb⟩ | ⟨τ, ⟨hp, hb⟩, rfl⟩)
+    · exact ⟨hp, fun x hx => ⟨(hb x hx).1, by have := (hb x hx).2; omega⟩⟩
+    · refine ⟨List.pairwise_cons.2 ⟨fun x hx => ?_, hp⟩, fun x hx => ?_⟩
+      · have := (hb x hx).2
+        omega
+      · rcases List.mem_cons.1 hx with rfl | hx
+        · refine ⟨?_, ?_⟩ <;> omega
+        · have := hb x hx
+          refine ⟨?_, ?_⟩ <;> omega
+
 /-- Section 5.1 (p. 12): `|Ξ_d| = 2^d`. -/
 theorem Xi_ncard (d : ℕ) : (Xi d).Finite ∧ (Xi d).ncard = 2 ^ d := by
-  sorry
+  induction d with
+  | zero => rw [Xi_zero]; simp
+  | succ d ih =>
+    obtain ⟨hf, hc⟩ := ih
+    have hdisj : Disjoint (Xi d) ((List.cons (d + 1)) '' Xi d) := by
+      rw [Set.disjoint_left]
+      rintro σ ⟨_, hb⟩ ⟨τ, _, rfl⟩
+      have := (hb (d + 1) (by simp)).2
+      omega
+    have hinj : Set.InjOn (List.cons (d + 1)) (Xi d) :=
+      fun _ _ _ _ h => List.cons_injective h
+    rw [Xi_succ]
+    refine ⟨hf.union (hf.image _), ?_⟩
+    rw [Set.ncard_union_eq hdisj hf (hf.image _), Set.ncard_image_of_injOn hinj, hc, pow_succ]
+    ring
 
 /-- Section 5.1 (p. 12): `⪯_d` is a total order on `Ξ_d`, with the empty
 sequence as greatest element. -/
@@ -247,7 +308,12 @@ theorem lemma_5_11 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h : 
 
 /-- Section 5.3 (p. 16): `|Ξ| = 2^{NBDim(C)} + 1`. -/
 theorem XiAug_ncard (D : ℕ) : (XiAug D).Finite ∧ (XiAug D).ncard = 2 ^ D + 1 := by
-  sorry
+  obtain ⟨hf, hc⟩ := Xi_ncard D
+  have hnot : [D + 1] ∉ Xi D := fun h => by
+    have := (h.2 (D + 1) (by simp)).2
+    omega
+  refine ⟨hf.union (Set.finite_singleton _), ?_⟩
+  rw [XiAug, Set.union_singleton, Set.ncard_insert_of_notMem hnot hf, hc]
 
 /-- Lemma 5.12: the barred profile is monotone on `C∞∩ ∪ {∅, X}` for the order
 `⪯_{NBDim(C)+1}`, and equal barred profiles of nested sets give equal barred
@@ -377,7 +443,37 @@ theorem lemma_6_10 (h69 : BNSV15Lemma69) : ∃ c : ℝ, 0 < c ∧
     ∀ (n : ℕ) (ε δ : ℝ), 2 ≤ n → 0 ≤ ε → ε ≤ 1 → 0 ≤ δ → δ ≤ 1 / (12 * (n : ℝ)) →
     ∀ A : SetMechanism X n, IsPrivate ε δ A → IsUniformGenerator C n A →
     ∀ (d : ℕ) (T : LTree X), IsNBTree C 2 d T → c * logStar d ≤ n := by
-  sorry
+  obtain ⟨c₀, hc₀, h⟩ := h69
+  refine ⟨min (c₀ / 2) (1 / 2), lt_min (by positivity) (by norm_num), ?_⟩
+  intro X _ C hne hU n ε δ hn hε hε1 hδ hδn A hp hA d T hT
+  have hm0 : min (c₀ / 2) (1 / 2) ≤ c₀ / 2 := min_le_left _ _
+  have hm1 : min (c₀ / 2) (1 / 2) ≤ 1 / 2 := min_le_right _ _
+  have hmpos : 0 < min (c₀ / 2) (1 / 2) := lt_min (by positivity) (by norm_num)
+  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  rcases Nat.lt_or_ge d 9 with hd | hd
+  · have h3 : (logStar d : ℝ) ≤ 3 := by exact_mod_cast logStar_le_three (by omega)
+    calc min (c₀ / 2) (1 / 2) * (logStar d : ℝ) ≤ 1 / 2 * 3 :=
+          mul_le_mul hm1 h3 (Nat.cast_nonneg _) (by norm_num)
+      _ ≤ n := by linarith
+  · set s := (d - 1) / 4 with hs
+    have hs2 : 2 ≤ s := by omega
+    obtain ⟨T', -, hT'⟩ := hT.truncate (e := 4 * s + 1) (by omega) (by omega)
+    obtain ⟨M, hMp, hMi⟩ :=
+      interior_mechanism_of_binary_tree hn hε hε1 hδ hδn hp hA hs2 hT'
+    have hcast : ((n - 1 : ℕ) : ℝ) + 1 = n := by
+      rw [Nat.cast_sub (by omega), Nat.cast_one]
+      ring
+    have hb := h (n - 1) s (by omega) hs2 ε δ hε hε1 hδ (by rw [hcast]; exact hδn) M hMp hMi
+    have hL : (logStar d : ℝ) ≤ logStar s + 2 := by exact_mod_cast logStar_le_quarter hd
+    have hn1 : ((n - 1 : ℕ) : ℝ) = n - 1 := by rw [Nat.cast_sub (by omega), Nat.cast_one]
+    rw [hn1] at hb
+    have hLs : (0 : ℝ) ≤ logStar s := Nat.cast_nonneg _
+    calc min (c₀ / 2) (1 / 2) * (logStar d : ℝ) ≤ min (c₀ / 2) (1 / 2) * (logStar s + 2) :=
+          mul_le_mul_of_nonneg_left hL hmpos.le
+      _ = min (c₀ / 2) (1 / 2) * logStar s + 2 * min (c₀ / 2) (1 / 2) := by ring
+      _ ≤ c₀ / 2 * logStar s + 2 * (1 / 2) :=
+          add_le_add (mul_le_mul_of_nonneg_right hm0 hLs) (by linarith)
+      _ ≤ n := by linarith
 
 /-! ## Appendix A: the two separating classes of Lemma 4.5 -/
 
