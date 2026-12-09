@@ -1,4 +1,5 @@
 import GenLimit.Paper46_PACLearningToSample.Proofs.Samples
+import Mathlib.Data.Int.CardIntervalMod
 
 /-!
 # P46 proofs: Theorem 5.1 and Appendix B (blueprint ST1–ST9)
@@ -52,10 +53,101 @@ theorem vcDim_missed_le' [Fintype α] [DecidableEq α] (C : Set (Concept α)) (P
     rw [hAu] at this
     exact (Finset.mem_sdiff.mp this).2 hxt
 
+/-- The residues `v mod K` of `v < N` hit each `r < K` either `⌊N/K⌋` or
+`⌊N/K⌋ + 1` times, so the count is within `K` of `N` after scaling by `K`. -/
+theorem card_mod_eq_near (N K : ℕ) (hK : 0 < K) (r : Fin K) :
+    |((Finset.univ.filter fun v : Fin N => v.val % K = r.val).card : ℝ) * K - N| ≤ K := by
+  classical
+  have hc : (Finset.univ.filter fun v : Fin N => v.val % K = r.val).card =
+      N / K + if r.val % K < N % K then 1 else 0 := by
+    rw [← Nat.count_modEq_card (b := N) (hr := hK) (v := r.val), Nat.count_eq_card_filter_range,
+      Finset.card_filter, Finset.card_filter]
+    rw [← Fin.sum_univ_eq_sum_range (fun v => if v ≡ r.val [MOD K] then 1 else 0) N]
+    apply Finset.sum_congr rfl
+    intro v _
+    simp only [Nat.ModEq, Nat.mod_eq_of_lt r.isLt]
+  rw [hc]
+  have h1 := Nat.div_mul_le_self N K
+  have h2 := Nat.lt_div_mul_add (a := N) hK
+  have h1' : ((N / K : ℕ) : ℝ) * K ≤ N := by exact_mod_cast h1
+  have h2' : (N : ℝ) < ((N / K : ℕ) : ℝ) * K + K := by exact_mod_cast h2
+  rw [abs_le]
+  split_ifs <;> push_cast <;> constructor <;> nlinarith
+
 /-- ST2 (`exists_sampler_tvDist_le`). -/
 theorem exists_sampler_tvDist_le' [Inhabited α] (s : Finset α) (hs : s.Nonempty) (η : ℝ)
     (hη : 0 < η) : ∃ G : Sampler α, tvDist G.law (uniformOn s) ≤ η := by
-  sorry
+  classical
+  set K := s.card with hK
+  have hK0 : 0 < K := hs.card_pos
+  have hKr : (0 : ℝ) < K := by exact_mod_cast hK0
+  obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt ((K : ℝ) / η) (by norm_num : (1 : ℝ) < 2)
+  set N := Fintype.card (Fin m → Bool) with hN
+  have hNpos : 0 < N := Fintype.card_pos
+  have hNr : (0 : ℝ) < N := by exact_mod_cast hNpos
+  have hNm : (N : ℝ) = 2 ^ m := by rw [hN]; simp
+  set enc : (Fin m → Bool) ≃ Fin N := Fintype.equivFin _ with henc
+  set g : Fin N → α := fun v => ((s.equivFin.symm ⟨v.val % K, Nat.mod_lt _ hK0⟩ : s) : α) with hg
+  set G : Sampler α := ⟨m, fun b => g (enc b)⟩ with hG
+  refine ⟨G, ?_⟩
+  have hlaw : ∀ x, (G.law x).toReal =
+      ((Finset.univ.filter fun v : Fin N => x = g v).card : ℝ) / N := by
+    intro x
+    simp only [hG, Sampler.law, PMF.map_apply, PMF.uniformOfFintype_apply, tsum_fintype]
+    rw [Equiv.sum_comp enc (fun v => if x = g v then ((Fintype.card (Fin m → Bool) : ℝ≥0∞))⁻¹
+      else 0)]
+    rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul,
+      ENNReal.toReal_mul, ENNReal.toReal_inv]
+    simp only [ENNReal.toReal_natCast]
+    rw [← hN, div_eq_mul_inv]
+  have hzero : ∀ x, x ∉ s → (Finset.univ.filter fun v : Fin N => x = g v).card = 0 := by
+    intro x hx
+    rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+    intro v _ hxv
+    exact hx (hxv ▸ (s.equivFin.symm _).2)
+  have hcnt : ∀ x ∈ s, ∃ r : Fin K, (Finset.univ.filter fun v : Fin N => x = g v) =
+      Finset.univ.filter fun v : Fin N => v.val % K = r.val := by
+    intro x hx
+    refine ⟨s.equivFin ⟨x, hx⟩, ?_⟩
+    apply Finset.filter_congr
+    intro v _
+    simp only [hg]
+    constructor
+    · intro h
+      have h' : (⟨x, hx⟩ : s) = s.equivFin.symm ⟨v.val % K, Nat.mod_lt _ hK0⟩ := Subtype.ext h
+      rw [h', Equiv.apply_symm_apply]
+    · intro h
+      have h' : (⟨v.val % K, Nat.mod_lt _ hK0⟩ : Fin K) = s.equivFin ⟨x, hx⟩ := Fin.ext h
+      rw [h', Equiv.symm_apply_apply]
+  have hpt : ∀ x, |(G.law x).toReal - (uniformOn s x).toReal| ≤ if x ∈ s then 1 / (N : ℝ) else 0 := by
+    intro x
+    rw [hlaw, uniformOn_apply_toReal _ hs]
+    by_cases hx : x ∈ s
+    · rw [if_pos hx, if_pos hx]
+      obtain ⟨r, hr⟩ := hcnt x hx
+      rw [hr]
+      have hb := card_mod_eq_near N K hK0 r
+      set c := ((Finset.univ.filter fun v : Fin N => v.val % K = r.val).card : ℝ)
+      have e : c / N - 1 / K = (c * K - N) / (N * K) := by field_simp
+      rw [e, abs_div, abs_of_pos (by positivity : (0 : ℝ) < N * K), div_le_div_iff₀
+        (by positivity) hNr]
+      nlinarith
+    · rw [if_neg hx, if_neg hx, hzero x hx]
+      simp
+  unfold tvDist
+  have hsum : ∑' x, |(G.law x).toReal - (uniformOn s x).toReal| ≤ ∑' x, (if x ∈ s then 1 / (N : ℝ) else 0) := by
+    apply Summable.tsum_le_tsum hpt (absDiff_summable _ _)
+    exact summable_of_ne_finset_zero (s := s) (fun x hx => if_neg hx)
+  have hs' : ∑' x, (if x ∈ s then 1 / (N : ℝ) else 0) = K / N := by
+    rw [tsum_eq_sum (s := s) (fun x hx => if_neg hx), Finset.sum_ite_mem, Finset.inter_self,
+      Finset.sum_const, nsmul_eq_mul]
+    ring
+  rw [hs'] at hsum
+  have hKN : (K : ℝ) / N ≤ η := by
+    rw [div_le_iff₀ hNr, hNm]
+    rw [div_lt_iff₀ hη] at hm
+    linarith
+  linarith
 
 /-- A concept of `C` positive on every point of `S` with the smallest language
 (the constant-false concept if there is none). -/
