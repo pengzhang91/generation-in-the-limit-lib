@@ -18,7 +18,7 @@
     ],
     "year": 2026,
     "citation_key": "FPPSS26SpaceEfficient",
-    "summary": "Studies generation in the limit from C_{s,k}, the languages of DFAs with at most s states over a k-letter alphabet, by learners that read each string symbol by symbol with bounded memory. poly(s, k) bits give generation gap O(k^{2s-2}) (the output omits only strings of length at most 2s - 2), exp(s, k) bits identify the target, and gap at most k^{(1-ε)s} forces k^{Ω(εs)} bits, by a reduction from one-way INDEX_n.",
+    "summary": "Studies generation in the limit from C_{s,k}, the languages of DFAs with at most s states over a k-letter alphabet, by learners that read each string symbol by symbol with bounded memory. poly(s, k) bits give generation gap O(k^{2s-2}) (the output omits only strings of length at most 2s - 2), exp(s, k) bits identify the target, and gap at most k^{(1-ε)s} forces k^{Ω(εs)} bits (ε ∈ (0, 1]), by a reduction from one-way INDEX_n.",
     "topics": [
       "generation-in-the-limit",
       "bounded-memory",
@@ -38,7 +38,7 @@
     ],
     "formalization_scope": {
       "coverage": "partial",
-      "summary": "Every numbered result of arXiv v1 (Theorems 3, 4 and 10, Observation 5, Propositions 6, 7 and 8 with Algorithm 1 and the traversal, Lemmas 9, 11 and 12) and the formalizable unnumbered claims are formalized and proved with no sorry and no assumed results. Memory is counted as persistent states between symbols (Level 1 decision, 9 December 2026), so the lower bounds are at least as strong as the paper's, while the working-memory part of the upper bounds (scratch space, Proposition 6's polynomial space) is not formalized; those cards are partial. Lemma 12 as printed is false and is registered as refuted, with the integer form its proof gives as the correction; the printed state count of the blocks L_j is off by one. These two cards have none coverage.",
+      "summary": "Every numbered result of arXiv v1 (Theorems 3, 4 and 10, Observation 5, Propositions 6, 7 and 8 with Algorithm 1 and the traversal, Lemmas 9, 11 and 12) has a Lean counterpart, and the formalizable unnumbered claims are formalized and proved with no sorry and no assumed results. Memory is counted as persistent states between symbols (Level 1 decision, 9 December 2026), so the lower bounds are at least as strong as the paper's, while the working-memory part of the upper bounds (scratch space, Proposition 6's polynomial space) is not formalized; those cards are partial. Lemma 12 as printed is false and is registered as refuted, with the integer form its proof gives as the correction; the printed state count of the blocks L_j is off by one. These two cards have none coverage.",
       "specializations": [
         "The alphabet is a type σ with [Fintype σ] [DecidableEq σ] and k = Fintype.card σ; upper bounds add [Nonempty σ] and lower bounds assume k >= 2. The reduction languages are built over Fin k and transported along an equivalence with σ.",
         "C_{s,k} is dfaClass σ s, the languages of Mathlib DFAs on Fin n for some n <= s.",
@@ -320,7 +320,7 @@
           },
           {
             "id": "gap-bound",
-            "summary": "The gap is at most 1 + k + ... + k^{2s-2} = O(k^{2s-2}).",
+            "summary": "The gap is at most 1 + k + ... + k^{2s-2}, which is at most 2k^{2s-2} for k >= 2; for k = 1 the sum is 2s - 1, and the paper's O(1) gap there comes from the unary identifier (unary_identification, claim:fppss26:unary-identification).",
             "coverage": "full",
             "disposition": "maintained",
             "reason_codes": []
@@ -406,6 +406,17 @@
           "source_relationship": "faithful-specialization",
           "covers_components": [],
           "notes": "There are 1 + k + ... + k^n strings of length at most n."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Results.unary_identification",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The k = 1 case of the gap bound: for a unary alphabet the paper's O(1) gap is the unary identifier, since theorem_10's gap is 2s - 1 at k = 1 (audit Probe 9)."
         }
       ],
       "relations": [
@@ -664,7 +675,7 @@
       ],
       "source_assessment": {
         "status": "refuted",
-        "notes": "False as printed: at k = 2, s = 1 and m = 0 the one-state learner that always outputs Σ* identifies C_{1,2} = {∅, Σ*}, so its gap is 0, while the printed bound is 2^{-2} > 0. The printed bound is positive for every s and m, so every identifier refutes it, including the paper's own exponential-space identifier. The refutation shows only that the side condition 'exponent >= 0' is missing; it does not show that the exponent -3 is wrong."
+        "notes": "False as printed: at k = 2, s = 1 and m = 0 the one-state learner that always outputs Σ* identifies C_{1,2} = {∅, Σ*}, so its gap is 0, while the printed bound is 2^{-2} > 0. The printed bound is positive for every s and m, so every identifier refutes it, including the paper's own exponential-space identifier. The refutation shows only that the side condition 'exponent >= 0' is missing; it does not show that the exponent -3 is wrong. The printed bound fails at every s >= 1, not only at s = 1 (Probe 6, lemma_12_as_printed_false_at_every_s). The paper's own proof gives exponent -7, so the printed -3 is an arithmetic slip."
       },
       "result_kinds": [
         "lower-bound"
@@ -699,7 +710,7 @@
           ],
           "source_relationship": "refutation",
           "covers_components": [],
-          "notes": "k = 2, s = 1, m = 0, memory Unit: the constant Σ* learner has gap 0 below the printed bound 2^{-2}."
+          "notes": "k = 2, s = 1, m = 0, memory Unit: the constant Σ* learner has gap 0 below the printed bound 2^{-2}. Fails at every s >= 1 (audit Probe 6); the exponent -3 should be -7."
         },
         {
           "declaration": "GenLimit.SpaceEfficientGeneration.Results.lemma_12",
@@ -733,7 +744,7 @@
       "id": "claim:fppss26:theorem-4",
       "kind": "theorem",
       "title": "Space-breadth tradeoff: small gaps force exponential memory",
-      "statement_summary": "For any ε > 0, any algorithm generating in the limit from C_{s,k} with gap at most k^{(1-ε)s} must use k^{Ω(εs)} bits of memory. The same holds for the relaxed objective |L(A(t)) △ K| <= k^{(1-ε)s}.",
+      "statement_summary": "For every ε in (0, 1] there is a threshold s₀(ε) such that, for s >= s₀(ε), any algorithm generating in the limit from C_{s,k} with gap at most k^{(1-ε)s} must use k^{Ω(εs)} bits of memory, with an absolute Ω-constant. The same holds for the relaxed objective |L(A(t)) △ K| <= k^{(1-ε)s}. The printed 'for any ε > 0' and the form without a threshold are false (Lean probes theorem_4_any_eps_false and theorem_4_needs_large_s).",
       "source_refs": [
         {
           "edition": "arxiv-2606-25777-v1",
@@ -756,7 +767,7 @@
       ],
       "source_assessment": {
         "status": "corrected",
-        "notes": "With an absolute Ω-constant, 'for any ε > 0' fails for large ε: for ε > 1 the hypothesis says Δ = 0, which the exponential-space identifier achieves with (k + 1)^{O(s)} bits, below k^{cεs} once cε exceeds the exponent's constant. This is argued in the PaperMap, not refuted in Lean. The theorem is read for ε in (0, 1] (Level 1 decision, 9 December 2026), the meaningful range: ε = 1 already means Δ <= 1. The derivation on p. 13 halves 'εs - 3' to 'εs/2 - 3' instead of 'εs/2 - 3/2' (-7/2 with the corrected -7 of Lemma 12), and 'm(s) =' should read 'm(s) + 1 >='; the asymptotic claim is unaffected."
+        "notes": "With an absolute Ω-constant, 'for any ε > 0' fails for large ε: for ε > 1 the hypothesis says Δ = 0, which the exponential-space identifier achieves with (k + 1)^{O(s)} bits, below k^{cεs} once cε exceeds the exponent's constant. This is refuted in Lean (Probe 1, theorem_4_any_eps_false). The theorem is read for ε in (0, 1] (Level 1 decision, 9 December 2026), the meaningful range: ε = 1 already means Δ <= 1. The derivation on p. 13 halves 'εs - 3' to 'εs/2 - 3' instead of 'εs/2 - 3/2' (-7/2 with the corrected -7 of Lemma 12), and 'm(s) =' should read 'm(s) + 1 >='; the asymptotic claim is unaffected. The form without a threshold s₀ is also false (Probe 2, theorem_4_needs_large_s: at s = 1 the one-state Σ* learner identifies C_{1,k} with 0 bits)."
       },
       "result_kinds": [
         "lower-bound",
@@ -779,7 +790,7 @@
         "coverage": "full",
         "disposition": "maintained",
         "reason_codes": [],
-        "notes": "Lean proves both parts with an absolute c = 1/4 and s >= s₀(ε) = ceil(20/ε), with s₀ independent of k, by Lemma 12 and its relaxed form with n = m + 1, p = ceil(εs/4) + 1 and ℓ = floor((1 - ε)s) + 1. Real exponents use Real.rpow. Memory counts persistent states between symbols, so the bound applies to the paper's learners.",
+        "notes": "Lean proves both parts with an absolute c = 1/4 and s >= s₀(ε) = ceil(20/ε), with s₀ independent of k, by Lemma 12 and its relaxed form with n = m + 1, p = ceil(εs/4) + 1 and ℓ = floor((1 - ε)s) + 1. Real exponents use Real.rpow. Memory counts persistent states between symbols, so the bound applies to the paper's learners. The reading ε in (0, 1], s >= s₀(ε) is forced: the literal 'any ε > 0' form (Probe 1) and the threshold-free form (Probe 2) are false in Lean, and the hypotheses of the theorem can be met (Probe 3). The refutations are not coverage.",
         "components": [
           {
             "id": "hallucination-free-objective",
@@ -837,6 +848,50 @@
             "computability": "classical-semantic-transitions",
             "output": "dfa-with-fin-states"
           }
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Probes.theorem_4_any_eps_false",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Lean refutation of the literal printed form (not coverage). Theorem 4 over all ε > 0 with an absolute c is false: for large ε the hypothesis says Δ = 0, which the exponential-space identifier achieves with (k + 1)^{c' s} bits."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Probes.theorem_4_needs_large_s",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Lean refutation of the literal printed form (not coverage). Theorem 4 for all s >= 1 (no threshold s₀) is false: the one-state Σ* learner identifies C_{1,k} with 0 bits."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Probes.theorem_4_hypotheses_satisfiable",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Non-vacuity: for every ε and s >= 1 some learner meets all hypotheses of theorem_4."
+        },
+        {
+          "declaration": "GenLimit.SpaceEfficientGeneration.Probes.theorem_4_symmDiff_hypotheses_satisfiable",
+          "module": "GenLimit.Paper35_SpaceEfficientGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-25777-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Non-vacuity for theorem_4_symmDiff."
         }
       ],
       "relations": [
@@ -2308,7 +2363,7 @@
       "id": "claim:fppss26:base-automaton-size",
       "kind": "claim",
       "title": "Base(i, q) has a DFA with at most 2p + ℓ + 5 states",
-      "statement_summary": "The target Base(i, q) of the reduction, the code strings outside the blocks of coordinate i together with the block L_{map(i, q)} and 0Σ*, is recognized by a DFA with at most 2p + ℓ + 5 states (Figure 1).",
+      "statement_summary": "The target Base(i, q) of the reduction is the set of all code strings except those of the block L_{map(i, q)} (so it contains the other blocks of coordinate i and does not contain L_{map(i, q)}), together with 0Σ*; it is recognized by a DFA with at most 2p + ℓ + 5 states (Figure 1).",
       "source_refs": [
         {
           "edition": "arxiv-2606-25777-v1",
