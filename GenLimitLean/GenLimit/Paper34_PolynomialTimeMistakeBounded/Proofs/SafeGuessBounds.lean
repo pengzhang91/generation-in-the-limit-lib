@@ -36,7 +36,41 @@ theorem versionSpaceGuess_mistakes_le_of_rank [DecidableEq α] {F : Generic.Lang
       y ∉ commonCore F S → r S < r (insert y S))
     (hbound : ∀ L ∈ F, ∀ S : Finset α, S.Nonempty → (↑S : Set α) ⊆ L → r S ≤ R) :
     MistakeBoundedOn G F (R + 1) := by
-  sorry
+  classical
+  intro L hL x m hx
+  refine (Results.versionSpaceGuess_mistakes_le_exhausted hG hL hx).trans ?_
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · simp
+  let E : ℕ → Prop := fun i => commonCore F (sample x i) ⊆ ↑(sample x i)
+  show ((Finset.range m).filter E).card ≤ R + 1
+  have hne : ∀ i, 1 ≤ i → (sample x i).Nonempty := by
+    intro i hi
+    refine ⟨x 0, ?_⟩
+    rw [mem_sample_iff]
+    exact ⟨0, hi, rfl⟩
+  have hsub : (Finset.range m).filter E ⊆ insert 0 ((Finset.Ico 1 m).filter E) := by
+    intro i hi
+    rw [Finset.mem_filter, Finset.mem_range] at hi
+    by_cases h0 : i = 0
+    · simp [h0]
+    · apply Finset.mem_insert_of_mem
+      rw [Finset.mem_filter, Finset.mem_Ico]
+      exact ⟨⟨by omega, hi.1⟩, hi.2⟩
+  have hcard := (Finset.card_le_card hsub).trans (Finset.card_insert_le _ _)
+  have h13 := card_filter_add_le_of_rank E (fun i => r (sample x i)) (a := 1) (b := m) hm
+    (fun i h1 h2 => hmono L hL _ _ (hne i h1) (sample_mono (Nat.le_succ i))
+      (listsExactly_sample_subset hx (by omega)))
+    (fun i h1 h2 hE => by
+      have hxi := listsExactly_mem hx h2
+      have hxs := listsExactly_not_mem_sample hx h2
+      have := hstrict L hL (sample x i) (x i) (hne i h1) (listsExactly_sample_subset hx h2.le)
+        hxi (fun hc => hxs (Finset.mem_coe.1 (hE hc)))
+      show r (sample x i) < r (sample x (i + 1))
+      rw [sample_succ_eq_insert]
+      exact this)
+  beta_reduce at h13
+  have hb := hbound L hL (sample x m) (hne m hm) (listsExactly_sample_subset hx le_rfl)
+  omega
 
 /-! ## Proposition 7: conjunctions of literals -/
 

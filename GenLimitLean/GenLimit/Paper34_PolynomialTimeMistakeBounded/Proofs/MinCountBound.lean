@@ -88,7 +88,16 @@ theorem exists_mem_maximalUnseen_not_mem {x : Generic.Stream (Word n)} {t t' : �
     (hcr : UpClosedSample (sample x t)) (hcr' : UpClosedSample (sample x t'))
     (hnew : x t ∉ sample x t) :
     ∃ w ∈ maximalUnseen (sample x t), w ∉ maximalUnseen (sample x t') := by
-  sorry
+  classical
+  obtain ⟨w, hxw, hw⟩ := (Set.toFinite {y : Word n | y ∉ sample x t}).exists_le_maximal
+    (a := x t) hnew
+  refine ⟨w, ?_, ?_⟩
+  · simp only [maximalUnseen, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact hw
+  · have hxt' : x t ∈ sample x t' := mem_sample_iff.2 ⟨t, htt', rfl⟩
+    have hw' : w ∈ sample x t' := hcr' hxw hxt'
+    simp only [maximalUnseen, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact fun h => h.1 hw'
 
 /-- MC5'. A word that enters `M` after the crucial moment `t` and before the next
 crucial moment `t'` has never been output at a crucial moment. -/
@@ -97,7 +106,22 @@ theorem crucialUses_eq_zero_of_new {G : Generic.Generator (Word n)} (hG : MinCou
     (hnone : ∀ j, t < j → j < t' → ¬ UpClosedSample (sample x j)) {w : Word n}
     (hw' : w ∈ maximalUnseen (sample x t')) (hw : w ∉ maximalUnseen (sample x t)) :
     crucialUses G x t' w = 0 := by
-  sorry
+  classical
+  unfold crucialUses
+  rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  intro j hj ⟨hjc, hjo⟩
+  rw [Finset.mem_range] at hj
+  have hjt : j ≤ t := by
+    by_contra h
+    exact hnone j (by omega) hj hjc
+  have hw'' : w ∉ sample x t' := (Finset.mem_filter.1 hw').2.1
+  have hex : ∃ y, y ∉ sample x j := ⟨w, fun h => hw'' (sample_mono (by omega) h)⟩
+  have hmax := ((hG x j).2 hjc hex).1
+  rw [hjo] at hmax
+  have hwj : w ∈ maximalUnseen (sample x j) := by
+    simp only [maximalUnseen, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact hmax
+  exact hw (mem_maximalUnseen_of_le hjt hwj (fun h => hw'' (sample_mono (by omega) h)))
 
 /-- MC6. The counters at the crucial moments of a play form a play of the game
 with numbers: the board at the `k`-th crucial moment `τ k` is the multiset of
@@ -127,7 +151,32 @@ theorem mistakes_le_sum_crucialUses {G : Generic.Generator (Word n)} (hG : MinCo
     {L : Generic.Language (Word n)} (hL : IsUpperSet L) {x : Generic.Stream (Word n)} {m : ℕ}
     (hx : ListsExactly x L m) :
     mistakes G L x m ≤ ∑ w ∈ (Set.toFinite (maxterms L)).toFinset, crucialUses G x m w := by
-  sorry
+  classical
+  have h1 := mistakes_le_card_filter (G := G) (L := L) (x := x) (m := m)
+    (fun i => UpClosedSample (sample x i) ∧ ¬ Generic.CorrectAt G L x i) (fun i hi hP => by
+      by_cases hup : UpClosedSample (sample x i)
+      · by_contra hc
+        exact hP ⟨hup, hc⟩
+      · exact minCountRule_correctAt_of_not_upClosed hG hL hx hi hup)
+  refine h1.trans ?_
+  have hsub : (Finset.range m).filter (fun i => UpClosedSample (sample x i) ∧ ¬ Generic.CorrectAt G L x i) ⊆
+      (Set.toFinite (maxterms L)).toFinset.biUnion
+        (fun w => (Finset.range m).filter fun j => UpClosedSample (sample x j) ∧ output G x j = w) := by
+    intro i hi
+    rw [Finset.mem_filter] at hi
+    rw [Finset.mem_biUnion]
+    refine ⟨output G x i, ?_, ?_⟩
+    · rw [Set.Finite.mem_toFinset]
+      exact minCountRule_output_mem_maxterms hG hx (Finset.mem_range.1 hi.1) hi.2.1 hi.2.2
+    · rw [Finset.mem_filter]
+      exact ⟨hi.1, hi.2.1, rfl⟩
+  refine (Finset.card_le_card hsub).trans ?_
+  refine Finset.card_biUnion_le.trans ?_
+  apply le_of_eq
+  apply Finset.sum_congr rfl
+  intro w _
+  unfold crucialUses
+  congr
 
 /-- MC9. A listing of a language of words of length `n` has at most `2ⁿ` rounds. -/
 theorem listsExactly_le_two_pow {L : Generic.Language (Word n)} {x : Generic.Stream (Word n)}
