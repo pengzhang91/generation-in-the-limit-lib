@@ -110,6 +110,163 @@ theorem feedbackMGeneratable_of_subfamilies [Nonempty α] (F : Finset (Set α))
     (hF : ∀ L ∈ F, L.Infinite) (f m : ℕ)
     (hsub : ∀ C' ⊆ F, C'.card = F.card - f → MGeneratable (C' : Set (Set α)) m) :
     FeedbackMGeneratable (F : Set (Set α)) f m := by
-  sorry
+  let alive : List (QueryRecord α) → Finset (Set α) := fun tr =>
+    F.filter fun L => ∀ r ∈ tr, (r.answer = true ↔ r.query ∈ L)
+  have halive_sub : ∀ tr, alive tr ⊆ F := fun tr => Finset.filter_subset _ _
+  have hsep : ∀ tr : List (QueryRecord α), 2 ≤ (alive tr).card →
+      ∃ x : α, ∃ L₁ ∈ alive tr, ∃ L₂ ∈ alive tr, (x ∈ L₁ ↔ x ∉ L₂) := by
+    intro tr h
+    obtain ⟨L₁, h₁, L₂, h₂, hne⟩ := Finset.one_lt_card.mp h
+    have : ∃ x, ¬ (x ∈ L₁ ↔ x ∈ L₂) := by
+      by_contra hc
+      push_neg at hc
+      exact hne (Set.ext hc)
+    obtain ⟨x, hx⟩ := this
+    exact ⟨x, L₁, h₁, L₂, h₂, by tauto⟩
+  let sepQ : List (QueryRecord α) → Option α := fun tr =>
+    if h : 2 ≤ (alive tr).card then some (hsep tr h).choose else none
+  have hGsub : ∀ C' : Finset (Set α), ∃ G : Finset α → α, C' ⊆ F → C'.card = F.card - f →
+      ∀ L ∈ (C' : Set (Set α)), ∀ X : Finset α, (X : Set α) ⊆ L → m ≤ X.card →
+        G X ∈ L \ (X : Set α) := by
+    intro C'
+    by_cases h : C' ⊆ F ∧ C'.card = F.card - f
+    · obtain ⟨G, hG⟩ := hsub C' h.1 h.2
+      exact ⟨G, fun _ _ => hG⟩
+    · exact ⟨fun _ => Classical.arbitrary α, fun h1 h2 => absurd ⟨h1, h2⟩ h⟩
+  choose Gs hGs using hGsub
+  have hsup : ∀ A : Finset (Set α), ∃ C' : Finset (Set α), A ⊆ F → A.card ≤ F.card - f →
+      A ⊆ C' ∧ C' ⊆ F ∧ C'.card = F.card - f := by
+    intro A
+    by_cases h : A ⊆ F ∧ A.card ≤ F.card - f
+    · obtain ⟨u, h1, h2, h3⟩ := Finset.exists_subsuperset_card_eq h.1 h.2 (Nat.sub_le _ _)
+      exact ⟨u, fun _ _ => ⟨h1, h2, h3⟩⟩
+    · exact ⟨F, fun h1 h2 => absurd ⟨h1, h2⟩ h⟩
+  choose sup hsupspec using hsup
+  let pick : Finset (Set α) → Finset α → α := fun A X =>
+    if h : (Support.classIntersection (A : Set (Set α)) \ (X : Set α)).Nonempty then h.some
+    else Classical.arbitrary α
+  let G : FeedbackGenerator α :=
+    { query := fun t _ tr => if t = 0 then sepQ tr else none
+      output := fun t xs tr =>
+        if 1 ≤ F.card - f then Gs (sup (alive tr)) (Generic.sequenceSample xs)
+        else pick (alive tr) (Generic.sequenceSample xs) }
+  refine ⟨G, fun K hK stream hs t ht s hts => ?_⟩
+  have htruth : ∀ t' (xs : Fin t' → α) n tr, (∀ r ∈ tr, (r.answer = true ↔ r.query ∈ K)) →
+      ∀ r ∈ queryPhase G K t' xs n tr, (r.answer = true ↔ r.query ∈ K) := by
+    intro t' xs n
+    induction n with
+    | zero => intro tr h; simpa [queryPhase] using h
+    | succ n ih =>
+      intro tr h
+      simp only [queryPhase]
+      cases G.query t' xs tr with
+      | none => exact h
+      | some q =>
+        apply ih
+        intro r hr
+        rcases List.mem_append.mp hr with hr | hr
+        · exact h r hr
+        · rw [List.mem_singleton] at hr
+          subst hr
+          simp [NoiseLossFeedback.membershipAnswer]
+  have hcount : ∀ xs : Fin 0 → α, ∀ n tr,
+      (alive (queryPhase G K 0 xs n tr)).card ≤ 1 ∨
+        (alive (queryPhase G K 0 xs n tr)).card + n ≤ (alive tr).card := by
+    intro xs n
+    induction n with
+    | zero => intro tr; right; simp [queryPhase]
+    | succ n ih =>
+      intro tr
+      by_cases h2 : 2 ≤ (alive tr).card
+      · have hq : G.query 0 xs tr = some (hsep tr h2).choose := by simp [G, sepQ, h2]
+        simp only [queryPhase, hq]
+        obtain ⟨L₁, h₁, L₂, h₂, hx⟩ := (hsep tr h2).choose_spec
+        have hsub' : alive (tr ++ [⟨0, (hsep tr h2).choose,
+            NoiseLossFeedback.membershipAnswer K (hsep tr h2).choose⟩]) ⊆ alive tr := by
+          intro L hL
+          simp only [alive, Finset.mem_filter] at hL ⊢
+          exact ⟨hL.1, fun r hr => hL.2 r (List.mem_append_left _ hr)⟩
+        have hlt : (alive (tr ++ [⟨0, (hsep tr h2).choose,
+            NoiseLossFeedback.membershipAnswer K (hsep tr h2).choose⟩])).card <
+            (alive tr).card := by
+          apply Finset.card_lt_card
+          refine ⟨hsub', fun hsup' => ?_⟩
+          have hrec : ∀ L ∈ alive tr, (NoiseLossFeedback.membershipAnswer K
+              (hsep tr h2).choose = true ↔ (hsep tr h2).choose ∈ L) := by
+            intro L hL
+            have hL' := (Finset.mem_filter.mp (hsup' hL)).2
+            exact hL' _ (List.mem_append_right _ (List.mem_singleton_self _))
+          have e1 := hrec L₁ h₁
+          have e2 := hrec L₂ h₂
+          tauto
+        have := ih (tr ++ [⟨0, (hsep tr h2).choose,
+            NoiseLossFeedback.membershipAnswer K (hsep tr h2).choose⟩])
+        omega
+      · have hq : G.query 0 xs tr = none := by simp [G, sepQ, h2]
+        simp only [queryPhase, hq]
+        left
+        omega
+  have hconst : ∀ s', transcript G f K stream s' = transcript G f K stream 0 := by
+    intro s'
+    induction s' with
+    | zero => rfl
+    | succ s' ih =>
+      rw [← ih]
+      simp only [transcript]
+      generalize f - (transcript G f K stream s').length = n
+      cases n with
+      | zero => rfl
+      | succ n => simp [queryPhase, G]
+  set tr := transcript G f K stream s with htr
+  have htr0 : tr = queryPhase G K 0 (fun i => stream i) f [] := by
+    rw [htr, hconst s]
+    rfl
+  have hKalive : K ∈ alive tr := by
+    simp only [alive, Finset.mem_filter]
+    refine ⟨hK, ?_⟩
+    rw [htr0]
+    exact htruth 0 _ f [] (by simp)
+  have hcnt : (alive tr).card ≤ 1 ∨ (alive tr).card + f ≤ F.card := by
+    have h := hcount (fun i => stream i) f []
+    have hF0 : alive [] = F := by
+      simp [alive]
+    rw [hF0] at h
+    rw [htr0]
+    exact h
+  have hsamp : (Generic.sample stream s : Set α) ⊆ K :=
+    fun x hx => Generic.mem_language_of_mem_sample_of_presents hs hx
+  have hc : m ≤ (Generic.sample stream s).card :=
+    ht ▸ Finset.card_le_card (Generic.sample_mono hts)
+  have hout : feedbackOutput G f K stream s =
+      if 1 ≤ F.card - f then Gs (sup (alive tr)) (Generic.sample stream s)
+      else pick (alive tr) (Generic.sample stream s) := by
+    simp only [feedbackOutput, G, Generic.sequenceSample_prefix, htr]
+  rw [hout]
+  split_ifs with h1
+  · have hle : (alive tr).card ≤ F.card - f := by omega
+    obtain ⟨hAC, hCF, hCc⟩ := hsupspec (alive tr) (halive_sub tr) hle
+    exact hGs _ hCF hCc K (hAC hKalive) _ hsamp hc
+  · have hle1 : (alive tr).card ≤ 1 := by
+      rcases hcnt with h | h
+      · exact h
+      · have := Finset.card_pos.mpr ⟨K, hKalive⟩
+        omega
+    have hsingle : alive tr = {K} := by
+      apply Finset.eq_singleton_iff_unique_mem.mpr
+      refine ⟨hKalive, fun L hL => ?_⟩
+      exact Finset.card_le_one.mp hle1 L hL K hKalive
+    have hI : Support.classIntersection ((alive tr : Finset (Set α)) : Set (Set α)) = K := by
+      rw [hsingle]
+      ext x
+      simp [Support.classIntersection]
+    have hne : (Support.classIntersection ((alive tr : Finset (Set α)) : Set (Set α)) \
+        (Generic.sample stream s : Set α)).Nonempty := by
+      rw [hI]
+      exact ((hF K hK).diff (Generic.sample stream s).finite_toSet).nonempty
+    have hpick : pick (alive tr) (Generic.sample stream s) = hne.some := by
+      simp only [pick, dif_pos hne]
+    rw [hpick]
+    have hm := hne.some_mem
+    exact ⟨hm.1 K hKalive, hm.2⟩
 
 end GenLimit.SampleComplexityNPF.Proofs

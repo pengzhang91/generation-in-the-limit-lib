@@ -400,7 +400,16 @@ theorem theorem_5 (F : Finset (Set α)) (hF : ∀ L ∈ F, L.Infinite) (f : ℕ)
     (hB : ∀ C' ⊆ F, C'.card = F.card - f → MGeneratable (C' : Set (Set α)) (B C')) :
     FeedbackMGeneratable (F : Set (Set α)) f
       ((F.powerset.filter fun C' => C'.card = F.card - f).sup B) := by
-  sorry
+  haveI : Nonempty α := by
+    rcases F.eq_empty_or_nonempty with rfl | ⟨L, hL⟩
+    · obtain ⟨G, -⟩ := hB ∅ (Finset.empty_subset _) (by simp)
+      exact ⟨G ∅⟩
+    · exact ⟨(hF L hL).nonempty.some⟩
+  apply Proofs.feedbackMGeneratable_of_subfamilies F hF f
+  intro C' hC' hcard
+  exact Proofs.mGeneratable_mono
+    (Finset.le_sup (Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hC', hcard⟩))
+    (hB C' hC' hcard)
 
 end Feedback
 
@@ -476,7 +485,11 @@ theorem theorem_14 {σ : Type} [Fintype σ] (hσ : 2 ≤ Fintype.card σ)
     (F : Finset (Set (List σ))) (s f : ℕ) (hinf : ∀ L ∈ F, L.Infinite)
     (hnfa : ∀ L ∈ F, Automata.NFAAtMost s L) (hf : f + 1 < F.card) :
     FeedbackMGeneratable (F : Set (Set (List σ))) f (Fintype.card σ ^ (s ^ (F.card - f))) := by
-  sorry
+  have key := theorem_5 F hinf f (fun _ => Fintype.card σ ^ (s ^ (F.card - f)))
+    (fun C' hC' hcard => by
+      have := Automata.regular_upper hσ C' s (fun L hL => hnfa L (hC' hL))
+      rwa [hcard] at this)
+  exact feedbackMGeneratable_mono (Finset.sup_le fun _ _ => le_rfl) key
 
 /-- Theorem 15 (p. 25): LTT languages of size at most `s` and `f < |C| - 1`
 give the feedback bound `|Σ|^{3r(r²+1)²}` with `r = s(|C| - f)`. -/
@@ -486,7 +499,12 @@ theorem theorem_15 {σ : Type} [Fintype σ] (hσ : 2 ≤ Fintype.card σ)
     FeedbackMGeneratable (F : Set (Set (List σ))) f
       (Fintype.card σ ^
         (3 * (s * (F.card - f)) * ((s * (F.card - f)) ^ 2 + 1) ^ 2)) := by
-  sorry
+  have key := theorem_5 F hinf f
+    (fun _ => Fintype.card σ ^ (3 * (s * (F.card - f)) * ((s * (F.card - f)) ^ 2 + 1) ^ 2))
+    (fun C' hC' hcard => by
+      have := LTT.profile_upper hσ C' s (fun L hL => hltt L (hC' hL))
+      rwa [hcard] at this)
+  exact feedbackMGeneratable_mono (Finset.sup_le fun _ _ => le_rfl) key
 
 /-- Theorem 16 (p. 25): PONFAs with at most `s` states and `f < |C| - 1` give
 the feedback bound `|Σ|^{(|C|-f)(s-1)+1}`. -/
@@ -495,6 +513,10 @@ theorem theorem_16 {σ : Type} [Fintype σ] (hσ : 2 ≤ Fintype.card σ)
     (hpo : ∀ L ∈ F, POAtMost s L) (hf : f + 1 < F.card) :
     FeedbackMGeneratable (F : Set (Set (List σ))) f
       (Fintype.card σ ^ ((F.card - f) * (s - 1) + 1)) := by
-  sorry
+  have key := theorem_5 F hinf f (fun _ => Fintype.card σ ^ ((F.card - f) * (s - 1) + 1))
+    (fun C' hC' hcard => by
+      have := theorem_2 hσ C' s (fun L hL => hinf L (hC' hL)) (fun L hL => hpo L (hC' hL))
+      rwa [hcard] at this)
+  exact feedbackMGeneratable_mono (Finset.sup_le fun _ _ => le_rfl) key
 
 end GenLimit.SampleComplexityNPF.Results
