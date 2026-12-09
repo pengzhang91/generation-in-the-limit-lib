@@ -1,5 +1,6 @@
 import GenLimit.Paper35_SpaceEfficientGeneration.Proofs.Lemma9
 import GenLimit.Paper35_SpaceEfficientGeneration.Proofs.Orders
+import GenLimit.Paper35_SpaceEfficientGeneration.Proofs.Transport
 
 /-!
 # P35 proofs: the upper bounds (Theorems 3 and 10, exponential-space and unary
@@ -307,6 +308,7 @@ theorem exists_traversal_learner (s : ℕ) (hs : 1 ≤ s) (rule : Prop → Prop 
     rw [hmem, finProd_lang, lengthAtLeastDFA_lang]
     rfl
 
+omit [DecidableEq σ] in
 /-- U9. Theorem 10 learner, with its memory count. -/
 theorem theorem10_core (s : ℕ) (hs : 1 ≤ s) :
     ∃ (Mem : Type) (_ : Fintype Mem) (A : StreamingLearner σ Mem),
@@ -329,6 +331,7 @@ theorem theorem10_core (s : ℕ) (hs : 1 ≤ s) :
     push_neg at hlen
     exact hxnot ⟨(hL x (by omega)).mpr hxK, by omega⟩
 
+omit [DecidableEq σ] in
 /-- U10. The full-breadth learner, with its memory count. -/
 theorem fullBreadth_core (s : ℕ) (hs : 1 ≤ s) :
     ∃ (Mem : Type) (_ : Fintype Mem) (A : StreamingLearner σ Mem),
@@ -354,6 +357,7 @@ theorem fullBreadth_core (s : ℕ) (hs : 1 ≤ s) :
       exact hxK ((hL x (by omega)).mp hxL)
     · omega
 
+omit [DecidableEq σ] in
 /-- U11. The identifier (traversal plus short-string buffer), with its memory
 count. -/
 theorem identification_core (s : ℕ) (hs : 1 ≤ s) :
@@ -362,30 +366,164 @@ theorem identification_core (s : ℕ) (hs : 1 ≤ s) :
           (2 ^ (∑ i ∈ Finset.range (2 * s - 1), Fintype.card σ ^ i) *
             ((∑ i ∈ Finset.range (2 * s - 1), Fintype.card σ ^ i) + 1)) ∧
         A.IdentifiesInLimit (dfaClass σ s) := by
-  sorry
+  classical
+  obtain ⟨N, dfas, hN, hsurj, hsort⟩ := exists_sorted_enumeration (σ := σ) s hs
+  set k := Fintype.card σ with hkdef
+  let e : σ ≃ Fin k := Fintype.equivFin σ
+  let n := 2 * s - 2
+  haveI hfs : Fintype (Short (Fin k) n) := Fintype.ofFinite _
+  let T₀ := traversalLearner (fun i => toFin (dfas i)) (fun i => toFin (dfas i))
+  let B₀ := learnerComap e (bufferLearner (σ := Fin k) n (toFin (dfas 0) |> finDFAComap e.symm))
+  let long : Fin (N + 1) → FinDFA σ := fun i =>
+    finProd (toFin (dfas i)) (lengthAtLeastDFA σ (2 * s - 1)) (fun a b => a ∧ b)
+  let hyp : (Σ i : Fin (N + 1), Fin (toFin (dfas i)).size) ×
+      (Set (Short (Fin k) n) × Option (Short (Fin k) n)) → FinDFA σ := fun m =>
+    finDFAOf (productDFA (long m.1.1).dfa (dfaComap e (shortSetDFA n m.2.1)) (fun a b => a ∨ b))
+  let A := pairLearner T₀ B₀ hyp
+  have hShort : Nat.card (Short (Fin k) n) = ∑ i ∈ Finset.range (2 * s - 1), k ^ i := by
+    have h1 : Nat.card (Short (Fin k) n) = (shortStrings (Fin k) n).ncard :=
+      Nat.card_coe_set_eq _
+    rw [h1, Set.ncard_def, encard_shortStrings, ENat.toNat_coe, Fintype.card_fin]
+    rw [show n + 1 = 2 * s - 1 by omega]
+  have hShort' : Fintype.card (Short (Fin k) n) = ∑ i ∈ Finset.range (2 * s - 1), k ^ i := by
+    rw [← Nat.card_eq_fintype_card, hShort]
+  refine ⟨_, inferInstance, A, ?_, ?_⟩
+  · rw [Fintype.card_prod, Fintype.card_prod, Fintype.card_set, Fintype.card_option, hShort',
+      Fintype.card_sigma]
+    simp only [toFin, Fintype.card_fin, Finset.sum_const, Finset.card_univ]
+    rw [hN]
+    simp [mul_assoc]
+  · intro K hK stream hP
+    obtain ⟨T, f, hTf⟩ := traversal_converges dfas hsurj hsort (fun i => toFin (dfas i)) hK hP
+    -- every short target string has been seen by some time T'
+    have hF : (K ∩ shortStrings σ n).Finite := (shortStrings_finite σ n).subset Set.inter_subset_right
+    have hseen : ∀ x ∈ K ∩ shortStrings σ n, ∃ j, stream j = x := by
+      intro x hx
+      have : x ∈ Set.range stream := by rw [hP]; exact hx.1
+      exact this
+    choose! idx hidx using hseen
+    let T' := hF.toFinset.sup (fun x => idx x + 1)
+    have hT' : ∀ x ∈ K ∩ shortStrings σ n, idx x < T' := by
+      intro x hx
+      exact Nat.lt_of_lt_of_le (Nat.lt_succ_self _)
+        (Finset.le_sup (f := fun x => idx x + 1) (hF.mem_toFinset.mpr hx))
+    refine ⟨max T T', fun t ht => ?_⟩
+    have hmem : A.memoryAt stream t = (T₀.memoryAt stream t, B₀.memoryAt stream t) :=
+      pairLearner_memoryAt T₀ B₀ hyp stream t
+    have hB : B₀.memoryAt stream t =
+        ({x | ∃ j < t, (List.map e ∘ stream) j = x.1}, some (shortNil n)) := by
+      rw [learnerComap_memoryAt, bufferLearner_memoryAt]
+    have hidxf := (hTf t (le_of_max_le_left ht))
+    show (hyp (A.memoryAt stream t)).lang = K
+    have hf' : (T₀.memoryAt stream t).1 = f := hidxf.1
+    rw [hmem, hB, finDFAOf_lang, langOf_productDFA]
+    ext x
+    simp only [Set.mem_setOf_eq]
+    have hlong : x ∈ langOf (long (T₀.memoryAt stream t).1).dfa ↔
+        x ∈ langOf (dfas f) ∧ 2 * s - 1 ≤ x.length := by
+      rw [hf']
+      change x ∈ (long f).lang ↔ _
+      simp only [long, finProd_lang, lengthAtLeastDFA_lang]
+      rfl
+    refine (or_congr hlong Iff.rfl).trans ?_
+    rw [langOf_dfaComap, Set.mem_preimage, langOf_shortSetDFA]
+    constructor
+    · rintro (⟨hxL, hxlen⟩ | ⟨y, ⟨j, hj, hjy⟩, hyx⟩)
+      · exact (hidxf.2 x hxlen).mp hxL
+      · have h1 : List.map e (stream j) = List.map e x := by
+          simp only [Function.comp] at hjy
+          rw [hjy, hyx]
+        have h2 : stream j = x := (List.map_injective_iff.mpr e.injective) h1
+        rw [← h2, ← hP]
+        exact ⟨j, rfl⟩
+    · intro hxK
+      by_cases hxlen : 2 * s - 1 ≤ x.length
+      · exact Or.inl ⟨(hidxf.2 x hxlen).mpr hxK, hxlen⟩
+      · have hxs : x ∈ K ∩ shortStrings σ n := ⟨hxK, by simp only [shortStrings, Set.mem_setOf_eq]; omega⟩
+        refine Or.inr ⟨⟨List.map e x, by simp only [List.length_map]; omega⟩,
+          ⟨idx x, ?_, ?_⟩, rfl⟩
+        · have := hT' x hxs
+          omega
+        · simp only [Function.comp]
+          rw [hidx x hxs]
 
 end Learners
 
 section Arithmetic
 
+/-- U12'. The common estimate: `s^{ks} s 2^s s · 2^C (C + 1) ≤ 2^{s·ks + 3s + 2C}`. -/
+theorem traversal_buffer_le (k s C : ℕ) :
+    s ^ (k * s) * s * 2 ^ s * s * (2 ^ C * (C + 1)) ≤ 2 ^ (s * (k * s) + 3 * s + 2 * C) := by
+  have hs2 : s ≤ 2 ^ s := Nat.lt_two_pow_self.le
+  have hC2 : C + 1 ≤ 2 ^ C := Nat.lt_two_pow_self
+  have h1 : s ^ (k * s) ≤ 2 ^ (s * (k * s)) := by
+    rw [pow_mul 2 s (k * s)]
+    exact Nat.pow_le_pow_left hs2 _
+  calc s ^ (k * s) * s * 2 ^ s * s * (2 ^ C * (C + 1))
+      ≤ 2 ^ (s * (k * s)) * 2 ^ s * 2 ^ s * 2 ^ s * (2 ^ C * 2 ^ C) := by gcongr
+    _ = 2 ^ (s * (k * s) + 3 * s + 2 * C) := by ring
+
 /-- U12. Bit count of the traversal: `(N + 1) s ≤ 2^{4 (s(k+1))^4}`. -/
 theorem traversal_bits (k s : ℕ) :
     s ^ (k * s) * s * 2 ^ s * s ≤ 2 ^ (4 * (s * (k + 1)) ^ 4) := by
-  sorry
+  have h0 := traversal_buffer_le k s 0
+  simp only [pow_zero, zero_add, mul_one, mul_zero, add_zero] at h0
+  refine h0.trans (Nat.pow_le_pow_right (by norm_num) ?_)
+  have hx : s ≤ s * (k + 1) := Nat.le_mul_of_pos_right s (by omega)
+  have h3 : s * (k * s) ≤ (s * (k + 1)) * (s * (k + 1)) := by nlinarith
+  rcases Nat.eq_zero_or_pos (s * (k + 1)) with h0' | hpos
+  · have : s = 0 := by omega
+    subst this
+    simp
+  · have h5 : (s * (k + 1)) ^ 2 ≤ (s * (k + 1)) ^ 4 := Nat.pow_le_pow_right hpos (by norm_num)
+    have h6 : (s * (k + 1)) ^ 1 ≤ (s * (k + 1)) ^ 4 := Nat.pow_le_pow_right hpos (by norm_num)
+    rw [pow_two] at h5
+    rw [pow_one] at h6
+    omega
 
 /-- U13. Bit count of the identifier: at most `2^{(k+1)^{8s}}` states. -/
 theorem identification_bits (k s : ℕ) (hk : 1 ≤ k) (hs : 1 ≤ s) :
     s ^ (k * s) * s * 2 ^ s * s *
         (2 ^ (∑ i ∈ Finset.range (2 * s - 1), k ^ i) *
           ((∑ i ∈ Finset.range (2 * s - 1), k ^ i) + 1)) ≤ 2 ^ ((k + 1) ^ (8 * s)) := by
-  sorry
+  refine (traversal_buffer_le k s _).trans (Nat.pow_le_pow_right (by norm_num) ?_)
+  have hK : 2 ≤ k + 1 := by omega
+  have hsK : s ≤ (k + 1) ^ s := (Nat.lt_pow_self (by omega)).le
+  have hC : ∑ i ∈ Finset.range (2 * s - 1), k ^ i ≤ (k + 1) ^ (2 * s - 2) := by
+    have := geom_sum_le_succ_pow k (2 * s - 2)
+    rwa [show 2 * s - 2 + 1 = 2 * s - 1 by omega] at this
+  have e1 : s * (k * s) ≤ (k + 1) ^ (2 * s + 1) := by
+    calc s * (k * s) ≤ (k + 1) ^ s * ((k + 1) * (k + 1) ^ s) := by
+          gcongr
+          omega
+      _ = (k + 1) ^ (2 * s + 1) := by ring
+  have hp1 : (k + 1) ^ s ≤ (k + 1) ^ (2 * s + 1) := Nat.pow_le_pow_right (by omega) (by omega)
+  have hp2 : (k + 1) ^ (2 * s - 2) ≤ (k + 1) ^ (2 * s + 1) :=
+    Nat.pow_le_pow_right (by omega) (by omega)
+  have h8 : 8 ≤ (k + 1) ^ 3 := by
+    calc 8 = 2 ^ 3 := by norm_num
+      _ ≤ (k + 1) ^ 3 := Nat.pow_le_pow_left hK 3
+  have e4 : 6 * (k + 1) ^ (2 * s + 1) ≤ (k + 1) ^ (2 * s + 4) := by
+    calc 6 * (k + 1) ^ (2 * s + 1) ≤ (k + 1) ^ 3 * (k + 1) ^ (2 * s + 1) :=
+          Nat.mul_le_mul_right _ (by omega)
+      _ = (k + 1) ^ (2 * s + 4) := by ring
+  have e5 : (k + 1) ^ (2 * s + 4) ≤ (k + 1) ^ (8 * s) := Nat.pow_le_pow_right (by omega) (by omega)
+  omega
 
-/-- U14. Bit count of the unary identifier: at most `2^{7 s^7}` states. -/
+/-- U14. Bit count of the unary identifier: at most `2^{9 s^9}` states. -/
 theorem unary_bits (s : ℕ) (hs : 1 ≤ s) :
     s ^ (1 * s) * s * 2 ^ s * s *
         (2 ^ (∑ i ∈ Finset.range (2 * s - 1), 1 ^ i) *
-          ((∑ i ∈ Finset.range (2 * s - 1), 1 ^ i) + 1)) ≤ 2 ^ (7 * s ^ 7) := by
-  sorry
+          ((∑ i ∈ Finset.range (2 * s - 1), 1 ^ i) + 1)) ≤ 2 ^ (9 * s ^ 9) := by
+  refine (traversal_buffer_le 1 s _).trans (Nat.pow_le_pow_right (by norm_num) ?_)
+  have hC : ∑ i ∈ Finset.range (2 * s - 1), 1 ^ i = 2 * s - 1 := by simp
+  rw [hC]
+  have h1 : s * (1 * s) ≤ s ^ 9 := by
+    rw [one_mul, ← pow_two]; exact Nat.pow_le_pow_right (by omega) (by norm_num)
+  have h2 : s ≤ s ^ 9 := by
+    calc s = s ^ 1 := (pow_one s).symm
+      _ ≤ s ^ 9 := Nat.pow_le_pow_right (by omega) (by norm_num)
+  omega
 
 end Arithmetic
 
