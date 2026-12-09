@@ -110,9 +110,10 @@ theorem theorem_5_16_threshold : ∃ K : ℝ, 0 < K ∧
 surely infinite on every input, and any `η > 0`, there is an
 `(ε, δ + η)`-private algorithm that first samples `K = A(S)` and then
 outputs, almost surely, an infinite subset of `K ∖ Ŝ`. The second stage is a
-Markov kernel `κ S` applied to the first stage's output. -/
+Markov kernel `κ S` applied to the first stage's output. The paper's
+`δ ≥ 0` is explicit here: without it the statement fails when `δ + η ≤ 0`. -/
 theorem theorem_5_17 [Countable X] {n : ℕ} {ε δ : ℝ} (A : SetMechanism X n)
-    (hp : IsPrivate ε δ A) (hinf : ∀ S, A.law S {Z | Z.Infinite} = 1) {η : ℝ} (hη : 0 < η) :
+    (hδ : 0 ≤ δ) (hp : IsPrivate ε δ A) (hinf : ∀ S, A.law S {Z | Z.Infinite} = 1) {η : ℝ} (hη : 0 < η) :
     ∃ (κ : (Fin n → X) → ProbabilityTheory.Kernel (Set X) (Set X)) (B : SetMechanism X n),
       (∀ S, ProbabilityTheory.IsMarkovKernel (κ S)) ∧
       (∀ S, B.law S = (A.law S).bind (κ S)) ∧
