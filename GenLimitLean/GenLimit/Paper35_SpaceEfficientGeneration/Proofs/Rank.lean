@@ -140,11 +140,105 @@ theorem proposition_6_path (r : β → β → Prop) [DecidableRel r] (S : List �
       ∃ l : List β, l.length + 1 = ℓ ∧ (∀ x ∈ l, x ∈ S) ∧ List.IsChain r (C :: (l ++ [D])) := by
   exact pathCheck_iff r S ℓ hℓ C D
 
+theorem foldr_max_ge {L : List ℕ} {x : ℕ} (hx : x ∈ L) : x ≤ L.foldr max 0 := by
+  induction L with
+  | nil => cases hx
+  | cons a L ih =>
+    rw [List.foldr_cons]
+    rcases List.mem_cons.mp hx with rfl | h
+    · exact le_max_left _ _
+    · exact (ih h).trans (le_max_right _ _)
+
+theorem foldr_max_mem (L : List ℕ) : L.foldr max 0 = 0 ∨ L.foldr max 0 ∈ L := by
+  induction L with
+  | nil => left; rfl
+  | cons a L ih =>
+    rw [List.foldr_cons]
+    rcases le_total a (L.foldr max 0) with h | h
+    · rw [max_eq_right h]
+      rcases ih with h' | h'
+      · left; exact h'
+      · right; exact List.mem_cons_of_mem a h'
+    · rw [max_eq_left h]
+      right
+      exact List.mem_cons.mpr (Or.inl rfl)
+
 /-- R5. Proposition 6, correctness of `computeRank`. -/
 theorem proposition_6_computeRank [DecidableEq β] (r : β → β → Prop) [DecidableRel r]
     [IsStrictOrder β r] (S : List β) (hS : S.Nodup) {D : β} (hD : D ∈ S) :
     computeRank r S D = rank r S.toFinset D := by
-  sorry
+  classical
+  let F := (List.range S.length).filter (fun ℓ => S.any fun B => pathCheck r S B D ℓ)
+  let Rset := {ℓ | ∃ l : List β, l.length = ℓ ∧ (∀ x ∈ l, x ∈ S.toFinset) ∧
+    List.IsChain r (l ++ [D])}
+  show F.foldr max 0 = sSup Rset
+  have hmemF : ∀ ℓ, ℓ ∈ F ↔ ℓ < S.length ∧ ∃ B ∈ S, pathCheck r S B D ℓ = true := by
+    intro ℓ
+    simp only [F, List.mem_filter, List.mem_range, List.any_eq_true]
+  have hlen : ∀ l : List β, (∀ x ∈ l, x ∈ S.toFinset) → List.IsChain r (l ++ [D]) →
+      l.length < S.length := by
+    intro l hS' hc
+    have hp := List.isChain_iff_pairwise.mp hc
+    have hnd : (l ++ [D]).Nodup := by
+      refine hp.imp ?_
+      intro x y h e
+      subst e
+      exact irrefl x h
+    have hsub : (l ++ [D]).toFinset ⊆ S.toFinset := by
+      intro x hx
+      rcases List.mem_append.mp (List.mem_toFinset.mp hx) with h | h
+      · exact hS' x h
+      · rw [List.mem_singleton.mp h]; exact List.mem_toFinset.mpr hD
+    have := Finset.card_le_card hsub
+    rw [List.toFinset_card_of_nodup hnd, List.toFinset_card_of_nodup hS] at this
+    simp only [List.length_append, List.length_singleton] at this
+    omega
+  have hiff : ∀ ℓ, 1 ≤ ℓ → (ℓ ∈ Rset ↔ ∃ B ∈ S, pathCheck r S B D ℓ = true) := by
+    intro ℓ hℓ
+    constructor
+    · rintro ⟨l', hl', hS', hc'⟩
+      cases l' with
+      | nil =>
+        simp only [List.length_nil] at hl'
+        omega
+      | cons B l =>
+        refine ⟨B, List.mem_toFinset.mp (hS' B (List.mem_cons.mpr (Or.inl rfl))),
+          (pathCheck_iff r S ℓ hℓ B D).mpr ⟨l, ?_, fun x hx =>
+            List.mem_toFinset.mp (hS' x (List.mem_cons_of_mem B hx)), hc'⟩⟩
+        simp only [List.length_cons] at hl'
+        omega
+    · rintro ⟨B, hB, h⟩
+      obtain ⟨l, hl, hS', hc⟩ := (pathCheck_iff r S ℓ hℓ B D).mp h
+      refine ⟨B :: l, by simp only [List.length_cons]; omega, ?_, hc⟩
+      intro x hx
+      rcases List.mem_cons.mp hx with rfl | hx
+      · exact List.mem_toFinset.mpr hB
+      · exact List.mem_toFinset.mpr (hS' x hx)
+  have hbdd : BddAbove Rset := rank_set_bddAbove r S.toFinset D
+  have h0 : 0 ∈ Rset := ⟨[], rfl, by simp, by simp⟩
+  have hzero : ∀ B, pathCheck r S B D 0 = false := by
+    intro B
+    rw [pathCheck]
+    simp
+  apply le_antisymm
+  · rcases foldr_max_mem F with h | h
+    · rw [h]; exact Nat.zero_le _
+    · obtain ⟨-, B, hB, hp⟩ := (hmemF _).mp h
+      have hpos : 1 ≤ F.foldr max 0 := by
+        by_contra hc
+        push_neg at hc
+        have h00 : F.foldr max 0 = 0 := by omega
+        rw [h00, hzero] at hp
+        cases hp
+      exact le_csSup hbdd ((hiff _ hpos).mpr ⟨B, hB, hp⟩)
+  · apply csSup_le ⟨0, h0⟩
+    intro ℓ hℓ
+    rcases Nat.eq_zero_or_pos ℓ with rfl | hpos
+    · exact Nat.zero_le _
+    · apply foldr_max_ge
+      rw [hmemF]
+      obtain ⟨l, hl, hS', hc⟩ := hℓ
+      exact ⟨hl ▸ hlen l hS' hc, (hiff ℓ hpos).mp ⟨l, hl, hS', hc⟩⟩
 
 /-- R6. Proposition 6, correctness of `rankIteration`. -/
 theorem proposition_6_rankListing (r : β → β → Prop) [DecidableRel r] [IsStrictOrder β r]
