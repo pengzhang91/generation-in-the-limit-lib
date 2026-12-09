@@ -275,7 +275,7 @@
           "notes": "Both directions are proved in full. The only-if direction formalizes the phase construction (least unseen element, then least repetition-free output-changing continuation).",
           "interface": {
             "universe": "countably-infinite-type",
-            "presentation": "arbitrary-exact-enumeration",
+            "presentation": "injective-exact-enumeration",
             "computability": "classical-semantic",
             "output": "eventually-constant-infinite-subset-of-target"
           }
@@ -287,7 +287,7 @@
           "source_editions": [
             "arxiv-2610-28918-v1"
           ],
-          "source_relationship": "faithful-specialization",
+          "source_relationship": "corrected",
           "covers_components": [],
           "notes": "Shows why [Infinite X] is an explicit hypothesis."
         },
@@ -363,7 +363,7 @@
           "notes": "Certificates are Boolean functions on lists.",
           "interface": {
             "universe": "countably-infinite-type",
-            "presentation": "arbitrary-exact-enumeration",
+            "presentation": "injective-exact-enumeration",
             "computability": "classical-semantic",
             "output": "sound-eventually-certified-infinite-output"
           }
@@ -702,13 +702,12 @@
           },
           {
             "id": "non-identifiability-small-alphabets",
-            "summary": "Non-identifiability in the limit for alphabets of size 2, 3 and 4 (Reidenbach 2008, plus the unproved variable-free removal remark).",
+            "summary": "Non-identifiability in the limit for alphabets of size 2, 3 and 4 (Reidenbach 2008; the paper's unproved remark that it survives removing variable-free patterns holds by a short tell-tale argument, checked in the independent audit).",
             "coverage": "none",
             "disposition": "in-progress",
             "reason_codes": [
               "cited-external-result",
-              "proof-pending",
-              "source-remark-unproved"
+              "proof-pending"
             ]
           }
         ]
@@ -801,7 +800,7 @@
           "notes": "Query timing: in round n the query sees the prefix and the first n-1 answers; the output sees the first n answers.",
           "interface": {
             "universe": "countably-infinite-type",
-            "presentation": "arbitrary-exact-enumeration",
+            "presentation": "injective-exact-enumeration",
             "access": "one-membership-query-per-round",
             "computability": "classical-semantic",
             "output": "eventually-valid-infinite-set"
@@ -843,7 +842,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "Definition 4.3 does not define a realizable finite interaction. Lean reads it as the history the generator itself produces on an enumeration of some target; the proofs also work for the broader reading. Needs an infinite domain."
+        "notes": "Definition 4.3 does not define a realizable finite interaction. Lean reads it as the history the generator itself produces on an enumeration of some target; the independent audit also checked Theorem 4.6 under the broadest reading (soundness on every pair of lists). Needs an infinite domain."
       },
       "result_kinds": [
         "characterization",
@@ -881,7 +880,7 @@
           "notes": "Positive and negative information are rebuilt from the interaction history.",
           "interface": {
             "universe": "countably-infinite-type",
-            "presentation": "arbitrary-exact-enumeration",
+            "presentation": "injective-exact-enumeration",
             "access": "one-membership-query-per-round",
             "computability": "classical-semantic",
             "output": "sound-eventually-certified-infinite-output"
@@ -1328,7 +1327,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "Text-extraction artifacts in the plain-text source (2^l, 2^{n^{|F|}}) are not paper errors; the PDF is correct. Parameters l and n are read as positive."
+        "notes": "Text-extraction artifacts in the plain-text source (2^l, 2^{n^{|F|}}) are not paper errors; the PDF has the right exponents, though its proof sketch on p. 12 writes l for ℓ. Parameters l and n are read as positive."
       },
       "result_kinds": [
         "separation",
