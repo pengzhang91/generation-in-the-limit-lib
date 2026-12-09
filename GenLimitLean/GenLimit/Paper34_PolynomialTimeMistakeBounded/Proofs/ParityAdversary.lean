@@ -527,6 +527,113 @@ total of at least `(n - 1) 2^(n-1)` mistakes over the `2ⁿ - 1` nonzero `r`, so
 some `r` has at least `(n - 1)/2`. -/
 theorem corollary_24_e_proof (hn : 1 ≤ n) (G : Generic.Generator (Word n)) :
     ∃ L ∈ parityFamily n, ∃ x m, ListsExactly x L m ∧ n ≤ 2 * mistakes G L x m + 1 := by
-  sorry
-
-end GenLimit.PolynomialTimeMistakeBounded.Proofs
+  classical
+  obtain ⟨w₀, o, hodep, hplay⟩ := parity_staged_play G
+  by_contra hcon
+  push_neg at hcon
+  set W := Finset.univ.filter fun r : Word n => r ≠ fun _ => false with hW
+  let cond : ℕ → Word n → Prop := fun k r =>
+    (∃ j : Fin n, (j : ℕ) < k ∧ r j = true) ∧
+      ¬ (xorOn (ones r) (o k r) = true ∧ ∃ j : Fin n, k ≤ (j : ℕ) ∧ o k r j = true)
+  let a : Word n → ℕ := fun r => if xorOn (ones r) w₀ = true then 0 else 1
+  let b : Word n → ℕ := fun r => ((Finset.Ioo 0 n).filter fun k => cond k r).card
+  have hper : ∀ r ∈ W, 2 * (a r + b r) + 2 ≤ n := by
+    intro r hr
+    have hr0 : r ≠ fun _ => false := (Finset.mem_filter.1 hr).2
+    obtain ⟨x, m, hx, hle⟩ := hplay r hr0
+    have h1 := hcon _ (parityTarget_mem hr0) x m hx
+    have hle' : a r + b r ≤ mistakes G {y : Word n | xorOn (ones r) y = true} x m := hle
+    omega
+  have hWcard : W.card + 1 = 2 ^ n := by
+    have h1 : W = Finset.univ.erase (fun _ => false) := by
+      ext r; simp [hW]
+    rw [h1, Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, card_word]
+    have : 0 < 2 ^ n := Nat.two_pow_pos n
+    omega
+  -- round zero
+  have hSA : 2 ^ n ≤ 2 * ∑ r ∈ W, a r + 2 := by
+    have h1 := card_round_zero_mistake_ge w₀
+    have h2 : ∑ r ∈ W, a r = (Finset.univ.filter fun r : Word n =>
+        r ≠ (fun _ => false) ∧ xorOn (ones r) w₀ ≠ true).card := by
+      have : (Finset.univ.filter fun r : Word n => r ≠ (fun _ => false) ∧ xorOn (ones r) w₀ ≠ true) =
+          W.filter fun r => ¬ xorOn (ones r) w₀ = true := by
+        ext r; simp [hW]
+      rw [this, Finset.card_filter]
+      apply Finset.sum_congr rfl
+      intro r _
+      simp only [a]
+      split_ifs <;> simp_all
+    rw [h2]; exact h1
+  have hgeom : ∀ m : ℕ, 1 ≤ m → ∑ k ∈ Finset.Ioo 0 m, 2 ^ (m - k) + 2 = 2 ^ m := by
+    intro m hm
+    induction m, hm using Nat.le_induction with
+    | base => decide
+    | succ m hm ih =>
+      have e1 : Finset.Ioo 0 (m + 1) = Finset.Ico 1 (m + 1) := by ext k; simp; omega
+      have e2 : Finset.Ioo 0 m = Finset.Ico 1 m := by ext k; simp; omega
+      rw [e1, Finset.sum_Ico_succ_top (by omega)]
+      rw [e2] at ih
+      have : ∑ k ∈ Finset.Ico 1 m, 2 ^ (m + 1 - k) = 2 * ∑ k ∈ Finset.Ico 1 m, 2 ^ (m - k) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro k hk
+        rw [Finset.mem_Ico] at hk
+        rw [show m + 1 - k = (m - k) + 1 by omega, pow_succ]
+        ring
+      rw [this, pow_succ]
+      simp
+      omega
+  have hSB : (n - 1) * 2 ^ n ≤ 2 * ∑ r ∈ W, b r + ∑ k ∈ Finset.Ioo 0 n, 2 ^ (n - k) := by
+    have h1 : ∑ r ∈ W, b r =
+        ∑ k ∈ Finset.Ioo 0 n, (Finset.univ.filter fun r : Word n => cond k r).card := by
+      calc ∑ r ∈ W, b r = ∑ r ∈ W, ∑ k ∈ Finset.Ioo 0 n, (if cond k r then 1 else 0) := by
+            apply Finset.sum_congr rfl
+            intro r _
+            simp only [b]
+            rw [Finset.card_filter]
+        _ = ∑ k ∈ Finset.Ioo 0 n, ∑ r ∈ W, (if cond k r then 1 else 0) := Finset.sum_comm
+        _ = ∑ k ∈ Finset.Ioo 0 n, (W.filter fun r => cond k r).card := by
+            apply Finset.sum_congr rfl
+            intro k _
+            rw [Finset.card_filter]
+        _ = _ := by
+            apply Finset.sum_congr rfl
+            intro k _
+            congr 1
+            ext r
+            simp only [Finset.mem_filter, Finset.mem_univ, true_and, hW]
+            constructor
+            · exact fun h => h.2
+            · intro h
+              refine ⟨?_, h⟩
+              intro hr
+              obtain ⟨j, -, hj⟩ := h.1
+              rw [hr] at hj
+              simp at hj
+    have h2 : ∀ k ∈ Finset.Ioo 0 n, 2 ^ n ≤
+        2 * (Finset.univ.filter fun r : Word n => cond k r).card + 2 ^ (n - k) := by
+      intro k hk
+      rw [Finset.mem_Ioo] at hk
+      exact card_stage_mistake_ge hk.2 (o k) (hodep k)
+    calc (n - 1) * 2 ^ n = ∑ _k ∈ Finset.Ioo 0 n, 2 ^ n := by simp [Nat.card_Ioo]
+      _ ≤ ∑ k ∈ Finset.Ioo 0 n,
+          (2 * (Finset.univ.filter fun r : Word n => cond k r).card + 2 ^ (n - k)) :=
+          Finset.sum_le_sum h2
+      _ = _ := by rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
+  have h3 : ∑ r ∈ W, (2 * (a r + b r) + 2) ≤ ∑ _r ∈ W, n := Finset.sum_le_sum hper
+  have h4 : 2 * ∑ r ∈ W, a r + 2 * ∑ r ∈ W, b r + 2 * W.card ≤ n * W.card := by
+    simp only [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, smul_eq_mul] at h3
+    rw [mul_comm n]
+    linarith
+  have hfinal : ∀ (n T Wc SA SB Gs : ℕ), 1 ≤ n → T = Wc + 1 → 2 ≤ T → T ≤ 2 * SA + 2 →
+      (n - 1) * T ≤ 2 * SB + Gs → Gs + 2 = T → 2 * SA + 2 * SB + 2 * Wc ≤ n * Wc → False := by
+    intro n T Wc SA SB Gs hn hT hT2 hA hB hG hs
+    obtain ⟨c, rfl⟩ : ∃ c, n = c + 1 := ⟨n - 1, by omega⟩
+    subst hT
+    simp only [Nat.add_sub_cancel] at hB
+    nlinarith
+  have hT2 : 2 ≤ 2 ^ n := by
+    calc 2 = 2 ^ 1 := by norm_num
+      _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
+  exact hfinal n (2 ^ n) W.card (∑ r ∈ W, a r) (∑ r ∈ W, b r) (∑ k ∈ Finset.Ioo 0 n, 2 ^ (n - k))
+    hn hWcard.symm hT2 hSA hSB (hgeom n hn) h4

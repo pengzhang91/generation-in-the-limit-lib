@@ -272,3 +272,13 @@ theorem exists_parity_separating (hn : 1 ≤ n) {S : Finset (Word n)} {y : Word 
     revert σ β; decide
   exact ⟨I, decide (b = 0), hI, fun s hs => (mem_parityLanguage_iff _ _ _).2 (key1 s hs),
     fun h => key2 ((mem_parityLanguage_iff _ _ _).1 h)⟩
+
+/-- PA7. There are no parities of words of length 0. -/
+theorem parityFamily_zero : parityFamily 0 = ∅ := by
+  ext L
+  simp only [parityFamily, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+  rintro ⟨I, c, hI, -⟩
+  obtain ⟨j, -⟩ := hI
+  exact j.elim0
+
+end GenLimit.PolynomialTimeMistakeBounded.Proofs
