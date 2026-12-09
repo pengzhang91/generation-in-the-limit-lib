@@ -22,6 +22,28 @@ numbered main results explicitly under `GenLimit.BoundedMemory.Results`.
 [Generation and identification](../GenLimit/Paper31_BoundedMemory/SourceGeneration.lean) ·
 [Countable-alphabet coding](../GenLimit/Paper31_BoundedMemory/CountableCoding.lean)
 
+## Added results
+
+`GenLimit.Paper31_BoundedMemory.Results.Additional` states further source
+items under `GenLimit.BoundedMemory.Results`. These statements are
+kernel-checked and have not had a human correspondence review.
+
+| Paper item | Public Lean statement | Proof and scope |
+|---|---|---|
+| Definition 5 | `definition_5` | Family-wide full-history element, set and index generation. Element generation is the Core notion. Over an infinite universe, set generation is the Core set notion and implies element generation, and index generation implies set generation. |
+| Definition 8 | `definition_8_temporal_aggregates` | The four temporal aggregates for any output sequence. The selected `limsup` of upper density dominates the other three. |
+| Definition 8 collapse | `memoryless_temporal_density_collapse` | Memoryless, natural order of `ℕ`. Both lower-density aggregates have minimax value 0 for `k ≥ 3`, and the `liminf` of upper density has value 0 for `k ≥ 2`. The window and buffer collapse is not formalized. |
+| Remark 4.9 | `remark_4_9` | One countable collection over `ℕ`, a block union of the hard families of every size, defeats every `σ > 0`. |
+| Fact 4.5 | `fact_4_5` | The full Sperner theorem: the largest antichain in the power set of a finite type has `n choose ⌊n/2⌋` members. |
+| Lemmas 4.3, 4.4, 4.8, A.3 | `lemma_4_3_countable`, `lemma_4_4_countable`, `lemma_4_8_countable`, `lemma_A_3_countable` | Transported along an enumeration `e : α ≃ ℕ` of any countably infinite universe. The density statements hold in every ordering of the target's ranks, including the inherited canonical order. |
+| Lemmas 4.7, 4.12 | `lemma_4_7_fixed_order`, `lemma_4_12_fixed_order` | The hard families for an ambient enumeration fixed before the family, in the target order inherited from it. |
+| Prose after Theorem 5.2 | `theorem_5_2_countable_extension`, `weak_angluin_boundary` | Incremental approximate identification under an enumeration of order type `ω` extending strict almost-containment. Violating the weak Angluin condition rules out full-information and incremental approximate identification. The weak Angluin result is proved here, not assumed, for nonempty languages over a countable universe. |
+
+[Full-history interfaces](../GenLimit/Paper31_BoundedMemory/FullHistoryInterfaces.lean) ·
+[Temporal aggregates and Remark 4.9](../GenLimit/Paper31_BoundedMemory/TemporalDensities.lean) ·
+[Countable transports](../GenLimit/Paper31_BoundedMemory/CountableTransport.lean) ·
+[Countable identification](../GenLimit/Paper31_BoundedMemory/CountableIdentification.lean)
+
 ## Earlier checkpoint
 
 The sections below describe the original audited declarations and their
