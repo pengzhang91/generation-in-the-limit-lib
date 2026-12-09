@@ -238,7 +238,54 @@ theorem example_2 {α : Type*} {L₁ L₂ L₃ : Set α} {x y z : α}
     (hz : z ∉ L₁ ∧ z ∈ L₂ ∧ z ∈ L₃) :
     NoisyExamples.noisyVersionSpace {L₁, L₂, L₃} {x, y, z} 1 = {L₁, L₂, L₃} ∧
       NoisyExamples.noisyCommonCore {L₁, L₂, L₃} {x, y, z} 1 = L₁ ∩ L₂ ∩ L₃ := by
-  sorry
+  classical
+  obtain ⟨hx1, hx2, hx3⟩ := hx
+  obtain ⟨hy1, hy2, hy3⟩ := hy
+  obtain ⟨hz1, hz2, hz3⟩ := hz
+  have hcard : ({x, y, z} : Finset α).card = 3 := by
+    rw [Finset.card_insert_of_notMem (by simp [hxy, hxz]),
+      Finset.card_insert_of_notMem (by simp [hyz]), Finset.card_singleton]
+  have hpos : ∀ L : Set α, (x ∈ L → y ∈ L → z ∉ L → 2 ≤ (NoisyExamples.positivePart {x, y, z} L).card) ∧
+      (x ∈ L → y ∉ L → z ∈ L → 2 ≤ (NoisyExamples.positivePart {x, y, z} L).card) ∧
+      (x ∈ L → y ∈ L → z ∈ L → 2 ≤ (NoisyExamples.positivePart {x, y, z} L).card) := by
+    intro L
+    have key : ∀ a b, a ∈ L → b ∈ L → a ≠ b → a ∈ ({x, y, z} : Finset α) →
+        b ∈ ({x, y, z} : Finset α) → 2 ≤ (NoisyExamples.positivePart {x, y, z} L).card := by
+      intro a b ha hb hab ha' hb'
+      have hsub : ({a, b} : Finset α) ⊆ NoisyExamples.positivePart {x, y, z} L := by
+        intro c hc
+        unfold NoisyExamples.positivePart
+        rw [Finset.mem_insert, Finset.mem_singleton] at hc
+        rcases hc with rfl | rfl
+        · convert Finset.mem_filter.mpr ⟨ha', ha⟩
+        · convert Finset.mem_filter.mpr ⟨hb', hb⟩
+      have := Finset.card_le_card hsub
+      rwa [Finset.card_pair hab] at this
+    refine ⟨fun h1 h2 _ => key x y h1 h2 hxy (by simp) (by simp),
+      fun h1 _ h3 => key x z h1 h3 hxz (by simp) (by simp),
+      fun h1 h2 _ => key x y h1 h2 hxy (by simp) (by simp)⟩
+  have hV : NoisyExamples.noisyVersionSpace {L₁, L₂, L₃} {x, y, z} 1 = {L₁, L₂, L₃} := by
+    ext L
+    simp only [NoisyExamples.noisyVersionSpace, Set.mem_setOf_eq, hcard]
+    constructor
+    · exact fun h => h.1
+    · intro hL
+      refine ⟨hL, ?_⟩
+      rcases hL with rfl | rfl | rfl
+      · have := (hpos L).1 hx1 hy1 hz1; omega
+      · have := (hpos L).2.2 hx2 hy2 hz2; omega
+      · have := (hpos L).2.1 hx3 hy3 hz3; omega
+  refine ⟨hV, ?_⟩
+  ext w
+  simp only [NoisyExamples.noisyCommonCore, hV, Set.mem_setOf_eq, Set.mem_insert_iff,
+    Set.mem_singleton_iff, Set.mem_inter_iff]
+  constructor
+  · intro h
+    exact ⟨⟨h L₁ (Or.inl rfl), h L₂ (Or.inr (Or.inl rfl))⟩, h L₃ (Or.inr (Or.inr rfl))⟩
+  · rintro ⟨⟨h1, h2⟩, h3⟩ L (rfl | rfl | rfl)
+    · exact h1
+    · exact h2
+    · exact h3
 
 /-- Example 3 (p. 19): with the infinite prompt domain `{1ⁿ# : n ≥ 1}`, the
 two infinite languages `L₁, L₂` satisfy Assumption 1, have
@@ -378,14 +425,33 @@ empty type no feedback generator exists, so `FC(∅, 0) = ⊤`. -/
 theorem feedbackClosureDimension_zero [Countable α] [Nonempty α] {C : Generic.LanguageClass α}
     (hC : Generic.UUS C) {d : ℕ} (hd : Generic.HasClosureDimension C d) :
     feedbackClosureDimension C 0 = d := by
-  sorry
+  obtain ⟨hat, hex⟩ := hd
+  apply le_antisymm
+  · unfold feedbackClosureDimension
+    refine iSup₂_le fun d' hd' => ?_
+    obtain ⟨S, hS, hV, hcore⟩ := Proofs.exists_sample_of_isFeedbackClosureWitness_zero hd'
+    by_contra hlt
+    have hlt' : d < S.card := by
+      have : (d : ℕ∞) < d' := lt_of_not_ge hlt
+      have : d < d' := by exact_mod_cast this
+      omega
+    exact hat S hlt' hV (S.finite_toSet.subset hcore)
+  · rcases hex with rfl | ⟨S, rfl, hS⟩
+    · exact zero_le _
+    · unfold feedbackClosureDimension
+      exact le_iSup₂_of_le S.card
+        (Proofs.isFeedbackClosureWitness_zero_of_closureWitness hC hS) le_rfl
 
 /-- Proposition 5's proof (p. 22): `FC(C, 0)` is the closure dimension
 `C(C)` of Definition 6 (infinite case). -/
 theorem feedbackClosureDimension_zero_eq_top [Countable α] {C : Generic.LanguageClass α}
     (hC : Generic.UUS C) (hd : Generic.HasInfiniteClosureDimension C) :
     feedbackClosureDimension C 0 = ⊤ := by
-  sorry
+  unfold feedbackClosureDimension
+  refine ENat.eq_top_iff_forall_ge.mpr fun d => ?_
+  obtain ⟨S, hS, hW⟩ := hd d
+  exact le_iSup₂_of_le S.card (Proofs.isFeedbackClosureWitness_zero_of_closureWitness hC hW)
+    (by exact_mod_cast hS)
 
 end FeedbackDimension
 

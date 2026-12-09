@@ -269,4 +269,66 @@ theorem feedbackMGeneratable_of_subfamilies [Nonempty α] (F : Finset (Set α))
     have hm := hne.some_mem
     exact ⟨hm.1 K hKalive, hm.2⟩
 
+/-- F5: with no queries the feedback closure core is the positive common core. -/
+theorem feedbackClosureCore_nil (C : Generic.LanguageClass α) (S : Finset α) :
+    feedbackClosureCore C S [] = Generic.commonCore C S := by
+  ext x
+  simp [feedbackClosureCore, CharikarPabbaraju.feedbackCommonCore,
+    CharikarPabbaraju.feedbackVersionSpace, Generic.commonCore, Generic.versionSpace,
+    positiveQueries, negativeQueries]
+
+/-- F6: a finite closure witness `S` gives a budget-0 feedback closure
+witness of size `|S|` (present its common core first). -/
+theorem isFeedbackClosureWitness_zero_of_closureWitness [Countable α]
+    {C : Generic.LanguageClass α} (hC : Generic.UUS C) {S : Finset α}
+    (hS : Generic.IsClosureWitness C S) : IsFeedbackClosureWitness C 0 S.card := by
+  obtain ⟨⟨K, hKC, hSK⟩, hfin⟩ := hS
+  set T := hfin.toFinset with hT
+  have hST : (S : Set α) ⊆ T := by
+    intro x hx
+    rw [hT, Set.Finite.coe_toFinset]
+    intro L hL
+    exact hL.2 hx
+  have hV : ∀ L, L ∈ Generic.versionSpace C T ↔ L ∈ Generic.versionSpace C S := by
+    intro L
+    constructor
+    · rintro ⟨hLC, hTL⟩
+      exact ⟨hLC, hST.trans hTL⟩
+    · rintro hL
+      refine ⟨hL.1, ?_⟩
+      intro x hx
+      rw [hT, Set.Finite.coe_toFinset] at hx
+      exact hx L hL
+  have hcore : Generic.commonCore C T = T := by
+    ext x
+    simp only [Generic.commonCore, Set.mem_setOf_eq, hV]
+    rw [hT, Set.Finite.coe_toFinset]
+    rfl
+  have hTK : ∀ x ∈ T.toList, x ∈ K := by
+    intro x hx
+    rw [Finset.mem_toList, ← Finset.mem_coe, hT, Set.Finite.coe_toFinset] at hx
+    exact hx K ⟨hKC, hSK⟩
+  intro G
+  obtain ⟨stream, hs, -, hsam⟩ := exists_presents_list T.toList hTK (hC K hKC).nonempty
+  have hsamT : Generic.sample stream T.toList.length = T := by
+    ext x
+    rw [hsam]
+    simp
+  refine ⟨K, hKC, stream, hs, T.toList.length, ?_, ?_⟩
+  · rw [hsamT]
+    exact Finset.card_le_card (fun x hx => by exact_mod_cast hST hx)
+  · rw [transcript_budget_zero, feedbackClosureCore_nil, hsamT, hcore]
+
+/-- F7: a budget-0 feedback closure witness against any generator yields a
+consistent sample of size at least `d` whose common core is inside it. -/
+theorem exists_sample_of_isFeedbackClosureWitness_zero [Nonempty α]
+    {C : Generic.LanguageClass α} {d : ℕ} (h : IsFeedbackClosureWitness C 0 d) :
+    ∃ S : Finset α, d ≤ S.card ∧ (Generic.versionSpace C S).Nonempty ∧
+      Generic.commonCore C S ⊆ S := by
+  let G : FeedbackGenerator α := ⟨fun _ _ _ => none, fun _ _ _ => Classical.arbitrary α⟩
+  obtain ⟨K, hK, stream, hs, t, ht, hcore⟩ := h G
+  refine ⟨Generic.sample stream t, ht, ⟨K, hK, fun x hx =>
+    Generic.mem_language_of_mem_sample_of_presents hs hx⟩, ?_⟩
+  rwa [transcript_budget_zero, feedbackClosureCore_nil] at hcore
+
 end GenLimit.SampleComplexityNPF.Proofs
