@@ -1,5 +1,6 @@
 import GenLimit.Paper37_GloballyConsistentColoring.Results.Supporting
-import Mathlib.Logic.Denumerable
+import GenLimit.Paper37_GloballyConsistentColoring.Proofs.Sentinel
+import GenLimit.Paper37_GloballyConsistentColoring.Proofs.PrefixCode
 
 /-!
 # Paper 37: main results
@@ -44,8 +45,9 @@ has terminal 2-coloring functions, depending on the collection, that satisfy
 the distinguishable coloring condition and hence identify it. -/
 theorem proposition_4_1 (F : Generic.LanguageFamily ℕ) (hF : AllInfinite F) :
     ∃ c : TerminalScheme Bool,
-      DistinguishableColoring (Set.range F) c ∧ IdentifiableWithTerminalColors F c := by
-  sorry
+      DistinguishableColoring (Set.range F) c ∧ IdentifiableWithTerminalColors F c :=
+  ⟨sentinelScheme F hF, sentinelScheme_distinguishable F hF,
+    identifiable_of_distinguishable F _ (sentinelScheme_distinguishable F hF)⟩
 
 /-- Theorem 5 (p. 11). One family of terminal 2-coloring functions for all
 infinite subsets of `ℕ` satisfies the distinguishable coloring condition. -/
@@ -148,11 +150,16 @@ theorem theorem_10 {σ : Type} [Fintype σ] (e : List σ ≃ ℕ) (b : List ℕ 
 
 /-- Theorem 10, existence form over `ℕ`: some Borel coloring with palette `ℕ`
 is distinguishing on all infinite subsets of `ℕ`, so the finite palette in
-Theorem 9 is necessary. -/
+Theorem 9 is necessary.
+
+Note (Level 1, 9 Dec 2026). The printed existence statement is trivially
+witnessed by the prefix code `J(L)_i = code(L_{≤x_i})`, a Borel map whose
+terminal coloring is the finite-prefix coloring `prefixCodeScheme` with
+palette `ℕ`. This proof uses that witness, so it does not depend on the
+[CKP26] coloring. The paper's content is `theorem_10`, the specific [CKP26]
+map, which is the registered Theorem 10. -/
 theorem theorem_10_exists : ∃ J : InfSet → ℕ → ℕ,
-    BorelMap J ∧ DistinguishableColoring infiniteLanguages (borelScheme J) := by
-  letI : Denumerable (List Bool) := Denumerable.ofEncodableOfInfinite (List Bool)
-  exact ⟨_, theorem_10 (Denumerable.eqv (List Bool)) Encodable.encode
-    (fun _ _ _ _ h => Encodable.encode_injective h)⟩
+    BorelMap J ∧ DistinguishableColoring infiniteLanguages (borelScheme J) :=
+  ⟨prefixCodeMap, borelMap_prefixCodeMap, prefixCodeMap_distinguishable⟩
 
 end GenLimit.GloballyConsistentColoring.Results
