@@ -8,8 +8,10 @@ Source: Jimenez, Kozachinskiy, Opazo, arXiv:2606.16077v3, Definition 5.
 Facts about finite listings (`ListsExactly`) and the mistake count used by
 every bound of the paper: the listed words lie in the language, the seen words
 of a play, the mistake count as a filtered count, its dependence on a prefix
-only, extension of a listing of a sublanguage, and a counting lemma for a rank
-that strictly grows at selected rounds.
+only, and extension of a listing of a sublanguage. The paper-independent facts
+first proved here now live in `GenLimit.Support.StagedHistories`
+(`sample_succ_eq_insert`) and `GenLimit.Support.CountingEstimates`
+(`card_filter_add_le_of_rank`).
 -/
 
 namespace GenLimit.PolynomialTimeMistakeBounded.Proofs
@@ -49,20 +51,6 @@ theorem listsExactly_sample_eq {x : Generic.Stream α} {L : Generic.Language α}
   rw [← hx.2]
   ext y
   simp only [Finset.mem_coe, mem_sample_iff, Set.mem_image, Set.mem_Iio]
-
-/-- P5. One more round adds the listed word to the seen words. -/
-theorem sample_succ_eq_insert [DecidableEq α] (x : Generic.Stream α) (i : ℕ) :
-    sample x (i + 1) = insert (x i) (sample x i) := by
-  ext y
-  simp only [Finset.mem_insert, mem_sample_iff]
-  constructor
-  · rintro ⟨j, hj, rfl⟩
-    rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
-    · exact Or.inr ⟨j, hj, rfl⟩
-    · exact Or.inl rfl
-  · rintro (rfl | ⟨j, hj, rfl⟩)
-    · exact ⟨i, Nat.lt_succ_self i, rfl⟩
-    · exact ⟨j, by omega, rfl⟩
 
 /-- P6. Every finite language has a listing (over a nonempty type). -/
 theorem exists_listsExactly [Nonempty α] {L : Generic.Language α} (hL : L.Finite) :
@@ -215,27 +203,5 @@ theorem mistakes_congr_prefix (G : Generic.Generator α) (L : Generic.Language �
     exact h j (by omega)
   have hs : sample x' i = sample x i := sample_eq_of_eq_on_prefix fun j hj => h j (by omega)
   simp only [Generic.CorrectAt, hout, hs]
-
-/-! ## Counting rounds where a rank grows -/
-
-/-- P13. If a rank `r` never decreases on `[a, b)` and strictly increases at the
-rounds of `E`, then the number of such rounds plus `r a` is at most `r b`. -/
-theorem card_filter_add_le_of_rank (E : ℕ → Prop) [DecidablePred E] (r : ℕ → ℕ) {a b : ℕ}
-    (hab : a ≤ b) (hmono : ∀ i, a ≤ i → i < b → r i ≤ r (i + 1))
-    (hstrict : ∀ i, a ≤ i → i < b → E i → r i < r (i + 1)) :
-    ((Finset.Ico a b).filter E).card + r a ≤ r b := by
-  induction b, hab using Nat.le_induction with
-  | base => simp
-  | succ b hab ih =>
-      have ih' := ih (fun i h1 h2 => hmono i h1 (by omega)) (fun i h1 h2 => hstrict i h1 (by omega))
-      rw [show Finset.Ico a (b + 1) = insert b (Finset.Ico a b) from
-        (Finset.insert_Ico_right_eq_Ico_succ hab).symm]
-      by_cases hE : E b
-      · rw [Finset.filter_insert, if_pos hE, Finset.card_insert_of_notMem (by simp)]
-        have := hstrict b hab (by omega) hE
-        omega
-      · rw [Finset.filter_insert, if_neg hE]
-        have := hmono b hab (by omega)
-        omega
 
 end GenLimit.PolynomialTimeMistakeBounded.Proofs

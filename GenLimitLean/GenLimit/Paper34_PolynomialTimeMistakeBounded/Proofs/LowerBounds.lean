@@ -1,4 +1,5 @@
 import GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting
+import GenLimit.Support.CountingEstimates
 
 /-!
 # Paper 34 proofs: Corollary 24 a–d from Proposition 23
@@ -50,15 +51,16 @@ theorem exists_play_le_four_mul_mistakes [Fintype α] (F : Generic.LanguageClass
   exact_mod_cast h4
 
 /-- LB2. Corollary 24 b with the constant `c = 1/8` (from
-`corollary_24_b_explicit`, `two_pow_le_succ_mul_choose_half` and
-`eventually_poly_mul_exp_le_two_pow`; the case `p n = 0` uses the language
+`corollary_24_b_explicit` and Support's
+`CountingEstimates.two_pow_le_succ_mul_choose_half` and
+`CountingEstimates.eventually_poly_mul_exp_le_two_pow`; the case `p n = 0` uses the language
 `univ`, which has no maxterm). -/
 theorem corollary_24_b_proof (p : ℕ → ℕ) (hp : ∃ C k : ℕ, ∀ n, p n ≤ C * (n + 1) ^ k) :
     ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n, N ≤ n → ∀ G : Generic.Generator (Word n),
       ∃ L ∈ monotoneFamily n (p n), ∃ x m, ListsExactly x L m ∧
         c * n * p n ≤ mistakes G L x m := by
   obtain ⟨C, k, hCk⟩ := hp
-  obtain ⟨N, hN⟩ := eventually_poly_mul_exp_le_two_pow C k
+  obtain ⟨N, hN⟩ := Support.CountingEstimates.eventually_poly_mul_exp_le_two_pow C k
   refine ⟨1 / 8, by norm_num, N, fun n hn G => ?_⟩
   rcases Nat.eq_zero_or_pos (p n) with h0 | hq
   · rw [h0]
@@ -71,7 +73,8 @@ theorem corollary_24_b_proof (p : ℕ → ℕ) (hp : ∃ C k : ℕ, ∀ n, p n �
   · set q := p n with hqdef
     have hn4 : 0 ≤ (n : ℝ) / 4 := by positivity
     have h4 := hN n hn
-    have h3 : (2 : ℝ) ^ n ≤ ((n : ℝ) + 1) * (n.choose (n / 2) : ℕ) := by exact_mod_cast two_pow_le_succ_mul_choose_half n
+    have h3 : (2 : ℝ) ^ n ≤ ((n : ℝ) + 1) * (n.choose (n / 2) : ℕ) := by
+      exact_mod_cast Support.CountingEstimates.two_pow_le_succ_mul_choose_half n
     have hq1 : (q : ℝ) ≤ C * ((n : ℝ) + 1) ^ k := by exact_mod_cast hCk n
     have hn1 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
     have hexp : 0 < Real.exp ((n : ℝ) / 4) := Real.exp_pos _

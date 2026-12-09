@@ -33,6 +33,7 @@ import GenLimit.Paper29_MistakeBoundedLanguageGeneration
 import GenLimit.Paper30_TimeSensitiveLanguageGeneration
 import GenLimit.Paper31_BoundedMemory
 import GenLimit.Paper32_InfinitelyManyHallucinations
+import GenLimit.Paper34_PolynomialTimeMistakeBounded
 import GenLimit.Paper38_HallucinationRates
 import GenLimit.Paper39_DenseGeneration
 import GenLimit.Paper43_NoRegretLanguageGeneration

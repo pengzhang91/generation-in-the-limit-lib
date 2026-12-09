@@ -1,0 +1,2822 @@
+{
+  "schema_version": "0.2.0",
+  "paper": {
+    "id": "paper:jimenez-kozachinskiy-opazo-polynomial-time-mblg",
+    "inventory_label": "#34",
+    "aliases": [
+      "JKO26",
+      "Paper34_PolynomialTimeMistakeBounded",
+      "GENLIMIT-P34"
+    ],
+    "title": "Polynomial-Time Mistake-Bounded Language Generation",
+    "authors": [
+      "Héctor Jimenez",
+      "Alexander Kozachinskiy",
+      "Vicente Opazo"
+    ],
+    "year": 2026,
+    "citation_key": "JKO26",
+    "summary": "Studies mistake-bounded language generation (MBLG) over languages of n-bit words with polynomial-time generators. Gives polynomial-time generators with O(n) mistakes for conjunctions of literals, parities and symmetric functions, O(n²) for 2-CNFs and O(n·p(n)) for monotone functions with p(n) maxterms (hence for polynomial-size monotone decision trees); shows that disjunctions of 3 literals are not polynomial-time MBLG if one-way functions exist; relates MBLG to PAC learning; and proves matching lower bounds for all generators through (p, Q)-rich families.",
+    "topics": [
+      "mistake-bounds",
+      "language-generation",
+      "polynomial-time",
+      "boolean-functions",
+      "monotone-functions",
+      "lower-bounds"
+    ],
+    "paper_map": "GenLimitLean/PaperMaps/Paper34_PolynomialTimeMistakeBounded.md",
+    "umbrella_module": "GenLimit.Paper34_PolynomialTimeMistakeBounded",
+    "declaration_namespaces": [
+      "GenLimit.PolynomialTimeMistakeBounded",
+      "GenLimit.PolynomialTimeMistakeBounded.Results",
+      "GenLimit.PolynomialTimeMistakeBounded.Bridges",
+      "GenLimit.PolynomialTimeMistakeBounded.Probes"
+    ],
+    "formalization_scope": {
+      "coverage": "partial",
+      "summary": "Class D, combinatorial core only. The library has no model of running time, so every polynomial-time claim is formalized through its combinatorial core and the time component is recorded as not formalized. Formalized in full: Definition 5, Lemma 12, Proposition 23 and Corollary 24 a-e, and seven unnumbered claims (the p. 4 maxterm remarks, the cited finite Kleinberg-Peale-Reingold bound, the p. 3 time-free remark, the O(log n) remark after Theorem 3, Shamir's trick and footnote 1). Core only: Theorems 1 and 11, Corollary 2, Definition 6, Propositions 7-10 and Lemma 13, each stated in rule form (the paper's selection rule is realizable, and every generator following it meets the bound). Not formalizable: Theorem 3, Remark 4, Lemmas 14, 15 and 17, Assumption 16, Proposition 18, Definitions 19 and 21, Corollary 20 and Proposition 22 (polynomial time, circuits, one-way functions, strong RSA, PAC learning). Everything stated is proved, with no sorry and no assumed results.",
+      "specializations": [
+        "Words of length n are Word n = Fin n → Bool; a language is a Set (Word n) and a family a Generic.LanguageClass. A listing is ListsExactly x L m (injective on rounds below m with image L), and mistakes are P29's mistakeCount of the trace of rounds where the output is not an unseen target word.",
+        "Upper bounds are stated in rule form (Level 1 decision, 9 December 2026): the safe-guess rule VersionSpaceGuess (Propositions 7-10) and MinCountRule (Theorem 11, Theorem 1, Corollary 2) are realizable, and every generator following them meets an explicit bound. Running time is dropped; the bare existence form would follow from the KPR bound.",
+        "Explicit constants replace O(·) and Ω(·): n + 1 (Propositions 7 and 9, kept at Level 1; the paper's n is also correct), n (Proposition 8), 4n² + 1 (Proposition 10), q(n + 1) (Theorem 11), (p/2) ln(Q/p) (Proposition 23), and (n − 1)/4, c·n·p(n), (n − 1)/4, (C(n,2) − 1)/4, (n − 1)/2 (Corollary 24 a-e).",
+        "Polynomial p(n) is generalized to any function p in Theorems 1 and 11 and Corollary 2; in Corollary 24 b it is a function bounded by C(n + 1)^k.",
+        "Decision-tree size is the number of leaves; disjunctions of 3 literals allow repeated literals; the selection rules are required on all histories.",
+        "Proposition 23 is stated over any finite universe and in existence form; Corollary 24 e assumes n ≥ 1."
+      ],
+      "gaps": [
+        "Polynomial running time is not modelled: the time components of Theorems 1 and 11, Corollary 2, Definition 6, Propositions 7-10 and Lemma 13 have none coverage.",
+        "Theorem 3, Remark 4, Lemmas 14, 15 and 17, Assumption 16, Proposition 18, Definitions 19 and 21, Corollary 20 and Proposition 22 need running time, circuits, one-way functions, strong RSA or PAC learning, and have none coverage; the cited cryptographic results are not assumed.",
+        "The introduction, the model comparisons of Section 1, Section 10 and its open question on monotone circuits are not claim cards.",
+        "No human correspondence audit has been recorded."
+      ]
+    },
+    "audit_refs": [
+      {
+        "kind": "kernel-audit",
+        "path": "GenLimitLean/GenLimit/Paper34_PolynomialTimeMistakeBounded/Audit.lean",
+        "scope": "Checks every Paper 34 theorem (results, proofs, bridges and probes) and the three support files it introduced (CountingEstimates, PermutationPositions, StagedHistories) against the standard logical allowlist."
+      }
+    ]
+  },
+  "source_editions": [
+    {
+      "id": "arxiv-2606-16077-v3",
+      "kind": "arxiv",
+      "label": "arXiv:2606.16077v3",
+      "identifier": "arXiv:2606.16077v3",
+      "url": "https://arxiv.org/abs/2606.16077v3",
+      "version_date": "2026-12-03",
+      "pdf_sha256": "82963e8310d95b08fe69a3542a60292a593c1a52e71fa58ff18a0e8fc749b2e4",
+      "relations": []
+    }
+  ],
+  "claim_inventory": [
+    {
+      "source_edition": "arxiv-2606-16077-v3",
+      "scope": "all-numbered-results-and-definitions",
+      "scope_description": "All 24 numbered items of arXiv v3 (Theorems 1, 3 and 11, Corollaries 2, 20 and 24, Remark 4, Definitions 5, 6, 19 and 21, Propositions 7-10, 18, 22 and 23, Lemmas 12-15 and 17, Assumption 16), with Corollary 24 a-e on one card, and seven unnumbered claims: the two maxterm remarks of p. 4, the cited finite KPR bound (pp. 2-3), the time-free remark of p. 3, the O(log n) remark after Theorem 3, Shamir's trick (p. 11) and footnote 1 (p. 12).",
+      "completeness": "complete",
+      "exclusions": [
+        "The introduction, the model comparisons of Section 1 (PAC and online learning), Section 10 and its open question on monotone circuits are not claim cards.",
+        "Proof-internal steps (the coin argument of Lemma 12, the signature scheme and forger of Lemma 15, the probability analysis of Lemma 17, the random adversaries of Proposition 23 and Corollary 24 e) are not claim cards.",
+        "The Conclusion's 'does take into account the computational complexity' (p. 16) reads as a slip for 'does not'; it is prose and not a claim card."
+      ],
+      "notes": "No printed statement is false. The slips are in proofs (Proposition 9's component count, Lemma 12's coin argument, Lemma 13's repeated outputs, Corollary 24 e's round-0 double count) and typos (Proposition 23); each is recorded on its card and in the PaperMap."
+    }
+  ],
+  "lean_declaration_inventory": {
+    "scope": "claim-linked",
+    "scope_description": "Overview and Supporting results, Definitions 5 and 6 (time-free), and the P29 bridges used for Definition 5 and Corollary 24 a.",
+    "completeness": "partial",
+    "exclusions": [
+      "Proof lemmas in the Proofs directory, the remaining bridges and the probes, and the three general Support files are not inventoried."
+    ],
+    "notes": "The general lemmas moved to GenLimit.Support are CountingEstimates (log_succ_ratio_le_harmonic_tail, half_log_le_log_succ_ratio, sum_stages_eq_harmonic_tail, two_pow_le_succ_mul_choose_half, eventually_poly_mul_exp_le_two_pow, card_filter_add_le_of_rank), PermutationPositions.card_perm_late_mul and StagedHistories (sample_succ_eq_insert, the historyThenFallback prefix lemmas, stagedList and its four lemmas). Finite listings reuse Core's historyThenFallback; mistake counts reuse P29's mistakeCount, and the finite KPR bound reuses P29's updateWeight and updated_active_weight_le."
+  },
+  "claims": [
+    {
+      "id": "claim:jko26:theorem-1-monotone-few-maxterms",
+      "kind": "theorem",
+      "title": "Monotone functions with polynomially many maxterms are polynomial-time MBLG",
+      "statement_summary": "For any polynomial p(n), the family of monotone Boolean functions on {0,1}^n with at most p(n) maxterms is polynomial-time mistake-bounded generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Theorem 1",
+          "item_kind": "theorem",
+          "pages": "4",
+          "section": "Section 2.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Restated with the bound O(p(n)·n) as Theorem 11 (p. 8). No issue with the statement."
+      },
+      "result_kinds": [
+        "constructive-upper-bound",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "binary-words",
+        "monotone-functions",
+        "polynomially-many-maxterms"
+      ],
+      "tags": [
+        "mblg",
+        "monotone-functions",
+        "maxterms",
+        "polynomial-time"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "polynomial-time-not-modelled"
+        ],
+        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The polynomial p is generalized to any function p : ℕ → ℕ, with one generator for every p at once.",
+        "components": [
+          {
+            "id": "rule-mistake-bound",
+            "summary": "The algorithm of Theorem 11, as the selection rule MinCountRule, is realizable for every n, and every generator following it at every length makes at most p(n)(n + 1) mistakes on monotone functions with at most p(n) maxterms.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "polynomial-running-time",
+            "summary": "Some generator following the rule runs in time polynomial in n and the history length.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "polynomial-time-not-modelled"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.theorem_1",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "rule-mistake-bound"
+          ],
+          "notes": "Rule form: (∃ G : SeqGenerator, ∀ n, MinCountRule (G n)) and every such G makes at most p(n)(n + 1) mistakes on monotoneFamily n (p n), for every p. Running time is dropped. Derived from theorem_11.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:jko26:theorem-11-monotone-mistake-bound",
+          "provenance": "paper-explicit",
+          "notes": "Theorem 11 restates Theorem 1 with the explicit O(p(n)·n) bound; theorem_1 is derived from theorem_11."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 1."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:corollary-2-decision-trees",
+      "kind": "corollary",
+      "title": "Monotone functions computed by polynomial-size decision trees are polynomial-time MBLG",
+      "statement_summary": "For any polynomial p(n), the family of monotone Boolean functions computable by decision trees of size p(n) is polynomial-time MBLG.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Corollary 2",
+          "item_kind": "corollary",
+          "pages": "4",
+          "section": "Section 2.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Follows from Theorem 1 and the p. 4 remark that a monotone function computed by a decision tree has at most as many maxterms as the tree has 0-leaves."
+      },
+      "result_kinds": [
+        "constructive-upper-bound",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "binary-words",
+        "monotone-functions",
+        "decision-trees"
+      ],
+      "tags": [
+        "mblg",
+        "monotone-functions",
+        "decision-trees",
+        "polynomial-time"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "polynomial-time-not-modelled"
+        ],
+        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. Tree size is the number of leaves; this is at most the number of nodes, so the statement covers either convention.",
+        "components": [
+          {
+            "id": "rule-mistake-bound",
+            "summary": "The rule of Theorem 11 is realizable, and every generator following it makes at most p(n)(n + 1) mistakes on monotone functions computed by decision trees with at most p(n) leaves.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "polynomial-running-time",
+            "summary": "Some generator following the rule runs in polynomial time.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "polynomial-time-not-modelled"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.corollary_2",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "rule-mistake-bound"
+          ],
+          "notes": "Rule form over decisionTreeMonotoneFamily n (p n), derived from theorem_1 and decisionTreeMonotoneFamily_subset. Running time is dropped.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:jko26:theorem-1-monotone-few-maxterms",
+          "provenance": "paper-explicit",
+          "notes": "The paper derives Corollary 2 from Theorem 1."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:decision-tree-maxterms-zero-leaves",
+          "provenance": "paper-explicit",
+          "notes": "Maxterms are at most the 0-leaves, hence at most the leaves."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 2."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:theorem-3-three-disjunctions-hard",
+      "kind": "theorem",
+      "title": "Under one-way functions, disjunctions of 3 literals are not polynomial-time MBLG",
+      "statement_summary": "Assuming one-way functions exist, the family of disjunctions of 3 literals is not polynomial-time MBLG.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Theorem 3",
+          "item_kind": "theorem",
+          "pages": "4",
+          "section": "Section 2.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Proved in Sections 6-7 through Lemmas 13, 14 and 15 (or Lemma 17 under strong RSA). Not checked beyond its combinatorial step, Lemma 13."
+      },
+      "result_kinds": [
+        "conditional-lower-bound",
+        "computational-hardness"
+      ],
+      "assumptions": [
+        "one-way-functions",
+        "polynomial-time-generators"
+      ],
+      "tags": [
+        "mblg",
+        "disjunctions",
+        "one-way-functions",
+        "cryptography",
+        "not-formalized"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "polynomial-time-not-modelled",
+          "cryptographic-assumption-not-modelled"
+        ],
+        "notes": "Not formalizable without a model of polynomial time and one-way functions. Without running time the statement fails: the family has at most (2n)^3 members, so some generator makes at most ⌊log₂((2n)^3)⌋ mistakes (claim:jko26:kpr-three-disjunctions-log-mistakes). The combinatorial step, Lemma 13, is formalized.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:lemma-13-three-cnf-reduction",
+          "provenance": "paper-explicit",
+          "notes": "First step of the proof."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:lemma-14-circuits-open-regime",
+          "provenance": "paper-explicit",
+          "notes": "Second step of the proof."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:lemma-15-no-one-way-functions",
+          "provenance": "paper-explicit",
+          "notes": "Last step of the proof."
+        },
+        {
+          "type": "limits",
+          "target": "claim:jko26:kpr-three-disjunctions-log-mistakes",
+          "provenance": "paper-explicit",
+          "notes": "Without running time the same family needs only O(log n) mistakes, so Theorem 3 is a statement about time."
+        }
+      ],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:jko26:remark-4-kpr-search-step",
+      "kind": "other",
+      "title": "Remark 4: the hard step of the Kleinberg-Peale-Reingold algorithm",
+      "statement_summary": "For disjunctions of 3 literals the weights of the O(n^3) languages are easy to maintain; the step that is probably not polynomial-time is finding an unseen word of maximal weight.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Remark 4",
+          "item_kind": "other",
+          "pages": "4",
+          "section": "Section 2.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "An informal remark about running time."
+      },
+      "result_kinds": [
+        "informal-remark",
+        "computational-hardness"
+      ],
+      "assumptions": [
+        "polynomial-time-generators"
+      ],
+      "tags": [
+        "kpr-algorithm",
+        "running-time",
+        "not-formalized"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "polynomial-time-not-modelled"
+        ],
+        "notes": "A statement about running time only. Its counting part, that the Kleinberg-Peale-Reingold algorithm makes O(log n) mistakes on this family, is formalized (claim:jko26:kpr-three-disjunctions-log-mistakes).",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:jko26:theorem-3-three-disjunctions-hard",
+          "provenance": "paper-explicit",
+          "notes": "Remark 4 explains which step of KPR Theorem 3 makes hard."
+        },
+        {
+          "type": "related-to",
+          "target": "claim:jko26:kpr-three-disjunctions-log-mistakes",
+          "provenance": "paper-explicit",
+          "notes": "The mistake count of KPR on the same family."
+        }
+      ],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:jko26:definition-5-mistake-bound",
+      "kind": "definition",
+      "title": "Definition 5: a generator makes at most e(n) mistakes on a sequence of families",
+      "statement_summary": "G makes at most e(n) mistakes on {F_n} if for every n, every L ∈ F_n and every listing x_1, …, x_|L| of L by distinct words, at most e(n) indices i < |L| have G(1^n, x_1 … x_i) ∉ L ∖ {x_1, …, x_i}.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Definition 5",
+          "item_kind": "definition",
+          "pages": "5",
+          "section": "Section 3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Rounds are counted from i = 0 (the empty history) to |L| − 1."
+      },
+      "result_kinds": [
+        "definition",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "binary-words",
+        "finite-languages",
+        "distinct-listings"
+      ],
+      "tags": [
+        "mblg",
+        "mistake-bound",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Words of length n are Word n = Fin n → Bool. A listing is ListsExactly x L m (injective on rounds below m with image L, so m = |L|). Round i is a mistake iff ¬ Generic.CorrectAt G L x i, and the count is P29's mistakeCount of the mistake trace.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.MakesAtMostMistakes",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Definitions",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "MakesAtMostMistakes G F e := ∀ n, MistakeBoundedOn (G n) (F n) (e n), with MistakeBoundedOn G F e := ∀ L ∈ F, ∀ x m, ListsExactly x L m → mistakes G L x m ≤ e. A Lean generator is also defined on histories with repeated words; those values never matter.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Bridges.mistakeBoundedOn_iff_worstCase_le",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "A mistake bound on one family is a bound on P29's worst-case supremum worstCaseMistakes over the plays of the family."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:kpr26:countable-weighted-mistake-bound",
+          "provenance": "paper-explicit",
+          "notes": "The paper adopts the mistake-bounded framework of Kleinberg, Peale and Reingold [15], restricted to finite languages of n-bit words."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence and defining-module audit for Definition 5."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:definition-6-polynomial-time-mblg",
+      "kind": "definition",
+      "title": "Definition 6: polynomial-time MBLG",
+      "statement_summary": "A sequence of families with |F_n| ≤ 2^poly(n) is polynomial-time MBLG if it admits a polynomial-time generator making poly(n) mistakes.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Definition 6",
+          "item_kind": "definition",
+          "pages": "5",
+          "section": "Section 3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Without the time requirement the notion is automatic for every family of size 2^poly(n) (p. 3; claim:jko26:time-free-degeneracy)."
+      },
+      "result_kinds": [
+        "definition",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "binary-words",
+        "exponential-size-families"
+      ],
+      "tags": [
+        "mblg",
+        "polynomial-time",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "polynomial-time-not-modelled"
+        ],
+        "notes": "Only the time-free form is defined (PolyMistakeGeneratable: size 2^poly(n) and some generator with poly(n) mistakes). It holds for every family of size 2^poly(n) (polyMistakeGeneratable_of_hasExpPolySize), which is why the upper bounds of the paper are stated in rule form.",
+        "components": [
+          {
+            "id": "size-and-mistake-conditions",
+            "summary": "The family has size at most 2^poly(n), and some generator makes at most poly(n) mistakes on it.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "polynomial-running-time",
+            "summary": "The generator runs in polynomial time.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "polynomial-time-not-modelled"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.PolyMistakeGeneratable",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Definitions",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "size-and-mistake-conditions"
+          ],
+          "notes": "HasExpPolySize F ∧ ∃ G C k, MakesAtMostMistakes G F (fun n => C (n + 1)^k): Definition 6 with the running-time requirement dropped.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:definition-5-mistake-bound",
+          "provenance": "paper-explicit",
+          "notes": "Mistakes are counted as in Definition 5."
+        },
+        {
+          "type": "related-to",
+          "target": "claim:jko26:time-free-degeneracy",
+          "provenance": "paper-explicit",
+          "notes": "The time-free form is automatic for families of size 2^poly(n)."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence and defining-module audit for Definition 6 (time-free form)."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:proposition-7-conjunctions",
+      "kind": "proposition",
+      "title": "Conjunctions of literals are polynomial-time MBLG with O(n) mistakes",
+      "statement_summary": "The family of conjunctions of literals x_{i_1}^{α_1} ∧ ⋯ ∧ x_{i_k}^{α_k} (k ≥ 0, distinct indices) is polynomial-time MBLG with O(n) mistakes.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Proposition 7",
+          "item_kind": "proposition",
+          "pages": "6",
+          "section": "Section 4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The paper's count of n mistakes is also correct (not a slip): if L fixes k coordinates, the exhausted rounds i ≥ 1 give at most n − k mistakes, and a round-0 mistake forces k ≥ 1."
+      },
+      "result_kinds": [
+        "constructive-upper-bound",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "binary-words",
+        "conjunctions-of-literals"
+      ],
+      "tags": [
+        "mblg",
+        "conjunctions",
+        "safe-guess",
+        "polynomial-time"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "polynomial-time-not-modelled"
+        ],
+        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The rule VersionSpaceGuess F G outputs an unseen word of Core's commonCore F S (the intersection of the languages of F containing the seen words S) whenever one exists. The Lean bound is n + 1 (Level 1: kept; within the paper's O(n)). A conjunction is a subcube given by a partial assignment.",
+        "components": [
+          {
+            "id": "rule-mistake-bound",
+            "summary": "Every generator that outputs an unseen word of the subcube spanned by the examples whenever there is one makes at most n + 1 mistakes on every conjunction of literals; such a generator exists.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "polynomial-running-time",
+            "summary": "Some generator following the rule runs in polynomial time (the paper's search procedure).",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "polynomial-time-not-modelled"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.proposition_7",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "rule-mistake-bound"
+          ],
+          "notes": "Rule form: (∃ G, VersionSpaceGuess F G) and every G with VersionSpaceGuess F G satisfies MistakeBoundedOn G F (n + 1). Running time is dropped.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.commonCore_conjunctionFamily",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The paper's search set, the subcube spanned by the examples, is the core of the conjunction family."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:definition-5-mistake-bound",
+          "provenance": "paper-explicit",
+          "notes": "Mistakes are counted as in Definition 5."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 7."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:proposition-8-parities",
+      "kind": "proposition",
+      "title": "Parities are polynomial-time MBLG with O(n) mistakes",
+      "statement_summary": "The family of parities x_{i_1} ⊕ ⋯ ⊕ x_{i_k} ⊕ c (1 ≤ k ≤ n) is polynomial-time MBLG with O(n) mistakes.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Proposition 8",
+          "item_kind": "proposition",
+          "pages": "6",
+          "section": "Section 4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "No issue."
+      },
+      "result_kinds": [
+        "constructive-upper-bound",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "binary-words",
+        "parities"
+      ],
+      "tags": [
+        "mblg",
+        "parities",
+        "safe-guess",
+        "polynomial-time"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "polynomial-time-not-modelled"
+        ],
+        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The rule VersionSpaceGuess F G outputs an unseen word of Core's commonCore F S (the intersection of the languages of F containing the seen words S) whenever one exists. The bound is n: round 0 plus affine subspaces of dimensions 0, …, n − 2 inside a hyperplane. For n = 0 the family is empty.",
+        "components": [
+          {
+            "id": "rule-mistake-bound",
+            "summary": "Every generator that outputs an unseen word of the affine span of the examples whenever there is one makes at most n mistakes on every parity; such a generator exists.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "polynomial-running-time",
+            "summary": "Some generator following the rule runs in polynomial time (the paper's search procedure).",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "polynomial-time-not-modelled"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.proposition_8",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "rule-mistake-bound"
+          ],
+          "notes": "Rule form: (∃ G, VersionSpaceGuess F G) and every G with VersionSpaceGuess F G satisfies MistakeBoundedOn G F (n). Running time is dropped.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.commonCore_parityFamily",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "For n ≥ 1 the core of the parity family is the affine span of the examples over 𝔽₂, written as sums of an odd number of examples."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:definition-5-mistake-bound",
+          "provenance": "paper-explicit",
+          "notes": "Mistakes are counted as in Definition 5."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 8."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:proposition-9-symmetric",
+      "kind": "proposition",
+      "title": "Symmetric functions are polynomial-time MBLG with O(n) mistakes",
+      "statement_summary": "The family of symmetric Boolean functions on {0,1}^n is polynomial-time MBLG with O(n) mistakes.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Proposition 9",
+          "item_kind": "proposition",
+          "pages": "6-7",
+          "section": "Section 4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The parenthetical 'at most n connected components' in the proof is loose: L = {0,1}^n has n + 1. The paper's count of n mistakes is still correct: with L the union of a set W of levels, exhausted rounds i ≥ 1 give at most |W| − 1 mistakes, and a round-0 mistake forces |W| ≤ n."
+      },
+      "result_kinds": [
+        "constructive-upper-bound",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "binary-words",
+        "symmetric-functions"
+      ],
+      "tags": [
+        "mblg",
+        "symmetric-functions",
+        "safe-guess",
+        "polynomial-time"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "polynomial-time-not-modelled"
+        ],
+        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The rule VersionSpaceGuess F G outputs an unseen word of Core's commonCore F S (the intersection of the languages of F containing the seen words S) whenever one exists. The Lean bound is n + 1 (Level 1: kept; within the paper's O(n)): at most one mistake at round 0 plus at most n newly occupied levels. The paper's swap search follows the rule because the swap graph on a weight level is connected.",
+        "components": [
+          {
+            "id": "rule-mistake-bound",
+            "summary": "Every generator that outputs an unseen word of an occupied weight level whenever there is one makes at most n + 1 mistakes on every symmetric function; such a generator exists.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "polynomial-running-time",
+            "summary": "Some generator following the rule runs in polynomial time (the paper's search procedure).",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "polynomial-time-not-modelled"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.proposition_9",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "rule-mistake-bound"
+          ],
+          "notes": "Rule form: (∃ G, VersionSpaceGuess F G) and every G with VersionSpaceGuess F G satisfies MistakeBoundedOn G F (n + 1). Running time is dropped.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.commonCore_symmetricFamily",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The core of the symmetric family is the union of the weight levels occupied by the examples."
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.mem_symmetricFamily_iff",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "A language is symmetric (invariant under permutations of the variables) iff it is a union of weight levels."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:definition-5-mistake-bound",
+          "provenance": "paper-explicit",
+          "notes": "Mistakes are counted as in Definition 5."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 9."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:proposition-10-two-cnf",
+      "kind": "proposition",
+      "title": "2-CNFs are polynomial-time MBLG with O(n²) mistakes",
+      "statement_summary": "The family of 2-CNFs over x_1, …, x_n is polynomial-time MBLG with O(n²) mistakes.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Proposition 10",
+          "item_kind": "proposition",
+          "pages": "7",
+          "section": "Section 4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "No issue."
+      },
+      "result_kinds": [
+        "constructive-upper-bound",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "binary-words",
+        "two-cnfs"
+      ],
+      "tags": [
+        "mblg",
+        "two-cnf",
+        "safe-guess",
+        "polynomial-time"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "polynomial-time-not-modelled"
+        ],
+        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. The rule VersionSpaceGuess F G outputs an unseen word of Core's commonCore F S (the intersection of the languages of F containing the seen words S) whenever one exists. A clause is an ordered pair of literals (a repeated literal is a unit clause), so there are (2n)² clauses and ϕ_i strictly shrinks at each exhausted moment.",
+        "components": [
+          {
+            "id": "rule-mistake-bound",
+            "summary": "Every generator that outputs an unseen satisfying assignment of ϕ_i whenever there is one makes at most 4n² + 1 mistakes on every 2-CNF; such a generator exists.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "polynomial-running-time",
+            "summary": "Some generator following the rule runs in polynomial time (the paper's search procedure).",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "polynomial-time-not-modelled"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.proposition_10",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "rule-mistake-bound"
+          ],
+          "notes": "Rule form: (∃ G, VersionSpaceGuess F G) and every G with VersionSpaceGuess F G satisfies MistakeBoundedOn G F (4 * n ^ 2 + 1). Running time is dropped.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.commonCore_twoCNFFamily",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The core of the 2-CNF family is the set of solutions of ϕ_i, the conjunction of all 2-clauses true on the examples."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:definition-5-mistake-bound",
+          "provenance": "paper-explicit",
+          "notes": "Mistakes are counted as in Definition 5."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 10."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:theorem-11-monotone-mistake-bound",
+      "kind": "theorem",
+      "title": "Monotone functions with p(n) maxterms: polynomial time and O(p(n)·n) mistakes",
+      "statement_summary": "For any polynomial p(n), monotone Boolean functions with at most p(n) maxterms are polynomial-time MBLG with O(p(n)·n) mistakes.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Theorem 11",
+          "item_kind": "theorem",
+          "pages": "8-9",
+          "section": "Section 5"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The proof also gives q·n when q ≥ 1 (then at most 2^n − 1 crucial moments); q(n + 1) is enough for O(p(n)·n)."
+      },
+      "result_kinds": [
+        "constructive-upper-bound",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "binary-words",
+        "monotone-functions",
+        "polynomially-many-maxterms"
+      ],
+      "tags": [
+        "mblg",
+        "monotone-functions",
+        "maxterms",
+        "crucial-moments",
+        "polynomial-time"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "polynomial-time-not-modelled"
+        ],
+        "notes": "Combinatorial core only (Level 1, 9 December 2026): the paper's algorithm is a selection rule; the rule is realizable, and every generator following it meets the bound. Running time is dropped. The bare existence form would follow from the Kleinberg-Peale-Reingold bound (claim:jko26:kpr-finite-mistake-bound) and says nothing about the paper. MinCountRule: a safe guess above a seen word when possible; at a crucial moment (seen words upward closed), a maximal unseen word output the fewest times at earlier crucial moments. The rule is required on all histories, and realizability needs recursion on the history length (minCountRule_exists).",
+        "components": [
+          {
+            "id": "rule-mistake-bound",
+            "summary": "The rule MinCountRule is realizable for every n, and every generator following it makes at most q(n + 1) mistakes on monotone functions with at most q maxterms.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "polynomial-running-time",
+            "summary": "The set M of maximal unseen words and its counters are maintained in polynomial time.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "polynomial-time-not-modelled"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.theorem_11",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "rule-mistake-bound"
+          ],
+          "notes": "(∀ n, ∃ G, MinCountRule G) and every G with MinCountRule G satisfies MistakeBoundedOn G (monotoneFamily n q) (q * (n + 1)). Running time is dropped.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.minCountRule_exists",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The algorithm of Theorem 11 exists as a generator: it reads its own earlier outputs, so it is defined by recursion on the history length."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:lemma-12-game-with-numbers",
+          "provenance": "paper-explicit",
+          "notes": "Each word is output at most n + 1 times at crucial moments, by Lemma 12 with at most 2^n crucial moments."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:definition-5-mistake-bound",
+          "provenance": "paper-explicit",
+          "notes": "Mistakes are counted as in Definition 5."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 11."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:lemma-12-game-with-numbers",
+      "kind": "lemma",
+      "title": "Lemma 12: the game with numbers needs 2^{n−1} steps to reach n",
+      "statement_summary": "In the game with numbers (start with zeros; each step increases a minimal number by one, erases at least one number and may add zeros), a number n ≥ 1 cannot appear on the board in fewer than 2^{n−1} steps.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Lemma 12",
+          "item_kind": "lemma",
+          "pages": "8-9",
+          "section": "Section 5"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The coin argument is loose at the end ('each 0-level coin can be converted into a 1-level coin only one at a time'). A rigorous potential is Λ(B) = Σ_{a∈B} (2^a − 1): each step raises Λ by at most 1, which gives 2^{pick j} ≤ j + 1 exactly. The statement is correct."
+      },
+      "result_kinds": [
+        "lower-bound",
+        "combinatorial-game"
+      ],
+      "assumptions": [
+        "multiset-board"
+      ],
+      "tags": [
+        "game-with-numbers",
+        "potential-function",
+        "crucial-moments"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The board is a multiset of naturals; GameStep and IsGamePlay are the rules of p. 8.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.lemma_12_board",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "If k ≥ 1 is on the board after s steps of a play, then 2^(k − 1) ≤ s.",
+          "interface": {
+            "universe": "multisets-of-natural-numbers",
+            "presentation": "game-play",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "steps-before-a-number-appears"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.lemma_12",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Step-wise form: the step j (zero-based) that creates the number pick j + 1 has 2^(pick j) ≤ j + 1."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 12."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:lemma-13-three-cnf-reduction",
+      "kind": "lemma",
+      "title": "Lemma 13: MBLG for 3-literal disjunctions transfers to 3-CNFs",
+      "statement_summary": "If disjunctions of 3 literals are polynomial-time MBLG, then 3-CNFs are polynomial-time MBLG: the same algorithm errs at most m·p(n) = O(n³ p(n)) times on a 3-CNF with m clauses.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Lemma 13",
+          "item_kind": "lemma",
+          "pages": "9",
+          "section": "Section 6"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The proof counts only outputs outside ϕ and forgets repeated outputs; this is harmless, since a repeated output is a mistake for every clause and can be charged to D_1 (m ≥ 1). It also silently uses that a listing of ϕ extends to a listing of each D_j (true over the finite universe). For ϕ with no clause the reduction needs a tautological 3-clause, which the Lean family has because repeated literals are allowed."
+      },
+      "result_kinds": [
+        "reduction",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "binary-words",
+        "three-literal-disjunctions"
+      ],
+      "tags": [
+        "mblg",
+        "three-cnf",
+        "disjunctions",
+        "reduction",
+        "polynomial-time"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "polynomial-time-not-modelled"
+        ],
+        "notes": "Combinatorial core: the same generator transfers the bound, with the explicit factor (2n)^3. Disjunctions of 3 literals allow repeated literals (so shorter disjunctions and tautologies are included). The polynomial-time part is trivial here (the algorithm is unchanged) but is not modelled.",
+        "components": [
+          {
+            "id": "same-generator-mistake-transfer",
+            "summary": "Every generator with at most e mistakes on disjunctions of 3 literals makes at most (2n)^3 · e mistakes on 3-CNFs.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "polynomial-running-time",
+            "summary": "Polynomial running time is preserved.",
+            "coverage": "none",
+            "disposition": "out-of-current-scope",
+            "reason_codes": [
+              "polynomial-time-not-modelled"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.lemma_13",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "same-generator-mistake-transfer"
+          ],
+          "notes": "MistakeBoundedOn G (disjunction3Family n) e → MistakeBoundedOn G (threeCNFFamily n) ((2n)^3 · e). Running time is not modelled.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.mistakeBoundedOn_iInter",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "The general step over a finite universe: a bound e on F gives m · e on any intersection of m > 0 members of F."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 13."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:lemma-14-circuits-open-regime",
+      "kind": "lemma",
+      "title": "Lemma 14: MBLG for 3-CNFs gives circuits in the open regime",
+      "statement_summary": "If 3-CNFs are polynomial-time MBLG, then for any polynomial p(n), p(n)-size circuits are polynomial-time MBLG in the open regime (the language is revealed at the start).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Lemma 14",
+          "item_kind": "lemma",
+          "pages": "9",
+          "section": "Section 6"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Uses the Circuit-SAT to 3-SAT reduction. Not checked."
+      },
+      "result_kinds": [
+        "reduction",
+        "computational-hardness"
+      ],
+      "assumptions": [
+        "polynomial-time-generators",
+        "circuits"
+      ],
+      "tags": [
+        "mblg",
+        "circuits",
+        "open-regime",
+        "not-formalized"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "polynomial-time-not-modelled",
+          "circuits-not-modelled"
+        ],
+        "notes": "Needs circuits, the Circuit-SAT to 3-SAT reduction and running time. Without running time the open regime is trivial: a generator that knows the language makes no mistakes (open_regime_zero_mistakes), so the lemma has no time-free content.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.open_regime_zero_mistakes",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Time-free open regime: for a known language L some generator makes 0 mistakes on {L}. This shows the conclusion is trivial without time; it is not coverage."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:lemma-13-three-cnf-reduction",
+          "provenance": "paper-inferred",
+          "notes": "Used after Lemma 13 in the proof of Theorem 3."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the provides-core declarations of Lemma 14 (not coverage)."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:lemma-15-no-one-way-functions",
+      "kind": "lemma",
+      "title": "Lemma 15: open-regime MBLG for circuits refutes one-way functions",
+      "statement_summary": "If for every polynomial p(n) the p(n)-size circuits are polynomial-time MBLG in the open regime, then one-way functions do not exist.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Lemma 15",
+          "item_kind": "lemma",
+          "pages": "9-10",
+          "section": "Section 6"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Uses Rompel's theorem in the form of Katz, Theorem 3.5 (strongly unforgeable signatures from one-way functions). Not checked."
+      },
+      "result_kinds": [
+        "conditional-lower-bound",
+        "computational-hardness"
+      ],
+      "assumptions": [
+        "one-way-functions",
+        "polynomial-time-generators",
+        "circuits"
+      ],
+      "tags": [
+        "mblg",
+        "circuits",
+        "digital-signatures",
+        "one-way-functions",
+        "not-formalized"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "polynomial-time-not-modelled",
+          "cryptographic-assumption-not-modelled"
+        ],
+        "notes": "Needs signature schemes, probabilistic polynomial-time forgers and a cited cryptographic theorem; none is modelled, and the cited theorem is not assumed. The counting step of the forger (a generator with at most e mistakes is correct at some round i ≤ e when the language has more than e words) is proved as exists_correct_of_mistakes_le.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.exists_correct_of_mistakes_le",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "The counting step of the forger: with at most e < m mistakes on a listing of length m, some round i ≤ e is correct. Not coverage."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:definition-21-one-way-function",
+          "provenance": "paper-explicit",
+          "notes": "The conclusion is about one-way functions."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the provides-core declarations of Lemma 15 (not coverage)."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:assumption-16-strong-rsa",
+      "kind": "other",
+      "title": "Assumption 16: the strong RSA assumption",
+      "statement_summary": "No probabilistic polynomial-time algorithm, given N = q_1 q_2 (two random n-bit primes) and a random x ∈ Z_N^*, finds y ∈ Z_N^* and a prime e < N with y^e ≡ x (mod N) with probability 1/poly(n).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Assumption 16",
+          "item_kind": "other",
+          "pages": "10-11",
+          "section": "Section 7"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "A cited cryptographic assumption [5]."
+      },
+      "result_kinds": [
+        "assumption",
+        "computational-hardness"
+      ],
+      "assumptions": [
+        "probabilistic-polynomial-time"
+      ],
+      "tags": [
+        "strong-rsa",
+        "cryptography",
+        "not-formalized"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "polynomial-time-not-modelled",
+          "cryptographic-assumption-not-modelled"
+        ],
+        "notes": "A statement about probabilistic polynomial-time algorithms; it cannot be stated without a model of running time and is not assumed anywhere.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:jko26:lemma-17-strong-rsa-fails",
+      "kind": "lemma",
+      "title": "Lemma 17: open-regime MBLG for circuits refutes strong RSA",
+      "statement_summary": "If for every polynomial p(n) the p(n)-size circuits are polynomial-time MBLG in the open regime, then the strong RSA assumption fails.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Lemma 17",
+          "item_kind": "lemma",
+          "pages": "11-12",
+          "section": "Section 7"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "A self-contained alternative to Lemma 15. Its probability analysis is not checked; its number-theoretic steps (Shamir's trick, footnote 1) are proved."
+      },
+      "result_kinds": [
+        "conditional-lower-bound",
+        "computational-hardness"
+      ],
+      "assumptions": [
+        "strong-rsa",
+        "polynomial-time-generators",
+        "circuits"
+      ],
+      "tags": [
+        "mblg",
+        "circuits",
+        "strong-rsa",
+        "not-formalized"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "polynomial-time-not-modelled",
+          "cryptographic-assumption-not-modelled"
+        ],
+        "notes": "The probability analysis needs probabilistic polynomial time. Its number-theoretic steps are formalized as separate claims (Shamir's trick, footnote 1), and its counting step is exists_correct_of_mistakes_le.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.exists_correct_of_mistakes_le",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "The counting step: with few mistakes some early round is correct. Not coverage."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:shamir-trick",
+          "provenance": "paper-explicit",
+          "notes": "Used to extract the root y."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:footnote-1-power-permutation",
+          "provenance": "paper-explicit",
+          "notes": "Used to make x^p uniform."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:assumption-16-strong-rsa",
+          "provenance": "paper-explicit",
+          "notes": "The conclusion refutes Assumption 16."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the provides-core declarations of Lemma 17 (not coverage)."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:proposition-18-not-closed-under-union",
+      "kind": "proposition",
+      "title": "Proposition 18: polynomial-time MBLG is not closed under union",
+      "statement_summary": "Under the existence of one-way functions, polynomial-time MBLG families are not closed under union.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Proposition 18",
+          "item_kind": "proposition",
+          "pages": "12",
+          "section": "Section 8"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Uses Horn-SAT [9] and Theorem 3. Not checked."
+      },
+      "result_kinds": [
+        "conditional-separation",
+        "closure-property"
+      ],
+      "assumptions": [
+        "one-way-functions",
+        "polynomial-time-generators"
+      ],
+      "tags": [
+        "mblg",
+        "closure-under-union",
+        "not-formalized"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "polynomial-time-not-modelled",
+          "cryptographic-assumption-not-modelled"
+        ],
+        "notes": "Purely computational: without running time the union of two families of size 2^poly(n) has size 2^poly(n) and is again MBLG (claim:jko26:time-free-degeneracy).",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:theorem-3-three-disjunctions-hard",
+          "provenance": "paper-explicit",
+          "notes": "The union is the family of Theorem 3."
+        }
+      ],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:jko26:definition-19-pac-learnable",
+      "kind": "definition",
+      "title": "Definition 19: polynomial-time PAC learnability",
+      "statement_summary": "A sequence of families of size 2^poly(n) is polynomial-time PAC-learnable if an algorithm with sample access to (f, D) runs in poly(n, 1/ε) time and predicts f(x̂) correctly with probability 1 − ε.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Definition 19",
+          "item_kind": "definition",
+          "pages": "13",
+          "section": "Section 8"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Standard definition."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [
+        "probabilistic-polynomial-time",
+        "sample-access"
+      ],
+      "tags": [
+        "pac-learning",
+        "definition",
+        "not-formalized"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "polynomial-time-not-modelled",
+          "pac-learning-not-modelled"
+        ],
+        "notes": "No PAC or running-time framework in the library.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:jko26:corollary-20-pac-not-mblg",
+      "kind": "corollary",
+      "title": "Corollary 20: a PAC-learnable family that is not polynomial-time MBLG",
+      "statement_summary": "Under the existence of one-way functions, some family is polynomial-time PAC learnable but not polynomial-time MBLG.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Corollary 20",
+          "item_kind": "corollary",
+          "pages": "13",
+          "section": "Section 8"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Combines Theorem 3 with Littlestone's halving algorithm [17, 18]. Not checked."
+      },
+      "result_kinds": [
+        "conditional-separation"
+      ],
+      "assumptions": [
+        "one-way-functions",
+        "polynomial-time-generators"
+      ],
+      "tags": [
+        "mblg",
+        "pac-learning",
+        "not-formalized"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "polynomial-time-not-modelled",
+          "pac-learning-not-modelled",
+          "cryptographic-assumption-not-modelled"
+        ],
+        "notes": "Needs PAC learning and running time.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:theorem-3-three-disjunctions-hard",
+          "provenance": "paper-explicit",
+          "notes": "The family is the one of Theorem 3."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:definition-19-pac-learnable",
+          "provenance": "paper-explicit",
+          "notes": "PAC learnability as in Definition 19."
+        }
+      ],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:jko26:definition-21-one-way-function",
+      "kind": "definition",
+      "title": "Definition 21: one-way functions",
+      "statement_summary": "A polynomial-time computable f : {0,1}* → {0,1}* is one-way if no polynomial-time randomized algorithm inverts f(x) for random x ∈ {0,1}^n with probability 1/poly(n) for infinitely many n.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Definition 21",
+          "item_kind": "definition",
+          "pages": "13",
+          "section": "Section 8"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Standard definition."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [
+        "probabilistic-polynomial-time"
+      ],
+      "tags": [
+        "one-way-functions",
+        "cryptography",
+        "definition",
+        "not-formalized"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "polynomial-time-not-modelled",
+          "cryptographic-assumption-not-modelled"
+        ],
+        "notes": "No probabilistic polynomial-time framework in the library.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:jko26:proposition-22-mblg-not-pac",
+      "kind": "proposition",
+      "title": "Proposition 22: a polynomial-time MBLG family that is not PAC learnable",
+      "statement_summary": "Assuming an injective one-way function exists, some polynomial-time MBLG family (a single language) is not polynomial-time PAC learnable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Proposition 22",
+          "item_kind": "proposition",
+          "pages": "13-14",
+          "section": "Section 8"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Not checked beyond its time-free MBLG half."
+      },
+      "result_kinds": [
+        "conditional-separation"
+      ],
+      "assumptions": [
+        "injective-one-way-functions",
+        "polynomial-time-generators"
+      ],
+      "tags": [
+        "mblg",
+        "pac-learning",
+        "one-way-functions",
+        "not-formalized"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "out-of-current-scope",
+        "reason_codes": [
+          "polynomial-time-not-modelled",
+          "pac-learning-not-modelled",
+          "cryptographic-assumption-not-modelled"
+        ],
+        "notes": "The MBLG half without running time is open_regime_zero_mistakes (a single known language admits a generator with 0 mistakes); the polynomial-time search and the PAC half are cryptographic.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.open_regime_zero_mistakes",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Time-free MBLG half: some generator makes 0 mistakes on a singleton family. Not coverage."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:definition-21-one-way-function",
+          "provenance": "paper-explicit",
+          "notes": "Uses an injective one-way function."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:definition-19-pac-learnable",
+          "provenance": "paper-explicit",
+          "notes": "PAC learnability as in Definition 19."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the provides-core declarations of Proposition 22 (not coverage)."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:proposition-23-rich-lower-bound",
+      "kind": "proposition",
+      "title": "Proposition 23: (p, Q)-rich families force Ω(p ln(Q/p)) mistakes",
+      "statement_summary": "For p ≤ Q and any (p, Q)-rich family F (some pierceable B_1, …, B_Q has every intersection of p of the sets in F), every language generation algorithm makes Ω(p ln(Q/p)) mistakes on F.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Proposition 23",
+          "item_kind": "proposition",
+          "pages": "14-15",
+          "section": "Section 9"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Typos: 'pearcable' and 'piearcable' for 'pierceable' (pp. 14-15). The statement is correct; the proof gives p (1/(p+1) + ⋯ + 1/Q)."
+      },
+      "result_kinds": [
+        "lower-bound",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "finite-universe",
+        "rich-family",
+        "all-generators"
+      ],
+      "tags": [
+        "mblg",
+        "lower-bound",
+        "rich-family",
+        "pierceable",
+        "random-permutation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Holds for every generator, with no time bound. Stated over any finite universe, not only {0,1}^n, and in existence form: the paper's expectation over a random permutation becomes a count over all permutations, and some permutation attains the average.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.proposition_23",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "Explicit constant: with 1 ≤ p ≤ Q, some L ∈ F and listing give at least (p/2) ln(Q/p) mistakes; any finite type.",
+          "interface": {
+            "universe": "arbitrary-finite-type",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.proposition_23_harmonic",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "The bound the proof gives, p · (1/(p+1) + ⋯ + 1/Q), for p ≤ Q."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:definition-5-mistake-bound",
+          "provenance": "paper-explicit",
+          "notes": "Mistakes are counted as in Definition 5."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 23."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:corollary-24-optimality",
+      "kind": "corollary",
+      "title": "Corollary 24: the upper bounds are optimal for every generator",
+      "statement_summary": "The minimal number of mistakes of a language generation algorithm is a) Ω(n) for conjunctions of variables; b) Ω(n·p(n)) for monotone functions with at most p(n) maxterms, any polynomial p; c) Ω(n) for symmetric functions; d) Ω(n²) for 2-CNFs; e) Ω(n) for parities.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Corollary 24",
+          "item_kind": "corollary",
+          "pages": "15-16",
+          "section": "Section 9"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "a, c, d use p = n/2 and leave odd n implicit (p = ⌊Q/2⌋ works for both parities). In e, the averaging charges a probability-1/2 mistake to every stage k = 1, …, n − 1, but when r_1 = ⋯ = r_k = 0 those stages are all round 0, so round 0 is double-counted; the recount (round 0 once, with probability 1/2 − 2^{−n}, plus 1/2 · P[r_1 … r_k ≠ 0] per stage) gives exactly (n − 1)/2, so the printed bound stands (r = 0 gives the empty language, which is not in the family)."
+      },
+      "result_kinds": [
+        "lower-bound",
+        "mistake-bound",
+        "optimality"
+      ],
+      "assumptions": [
+        "binary-words",
+        "all-generators"
+      ],
+      "tags": [
+        "mblg",
+        "lower-bound",
+        "optimality",
+        "rich-family"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Explicit forms for every generator, with no time bound: at least (n − 1)/4 mistakes in a and c, c·n·p(n) for large n in b (c = 1/8, p bounded by C(n + 1)^k), (C(n,2) − 1)/4 in d and (n − 1)/2 in e (n ≥ 1). Parts a, c, d come from Proposition 23 with p = ⌊Q/2⌋; e is a direct averaging over r ∈ {0,1}^n.",
+        "components": [
+          {
+            "id": "part-a-conjunctions-of-variables",
+            "summary": "a) Ω(n) mistakes for conjunctions of variables.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "part-b-monotone-few-maxterms",
+            "summary": "b) Ω(n·p(n)) mistakes for monotone functions with at most p(n) maxterms, any polynomial p.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "part-c-symmetric",
+            "summary": "c) Ω(n) mistakes for symmetric functions.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "part-d-two-cnf",
+            "summary": "d) Ω(n²) mistakes for 2-CNFs.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "part-e-parities",
+            "summary": "e) Ω(n) mistakes for parities of variables.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.corollary_24_a",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [
+            "part-a-conjunctions-of-variables"
+          ],
+          "notes": "n ≤ 4 · mistakes + 1 on some conjunction of variables (monotoneConjunctionFamily n).",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.corollary_24_b",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "part-b-monotone-few-maxterms"
+          ],
+          "notes": "For p n ≤ C (n + 1)^k: ∃ c > 0, ∃ N, ∀ n ≥ N, every generator makes at least c · n · p(n) mistakes on some member of monotoneFamily n (p n).",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.corollary_24_c",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [
+            "part-c-symmetric"
+          ],
+          "notes": "n ≤ 4 · mistakes + 1 on some symmetric function.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.corollary_24_d",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [
+            "part-d-two-cnf"
+          ],
+          "notes": "C(n, 2) ≤ 4 · mistakes + 1 on some 2-CNF (the clauses x_i ∨ x_j, i < j).",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.corollary_24_e",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [
+            "part-e-parities"
+          ],
+          "notes": "For n ≥ 1, n ≤ 2 · mistakes + 1 on some parity (the paper's (n − 1)/2).",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.corollary_24_a_literals",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Overview",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Part a transferred to Proposition 7's family of conjunctions of literals, so Proposition 7 is optimal."
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.corollary_24_b_explicit",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Part b for one n: (q/2) ln(C(n, ⌊n/2⌋)/q) mistakes for 1 ≤ q ≤ C(n, ⌊n/2⌋)."
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Bridges.corollary_24_a_worstCase",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Part a in P29's terms: a lower bound on worstCase G (monotoneConjunctionFamily n)."
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:jko26:proposition-23-rich-lower-bound",
+          "provenance": "paper-explicit",
+          "notes": "Parts a-d apply Proposition 23 to rich families."
+        },
+        {
+          "type": "limits",
+          "target": "claim:jko26:proposition-7-conjunctions",
+          "provenance": "paper-explicit",
+          "notes": "Part a matches Proposition 7's O(n)."
+        },
+        {
+          "type": "limits",
+          "target": "claim:jko26:proposition-8-parities",
+          "provenance": "paper-explicit",
+          "notes": "Part e matches Proposition 8's O(n)."
+        },
+        {
+          "type": "limits",
+          "target": "claim:jko26:proposition-9-symmetric",
+          "provenance": "paper-explicit",
+          "notes": "Part c matches Proposition 9's O(n)."
+        },
+        {
+          "type": "limits",
+          "target": "claim:jko26:proposition-10-two-cnf",
+          "provenance": "paper-explicit",
+          "notes": "Part d matches Proposition 10's O(n²)."
+        },
+        {
+          "type": "limits",
+          "target": "claim:jko26:theorem-11-monotone-mistake-bound",
+          "provenance": "paper-explicit",
+          "notes": "Part b matches Theorem 11's O(n·p(n))."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 24 a-e."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:decision-tree-maxterms-zero-leaves",
+      "kind": "claim",
+      "title": "Maxterms of a monotone decision-tree function are at most its 0-leaves",
+      "statement_summary": "Any monotone Boolean function computable by a decision tree has at most as many maxterms as the tree has 0-leaves: every maxterm ends in a 0-leaf and is 1 on the variables not queried on that path.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Remark before Corollary 2",
+          "item_kind": "prose",
+          "pages": "4",
+          "section": "Section 2.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The bound holds for every decision tree; monotonicity is not needed."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "counting"
+      ],
+      "assumptions": [
+        "binary-words",
+        "decision-trees"
+      ],
+      "tags": [
+        "decision-trees",
+        "maxterms",
+        "monotone-functions"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Tree size is the number of leaves. The hypothesis hT (the function is monotone) of maxterms_ncard_le_zeroLeaves is unused: the proof gives the bound for every decision tree (one unused-variable linter warning; the statement is frozen).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.maxterms_ncard_le_zeroLeaves",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "(maxterms {x | T.eval x}).ncard ≤ T.zeroLeaves, stated with the monotonicity hypothesis hT, which the proof does not use.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.zeroLeaves_le_leaves",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "0-leaves are at most leaves."
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.decisionTreeMonotoneFamily_subset",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Monotone functions of decision trees with at most s leaves have at most s maxterms."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the p. 4 maxterm remark."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:monotone-one-maxterm-disjunctions",
+      "kind": "claim",
+      "title": "Monotone functions with one maxterm are the disjunctions of variables",
+      "statement_summary": "Monotone Boolean functions with exactly one maxterm are precisely the disjunctions of variables.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Section 2.3, first sentence",
+          "item_kind": "prose",
+          "pages": "4",
+          "section": "Section 2.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Includes the empty disjunction (the constant 0, whose single maxterm is 1^n)."
+      },
+      "result_kinds": [
+        "characterization"
+      ],
+      "assumptions": [
+        "binary-words",
+        "monotone-functions"
+      ],
+      "tags": [
+        "maxterms",
+        "monotone-functions",
+        "disjunctions"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.monotone_one_maxterm_iff",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "IsUpperSet L ∧ (maxterms L).ncard = 1 ↔ ∃ T, L = variableDisjunction T.",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the one-maxterm characterization."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:kpr-finite-mistake-bound",
+      "kind": "theorem",
+      "title": "Kleinberg-Peale-Reingold: ⌈log₂ s⌉ mistakes on a finite family of s languages",
+      "statement_summary": "The algorithm of Kleinberg, Peale and Reingold [15] makes at most ⌈log₂ s⌉ mistakes on any finite family of s languages.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Section 1, citing [15]",
+          "item_kind": "prose",
+          "pages": "2",
+          "section": "Section 1"
+        },
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Section 1, the algorithm of [15]",
+          "item_kind": "prose",
+          "pages": "3",
+          "section": "Section 1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "A cited result. Lean proves the stronger ⌊log₂ s⌋ for finite universes and finite plays."
+      },
+      "result_kinds": [
+        "constructive-upper-bound",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "finite-family",
+        "finite-universe"
+      ],
+      "tags": [
+        "mblg",
+        "kpr-algorithm",
+        "weighted-majority",
+        "cited-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved, not assumed: the generator outputs an unseen word of maximal weighted score and updates weights with P29's updateWeight; P29's updated_active_weight_le bounds the total weight while the target's weight doubles at each mistake.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.kpr_finite_mistake_bound",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "∃ G, MistakeBoundedOn G F (Nat.log 2 F.ncard) for any family over a finite nonempty type: ⌊log₂ s⌋ ≤ ⌈log₂ s⌉.",
+          "interface": {
+            "universe": "arbitrary-finite-type",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:kpr26:finite-class-joint-bound",
+          "provenance": "paper-explicit",
+          "notes": "The cited finite-class bound of P29 [15], adapted to finite languages and finite plays."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:kpr26:countable-weighted-mistake-bound",
+          "provenance": "lean-derived",
+          "notes": "The proof reuses P29's weighted-step lemma updated_active_weight_le."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the cited finite KPR bound."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:time-free-degeneracy",
+      "kind": "claim",
+      "title": "Without running time every family of size 2^poly(n) is mistake-bounded",
+      "statement_summary": "If polynomial-time requirements are dropped, every family of size 2^poly(n) is learnable; for generation, the Kleinberg-Peale-Reingold algorithm makes at most log₂ |F| mistakes.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Section 1, comparison of models",
+          "item_kind": "prose",
+          "pages": "3",
+          "section": "Section 1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The reason the paper's positive results are about polynomial time."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "finite-universe",
+        "exponential-size-families"
+      ],
+      "tags": [
+        "mblg",
+        "kpr-algorithm",
+        "definition-6",
+        "degeneracy"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "This is why the upper bounds are stated in rule form: the bare existence of a generator with the paper's mistake bounds already follows from this.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.mistakeBoundedOn_of_ncard_le",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "|F| ≤ 2^q gives a generator with at most q mistakes.",
+          "interface": {
+            "universe": "arbitrary-finite-type",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.polyMistakeGeneratable_of_hasExpPolySize",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The time-free Definition 6 holds for every sequence of families of size 2^poly(n)."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:kpr-finite-mistake-bound",
+          "provenance": "paper-explicit",
+          "notes": "The generator is the KPR generator."
+        },
+        {
+          "type": "related-to",
+          "target": "claim:jko26:definition-6-polynomial-time-mblg",
+          "provenance": "paper-explicit",
+          "notes": "Makes the time-free Definition 6 automatic."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the p. 3 time-free remark."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:kpr-three-disjunctions-log-mistakes",
+      "kind": "claim",
+      "title": "KPR makes O(log n) mistakes on disjunctions of 3 literals",
+      "statement_summary": "The family of disjunctions of 3 literals has size O(n³), so the Kleinberg-Peale-Reingold algorithm makes at most O(log n) mistakes on it.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Paragraph after Theorem 3",
+          "item_kind": "prose",
+          "pages": "4",
+          "section": "Section 2.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "upper-bound",
+        "counting",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "binary-words",
+        "three-literal-disjunctions"
+      ],
+      "tags": [
+        "mblg",
+        "kpr-algorithm",
+        "disjunctions"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "With repeated literals allowed there are at most (2n)^3 disjunctions, which gives ⌊log₂((2n)^3)⌋ mistakes.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.disjunction3_log_mistakes",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "∃ G, MistakeBoundedOn G (disjunction3Family n) (Nat.log 2 ((2n)^3)).",
+          "interface": {
+            "universe": "binary-words-of-length-n",
+            "presentation": "repetition-free-listing-of-the-whole-finite-target",
+            "access": "deterministic-finite-history-generator",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "fresh-target-word-each-round-mistakes-counted"
+          }
+        },
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.disjunction3Family_ncard_le",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "(disjunction3Family n).ncard ≤ (2n)^3."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:jko26:kpr-finite-mistake-bound",
+          "provenance": "paper-explicit",
+          "notes": "Applies the finite KPR bound."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the O(log n) remark after Theorem 3."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:shamir-trick",
+      "kind": "claim",
+      "title": "Shamir's trick: a q-th root from z^q = x^P with gcd(P, q) = 1",
+      "statement_summary": "If z^q ≡ x^{p_1⋯p_t} (mod N) and p_1⋯p_t and q are coprime, Euclid's algorithm gives α, β with α p_1⋯p_t + β q = 1, and y = z^α x^β satisfies y^q ≡ x.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Proof of Lemma 17, Shamir's trick [21]",
+          "item_kind": "prose",
+          "pages": "11",
+          "section": "Section 7"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "A cited classical step."
+      },
+      "result_kinds": [
+        "algebraic-identity"
+      ],
+      "assumptions": [
+        "commutative-group",
+        "coprime-exponents"
+      ],
+      "tags": [
+        "number-theory",
+        "shamir-trick",
+        "strong-rsa"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved in any commutative group.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.shamir_trick",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Any commutative group M: z^q = x^P with gcd(P, q) = 1 gives y with y^q = x.",
+          "interface": {
+            "universe": "commutative-group",
+            "presentation": "none",
+            "access": "none",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "existence-of-a-root"
+          }
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Shamir's trick."
+        }
+      ]
+    },
+    {
+      "id": "claim:jko26:footnote-1-power-permutation",
+      "kind": "claim",
+      "title": "Footnote 1: x ↦ x^p permutes Z_N^* when gcd(p, φ(N)) = 1",
+      "statement_summary": "If p is coprime to φ(N), then x ↦ x^p is a bijection of Z_N^* (with inverse x ↦ x^{p'} for p' the inverse of p modulo φ(N)).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2606-16077-v3",
+          "locator": "Footnote 1",
+          "item_kind": "prose",
+          "pages": "12",
+          "section": "Section 7"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "algebraic-identity"
+      ],
+      "assumptions": [
+        "units-mod-n",
+        "coprime-exponents"
+      ],
+      "tags": [
+        "number-theory",
+        "totient",
+        "strong-rsa"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Via Mathlib's powCoprime.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.PolynomialTimeMistakeBounded.Results.pow_bijective_of_coprime_totient",
+          "module": "GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2606-16077-v3"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Function.Bijective (fun x : (ZMod N)ˣ => x ^ p) when p is coprime to N.totient.",
+          "interface": {
+            "universe": "units-of-zmod-n",
+            "presentation": "none",
+            "access": "none",
+            "computability": "classical-semantic-running-time-not-modelled",
+            "output": "bijectivity"
+          }
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for footnote 1."
+        }
+      ]
+    }
+  ]
+}

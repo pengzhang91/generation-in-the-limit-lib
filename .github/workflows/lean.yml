@@ -40,6 +40,11 @@ jobs:
           lake build GenLimit.Paper43_NoRegretLanguageGeneration
           lake env lean GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean
 
+      - name: Build and audit Polynomial-Time Mistake-Bounded Language Generation
+        run: |
+          lake build GenLimit.Paper34_PolynomialTimeMistakeBounded
+          lake env lean GenLimit/Paper34_PolynomialTimeMistakeBounded/Audit.lean
+
       - name: Build
         run: lake build
 

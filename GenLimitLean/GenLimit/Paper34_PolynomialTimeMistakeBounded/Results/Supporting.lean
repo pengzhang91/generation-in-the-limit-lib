@@ -6,7 +6,8 @@ import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.Families
 import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.ParityAlgebra
 import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.KPR
 import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.RichAdversary
-import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.Analysis
+import GenLimit.Support.CountingEstimates
+import GenLimit.Support.PermutationPositions
 import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.MinCountExists
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Nat.Totient
@@ -413,8 +414,9 @@ theorem pow_bijective_of_coprime_totient (N : ℕ) [NeZero N] {p : ℕ} (h : Nat
 
 /-- Kleinberg, Peale and Reingold [15] (cited pp. 2, 4): a finite family of
 `s` languages has a generator with at most `⌊log₂ s⌋` mistakes (the paper
-quotes `⌈log₂ s⌉`). Over a finite universe every family is finite. To be
-proved from P29's weighted-step algebra (`MistakeBounded.updated_active_weight_le`). -/
+quotes `⌈log₂ s⌉`). Over a finite universe every family is finite. Proved in
+`Proofs/KPR.lean` from P29's weighted-step algebra
+(`MistakeBounded.updated_active_weight_le`). -/
 theorem kpr_finite_mistake_bound [Fintype α] [Nonempty α] (F : Generic.LanguageClass α) :
     ∃ G : Generic.Generator α, MistakeBoundedOn G F (Nat.log 2 F.ncard) :=
   ⟨_, Proofs.kprGenerator_mistakeBoundedOn F⟩
@@ -494,7 +496,7 @@ theorem proposition_23_harmonic [Fintype α] (F : Generic.LanguageClass α) {p Q
         (p : ℝ) * Q.factorial * (1 / ((Q - i : ℕ) : ℝ)) := by
     intro i hi
     rw [Finset.mem_range] at hi
-    have h := Proofs.card_perm_late_mul (Q := Q) (i := i) (p := p) (by omega) (f i)
+    have h := Support.PermutationPositions.card_perm_late_mul (Q := Q) (i := i) (p := p) (by omega) (f i)
       (fun π π' h => hdep i π π' h) (fun π l hl => hfree i (by omega) π l hl)
     have hpos : (0 : ℝ) < ((Q - i : ℕ) : ℝ) := by exact_mod_cast (by omega : 0 < Q - i)
     have h' : ((Q - i : ℕ) : ℝ) * ((Finset.univ.filter fun π : Equiv.Perm (Fin Q) => late i π).card : ℝ) =
@@ -505,14 +507,15 @@ theorem proposition_23_harmonic [Fintype α] (F : Generic.LanguageClass α) {p Q
       ∑ i ∈ Finset.range (Q - p), (((Finset.univ.filter fun π : Equiv.Perm (Fin Q) => late i π).card : ℕ) : ℝ) := by
     simp only [Finset.card_filter, Nat.cast_sum, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
     exact Finset.sum_comm
-  rw [hexch, Finset.sum_congr rfl hN, ← Finset.mul_sum, Proofs.sum_stages_eq_harmonic_tail hpQ,
+  rw [hexch, Finset.sum_congr rfl hN, ← Finset.mul_sum, Support.CountingEstimates.sum_stages_eq_harmonic_tail hpQ,
     Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul] at hsum
   nlinarith [hsum]
 
 /-- `1/(p+1) + ⋯ + 1/Q ≥ ln(Q/p) / 2` for `1 ≤ p ≤ Q`. -/
 theorem harmonic_tail_ge_half_log {p Q : ℕ} (hp : 1 ≤ p) (hpQ : p ≤ Q) :
     Real.log ((Q : ℝ) / p) / 2 ≤ ∑ j ∈ Finset.Ioc p Q, (1 : ℝ) / j :=
-  (Proofs.half_log_le_log_succ_ratio hp hpQ).trans (Proofs.log_succ_ratio_le_harmonic_tail hpQ)
+  (Support.CountingEstimates.half_log_le_log_succ_ratio hp hpQ).trans
+    (Support.CountingEstimates.log_succ_ratio_le_harmonic_tail hpQ)
 
 /-- `1/(p+1) + ⋯ + 1/Q ≥ (Q - p) / Q`. -/
 theorem harmonic_tail_ge_ratio {p Q : ℕ} (hpQ : p ≤ Q) :

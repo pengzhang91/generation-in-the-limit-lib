@@ -9,8 +9,8 @@ import GenLimit.Support.BinaryWords
   `worstCaseMistakes` over the plays of the family; a play with many mistakes
   bounds that supremum from below. P29's languages are infinite and its plays
   never end, so its algorithms do not transfer directly; its weighted-step
-  algebra is the planned route to the cited finite bound
-  `Results.kpr_finite_mistake_bound`.
+  algebra (`MistakeBounded.updated_active_weight_le`) is what proves the cited
+  finite bound `Results.kpr_finite_mistake_bound` in `Proofs/KPR.lean`.
 * **Core.** Correctness is `Generic.CorrectAt`; the safe guess of
   Propositions 7–10 is an unseen element of `Generic.commonCore` (see
   `Results.versionSpaceGuess_correctAt`).

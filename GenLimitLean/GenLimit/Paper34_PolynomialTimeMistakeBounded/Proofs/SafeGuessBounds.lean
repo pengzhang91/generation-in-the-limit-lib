@@ -1,4 +1,6 @@
 import GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting
+import GenLimit.Support.CountingEstimates
+import GenLimit.Support.StagedHistories
 
 /-!
 # Paper 34 proofs: mistake bounds of the safe-guess rule (Propositions 7–10)
@@ -57,7 +59,7 @@ theorem versionSpaceGuess_mistakes_le_of_rank [DecidableEq α] {F : Generic.Lang
       rw [Finset.mem_filter, Finset.mem_Ico]
       exact ⟨⟨by omega, hi.1⟩, hi.2⟩
   have hcard := (Finset.card_le_card hsub).trans (Finset.card_insert_le _ _)
-  have h13 := card_filter_add_le_of_rank E (fun i => r (sample x i)) (a := 1) (b := m) hm
+  have h13 := Support.CountingEstimates.card_filter_add_le_of_rank E (fun i => r (sample x i)) (a := 1) (b := m) hm
     (fun i h1 h2 => hmono L hL _ _ (hne i h1) (sample_mono (Nat.le_succ i))
       (listsExactly_sample_subset hx (by omega)))
     (fun i h1 h2 hE => by
@@ -66,7 +68,7 @@ theorem versionSpaceGuess_mistakes_le_of_rank [DecidableEq α] {F : Generic.Lang
       have := hstrict L hL (sample x i) (x i) (hne i h1) (listsExactly_sample_subset hx h2.le)
         hxi (fun hc => hxs (Finset.mem_coe.1 (hE hc)))
       show r (sample x i) < r (sample x (i + 1))
-      rw [sample_succ_eq_insert]
+      rw [Support.StagedHistories.sample_succ_eq_insert]
       exact this)
   beta_reduce at h13
   have hb := hbound L hL (sample x m) (hne m hm) (listsExactly_sample_subset hx le_rfl)

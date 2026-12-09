@@ -1,4 +1,5 @@
 import GenLimit.Paper34_PolynomialTimeMistakeBounded.Results.Supporting
+import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.Staged
 
 /-!
 # Paper 34 proofs: the random-parity adversary of Corollary 24 e
@@ -25,6 +26,7 @@ The total is at least `(n - 1) 2^(n-1)`, so some `r ≠ 0` gives at least
 namespace GenLimit.PolynomialTimeMistakeBounded.Proofs
 
 open GenLimit.Generic GenLimit.PolynomialTimeMistakeBounded GenLimit.PolynomialTimeMistakeBounded.Results
+  GenLimit.Support.StagedHistories
 
 variable {n : ℕ}
 
@@ -382,7 +384,7 @@ theorem parity_staged_play (G : Generic.Generator (Word n)) :
   let d : Word n := fun _ => false
   let o : ℕ → Word n → Word n := fun k r =>
     G (stagedList (parityS r) k).length
-      (fun i : Fin (stagedList (parityS r) k).length => listStream (stagedList (parityS r) k) d i)
+      (fun i : Fin (stagedList (parityS r) k).length => historyThenFallback (stagedList (parityS r) k) d i)
   let w₀ : Word n := G 0 (fun i : Fin 0 => Fin.elim0 i)
   refine ⟨w₀, o, ?_, ?_⟩
   · intro k r r' h
@@ -394,11 +396,11 @@ theorem parity_staged_play (G : Generic.Generator (Word n)) :
     have hmono := parityS_mono r
     obtain ⟨hnodup, hmemS⟩ := stagedList_nodup_mem hmono n
     set S := stagedList (parityS r) n with hSdef
-    let x : Generic.Stream (Word n) := listStream S d
+    let x : Generic.Stream (Word n) := historyThenFallback S d
     have hLeq : {y : Word n | xorOn (ones r) y = true} = {a | a ∈ S} := by
       ext y; simp only [Set.mem_setOf_eq]; rw [hmemS, parityS_n]
     have hlist : ListsExactly x {y : Word n | xorOn (ones r) y = true} S.length := by
-      rw [hLeq]; exact listStream_listsExactly hnodup d
+      rw [hLeq]; exact historyThenFallback_listsExactly hnodup d
     refine ⟨x, S.length, hlist, ?_⟩
     have hrj : ∃ j : Fin n, r j = true := by
       by_contra h
@@ -436,20 +438,20 @@ theorem parity_staged_play (G : Generic.Generator (Word n)) :
       obtain ⟨hk0, hkn, hkex, hkc⟩ := hKmem k hk
       have hprefix : stagedList (parityS r) k <+: S := stagedList_prefix (parityS r) (show k ≤ n by omega)
       have hsample : sample x (ρ k) = parityS r k := by
-        have := sample_listStream_prefix hprefix d
-        show sample (listStream S d) (stagedList (parityS r) k).length = parityS r k
+        have := sample_historyThenFallback_prefix hprefix d
+        show sample (historyThenFallback S d) (stagedList (parityS r) k).length = parityS r k
         rw [this]
         ext a
         rw [List.mem_toFinset]
         exact (stagedList_nodup_mem hmono k).2 a
       have hout : output G x (ρ k) = o k r := by
         show G (stagedList (parityS r) k).length
-            (fun j : Fin (stagedList (parityS r) k).length => listStream S d j) =
+            (fun j : Fin (stagedList (parityS r) k).length => historyThenFallback S d j) =
           G (stagedList (parityS r) k).length
-            (fun j : Fin (stagedList (parityS r) k).length => listStream (stagedList (parityS r) k) d j)
+            (fun j : Fin (stagedList (parityS r) k).length => historyThenFallback (stagedList (parityS r) k) d j)
         congr 1
         funext j
-        exact listStream_prefix_eq hprefix (List.prefix_refl _) d d j j.2
+        exact historyThenFallback_prefix_eq hprefix (List.prefix_refl _) d d j j.2
       rw [hout] at hc1 hc2
       rw [hsample] at hc2
       apply hkc
