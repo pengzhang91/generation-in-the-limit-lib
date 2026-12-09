@@ -268,7 +268,54 @@ theorem robustNextLive_lt [Finite σ] (ℓ : ℕ) {L L' : Set (List σ)} (h : L 
 theorem robustColoring_distinguishes [Fintype σ] (ℓ : ℕ) (hℓ : 0 < ℓ) {L L' : Set (List σ)}
     (hL : L.Nonempty) (h : L ⊂ L') (hlong : ∃ x ∈ L, 2 * ℓ ≤ x.length) :
     ∃ x ∈ L, 2 * ℓ < traceDist (trace (robustColoring ℓ L) x) (trace (robustColoring ℓ L') x) := by
-  sorry
+  have hsub : L ⊆ L' := h.1
+  have tk : ∀ {x : List σ}, x ∈ L → ∀ p, x.take p ∈ Pref L := fun {x} hx p =>
+    ⟨x.drop p, by simpa using hx⟩
+  have fin : ∀ {x : List σ}, x ∈ L → ∀ a b : ℕ, b ≤ x.length → 2 * ℓ < b + 1 - a →
+      (∀ p, a ≤ p → p ≤ b → robustColorValue ℓ L (x.take p) < robustColorValue ℓ L' (x.take p)) →
+      ∃ x ∈ L, 2 * ℓ < traceDist (trace (robustColoring ℓ L) x)
+        (trace (robustColoring ℓ L') x) := by
+    intro x hx a b hb hab hd
+    exact ⟨x, hx, lt_of_lt_of_le hab (le_traceDist_trace_of_window hb fun p h1 h2 =>
+      robustColoring_ne_of_lt ℓ hℓ (hd p h1 h2))⟩
+  by_cases hc : shortAccept ℓ L < shortAccept ℓ L' ∨ shortPrefix ℓ L < shortPrefix ℓ L'
+  · obtain ⟨x, hx, hlen⟩ := hlong
+    refine fin hx 0 x.length le_rfl (by omega) fun p _ hp => ?_
+    exact robustColorValue_lt_of_lt ℓ hsub (tk hx p) (Or.inr (Or.inr hc))
+  · push_neg at hc
+    have hA : shortAccept ℓ L' ≤ shortAccept ℓ L := hc.1
+    have hP : shortPrefix ℓ L' ≤ shortPrefix ℓ L := hc.2
+    obtain ⟨z, hz', hzL⟩ := Set.exists_of_ssubset h
+    have hzlen : 2 * ℓ ≤ z.length := by
+      by_contra hlt
+      exact hzL (mem_of_shortAccept_le ℓ hsub hA (by omega) hz')
+    by_cases hz : z ∈ Pref L
+    · obtain ⟨t, ht⟩ := hz
+      refine fin ht (z.length - 2 * ℓ) z.length (by simp) (by omega) fun p h1 h2 => ?_
+      have hpz : p ≤ z.length := h2
+      have hxt : (z ++ t).take p = z.take p := List.take_append_of_le_length hpz
+      rw [hxt]
+      have hu : z.take p ∈ Pref L := by rw [← hxt]; exact tk ht p
+      refine robustColorValue_lt_of_lt ℓ hsub hu (Or.inl ?_)
+      refine robustIsAccept_lt ℓ hsub (y := z.drop p) (by simp; omega) ?_ ?_ <;>
+        simpa using ‹_›
+    · obtain ⟨w, a, t, rfl, hw, ha⟩ := exists_maximal_pref_prefix (nil_mem_pref hL) hz
+      have ha' : w ++ [a] ∈ Pref L' := ⟨t, by simpa using hz'⟩
+      have hwlen : 2 * ℓ ≤ w.length := by
+        by_contra hlt
+        exact ha (mem_pref_of_shortPrefix_le ℓ hsub hP (by simp; omega) ha')
+      obtain ⟨y, hy⟩ := hw
+      refine fin hy (w.length - 2 * ℓ) w.length (by simp) (by omega) fun p h1 h2 => ?_
+      have hpz : p ≤ w.length := h2
+      have hxt : (w ++ y).take p = w.take p := List.take_append_of_le_length hpz
+      rw [hxt]
+      have hu : w.take p ∈ Pref L := by rw [← hxt]; exact tk hy p
+      refine robustColorValue_lt_of_lt ℓ hsub hu (Or.inr (Or.inl ?_))
+      have hsplit : w.take p ++ (w.drop p ++ [a]) = w ++ [a] := by
+        rw [← List.append_assoc, List.take_append_drop]
+      refine robustNextLive_lt ℓ hsub (y := w.drop p ++ [a]) (by simp) (by simp; omega) ?_ ?_
+      · rw [hsplit]; exact ha
+      · rw [hsplit]; exact ha'
 
 /-- Section 3.1 (p. 11): the robust coloring satisfies the corrupted-trace
 tell-tale condition for every countable collection. The tell-tale of `F i` is
