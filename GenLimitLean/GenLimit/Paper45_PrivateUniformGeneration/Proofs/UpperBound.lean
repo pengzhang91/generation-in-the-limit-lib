@@ -114,13 +114,41 @@ theorem selection_private {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
       (fun S : Fin n → X => selectionLaw C c h D m ε S) := by
   sorry
 
+/-- Barred iterated cores are infinite. -/
+theorem augCore_infinite {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
+    (hD : NBDim C ≠ ⊤) (K : Set X) : (augCore C K).Infinite := by
+  unfold augCore
+  split_ifs with hK
+  · exact infinite_of_mem_infClosure (Results.iteratedCore_mem hD hK).1
+  · obtain ⟨L, hL⟩ := hne
+    exact (hU L hL).mono (Set.subset_univ _)
+
+/-- Block cores (including the junk value) are infinite. -/
+theorem blockCore_infinite {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
+    (hD : NBDim C ≠ ⊤) (c h D m : ℕ) {n : ℕ} (S : Fin n → X) (σ : List ℕ) :
+    (blockCore C c h D m S σ).Infinite := by
+  unfold blockCore
+  split_ifs
+  · exact augCore_infinite hne hU hD _
+  · obtain ⟨L, hL⟩ := hne
+    exact (hU L hL).mono (Set.subset_univ _)
+
 /-- UB7. Every block core is infinite, so the output is almost surely
 infinite. -/
 theorem selection_infinite [Countable X] {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
     {c h D : ℕ} (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
     (hD : NBDim C = D) {m : ℕ} (hN : 0 < robustLength c h m) (ε : ℝ) {n : ℕ}
     (S : Fin n → X) : selectionLaw C c h D m ε S {Z | Z.Infinite} = 1 := by
-  sorry
+  haveI := isProbabilityMeasure_selectionLaw C (D := D) hN ε S
+  have hD' : NBDim C ≠ ⊤ := by
+    rw [hD]
+    exact ENat.coe_ne_top D
+  have hall : ∀ σ, Measure.dirac (blockCore C c h D m S σ) {Z : Set X | Z.Infinite} = 1 :=
+    fun σ => Measure.dirac_apply_of_mem (blockCore_infinite hne hU hD' c h D m S σ)
+  calc selectionLaw C c h D m ε S {Z | Z.Infinite} = selectionLaw C c h D m ε S Set.univ := by
+        simp only [selectionLaw, Measure.coe_finset_sum, Finset.sum_apply, Measure.smul_apply,
+          smul_eq_mul, hall, measure_univ]
+    _ = 1 := measure_univ
 
 /-- UB8. On a consistent dataset with at least `m` distinct examples every
 block core is an infinite subset of `⟨Ŝ⟩_C`. -/
@@ -170,6 +198,17 @@ theorem selection_exists [Countable X] {C : LanguageClass X} (hne : C.Nonempty) 
     fun S => selection_infinite hne hU hc hfin0 hh hD hN ε S,
     fun S hS hmS => selection_utility hne hU hc hfin0 hh hD hcm ε S hS hmS⟩
 
+theorem log_two_le_one : Real.log 2 ≤ 1 := by
+  have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num)
+  linarith
+
+/-- `ln x ≤ log₂ x` for `x ≥ 1`. -/
+theorem log_le_logb_two {x : ℝ} (hx : 1 ≤ x) : Real.log x ≤ Real.logb 2 x := by
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hlx : 0 ≤ Real.log x := Real.log_nonneg hx
+  rw [Real.logb, le_div_iff₀ hl2]
+  nlinarith [log_two_le_one]
+
 /-- UB10 (Theorem 5.16, "in particular"). -/
 theorem threshold_sufficient : ∃ K : ℝ, 0 < K ∧
     ∀ (c h D : ℕ), 1 ≤ D → ∀ ε δ : ℝ, 0 < ε → ε < 1 → 0 < δ → δ < 1 → ∀ m : ℕ,
@@ -177,7 +216,53 @@ theorem threshold_sufficient : ∃ K : ℝ, 0 < K ∧
           ((D : ℝ) + Real.logb 2 (1 / ε) + Real.logb 2 (1 / δ)) ≤ m →
       (c : ℝ) + 8 * h * (2 ^ D + 1) / ε *
           max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) ≤ m := by
-  sorry
+  refine ⟨48, by norm_num, ?_⟩
+  intro c h D hD ε δ hε hε1 hδ hδ1 m hm
+  have hP : (1 : ℝ) ≤ 2 ^ D := one_le_pow₀ (by norm_num)
+  have hDr : (1 : ℝ) ≤ D := by exact_mod_cast hD
+  have hl21 := log_two_le_one
+  have hDl : (D : ℝ) * Real.log 2 ≤ D := by nlinarith
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have h1e : 1 ≤ 1 / ε := by rw [le_div_iff₀ hε]; linarith
+  have h1d : 1 ≤ 1 / δ := by rw [le_div_iff₀ hδ]; linarith
+  have hLe : 0 ≤ Real.logb 2 (1 / ε) := Real.logb_nonneg (by norm_num) h1e
+  have hLd : 0 ≤ Real.logb 2 (1 / δ) := Real.logb_nonneg (by norm_num) h1d
+  have hle_e := log_le_logb_two h1e
+  have hle_d := log_le_logb_two h1d
+  have hlogP : Real.log (2 ^ D) = D * Real.log 2 := Real.log_pow 2 D
+  have h4 : Real.log 4 = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+    norm_num
+  have hM1 : Real.log (2 * (2 ^ D + 1) / ε) ≤
+      3 * ((D : ℝ) + Real.logb 2 (1 / ε) + Real.logb 2 (1 / δ)) := by
+    have e1 : Real.log (2 * (2 ^ D + 1) / ε) =
+        Real.log (2 * (2 ^ D + 1)) + Real.log (1 / ε) := by
+      rw [div_eq_mul_one_div, Real.log_mul (by positivity) (one_div_pos.2 hε).ne']
+    have e2 : Real.log (2 * (2 ^ D + 1)) ≤ Real.log (4 * 2 ^ D) :=
+      Real.log_le_log (by positivity) (by linarith)
+    have e3 : Real.log (4 * 2 ^ D) = 2 * Real.log 2 + D * Real.log 2 := by
+      rw [Real.log_mul (by norm_num) (by positivity), h4, hlogP]
+    linarith
+  have hM2 : Real.log ((2 ^ D + 1) / δ) + ε / 4 ≤
+      3 * ((D : ℝ) + Real.logb 2 (1 / ε) + Real.logb 2 (1 / δ)) := by
+    have e1 : Real.log ((2 ^ D + 1) / δ) = Real.log (2 ^ D + 1) + Real.log (1 / δ) := by
+      rw [div_eq_mul_one_div, Real.log_mul (by positivity) (one_div_pos.2 hδ).ne']
+    have e2 : Real.log (2 ^ D + 1) ≤ Real.log (2 * 2 ^ D) :=
+      Real.log_le_log (by positivity) (by linarith)
+    have e3 : Real.log (2 * 2 ^ D) = Real.log 2 + D * Real.log 2 := by
+      rw [Real.log_mul (by norm_num) (by positivity), hlogP]
+    linarith
+  have hM := max_le hM1 hM2
+  have hMnn : 0 ≤ max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) :=
+    le_max_of_le_left (Real.log_nonneg (by rw [le_div_iff₀ hε]; linarith))
+  have hA : 8 * (h : ℝ) * (2 ^ D + 1) / ε ≤ 16 * ((h : ℝ) * 2 ^ D / ε) := by
+    have hh0 : (0 : ℝ) ≤ h := Nat.cast_nonneg h
+    have : 8 * (h : ℝ) * (2 ^ D + 1) ≤ 16 * ((h : ℝ) * 2 ^ D) := by nlinarith
+    calc 8 * (h : ℝ) * (2 ^ D + 1) / ε ≤ 16 * ((h : ℝ) * 2 ^ D) / ε :=
+          (div_le_div_iff_of_pos_right hε).2 this
+      _ = 16 * ((h : ℝ) * 2 ^ D / ε) := by ring
+  have hprod := mul_le_mul hA hM hMnn (by positivity)
+  linarith
 
 /-- UB11. `h_fin(C) ≤ NBDim(C) + 1` (Lemmas 4.7 and 4.8). -/
 theorem hfin_le_NBDim_add_one {C : LanguageClass X} (hU : UUS C) : hfin C ≤ NBDim C + 1 := by
