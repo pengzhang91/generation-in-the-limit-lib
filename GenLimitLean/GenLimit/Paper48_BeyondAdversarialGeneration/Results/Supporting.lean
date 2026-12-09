@@ -1,5 +1,12 @@
 import GenLimit.Paper48_BeyondAdversarialGeneration.Examples
 import GenLimit.Support.EnumerationProgress
+import GenLimit.Support.FreeSets
+import GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.Signalling
+import GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.Diagonal
+import GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.Blocks
+import GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.NeutralWitnesses
+import GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.Adversarial
+import GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.AppendixB
 
 /-!
 # Beyond adversarial generation: supporting results
@@ -14,8 +21,11 @@ arXiv:2612.00881v1.
   enumeration induced by a global ordering (Definition 2.3).
 * The Ramsey-type tools: the infinite hypergraph Ramsey theorem (B.3), the
   Erdős–Hajnal set-mapping theorem quoted in the proof of Lemma 3.3
-  ([EH58, Theorem 10]), Lemma 3.3 itself, and the Erdős–Rado canonical Ramsey
-  theorem (B.8).
+  ([EH58, Theorem 10]) and Lemma 3.3 itself, all proved (from
+  `Support.InfiniteRamsey` and `Support.FreeSets`); and the Erdős–Rado
+  canonical Ramsey theorem (B.8), a cited result that is not proved here: it
+  is the named proposition `ErdosRado1950`, taken as a hypothesis by
+  Lemma B.6 and Theorem B.1 only.
 * Proof-level claims with a self-contained statement: the diagonal
   property (1) of Theorem 3.2, Lemma 3.10, Equations (8) and (9) of
   Theorem 4.1.
@@ -210,7 +220,8 @@ infinite set has all of its `n`-subsets of one colour. -/
 theorem theorem_B_3 (U : Type u) [Infinite U] {κ : Type v} [Finite κ] (n : ℕ)
     (χ : Finset U → κ) :
     ∃ T : Set U, T.Infinite ∧ ∃ c : κ, ∀ A : Finset U, A.card = n → ↑A ⊆ T → χ A = c := by
-  sorry
+  obtain ⟨T, -, hT, c, hc⟩ := Support.infiniteRamsey n χ (Set.infinite_univ (α := U))
+  exact ⟨T, hT, c, hc⟩
 
 /-- [EH58, Theorem 10], quoted in the proof of Lemma 3.3 (p. 8). A set
 mapping `Φ` of order `a` with `Φ(A) ∩ A = ∅` and `|Φ(A)| ≤ b` on an infinite
@@ -221,7 +232,9 @@ theorem erdos_hajnal_free_set (V : Type u) [Infinite V] (a b : ℕ) (ha : 1 ≤ 
     (hcard : ∀ A : Finset V, A.card = a → (Φ A).card ≤ b) :
     ∃ B : Set V, B.Infinite ∧
       ∀ A : Finset V, A.card = a → ↑A ⊆ B → Disjoint (↑(Φ A) : Set V) B := by
-  sorry
+  obtain ⟨B, -, hB, hfree⟩ := Support.exists_infinite_freeSet a b Φ hdisj hcard
+    (Set.infinite_univ (α := V))
+  exact ⟨B, hB, hfree⟩
 
 /-- Lemma 3.3 (p. 7). Given an infinite `X ⊆ ℕ` and finitely many functions
 `g_i` of positive arities `r i`, there is an infinite `Y ⊆ X` such that on
@@ -231,16 +244,13 @@ domain `X^{r i}_{≠}` is a restriction. -/
 theorem lemma_3_3 (X : Set ℕ) (hX : X.Infinite) {ι : Type u} [Finite ι] (r : ι → ℕ)
     (hr : ∀ i, 1 ≤ r i) (g : (i : ι) → (Fin (r i) → ℕ) → ℕ) :
     ∃ Y ⊆ X, Y.Infinite ∧ ∀ i (y : Fin (r i) → ℕ), Function.Injective y → (∀ j, y j ∈ Y) →
-      g i y ∉ Y \ Set.range y := by
-  sorry
+      g i y ∉ Y \ Set.range y :=
+  Support.exists_infinite_closedOff r g hX
 
-/-- Theorem B.8 (Erdős–Rado canonical Ramsey theorem, [ER50, Theorem I]),
-for `V ⊆ ℕ` with the natural order (the only case used). Every colouring of
-the `m`-subsets of an infinite `V` with arbitrarily many colours is canonical
-on some infinite `M ⊆ V`. -/
-theorem theorem_B_8 (m : ℕ) (hm : 1 ≤ m) (V : Set ℕ) (hV : V.Infinite) (χ : Finset ℕ → ℕ) :
-    ∃ M ⊆ V, M.Infinite ∧ IsCanonicalOn m χ M := by
-  sorry
+-- Theorem B.8 (the Erdős–Rado canonical Ramsey theorem, [ER50, Theorem I]) is
+-- a cited result that is not proved here. It is the named proposition
+-- `ErdosRado1950` (in `Examples`, next to `IsCanonicalOn`), and only Lemma B.6
+-- and Theorem B.1 below take it as a hypothesis.
 
 /-! ## Proof-level claims of Sections 3 and 4 -/
 
@@ -251,8 +261,8 @@ every injective sequence `σ` of length `1 ≤ |σ| ≤ 2 (j + 1)` from
 theorem theorem_3_2_diagonal (G : Generic.Generator ℕ) :
     ∃ h : ℕ → ℕ, Function.Injective h ∧
       ∀ j (σ : List ℕ), σ.Nodup → (∀ y ∈ σ, y ∈ Set.range h ∧ y ≠ h j) →
-        1 ≤ σ.length → σ.length ≤ 2 * (j + 1) → G σ.length σ.get ≠ h j := by
-  sorry
+        1 ≤ σ.length → σ.length ≤ 2 * (j + 1) → G σ.length σ.get ≠ h j :=
+  Proofs.theorem_3_2_diagonal_proof G
 
 /-- Lemma 3.10 (p. 15). If `G` adversarially generates `C` in the limit with
 repetition, then for every target `K ∈ C` and enumeration `x` of `K` there are
@@ -264,14 +274,14 @@ theorem lemma_3_10 {G : Generic.Generator α} {C : Generic.LanguageClass α}
     ∀ K ∈ C, ∀ x, HallucinationRates.Enumeration x K →
       ∃ (a : List α) (m : ℕ), a.Nodup ∧ (∀ y ∈ a, y ∈ K) ∧ 1 ≤ m ∧
         ∀ b : List α, a <+: b → a.length < b.length → b.Nodup → (∀ y ∈ b, y ∈ K) →
-          (∀ i, i < m → x i ∈ b) → G b.length b.get ∈ K := by
-  sorry
+          (∀ i, i < m → x i ∈ b) → G b.length b.get ∈ K :=
+  Proofs.lemma_3_10_proof hG
 
 /-- Equation (8) in the proof of Theorem 4.1 (p. 18): distinct strings of a
 language of `C_k` share at most one integer. -/
 theorem theorem_4_1_eq8 (k : ℕ) (hk : 2 ≤ k) :
-    ∀ L ∈ blockClass k, ∀ A ∈ L, ∀ B ∈ L, A ≠ B → (A ∩ B).card ≤ 1 := by
-  sorry
+    ∀ L ∈ blockClass k, ∀ A ∈ L, ∀ B ∈ L, A ≠ B → (A ∩ B).card ≤ 1 :=
+  Proofs.theorem_4_1_eq8_proof k hk
 
 /-- Equation (9) in the proof of Theorem 4.1 (p. 19), with `r = k - 1`: for
 every generator `H` on finite sets there is an infinite `M ⊆ ℕ` such that,
@@ -282,57 +292,58 @@ theorem theorem_4_1_eq9 (k : ℕ) (hk : 2 ≤ k) (H : Generic.Generator (Finset 
     ∃ M : Set ℕ, M.Infinite ∧
       ∀ A : Fin (k - 1) → Finset ℕ, Function.Injective A →
         (∀ i, (A i).card = k ∧ (↑(A i) : Set ℕ) ⊆ M) → (H (k - 1) A).card = k →
-          (↑(H (k - 1) A) : Set ℕ) ∩ M ⊆ ⋃ i, (↑(A i) : Set ℕ) := by
-  sorry
+          (↑(H (k - 1) A) : Set ℕ) ∩ M ⊆ ⋃ i, (↑(A i) : Set ℕ) :=
+  Proofs.theorem_4_1_eq9_proof k hk H
 
 /-! ## The main witnesses on their literal universes -/
 
 /-- Theorem 3.2's witness: all infinite subsets of `ℕ` are not actively
 generatable in the limit without repetition. -/
-theorem theorem_3_2_witness : ¬ ActivelyGeneratable .NR allInfinite := by
-  sorry
+theorem theorem_3_2_witness : ¬ ActivelyGeneratable .NR allInfinite :=
+  Proofs.theorem_3_2_witness_proof
 
 /-- Theorem 3.5's witness (p. 11), with strings coded by their rank in the
 paper's order, so that the global ordering is the natural order of `ℕ`. -/
 theorem theorem_3_5_witness :
     Generic.UUS hashClass ∧ NeutrallyKGeneratable .R natOrder 1 hashClass ∧
-      ¬ NeutrallyGeneratable .NR natOrder hashClass := by
-  sorry
+      ¬ NeutrallyGeneratable .NR natOrder hashClass :=
+  Proofs.theorem_3_5_witness_proof
 
 /-- Theorem 4.1's witness (p. 18): the block collection `C_k` on finite sets
 of positive integers. -/
 theorem theorem_4_1_witness (k : ℕ) (hk : 2 ≤ k) :
     Generic.UUS (blockClass k) ∧ (blockClass k).Nonempty ∧
       ActivelyKGeneratable .NR k (blockClass k) ∧
-      ¬ ActivelyKGeneratable .R (k - 1) (blockClass k) := by
-  sorry
+      ¬ ActivelyKGeneratable .R (k - 1) (blockClass k) :=
+  Proofs.theorem_4_1_witness_proof k hk
 
 /-- Theorem 4.2's witness (p. 20): the tagged union of the `C_m`, `m ≥ 2`. -/
 theorem theorem_4_2_witness :
     Generic.UUS taggedBlockClass ∧ ActivelyGeneratable .NR taggedBlockClass ∧
-      ∀ k, ¬ ActivelyKGeneratable .R k taggedBlockClass := by
-  sorry
+      ∀ k, ¬ ActivelyKGeneratable .R k taggedBlockClass :=
+  Proofs.theorem_4_2_witness_proof
 
 /-- Theorem 5.1's witness (p. 21): `{L₀, L₁}`. -/
 theorem theorem_5_1_witness (k : ℕ) (hk : 2 ≤ k) :
     Generic.UUS (twoTailClass k) ∧ NeutrallyKGeneratable .NR natOrder k (twoTailClass k) ∧
-      ¬ NeutrallyKGeneratable .R natOrder (k - 1) (twoTailClass k) := by
-  sorry
+      ¬ NeutrallyKGeneratable .R natOrder (k - 1) (twoTailClass k) :=
+  Proofs.theorem_5_1_witness_proof k hk
 
 /-- Theorem 5.2's witness (p. 21): `{ℕ ∖ {i} : i ≥ 1}`. -/
 theorem theorem_5_2_witness :
     coSingletonClass.Countable ∧ Generic.UUS coSingletonClass ∧
       AdversariallyGeneratable .NR coSingletonClass ∧
       NeutrallyGeneratable .NR natOrder coSingletonClass ∧
-      ∀ k, ¬ NeutrallyKGeneratable .R natOrder k coSingletonClass := by
-  sorry
+      ∀ k, ¬ NeutrallyKGeneratable .R natOrder k coSingletonClass :=
+  let h := Proofs.theorem_5_2_witness_proof
+  ⟨h.1, h.2.1, h.2.2.1, neutrallyGeneratable_of_adversarially .NR natOrder h.2.2.1, h.2.2.2⟩
 
 /-! ## Appendix B: the original proof of a weaker hierarchy -/
 
 /-- Theorem B.2 (p. 26): all infinite subsets of `ℕ` are not actively
 uniformly generatable, even with repetition. -/
-theorem theorem_B_2 : ∀ k, ¬ ActivelyKGeneratable .R k allInfinite := by
-  sorry
+theorem theorem_B_2 : ∀ k, ¬ ActivelyKGeneratable .R k allInfinite :=
+  Proofs.theorem_B_2_proof
 
 /-- Lemma B.4 (p. 28). If one function of `k` examples is correct at time `k`
 on some ordered `k`-tuple of distinct strings of each target, then the
@@ -341,8 +352,8 @@ theorem lemma_B_4 [Countable α] [Infinite α] (k : ℕ) (hk : 1 ≤ k) {C : Gen
     (hU : Generic.UUS C) (g : (Fin k → α) → α)
     (hg : ∀ L ∈ C, ∃ y : Fin k → α, Function.Injective y ∧ (∀ i, y i ∈ L) ∧
       g y ∈ L ∧ g y ∉ Set.range y) :
-    ActivelyKGeneratable .R k C := by
-  sorry
+    ActivelyKGeneratable .R k C :=
+  Proofs.lemma_B_4_proof k hk hU g hg
 
 /-- The converse noted before Lemma B.4 (p. 27): active `k`-generation gives
 such a function, namely the generator at time `k`. -/
@@ -361,25 +372,29 @@ theorem lemma_B_4_converse (k : ℕ) {C : Generic.LanguageClass α}
     exact hnot (Generic.mem_sample_iff.mpr ⟨i, i.2, hi⟩)
 
 /-- Lemma B.5 (p. 28): `C_k` is actively `k`-generatable. -/
-theorem lemma_B_5 (k : ℕ) (hk : 2 ≤ k) : ActivelyKGeneratable .R k (sumClass k) := by
-  sorry
+theorem lemma_B_5 (k : ℕ) (hk : 2 ≤ k) : ActivelyKGeneratable .R k (sumClass k) :=
+  Proofs.lemma_B_5_proof k hk
 
-/-- Lemma B.6 (p. 28): `C_k` is not actively `(k - 1)`-generatable. -/
-theorem lemma_B_6 (k : ℕ) (hk : 2 ≤ k) : ¬ ActivelyKGeneratable .R (k - 1) (sumClass k) := by
-  sorry
+/-- Lemma B.6 (p. 28): `C_k` is not actively `(k - 1)`-generatable. The
+paper's proof uses the Erdős–Rado canonical Ramsey theorem (B.8), taken here
+as the hypothesis `ErdosRado1950`. -/
+theorem lemma_B_6 (hER : ErdosRado1950) (k : ℕ) (hk : 2 ≤ k) :
+    ¬ ActivelyKGeneratable .R (k - 1) (sumClass k) :=
+  Proofs.lemma_B_6_proof hER k hk
 
-/-- Theorem B.1 (p. 26). -/
-theorem theorem_B_1 (k : ℕ) (hk : 2 ≤ k) :
+/-- Theorem B.1 (p. 26), assuming the Erdős–Rado canonical Ramsey theorem
+(`ErdosRado1950`) through Lemma B.6. -/
+theorem theorem_B_1 (hER : ErdosRado1950) (k : ℕ) (hk : 2 ≤ k) :
     Generic.UUS (sumClass k) ∧ ActivelyKGeneratable .R k (sumClass k) ∧
       ¬ ActivelyKGeneratable .R (k - 1) (sumClass k) :=
-  ⟨fun _ hL => hL.1, lemma_B_5 k hk, lemma_B_6 k hk⟩
+  ⟨fun _ hL => hL.1, lemma_B_5 k hk, lemma_B_6 hER k hk⟩
 
 /-! ## Appendix C -/
 
 /-- Remark after Theorem C.2 (p. 35): every countable collection is actively
 `1`-generatable without repetition. -/
 theorem countable_activelyOneGeneratable_NR [Countable α] [Infinite α] {C : Generic.LanguageClass α}
-    (hC : C.Countable) (hU : Generic.UUS C) : ActivelyKGeneratable .NR 1 C := by
-  sorry
+    (hC : C.Countable) (hU : Generic.UUS C) : ActivelyKGeneratable .NR 1 C :=
+  Proofs.countable_activelyOneGeneratable_NR_proof hC hU
 
 end GenLimit.BeyondAdversarialGeneration.Results

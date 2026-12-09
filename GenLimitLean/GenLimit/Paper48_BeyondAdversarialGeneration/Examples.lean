@@ -15,7 +15,8 @@ import Mathlib.Algebra.BigOperators.Fin
   (Theorem 4.2).
 * `twoTailClass k`: `{L₀, L₁}` of Theorem 5.1.
 * `coSingletonClass`: `{ℕ ∖ {i} : i ≥ 1}` of Theorem 5.2.
-* `sumClass k`: the collection `C_k` of Appendix B.
+* `sumClass k`: the collection `C_k` of Appendix B; `IsCanonicalOn` and the
+  named proposition `ErdosRado1950` (Theorem B.8, assumed) for Lemma B.6.
 
 The paper's `ℕ` is `{1, 2, …}`. Witnesses over Lean's `ℕ` keep `0` out of
 every language where the paper's definition would otherwise change.
@@ -136,5 +137,17 @@ def IsCanonicalOn (m : ℕ) (χ : Finset ℕ → ℕ) (M : Set ℕ) : Prop :=
       Γ Y = Γ Z → Y = Z) ∧
     ∀ X : Finset ℕ, ∀ hX : X.card = m, ↑X ⊆ M →
       χ X = Γ (D.image fun i => X.orderEmbOfFin hX i)
+
+/-- Theorem B.8, the Erdős–Rado canonical Ramsey theorem, as a named
+proposition. This is a cited result taken as a hypothesis, not proved here:
+P. Erdős and R. Rado, *A combinatorial theorem*, J. London Math. Soc. 25
+(1950), 249–255, Theorem I, in the form restated by the paper (p. 30), for
+`V ⊆ ℕ` with the natural order (the only case used). Every colouring of the
+`m`-subsets of an infinite `V` with arbitrarily many colours is canonical on
+some infinite `M ⊆ V`. Only Lemma B.6 and Theorem B.1 (Appendix B, which
+Theorem 4.1 supersedes) assume it. -/
+def ErdosRado1950 : Prop :=
+  ∀ (m : ℕ), 1 ≤ m → ∀ (V : Set ℕ), V.Infinite → ∀ (χ : Finset ℕ → ℕ),
+    ∃ M ⊆ V, M.Infinite ∧ IsCanonicalOn m χ M
 
 end GenLimit.BeyondAdversarialGeneration
