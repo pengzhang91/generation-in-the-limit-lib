@@ -366,7 +366,34 @@ generatable with `f` feedback queries iff `FC(C, f)` is finite. -/
 theorem theorem_12 [Countable α] [Nonempty α] (C : Generic.LanguageClass α)
     (hC : Generic.UUS C) (f : ℕ) :
     FeedbackUniformlyGeneratable C f ↔ feedbackClosureDimension C f < ⊤ := by
-  sorry
+  have hne : ∀ L ∈ C, L.Nonempty := fun L hL => (hC L hL).nonempty
+  constructor
+  · rintro ⟨m, G, hG⟩
+    refine lt_of_le_of_lt (b := (m : ℕ∞)) ?_ (ENat.coe_lt_top m)
+    unfold feedbackClosureDimension
+    refine iSup₂_le fun d hd => ?_
+    obtain ⟨K, hK, stream, hs, t, ht, hcore⟩ := hd G
+    by_contra hlt
+    have : m < d := by
+      have : (m : ℕ∞) < d := lt_of_not_ge hlt
+      exact_mod_cast this
+    exact Proofs.not_core_subset_of_generator hne hG hK hs (by omega) hcore
+  · intro hlt
+    set D := (feedbackClosureDimension C f).toNat with hD
+    have hDeq : feedbackClosureDimension C f = D := (ENat.coe_toNat hlt.ne).symm
+    have hnot : ¬ IsFeedbackClosureWitness C f (D + 1) := by
+      intro hw
+      have : ((D + 1 : ℕ) : ℕ∞) ≤ feedbackClosureDimension C f := by
+        unfold feedbackClosureDimension
+        exact le_iSup₂_of_le (D + 1) hw le_rfl
+      rw [hDeq] at this
+      have : D + 1 ≤ D := by exact_mod_cast this
+      omega
+    simp only [IsFeedbackClosureWitness, not_forall, not_exists, not_and] at hnot
+    obtain ⟨G, hG⟩ := hnot
+    refine ⟨D + 1, Proofs.feedbackMGeneratable_of_core_not_subset C f (D + 1) G ?_⟩
+    intro K hK stream hs t ht hcore
+    exact hG K hK stream hs t ht hcore
 
 /-- Proposition 5 (p. 22): every finite collection of infinite languages is
 uniformly generatable with `f` feedback queries, for every `f`. -/
@@ -392,7 +419,26 @@ theorem proposition_4 [Countable α] [Nonempty α] (F : Finset (Set α))
             (transcript G f K stream t)).ncard ∧
           feedbackClosureCore (F : Set (Set α)) (Generic.sample stream t)
             (transcript G f K stream t) ⊆ ↑(Generic.sample stream t) := by
-  sorry
+  have hne : ∀ L ∈ (F : Set (Set α)), L.Nonempty := fun L hL => (hF L hL).nonempty
+  constructor
+  · intro hnot G
+    by_contra hcon
+    apply hnot
+    apply Proofs.feedbackMGeneratable_of_core_not_subset _ f m G
+    intro K hK stream hs t ht hcore
+    apply hcon
+    have hsub : (Generic.sample stream t : Set α) ⊆ feedbackClosureCore (F : Set (Set α))
+        (Generic.sample stream t) (transcript G f K stream t) :=
+      CharikarPabbaraju.sample_subset_feedbackCommonCore _ _ _ _
+    have heq := Set.Subset.antisymm hcore hsub
+    refine ⟨K, hK, stream, hs, t, ht, ?_, ?_, hcore⟩
+    · rw [heq]
+      exact Finset.finite_toSet _
+    · rw [heq, Set.ncard_coe_finset]
+      exact ht
+  · rintro h ⟨G, hG⟩
+    obtain ⟨K, hK, stream, hs, t, ht, -, -, hcore⟩ := h G
+    exact Proofs.not_core_subset_of_generator hne hG hK hs ht hcore
 
 /-- Theorem 5 (p. 9, proof p. 23): if every subcollection with `|C| - f`
 languages is `B(C')`-generatable, then `C` is

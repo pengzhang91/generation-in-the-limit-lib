@@ -331,4 +331,219 @@ theorem exists_sample_of_isFeedbackClosureWitness_zero [Nonempty α]
     Generic.mem_language_of_mem_sample_of_presents hs hx⟩, ?_⟩
   rwa [transcript_budget_zero, feedbackClosureCore_nil] at hcore
 
+/-- F8a: a query phase only appends to the transcript. -/
+theorem queryPhase_prefix (G : FeedbackGenerator α) (L : Set α) (t : ℕ) (xs : Fin t → α) :
+    ∀ n tr, tr <+: queryPhase G L t xs n tr := by
+  intro n
+  induction n with
+  | zero => intro tr; exact List.prefix_refl _
+  | succ n ih =>
+    intro tr
+    simp only [queryPhase]
+    cases G.query t xs tr with
+    | none => exact List.prefix_refl _
+    | some q => exact (List.prefix_append _ _).trans (ih _)
+
+/-- F8b: the transcript only grows. -/
+theorem transcript_prefix_succ (G : FeedbackGenerator α) (f : ℕ) (L : Set α)
+    (stream : Generic.Stream α) (t : ℕ) :
+    transcript G f L stream t <+: transcript G f L stream (t + 1) := by
+  simp only [transcript]
+  exact queryPhase_prefix _ _ _ _ _ _
+
+/-- F8c: every recorded answer is truthful for the target. -/
+theorem queryPhase_truthful (G : FeedbackGenerator α) (L : Set α) (t : ℕ) (xs : Fin t → α) :
+    ∀ n tr, (∀ r ∈ tr, (r.answer = true ↔ r.query ∈ L)) →
+      ∀ r ∈ queryPhase G L t xs n tr, (r.answer = true ↔ r.query ∈ L) := by
+  intro n
+  induction n with
+  | zero => intro tr h; simpa [queryPhase] using h
+  | succ n ih =>
+    intro tr h
+    simp only [queryPhase]
+    cases G.query t xs tr with
+    | none => exact h
+    | some q =>
+      apply ih
+      intro r hr
+      rcases List.mem_append.mp hr with hr | hr
+      · exact h r hr
+      · rw [List.mem_singleton] at hr
+        subst hr
+        simp [NoiseLossFeedback.membershipAnswer]
+
+theorem transcript_truthful (G : FeedbackGenerator α) (f : ℕ) (L : Set α)
+    (stream : Generic.Stream α) (t : ℕ) :
+    ∀ r ∈ transcript G f L stream t, (r.answer = true ↔ r.query ∈ L) := by
+  induction t with
+  | zero => exact queryPhase_truthful _ _ _ _ _ _ (by simp)
+  | succ t ih =>
+    simp only [transcript]
+    exact queryPhase_truthful _ _ _ _ _ _ ih
+
+/-- F8d: the transcript depends only on the target's answers to the queries
+actually asked. -/
+theorem queryPhase_congr (G : FeedbackGenerator α) {L L' : Set α} (t : ℕ) (xs : Fin t → α) :
+    ∀ n tr, (∀ r ∈ queryPhase G L t xs n tr, (r.query ∈ L ↔ r.query ∈ L')) →
+      queryPhase G L' t xs n tr = queryPhase G L t xs n tr := by
+  intro n
+  induction n with
+  | zero => intro tr _; rfl
+  | succ n ih =>
+    intro tr h
+    simp only [queryPhase] at h ⊢
+    cases hq : G.query t xs tr with
+    | none => rfl
+    | some q =>
+      rw [hq] at h
+      simp only at h ⊢
+      have hmem : (⟨t, q, NoiseLossFeedback.membershipAnswer L q⟩ : QueryRecord α) ∈
+          queryPhase G L t xs n (tr ++ [⟨t, q, NoiseLossFeedback.membershipAnswer L q⟩]) :=
+        (queryPhase_prefix G L t xs n _).subset
+          (List.mem_append_right _ (List.mem_singleton_self _))
+      have hans : NoiseLossFeedback.membershipAnswer L' q =
+          NoiseLossFeedback.membershipAnswer L q := by
+        have := h _ hmem
+        simp only [NoiseLossFeedback.membershipAnswer]
+        exact decide_eq_decide.mpr this.symm
+      rw [hans]
+      exact ih _ h
+
+theorem transcript_congr (G : FeedbackGenerator α) (f : ℕ) {L L' : Set α}
+    {stream stream' : Generic.Stream α} (t : ℕ)
+    (hpre : ∀ i, i < t → stream' i = stream i)
+    (hagree : ∀ r ∈ transcript G f L stream t, (r.query ∈ L ↔ r.query ∈ L')) :
+    transcript G f L' stream' t = transcript G f L stream t := by
+  induction t with
+  | zero =>
+    simp only [transcript] at hagree ⊢
+    have hxs : (fun i : Fin 0 => stream' i) = (fun i : Fin 0 => stream i) :=
+      funext fun i => Fin.elim0 i
+    rw [hxs]
+    exact queryPhase_congr G 0 _ _ _ hagree
+  | succ t ih =>
+    have ih' := ih (fun i hi => hpre i (by omega))
+      (fun r hr => hagree r ((transcript_prefix_succ G f L stream t).subset hr))
+    simp only [transcript] at hagree ⊢
+    rw [ih']
+    have hxs : (fun i : Fin (t + 1) => stream' i) = (fun i : Fin (t + 1) => stream i) :=
+      funext fun i => hpre i i.isLt
+    rw [hxs]
+    exact queryPhase_congr G (t + 1) _ _ _ hagree
+
+/-- F8e: the target belongs to the feedback-consistent class. -/
+theorem mem_feedbackConsistent (G : FeedbackGenerator α) (f : ℕ) {C : Generic.LanguageClass α}
+    {K : Set α} (hK : K ∈ C) {stream : Generic.Stream α} (hs : Generic.Presents stream K)
+    (t : ℕ) :
+    K ∈ feedbackConsistent C (Generic.sample stream t) (transcript G f K stream t) := by
+  have htr := transcript_truthful G f K stream t
+  refine ⟨hK, fun x hx => Generic.mem_language_of_mem_sample_of_presents hs hx, ?_, ?_⟩
+  · intro x hx
+    simp only [positiveQueries, Finset.mem_coe, List.mem_toFinset, List.mem_map,
+      List.mem_filter] at hx
+    obtain ⟨r, ⟨hr, hra⟩, rfl⟩ := hx
+    exact (htr r hr).mp hra
+  · intro x hx hxK
+    simp only [negativeQueries, List.mem_toFinset, List.mem_map, List.mem_filter] at hx
+    obtain ⟨r, ⟨hr, hra⟩, rfl⟩ := hx
+    have := (htr r hr).mpr hxK
+    simp [this] at hra
+
+/-- F8: a feedback generator with threshold `m` cannot face a sample of
+size at least `m` whose feedback closure is inside the sample. -/
+theorem not_core_subset_of_generator [Countable α] {C : Generic.LanguageClass α}
+    (hC : ∀ L ∈ C, L.Nonempty) {G : FeedbackGenerator α} {f m : ℕ}
+    (hG : IsFeedbackUniformGeneratorAt G f C m) {K : Set α} (hK : K ∈ C)
+    {stream : Generic.Stream α} (hs : Generic.Presents stream K) {t : ℕ}
+    (ht : m ≤ (Generic.sample stream t).card)
+    (hcore : feedbackClosureCore C (Generic.sample stream t) (transcript G f K stream t) ⊆
+      ↑(Generic.sample stream t)) : False := by
+  obtain ⟨t₀, ht₀, hcard⟩ := Generic.exists_sample_card_eq_of_le ht
+  set x := feedbackOutput G f K stream t with hx
+  have hxS : x ∉ Generic.sample stream t := (hG K hK stream hs t₀ hcard t ht₀).2
+  have hxcore : x ∉ feedbackClosureCore C (Generic.sample stream t)
+      (transcript G f K stream t) := fun h => hxS (hcore h)
+  simp only [feedbackClosureCore, CharikarPabbaraju.feedbackCommonCore, Set.mem_setOf_eq,
+    not_forall] at hxcore
+  obtain ⟨L', hL', hxL'⟩ := hxcore
+  obtain ⟨hL'C, hSL', hpos, hneg⟩ := hL'
+  let xs : Fin t → α := fun i => stream i
+  have hxs : ∀ i, xs i ∈ L' := fun i =>
+    hSL' (Generic.mem_sample_iff.mpr ⟨i, i.isLt, rfl⟩)
+  let stream' := Support.prefixThenPresentation xs L' hxs (hC L' hL'C)
+  have hs' : Generic.Presents stream' L' := Support.prefixThenPresentation_presents _ _ _ _
+  have hpre : ∀ i, i < t → stream' i = stream i := fun i hi =>
+    Support.prefixThenPresentation_apply_of_lt _ _ _ _ hi
+  have htruth := transcript_truthful G f K stream t
+  have hagree : ∀ r ∈ transcript G f K stream t, (r.query ∈ K ↔ r.query ∈ L') := by
+    intro r hr
+    by_cases ha : r.answer = true
+    · have h1 : r.query ∈ K := (htruth r hr).mp ha
+      have h2 : r.query ∈ L' := hpos (by
+        simp only [positiveQueries, Finset.mem_coe, List.mem_toFinset, List.mem_map,
+          List.mem_filter]
+        exact ⟨r, ⟨hr, ha⟩, rfl⟩)
+      exact ⟨fun _ => h2, fun _ => h1⟩
+    · have h1 : r.query ∉ K := fun h => ha ((htruth r hr).mpr h)
+      have h2 : r.query ∉ L' := hneg _ (by
+        simp only [negativeQueries, List.mem_toFinset, List.mem_map, List.mem_filter]
+        exact ⟨r, ⟨hr, by simpa using ha⟩, rfl⟩)
+      exact ⟨fun h => absurd h h1, fun h => absurd h h2⟩
+  have htr' := transcript_congr G f t hpre hagree
+  have hsam : ∀ r, r ≤ t → Generic.sample stream' r = Generic.sample stream r := fun r hr =>
+    Generic.sample_eq_of_eq_on_prefix fun n hn => hpre n (by omega)
+  have hout : feedbackOutput G f L' stream' t = x := by
+    simp only [hx, feedbackOutput, htr']
+    congr 1
+    funext i
+    exact hpre i i.isLt
+  have := (hG L' hL'C stream' hs' t₀ (by rw [hsam t₀ ht₀]; exact hcard) t ht₀).1
+  rw [hout] at this
+  exact hxL' this
+
+/-- F9: if some generator's queries always leave a fresh string in the
+feedback closure once `m` strings are observed, outputting such a string
+gives threshold `m`. -/
+theorem feedbackMGeneratable_of_core_not_subset [Nonempty α] (C : Generic.LanguageClass α)
+    (f m : ℕ) (G : FeedbackGenerator α)
+    (h : ∀ K ∈ C, ∀ stream : Generic.Stream α, Generic.Presents stream K → ∀ t,
+      m ≤ (Generic.sample stream t).card →
+        ¬ feedbackClosureCore C (Generic.sample stream t) (transcript G f K stream t) ⊆
+          ↑(Generic.sample stream t)) :
+    FeedbackMGeneratable C f m := by
+  let out : (t : ℕ) → (Fin t → α) → List (QueryRecord α) → α := fun t xs tr =>
+    if hne : (feedbackClosureCore C (Generic.sequenceSample xs) tr \
+        ↑(Generic.sequenceSample xs)).Nonempty then hne.some else Classical.arbitrary α
+  let G' : FeedbackGenerator α := ⟨G.query, out⟩
+  have hph : ∀ (L : Set α) t (xs : Fin t → α) n tr,
+      queryPhase G' L t xs n tr = queryPhase G L t xs n tr := by
+    intro L t xs n
+    induction n with
+    | zero => intro tr; rfl
+    | succ n ih =>
+      intro tr
+      simp only [queryPhase]
+      cases G.query t xs tr with
+      | none => rfl
+      | some q => exact ih _
+  have htr : ∀ L stream t, transcript G' f L stream t = transcript G f L stream t := by
+    intro L stream t
+    induction t with
+    | zero => exact hph _ _ _ _ _
+    | succ t ih =>
+      simp only [transcript]
+      rw [ih]
+      exact hph _ _ _ _ _
+  refine ⟨G', fun K hK stream hs t ht s hts => ?_⟩
+  have hc : m ≤ (Generic.sample stream s).card :=
+    ht ▸ Finset.card_le_card (Generic.sample_mono hts)
+  have hne : (feedbackClosureCore C (Generic.sample stream s) (transcript G f K stream s) \
+      ↑(Generic.sample stream s)).Nonempty := Set.diff_nonempty.mpr (h K hK stream hs s hc)
+  have hout : feedbackOutput G' f K stream s = hne.some := by
+    simp only [feedbackOutput, htr]
+    show out s (fun i => stream i) (transcript G f K stream s) = hne.some
+    simp only [out, Generic.sequenceSample_prefix, dif_pos hne]
+  rw [hout]
+  exact ⟨hne.some_mem.1 K (mem_feedbackConsistent G f hK hs s), hne.some_mem.2⟩
+
 end GenLimit.SampleComplexityNPF.Proofs
