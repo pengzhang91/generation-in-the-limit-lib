@@ -246,7 +246,61 @@ theorem proposition_6_rankListing (r : β → β → Prop) [DecidableRel r] [IsS
     (rankListing r S).Perm S ∧
       ∀ i j : Fin (rankListing r S).length,
         r ((rankListing r S).get i) ((rankListing r S).get j) → i < j := by
-  sorry
+  classical
+  have hmem : ∀ x, x ∈ rankListing r S ↔ x ∈ S ∧ computeRank r S x < S.length := by
+    intro x
+    simp only [rankListing, List.mem_flatMap, List.mem_range, List.mem_filter,
+      decide_eq_true_eq]
+    constructor
+    · rintro ⟨ρ, hρ, hx, he⟩
+      exact ⟨hx, he ▸ hρ⟩
+    · rintro ⟨hx, hlt⟩
+      exact ⟨_, hlt, hx, rfl⟩
+  have hlt : ∀ x ∈ S, computeRank r S x < S.length := by
+    intro x hx
+    rcases foldr_max_mem ((List.range S.length).filter fun ℓ =>
+        S.any fun B => pathCheck r S B x ℓ) with h | h
+    · unfold computeRank
+      rw [h]
+      exact List.length_pos_of_mem hx
+    · unfold computeRank
+      exact List.mem_range.mp (List.mem_filter.mp h).1
+  have hmem' : ∀ x, x ∈ rankListing r S ↔ x ∈ S := fun x => by
+    rw [hmem]
+    exact ⟨fun h => h.1, fun h => ⟨h, hlt x h⟩⟩
+  have hnd : (rankListing r S).Nodup := by
+    rw [rankListing, List.nodup_flatMap]
+    refine ⟨fun ρ _ => hS.filter _, ?_⟩
+    refine List.nodup_range.imp ?_
+    intro a b hab x hxa hxb
+    simp only [List.mem_filter, decide_eq_true_eq] at hxa hxb
+    exact hab (hxa.2.symm.trans hxb.2)
+  refine ⟨(List.perm_ext_iff_of_nodup hnd hS).mpr hmem', ?_⟩
+  have hsorted : List.Pairwise (fun a b => computeRank r S a ≤ computeRank r S b)
+      (rankListing r S) := by
+    rw [rankListing, List.pairwise_flatMap]
+    refine ⟨fun ρ _ => ?_, ?_⟩
+    · refine (hS.filter _).imp_of_mem ?_
+      intro a b ha hb _
+      simp only [List.mem_filter, decide_eq_true_eq] at ha hb
+      rw [ha.2, hb.2]
+    · refine List.pairwise_lt_range.imp ?_
+      intro a b hab x hx y hy
+      simp only [List.mem_filter, decide_eq_true_eq] at hx hy
+      rw [hx.2, hy.2]
+      exact hab.le
+  intro i j hij
+  by_contra hji
+  push_neg at hji
+  have hi : (rankListing r S).get i ∈ S := (hmem' _).mp (List.get_mem _ _)
+  have hj : (rankListing r S).get j ∈ S := (hmem' _).mp (List.get_mem _ _)
+  have h5 := observation_5 r S.toFinset (List.mem_toFinset.mpr hi) hij
+  rw [← proposition_6_computeRank r S hS hi, ← proposition_6_computeRank r S hS hj] at h5
+  rcases lt_or_eq_of_le hji with hlt' | heq
+  · have := (List.pairwise_iff_get.mp hsorted) j i hlt'
+    omega
+  · subst heq
+    omega
 
 /-- R7. Proposition 6, the recursion-depth bound. -/
 theorem proposition_6_frames (ℓ : ℕ) : pathFrames ℓ ≤ Nat.clog 2 ℓ + 1 := by
