@@ -14,7 +14,8 @@ Generation with Replay, #23 Banach
 Density, #26 Identification with Computational Trace, #27 Feedback Queries and Mistakes, #28
 Contrastive Generation, #29 Mistake-Bounded Language Generation, #30
 Time-Sensitive Language Generation, #31 Bounded Memory, #32 Infinitely Many
-Hallucinations, #38 Hallucination Rates, #39 Dense Generation, and
+Hallucinations, #37 Globally Consistent Coloring Schemes, #38 Hallucination
+Rates, #39 Dense Generation, and
 #43 No-Regret Language Generation, while
 keeping shared mathematics,
 paper-specific developments, and cross-paper comparisons separate.
@@ -487,6 +488,7 @@ GenLimit.Core
 ├── GenLimit.Paper30_TimeSensitiveLanguageGeneration
 ├── GenLimit.Paper31_BoundedMemory
 ├── GenLimit.Paper32_InfinitelyManyHallucinations
+├── GenLimit.Paper37_GloballyConsistentColoring
 ├── GenLimit.Paper38_HallucinationRates
 ├── GenLimit.Paper39_DenseGeneration
 └── GenLimit.Paper43_NoRegretLanguageGeneration
@@ -737,6 +739,7 @@ lake build GenLimit.Paper28_ContrastiveGeneration
 lake build GenLimit.Paper30_TimeSensitiveLanguageGeneration
 lake build GenLimit.Paper31_BoundedMemory
 lake build GenLimit.Paper32_InfinitelyManyHallucinations
+lake build GenLimit.Paper37_GloballyConsistentColoring
 lake build GenLimit.Paper39_DenseGeneration
 lake build GenLimit.Paper39_DenseGeneration.Partial
 lake build GenLimit.Paper43_NoRegretLanguageGeneration
@@ -813,6 +816,7 @@ interactive theorem goals and diagnostics.
 | #31 Bounded Memory — density, windows, and buffers | [`GenLimit/Core/OrderedDensity.lean`](GenLimit/Core/OrderedDensity.lean), [`GenLimit/Paper31_BoundedMemory/MemorylessDensity.lean`](GenLimit/Paper31_BoundedMemory/MemorylessDensity.lean), [`MinimaxClosure.lean`](GenLimit/Paper31_BoundedMemory/MinimaxClosure.lean), [`WindowHardInstance.lean`](GenLimit/Paper31_BoundedMemory/WindowHardInstance.lean), then [`AdaptiveBuffer.lean`](GenLimit/Paper31_BoundedMemory/AdaptiveBuffer.lean) |
 | #31 Bounded Memory — incremental and Appendix results | [`GenLimit/Paper31_BoundedMemory/IncrementalIdentification.lean`](GenLimit/Paper31_BoundedMemory/IncrementalIdentification.lean), [`ExactIdentificationObstruction.lean`](GenLimit/Paper31_BoundedMemory/ExactIdentificationObstruction.lean), [`IncrementalIndexObstruction.lean`](GenLimit/Paper31_BoundedMemory/IncrementalIndexObstruction.lean), then [`IncrementalElementCoding.lean`](GenLimit/Paper31_BoundedMemory/IncrementalElementCoding.lean) |
 | #32 Infinitely Many Hallucinations | Start with the qualified [`Results/Overview.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Results/Overview.lean); read [`Definitions.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Definitions.lean), [`ExhaustionOperations.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/ExhaustionOperations.lean), [`SupremumCharacterizations.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/SupremumCharacterizations.lean), [`BoundedPrecision.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/BoundedPrecision.lean), [`TailPrecision.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/TailPrecision.lean), [`Recall.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Recall.lean), and [`Diagnostics.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Diagnostics.lean) for the metric layer, then [`Exploration.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Exploration.lean), [`NoNoveltyExploration.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/NoNoveltyExploration.lean), and [`Certificates.lean`](GenLimit/Paper32_InfinitelyManyHallucinations/Certificates.lean) for Section 4 |
+| #37 Globally Consistent Coloring Schemes | [Numbered entry point](GenLimit/Paper37_GloballyConsistentColoring.lean) · [Results and source correspondence](PaperMaps/Paper37_GloballyConsistentColoring.md) |
 | #38 Hallucination Rates | [`Results/Overview.lean`](GenLimit/Paper38_HallucinationRates/Results/Overview.lean), then [the paper map](PaperMaps/Paper38_HallucinationRates.md) for the alternative witnesses and actual reuse |
 | #39 Dense Generation — arXiv v2 overview | Start with the edition-pinned [`Results/Overview.lean`](GenLimit/Paper39_DenseGeneration/Results/Overview.lean) |
 | #39 Dense Generation — criticality and machine | [`GenLimit/Paper39_DenseGeneration/Critical.lean`](GenLimit/Paper39_DenseGeneration/Critical.lean), then [`GenLimit/Paper39_DenseGeneration/Patient/Machine.lean`](GenLimit/Paper39_DenseGeneration/Patient/Machine.lean) |

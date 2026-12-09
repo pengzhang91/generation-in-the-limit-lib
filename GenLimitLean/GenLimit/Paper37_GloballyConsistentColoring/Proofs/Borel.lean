@@ -1,4 +1,5 @@
 import GenLimit.Paper37_GloballyConsistentColoring.Definitions
+import GenLimit.Support.CantorSpaceMeasurability
 
 /-!
 # Paper 37 proofs: the Borel structures of `[ℕ]^ω` and `Z_P`
@@ -6,7 +7,9 @@ import GenLimit.Paper37_GloballyConsistentColoring.Definitions
 * coordinates of `[ℕ]^ω`: the first `n` entries of the increasing enumeration,
   membership of a number, and the carrier map into Cantor space are Borel;
 * the σ-algebra of the cylinders (9) is the trace of Cantor space
-  (`InfSet.measurableSpace_eq_comap` in `Results.Supporting`);
+  (`InfSet.measurableSpace_eq_comap` in `Results.Supporting`), using that
+  counting members below `m` is Borel on Cantor space
+  (`GenLimit.Support.CantorSpace.measurable_count_mem`);
 * the σ-algebra of the cylinders (8) is the product σ-algebra for a countable
   palette (`seqBorel_eq_pi`);
 * a map into `Z_P` is Borel as soon as every coordinate fibre is Borel;
@@ -79,16 +82,6 @@ theorem measurable_carrier : Measurable InfSet.carrier :=
 /-! ### The trace σ-algebra -/
 
 open Classical in
-/-- The number of members of `A` below `m` is a Borel function of `A ∈ 2^ℕ`. -/
-theorem measurable_count_mem (m : ℕ) : Measurable fun A : Set ℕ => Nat.count (· ∈ A) m := by
-  induction m with
-  | zero => simp only [Nat.count_zero]; exact measurable_const
-  | succ m ih =>
-    simp only [Nat.count_succ]
-    have hg : Measurable fun q : ℕ × Prop => q.1 + if q.2 then 1 else 0 := Measurable.of_discrete
-    exact hg.comp (ih.prodMk (measurable_set_mem m))
-
-open Classical in
 /-- A cylinder (9) is the trace on `[ℕ]^ω` of a Borel subset of Cantor space:
 `x_i = p_i` iff `p_i ∈ X` and `X` has exactly `i` members below `p_i`. -/
 theorem cylinder_eq_preimage (p : List ℕ) :
@@ -113,7 +106,8 @@ theorem measurableSet_cylinder_comap (p : List ℕ) :
   refine ⟨_, ?_, rfl⟩
   refine measurableSet_setOf.2 (Measurable.forall fun i => Measurable.forall fun h => ?_)
   exact (measurable_set_mem _).and
-    (measurableSet_setOf.1 ((measurable_count_mem _) (measurableSet_singleton i)))
+    (measurableSet_setOf.1
+      ((GenLimit.Support.CantorSpace.measurable_count_mem _) (measurableSet_singleton i)))
 
 /-- The σ-algebra of the cylinders (9) is the trace of the Borel σ-algebra of
 Cantor space (Mathlib's product σ-algebra on `Set ℕ`). -/

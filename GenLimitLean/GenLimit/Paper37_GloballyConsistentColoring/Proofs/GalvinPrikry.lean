@@ -5,29 +5,13 @@ import GenLimit.Paper37_GloballyConsistentColoring.Proofs.Borel
 
 The published Galvin–Prikry theorem (`GalvinPrikry`, Borel subsets of Cantor
 space) gives the paper's relative form by moving everything along the
-increasing enumeration `π` of `Z`: `A ↦ π(A)` is Borel on Cantor space, a Borel
+increasing enumeration `π` of `Z`: `A ↦ π(A)` is Borel on Cantor space
+(`GenLimit.Support.CantorSpace.measurable_image_of_injective`), a Borel
 `R ⊆ [ℕ]^ω` is the trace of a Borel `R₀ ⊆ 2^ℕ`, and the infinite subsets of
 `π(Y')` are exactly the images of the infinite subsets of `Y'`.
 -/
 
 namespace GenLimit.GloballyConsistentColoring
-
-/-- `A ↦ π(A)` is Borel on Cantor space for an injective `π : ℕ → ℕ`. -/
-theorem measurable_image_of_injective {π : ℕ → ℕ} (hπ : Function.Injective π) :
-    Measurable fun A : Set ℕ => π '' A := by
-  refine measurable_set_iff.2 fun n => ?_
-  by_cases hn : n ∈ Set.range π
-  · obtain ⟨k, rfl⟩ := hn
-    have : (fun A : Set ℕ => π k ∈ π '' A) = fun A => k ∈ A := by
-      funext A
-      exact propext hπ.mem_set_image
-    rw [this]
-    exact measurable_set_mem k
-  · have : (fun A : Set ℕ => n ∈ π '' A) = fun _ => False := by
-      funext A
-      exact propext ⟨fun ⟨k, _, hk⟩ => hn ⟨k, hk⟩, False.elim⟩
-    rw [this]
-    exact measurable_const
 
 /-- Theorem 8 (Galvin–Prikry) relative to an infinite `Z`, from the published
 case `Z = ℕ` (footnote 3). -/
@@ -38,7 +22,8 @@ theorem theorem_8' (hGP : GalvinPrikry) (Z : InfSet) (R : Set InfSet) (hR : Meas
   obtain ⟨R₀, hR₀, rfl⟩ := InfSet.measurableSet_iff_carrier.1 hR
   have hπ : Function.Injective Z.enum := Z.enum_strictMono.injective
   obtain ⟨Y', hY', hdich⟩ :=
-    hGP ((fun A : Set ℕ => Z.enum '' A) ⁻¹' R₀) (measurable_image_of_injective hπ hR₀)
+    hGP ((fun A : Set ℕ => Z.enum '' A) ⁻¹' R₀)
+      (GenLimit.Support.CantorSpace.measurable_image_of_injective hπ hR₀)
   refine ⟨⟨Z.enum '' Y', hY'.image hπ.injOn⟩, ?_, ?_⟩
   · rintro _ ⟨k, -, rfl⟩
     exact Z.enum_mem k

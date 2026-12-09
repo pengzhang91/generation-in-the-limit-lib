@@ -1,4 +1,5 @@
 import GenLimit.Paper37_GloballyConsistentColoring.Proofs.Borel
+import GenLimit.Support.ListMaximalPrefix
 import Mathlib.Data.List.Infix
 import Mathlib.Data.List.OfFn
 
@@ -7,9 +8,10 @@ import Mathlib.Data.List.OfFn
 
 * `ckpTrace_distinguishes'` ([CKP26], footnote 4 corrected to nonempty
   sublanguages). Take `w ∈ L ∖ L'` and the longest prefix `y` of `w` that is a
-  prefix of some `x ∈ L'`. Then `f_{L'}(y) < f_L(y)`: either `y = w`
-  (membership term), or the next symbol `a` of `w` after `y` is counted for `L`
-  and not for `L'`. So the traces of `x` differ at position `|y|`.
+  prefix of some `x ∈ L'` (`GenLimit.Support.ListPrefix.exists_maximal_prefix`).
+  Then `f_{L'}(y) < f_L(y)`: either `y = w` (membership term), or the next
+  symbol `a` of `w` after `y` is counted for `L` and not for `L'`. So the
+  traces of `x` differ at position `|y|`.
 * `ckpMap_distinguishable'`: the same along `e`, with `b` injective on the
   traces.
 * `claim_5_5'`: each coordinate of `J` is `b` of finitely many labels
@@ -86,33 +88,6 @@ theorem ckpLabel_lt_of_maximal {L L' : Set (List σ)} (h : L' ⊆ L) {w y : List
       intro q' hq'
       exact hmax a ⟨q, by simp⟩ _ hq' ⟨q', by simp⟩
 
-omit [Fintype σ] in
-/-- The longest prefix of `w` that is a prefix of a member of `L'`. -/
-theorem exists_maximal_prefix {L' : Set (List σ)} (hL' : L'.Nonempty) (w : List σ) :
-    ∃ y, y <+: w ∧ (∃ x ∈ L', y <+: x) ∧
-      ∀ a : σ, y ++ [a] <+: w → ∀ x ∈ L', ¬ y ++ [a] <+: x := by
-  classical
-  let Q : ℕ → Prop := fun k => ∃ x ∈ L', w.take k <+: x
-  have hQ0 : Q 0 := by
-    obtain ⟨x, hx⟩ := hL'
-    exact ⟨x, hx, by simp⟩
-  have hk : Q (Nat.findGreatest Q w.length) := Nat.findGreatest_spec (Nat.zero_le _) hQ0
-  refine ⟨w.take (Nat.findGreatest Q w.length), List.take_prefix _ _, hk,
-    fun a ha x hx hax => ?_⟩
-  have hkle : Nat.findGreatest Q w.length ≤ w.length := Nat.findGreatest_le _
-  have hlen : Nat.findGreatest Q w.length + 1 ≤ w.length := by
-    have := ha.length_le
-    simp only [List.length_append, List.length_take, List.length_singleton] at this
-    omega
-  have heq : w.take (Nat.findGreatest Q w.length + 1) =
-      w.take (Nat.findGreatest Q w.length) ++ [a] := by
-    have h' := List.prefix_iff_eq_take.1 ha
-    rw [h']
-    congr 1
-    simp only [List.length_append, List.length_take, List.length_singleton]
-    omega
-  exact Nat.findGreatest_is_greatest (Nat.lt_succ_self _) hlen ⟨x, hx, heq ▸ hax⟩
-
 /-- The entry of the trace (17) of `x` at position `|y|`, for a prefix `y` of
 `x`, is the label of `y`. -/
 theorem ckpTrace_getElem?_of_prefix (L : Set (List σ)) {x y : List σ} (h : y <+: x) :
@@ -131,7 +106,8 @@ sublanguage. -/
 theorem ckpTrace_distinguishes' (L L' : Set (List σ)) (hL' : L'.Nonempty) (hss : L' ⊂ L) :
     ∃ x ∈ L', ckpTrace L' x ≠ ckpTrace L x := by
   obtain ⟨w, hwL, hwL'⟩ := Set.exists_of_ssubset hss
-  obtain ⟨y, hyw, ⟨x, hx, hyx⟩, hmax⟩ := exists_maximal_prefix hL' w
+  obtain ⟨y, hyw, ⟨x, hx, hyx⟩, hmax⟩ :=
+    GenLimit.Support.ListPrefix.exists_maximal_prefix hL' w
   refine ⟨x, hx, fun heq => ?_⟩
   have hlt := ckpLabel_lt_of_maximal hss.1 hwL hwL' hyw hmax
   have h1 := ckpTrace_getElem?_of_prefix L' hyx

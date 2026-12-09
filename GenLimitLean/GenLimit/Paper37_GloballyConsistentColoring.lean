@@ -13,6 +13,10 @@ bridges to Core, P00A and P26 are in `Bridges`; non-vacuity checks are in
 `Probes`. The impossibility side takes the Galvin–Prikry theorem as the
 explicit hypothesis `GalvinPrikry`. The proofs behind `Results.Supporting`
 and Proposition 4.1 are in `Proofs/` (Borel structure, relative Galvin–Prikry,
-canonicalization, coherent sets, almost-disjoint families, the transfinite
-recursion, the [CKP26] coloring, sentinels, the prefix code).
+canonicalization, coherent sets, the transfinite recursion, the [CKP26]
+coloring, sentinels, the prefix code). Three general lemmas live in
+`GenLimit.Support`: Borel maps on Cantor space (`CantorSpaceMeasurability`),
+almost-disjoint families of size continuum (`AlmostDisjointFamily`) and the
+longest prefix shared with a set of lists (`ListMaximalPrefix`).
+`Audit.lean` checks the logical dependencies of all of them.
 -/

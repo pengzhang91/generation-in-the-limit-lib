@@ -73,6 +73,7 @@ We follow the order in the
 | **#30&nbsp;—&nbsp;Time-Sensitive&nbsp;Language&nbsp;Generation** [\[GMDT 26\]](https://arxiv.org/abs/2605.11302v2) | [Almost-sure impossibilities 1–2, uniform-rate refutation for 3, sharp timely upper density 1/2 for 4](GenLimitLean/GenLimit/Paper30_TimeSensitiveLanguageGeneration/Results/Overview.lean). Theorem 4 uses a queue-totalized generator with a matching adaptive exact presentation. |
 | **#31&nbsp;—&nbsp;Bounded&nbsp;Memory** [\[KMSV 26\]](https://arxiv.org/abs/2605.30324v1) | The [9 main-text and 4 appendix results](GenLimitLean/GenLimit/Paper31_BoundedMemory/Results/Overview.lean) cover memoryless generation, fixed-order density with bounded memory, and incremental identification and generation. [Scope and proof map](GenLimitLean/PaperMaps/Paper31_BoundedMemory.md). |
 | **#32&nbsp;—&nbsp;Infinitely&nbsp;Many&nbsp;Hallucinations** [\[SBC 26\]](https://arxiv.org/abs/2606.28354v1) | [Precision, recall and novelty theorems](GenLimitLean/GenLimit/Paper32_InfinitelyManyHallucinations/Results/Overview.lean), including 4.9 for Algorithm 7. Lean counterexamples give zero lower recall for Algorithms 2 and 6 on full input (4.5 and 4.8). A different generator attains the 4.8 bound. [Proofs and counterexamples](GenLimitLean/PaperMaps/Paper32_InfinitelyManyHallucinations.md). |
+| **#37&nbsp;—&nbsp;Globally&nbsp;Consistent&nbsp;Coloring&nbsp;Schemes** [\[CKP 26b\]](https://arxiv.org/abs/2607.11606v1) | [Identification with one color per example](GenLimitLean/GenLimit/Paper37_GloballyConsistentColoring/Results/Overview.lean): two colors fixed in advance for all infinite sets identify every countable collection, but no finite-prefix or Borel coloring with finitely many colors does. The Borel lower bound (Theorems 3 and 9) assumes the cited Galvin–Prikry theorem as an explicit hypothesis. Footnote 4 fails for the empty language; the corrected statement is proved. [Paper map](GenLimitLean/PaperMaps/Paper37_GloballyConsistentColoring.md). |
 | **#38&nbsp;—&nbsp;Hallucination&nbsp;Rates** [\[PWZ 26\]](https://arxiv.org/abs/2607.23361v1) | [Theorems 1.1–1.7](GenLimitLean/GenLimit/Paper38_HallucinationRates/Results/Overview.lean) cover hallucination rates and breadth, including joint hierarchies with and without repeated outputs. [Paper map](GenLimitLean/PaperMaps/Paper38_HallucinationRates.md). |
 | **#39&nbsp;—&nbsp;Dense&nbsp;Generation** [\[CLSWZ 26\]](https://arxiv.org/abs/2608.01320v2) | [Optimal lower densities](GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean) are `1/2` for deterministic generators and `1−1/e` in expectation for randomized generators against oblivious presentations, even for finitely many orders at once. [Paper map](GenLimitLean/PaperMaps/Paper39_DenseGeneration.md). |
 | **#43&nbsp;—&nbsp;No-Regret&nbsp;Language&nbsp;Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1) | [Finite-horizon and anytime no-regret generation](GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Results/Overview.lean) in the realizable and agnostic settings. [Paper map](GenLimitLean/PaperMaps/Paper43_NoRegretLanguageGeneration.md). |
@@ -306,6 +307,12 @@ points and module-level reading order.
   arXiv:2606.28354v1, 2026.
   [arXiv v1](https://arxiv.org/abs/2606.28354v1) ·
   [DOI](https://doi.org/10.48550/arXiv.2606.28354).
+
+- **#37 — Globally Consistent Coloring Schemes for Language Identification** [\[CKP 26b\]](https://arxiv.org/abs/2607.11606v1).
+  Moses Charikar, Jon Kleinberg, and Chirag Pabbaraju.
+  arXiv:2607.11606v1, 2026.
+  [arXiv v1](https://arxiv.org/abs/2607.11606v1) ·
+  [DOI](https://doi.org/10.48550/arXiv.2607.11606).
 
 - **#38 — Hallucination Rates in Language Generation** [\[PWZ 26\]](https://arxiv.org/abs/2607.23361v1).
   Debmalya Panigrahi, Fan Wei, and Ian Zhang.

@@ -40,6 +40,11 @@ jobs:
           lake build GenLimit.Paper43_NoRegretLanguageGeneration
           lake env lean GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean
 
+      - name: Build and audit Globally Consistent Coloring Schemes
+        run: |
+          lake build GenLimit.Paper37_GloballyConsistentColoring
+          lake env lean GenLimit/Paper37_GloballyConsistentColoring/Audit.lean
+
       - name: Build
         run: lake build
 

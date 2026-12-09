@@ -1,4 +1,5 @@
-import GenLimit.Paper37_GloballyConsistentColoring.Proofs.AlmostDisjoint
+import GenLimit.Paper37_GloballyConsistentColoring.Definitions
+import GenLimit.Support.AlmostDisjointFamily
 import Mathlib.SetTheory.Cardinal.Continuum
 
 /-!
@@ -9,8 +10,9 @@ Instead of an initial ordinal `κ` and a bijection `κ → C`, we use a well-ord
 segment `{b | r b a}` then has cardinality `< 𝔠` (`Cardinal.card_typein_lt`).
 The recursion is `WellFounded.fix` for `r`:
 
-* `J_a` is a member of the almost-disjoint family `M_a`
-  (`exists_almostDisjoint_family'`) that is not forbidden by any earlier
+* `J_a` is a member of the almost-disjoint family `M_a` of equation (2)
+  (`GenLimit.Support.AlmostDisjoint.exists_family`) that is not forbidden by
+  any earlier
   `b` (`Forbidden`, Cases 1 and 2 of the paper).
 * Each earlier `b` forbids at most one member (`forbiddenBy_unique`).
 * The family is indexed injectively by `ℕ → Bool`, a set of size
@@ -30,7 +32,8 @@ open Cardinal
 (the constant family `∅` for finite `L`). -/
 noncomputable def adFam (L : Set ℕ) : (ℕ → Bool) → Set ℕ := by
   classical
-  exact if h : L.Infinite then Classical.choose (exists_almostDisjoint_family' L h)
+  exact if h : L.Infinite then
+      Classical.choose (GenLimit.Support.AlmostDisjoint.exists_family L h)
     else fun _ => ∅
 
 theorem adFam_spec {L : Set ℕ} (hL : L.Infinite) :
@@ -39,7 +42,7 @@ theorem adFam_spec {L : Set ℕ} (hL : L.Infinite) :
   classical
   unfold adFam
   rw [dif_pos hL]
-  exact Classical.choose_spec (exists_almostDisjoint_family' L hL)
+  exact Classical.choose_spec (GenLimit.Support.AlmostDisjoint.exists_family L hL)
 
 theorem adFam_subset (L : Set ℕ) (r : ℕ → Bool) : adFam L r ⊆ L := by
   classical

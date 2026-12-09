@@ -20,9 +20,10 @@ import GenLimit.Paper00A_PositiveDataInference.Semantic.Characterization
 * Remarks 1–3 (finite languages).
 
 The proofs of Lemmas 5.1–5.3, Claims 5.4–5.5, Theorem 8, the σ-algebra
-identifications, equation (12), the almost-disjoint families, the transfinite
-recursion and the [CKP26] steps are in `Proofs/`; here they are one-term
-wrappers.
+identifications, equation (12), the transfinite recursion and the [CKP26]
+steps are in `Proofs/`; the almost-disjoint families of equation (2) are the
+general `GenLimit.Support.AlmostDisjoint.exists_family`. Here they are
+one-term wrappers.
 -/
 
 namespace GenLimit.GloballyConsistentColoring
@@ -396,7 +397,7 @@ with pairwise finite intersections. -/
 theorem exists_almostDisjoint_family (L : Set ℕ) (hL : L.Infinite) :
     ∃ M : (ℕ → Bool) → Set ℕ, Function.Injective M ∧ (∀ r, M r ⊆ L ∧ (M r).Infinite) ∧
       ∀ r s, r ≠ s → (M r ∩ M s).Finite :=
-  exists_almostDisjoint_family' L hL
+  GenLimit.Support.AlmostDisjoint.exists_family L hL
 
 /-- The transfinite recursion of Theorem 5 (pp. 12–13): sets `J_L ⊆ L` with
 `J_L ∩ L' ≠ J_{L'}` whenever `L' ⊊ L` are infinite. -/

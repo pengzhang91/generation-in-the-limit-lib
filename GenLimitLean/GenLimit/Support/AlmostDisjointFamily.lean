@@ -1,17 +1,22 @@
-import GenLimit.Paper37_GloballyConsistentColoring.Definitions
+import Mathlib.Data.Nat.Nth
+import Mathlib.Logic.Equiv.List
 
 /-!
-# Paper 37 proofs: the almost-disjoint families of Theorem 5 (equation (2))
+# Almost-disjoint families of size continuum
 
-`M_r = {b(r_{≤i}) : i ≥ 0}` for an infinite bit string `r`, with `b` the
-`Encodable` code of lists. Two different branches share only the codes of their
-common prefixes, so `{M_r}` is almost disjoint; moving it into `L` along the
-increasing enumeration of `L` gives the family `M_L` (p. 12).
+Every infinite `L ⊆ ℕ` contains a family of infinite subsets, indexed
+injectively by the infinite bit strings `ℕ → Bool`, any two of which meet in a
+finite set.
+
+For a bit string `r`, `branchSet r = {code(r_{≤i}) : i ≥ 0}` is the set of
+codes of its finite prefixes. Two different branches share only the codes of
+their common prefixes. Moving these sets into `L` along the increasing
+enumeration of `L` gives the family.
 -/
 
-namespace GenLimit.GloballyConsistentColoring
+namespace GenLimit.Support.AlmostDisjoint
 
-/-- `M_r` of equation (2): the codes of the finite prefixes `r_{≤i}`. -/
+/-- The codes of the finite prefixes `r_{≤i}` of a bit string `r`. -/
 def branchSet (r : ℕ → Bool) : Set ℕ :=
   Set.range fun i => Encodable.encode ((List.range (i + 1)).map r)
 
@@ -38,8 +43,9 @@ theorem branchSet_inter_finite {r s : ℕ → Bool} (h : r ≠ s) :
   have := congrArg (fun l : List Bool => l[i]?) hlist
   simpa [List.getElem?_map, List.getElem?_range hmem] using this.symm
 
-/-- Equation (2) and the families `M_α` (pp. 11–12). -/
-theorem exists_almostDisjoint_family' (L : Set ℕ) (hL : L.Infinite) :
+/-- Every infinite `L ⊆ ℕ` contains continuum many infinite subsets, indexed
+injectively by `ℕ → Bool`, with pairwise finite intersections. -/
+theorem exists_family (L : Set ℕ) (hL : L.Infinite) :
     ∃ M : (ℕ → Bool) → Set ℕ, Function.Injective M ∧ (∀ r, M r ⊆ L ∧ (M r).Infinite) ∧
       ∀ r s, r ≠ s → (M r ∩ M s).Finite := by
   have hinj : Function.Injective (Nat.nth (· ∈ L)) := Nat.nth_injective hL
@@ -58,4 +64,4 @@ theorem exists_almostDisjoint_family' (L : Set ℕ) (hL : L.Infinite) :
   · rintro _ ⟨n, -, rfl⟩
     exact Nat.nth_mem_of_infinite hL n
 
-end GenLimit.GloballyConsistentColoring
+end GenLimit.Support.AlmostDisjoint
