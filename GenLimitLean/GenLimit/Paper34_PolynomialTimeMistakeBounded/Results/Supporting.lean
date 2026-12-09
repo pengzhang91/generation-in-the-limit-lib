@@ -7,6 +7,7 @@ import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.ParityAlgebra
 import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.KPR
 import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.RichAdversary
 import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.Analysis
+import GenLimit.Paper34_PolynomialTimeMistakeBounded.Proofs.MinCountExists
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Nat.Totient
 import Mathlib.Data.Nat.Log
@@ -234,8 +235,8 @@ theorem commonCore_twoCNFFamily (S : Finset (Word n)) :
 
 /-- Some generator follows the algorithm of Theorem 11 (defined by recursion on
 the length of the history, since the counters refer to earlier outputs). -/
-theorem minCountRule_exists : ∃ G : Generic.Generator (Word n), MinCountRule G := by
-  sorry
+theorem minCountRule_exists : ∃ G : Generic.Generator (Word n), MinCountRule G :=
+  ⟨Proofs.minCountGen n, Proofs.minCountGen_rule⟩
 
 /-- Lemma 12 (pp. 8–9): in the game with numbers, the number `pick j + 1` created
 at step `j + 1` (one-based) needs at least `2 ^ pick j` steps; equivalently a
@@ -438,17 +439,81 @@ theorem isRich_monotoneConjunctionFamily (n p : ℕ) : IsRich (monotoneConjuncti
 at most `q` maxterms are `(q, Q)`-rich, via `B_S = {x : x has a 1 in S}` for the
 `⌊n/2⌋`-subsets `S`. -/
 theorem isRich_monotoneFamily (n q : ℕ) : IsRich (monotoneFamily n q) q (n.choose (n / 2)) := by
-  sorry
+  classical
+  have hcard : (Finset.powersetCard (n / 2) (Finset.univ : Finset (Fin n))).card = n.choose (n / 2) := by
+    rw [Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin]
+  let e := (Finset.equivFinOfCardEq hcard).symm
+  refine ⟨fun j => variableDisjunction (e j).1, ?_, ?_⟩
+  · intro i
+    have hi := Finset.mem_powersetCard.1 (e i).2
+    refine ⟨fun l => decide (l ∉ (e i).1), ?_, ?_⟩
+    · rintro ⟨l, hl, h⟩
+      simp [hl] at h
+    · intro j hj
+      have hj' := Finset.mem_powersetCard.1 (e j).2
+      have hne : (e j).1 ≠ (e i).1 := fun h => hj (e.injective (Subtype.ext h))
+      have : ¬ (e j).1 ⊆ (e i).1 := fun hsub =>
+        hne (Finset.eq_of_subset_of_card_le hsub (by rw [hi.2, hj'.2]))
+      obtain ⟨l, hl, hli⟩ := Finset.not_subset.1 this
+      exact ⟨l, hl, by simp [hli]⟩
+  · intro T hT
+    have heq : (⋂ j ∈ T, variableDisjunction (e j).1) =
+        ⋂ T' ∈ T.image (fun j => (e j).1), variableDisjunction T' := by
+      ext x; simp
+    rw [heq]
+    refine ⟨?_, ?_⟩
+    · refine isUpperSet_iInter₂ fun T' _ => Proofs.isUpperSet_variableDisjunction T'
+    · exact (Proofs.maxterms_biInter_variableDisjunction_ncard_le _).trans
+        (Finset.card_image_le.trans hT.le)
 
 /-- Corollary 24 c, proof (p. 15): symmetric functions are `(p, n+1)`-rich for
 every `p`, via `Bᵢ = {x : weight x ≠ i}`. -/
 theorem isRich_symmetricFamily (n p : ℕ) : IsRich (symmetricFamily n) p (n + 1) := by
-  sorry
+  refine ⟨fun i => {x : Word n | weight x ≠ (i : ℕ)}, ?_, ?_⟩
+  · intro i
+    obtain ⟨w, hw⟩ := Proofs.exists_word_weight (n := n) (i := (i : ℕ)) (by have := i.2; omega)
+    refine ⟨w, by simpa using hw, fun j hj => ?_⟩
+    simp only [Set.mem_setOf_eq, hw]
+    exact fun h => hj (Fin.ext h.symm)
+  · intro T _ σ x
+    simp [Proofs.weight_comp_perm]
 
 /-- Corollary 24 d, proof (p. 16): 2-CNFs are `(p, C(n,2))`-rich for every `p`, via
 `B_{i,j} = {x : xᵢ ∨ xⱼ}` for `i < j`. -/
 theorem isRich_twoCNFFamily (n p : ℕ) : IsRich (twoCNFFamily n) p (n.choose 2) := by
-  sorry
+  classical
+  have hcard : (Finset.powersetCard 2 (Finset.univ : Finset (Fin n))).card = n.choose 2 := by
+    rw [Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin]
+  let e := (Finset.equivFinOfCardEq hcard).symm
+  have hcl : ∀ k, ∃ c : Clause2 n, ∀ x : Word n, x ∈ variableDisjunction (e k).1 ↔ c.Holds x := by
+    intro k
+    have h2 := (Finset.mem_powersetCard.1 (e k).2).2
+    obtain ⟨a, b, -, hab⟩ := Finset.card_eq_two.1 h2
+    refine ⟨((a, true), (b, true)), fun x => ?_⟩
+    simp [variableDisjunction, hab, Clause2.Holds, Literal.Holds]
+  choose cl hcl using hcl
+  refine ⟨fun j => variableDisjunction (e j).1, ?_, ?_⟩
+  · intro i
+    have hi := Finset.mem_powersetCard.1 (e i).2
+    refine ⟨fun l => decide (l ∉ (e i).1), ?_, ?_⟩
+    · rintro ⟨l, hl, h⟩
+      simp [hl] at h
+    · intro j hj
+      have hj' := Finset.mem_powersetCard.1 (e j).2
+      have hne : (e j).1 ≠ (e i).1 := fun h => hj (e.injective (Subtype.ext h))
+      have : ¬ (e j).1 ⊆ (e i).1 := fun hsub =>
+        hne (Finset.eq_of_subset_of_card_le hsub (by rw [hi.2, hj'.2]))
+      obtain ⟨l, hl, hli⟩ := Finset.not_subset.1 this
+      exact ⟨l, hl, by simp [hli]⟩
+  · intro T _
+    refine ⟨T.image cl, ?_⟩
+    ext x
+    simp only [twoCNFLanguage, Finset.mem_image, Set.mem_setOf_eq, Set.mem_iInter]
+    constructor
+    · rintro h j hj
+      exact (hcl j x).2 (h _ ⟨j, hj, rfl⟩)
+    · rintro h c ⟨j, hj, rfl⟩
+      exact (hcl j x).1 (h j hj)
 
 /-- Corollary 24 b with explicit constants for one length `n`: for
 `1 ≤ q ≤ C(n, ⌊n/2⌋)` every generator makes at least
