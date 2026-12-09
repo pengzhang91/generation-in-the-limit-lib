@@ -144,6 +144,13 @@ theorem theorem_6_20_sampling_core' (S : UniqueSignatureScheme k ℓ d r) (p : B
       push_cast
       ring
 
+theorem sig_pos_fst (S : UniqueSignatureScheme k ℓ d r) (p : Bits k) (s : Bits r)
+    (x : SigPoint k ℓ d r) (hx : sigConcept S p s x = true) : x.1 = p := by
+  simp only [sigConcept, decide_eq_true_eq] at hx
+  rcases hx with h | h
+  · exact h.1
+  · exact h.2.1
+
 /-- The labeling pattern of `f_{p,s}` on the data. -/
 def sigPattern (S : UniqueSignatureScheme k ℓ d r) (data : List (SigPoint k ℓ d r × Bool))
     (q : Bits k × Bits r) : List Bool :=
@@ -156,14 +163,83 @@ theorem sigPattern_mem (S : UniqueSignatureScheme k ℓ d r)
     sigPattern S data q = data.map (fun _ => false) ∨
       (∃ e ∈ data, sigPattern S data q = data.map fun e' => decide (inV S e.1.1 e'.1)) ∨
       (∃ e ∈ data, sigPattern S data q = sigPattern S data (e.1.1, Fin.tail e.1.2.2.2)) := by
-  sorry
+  classical
+  obtain ⟨p, s⟩ := q
+  by_cases hp : ∃ e ∈ data, e.1.1 = p
+  · by_cases hW : ∃ e ∈ data, inW S p s e.1
+    · obtain ⟨e, he, hWe⟩ := hW
+      right; right
+      refine ⟨e, he, ?_⟩
+      have h1 : e.1.1 = p := hWe.2.1
+      have h2 : Fin.tail e.1.2.2.2 = s := by rw [hWe.2.2.2]; simp [oneTag]
+      rw [h1, h2]
+    · push_neg at hW
+      obtain ⟨e, he, hep⟩ := hp
+      right; left
+      refine ⟨e, he, ?_⟩
+      unfold sigPattern
+      apply List.map_congr_left
+      intro e' he'
+      simp only [sigConcept]
+      rw [hep]
+      exact decide_eq_decide.mpr (or_iff_left (hW e' he'))
+  · push_neg at hp
+    left
+    unfold sigPattern
+    apply List.map_congr_left
+    intro e' he'
+    cases h : sigConcept S p s e'.1
+    · rfl
+    · exact absurd (sig_pos_fst S p s e'.1 h) (hp e' he')
 
 /-- SG7 (`theorem_6_20_erm_core`). -/
 theorem theorem_6_20_erm_core' (S : UniqueSignatureScheme k ℓ d r)
     (data : List (SigPoint k ℓ d r × Bool)) :
     ∃ cands : Finset (Bits k × Bits r), cands.card ≤ 2 * data.length + 1 ∧
       ∀ p s, ∃ q ∈ cands, ∀ e ∈ data, sigConcept S p s e.1 = sigConcept S q.1 q.2 e.1 := by
-  sorry
+  classical
+  set pat := sigPattern S data with hpat
+  set Z : Finset (List Bool) := ({data.map (fun _ => false)} ∪
+      data.toFinset.image (fun e => data.map fun e' => decide (inV S e.1.1 e'.1))) ∪
+      data.toFinset.image (fun e => sigPattern S data (e.1.1, Fin.tail e.1.2.2.2)) with hZdef
+  have hZ : ∀ q, pat q ∈ Z := by
+    intro q
+    rcases sigPattern_mem S data q with h | ⟨e, he, h⟩ | ⟨e, he, h⟩
+    · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_singleton.mpr h))
+    · exact Finset.mem_union_left _ (Finset.mem_union_right _
+        (Finset.mem_image.mpr ⟨e, List.mem_toFinset.mpr he, h.symm⟩))
+    · exact Finset.mem_union_right _ (Finset.mem_image.mpr ⟨e, List.mem_toFinset.mpr he, h.symm⟩)
+  have hZcard : Z.card ≤ 2 * data.length + 1 := by
+    have h1 := Finset.card_union_le ({data.map (fun _ => false)} ∪
+      data.toFinset.image (fun e => data.map fun e' => decide (inV S e.1.1 e'.1)))
+      (data.toFinset.image (fun e => sigPattern S data (e.1.1, Fin.tail e.1.2.2.2)))
+    have h2 := Finset.card_union_le ({data.map (fun _ => false)} : Finset (List Bool))
+      (data.toFinset.image (fun e => data.map fun e' => decide (inV S e.1.1 e'.1)))
+    have h3 := (Finset.card_image_le (s := data.toFinset)
+      (f := fun e => data.map fun e' => decide (inV S e.1.1 e'.1))).trans
+      (List.toFinset_card_le data)
+    have h4 := (Finset.card_image_le (s := data.toFinset)
+      (f := fun e => sigPattern S data (e.1.1, Fin.tail e.1.2.2.2))).trans
+      (List.toFinset_card_le data)
+    rw [Finset.card_singleton] at h2
+    rw [hZdef]
+    omega
+  let rep : List Bool → Bits k × Bits r := fun P =>
+    if h : ∃ q, pat q = P then h.choose else default
+  refine ⟨(Finset.univ.image pat).image rep, ?_, ?_⟩
+  · calc ((Finset.univ.image pat).image rep).card ≤ (Finset.univ.image pat).card :=
+          Finset.card_image_le
+      _ ≤ Z.card := Finset.card_le_card (Finset.image_subset_iff.mpr fun q _ => hZ q)
+      _ ≤ 2 * data.length + 1 := hZcard
+  · intro p s
+    refine ⟨rep (pat (p, s)),
+      Finset.mem_image_of_mem _ (Finset.mem_image_of_mem _ (Finset.mem_univ _)), ?_⟩
+    have hex : ∃ q, pat q = pat (p, s) := ⟨(p, s), rfl⟩
+    have hrep : pat (rep (pat (p, s))) = pat (p, s) := by
+      simp only [rep, dif_pos hex]
+      exact hex.choose_spec
+    intro e he
+    exact (List.map_eq_map_iff.mp hrep e he).symm
 
 /-- SG8: query bounds for `queryAll`. -/
 theorem queryAll_uses {β : Type*} (qs : List (SQuery β)) (τ τ₀ : ℝ) (hτ : τ₀ ≤ τ)
@@ -208,13 +284,6 @@ theorem expect_mul_const {β : Type*} (D : PMF β) (g h : β → ℝ) (c : ℝ)
   unfold expect
   simp_rw [hg, ← mul_assoc]
   exact tsum_mul_right
-
-theorem sig_pos_fst (S : UniqueSignatureScheme k ℓ d r) (p : Bits k) (s : Bits r)
-    (x : SigPoint k ℓ d r) (hx : sigConcept S p s x = true) : x.1 = p := by
-  simp only [sigConcept, decide_eq_true_eq] at hx
-  rcases hx with h | h
-  · exact h.1
-  · exact h.2.1
 
 theorem sig_tag (S : UniqueSignatureScheme k ℓ d r) (p : Bits k) (s : Bits r)
     (x : SigPoint k ℓ d r) : (sigConcept S p s x && x.2.2.2 0) = decide (inW S p s x) := by
