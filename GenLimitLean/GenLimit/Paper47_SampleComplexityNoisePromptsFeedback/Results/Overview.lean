@@ -27,7 +27,9 @@ theorem theorem_2 {σ : Type} [Fintype σ] (hσ : 2 ≤ Fintype.card σ)
     (F : Finset (Set (List σ))) (s : ℕ) (hinf : ∀ L ∈ F, L.Infinite)
     (hpo : ∀ L ∈ F, POAtMost s L) :
     MGeneratable (F : Set (Set (List σ))) (Fintype.card σ ^ (F.card * (s - 1) + 1)) := by
-  sorry
+  apply recipe hσ
+  intro S hS _ hfin
+  exact Proofs.po_finite_intersection_short F s hpo S hS hfin
 
 /-- Theorem 7 (p. 14): for every `s ≥ 2` there are two distinct infinite PO
 languages over a binary alphabet, each recognized by a PONFA with `s`
