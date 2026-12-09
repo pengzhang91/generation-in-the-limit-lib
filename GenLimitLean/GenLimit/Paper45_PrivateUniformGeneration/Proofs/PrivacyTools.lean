@@ -58,7 +58,43 @@ theorem dp_lintegral {ι Z Y : Type*} [MeasurableSpace Y] {law : (ι → Z) → 
     {ε : ℝ} {δ : ℝ≥0∞} (dp : Privacy.DifferentiallyPrivate ε δ law) {u v : ι → Z}
     (huv : Privacy.Neighbors u v) {f : Y → ℝ≥0∞} (hf : Measurable f) (hf1 : ∀ y, f y ≤ 1) :
     ∫⁻ y, f y ∂(law u) ≤ ENNReal.ofReal (Real.exp ε) * ∫⁻ y, f y ∂(law v) + δ := by
-  sorry
+  set g : Y → ℝ := fun y => (f y).toReal with hg
+  have hfg : ∀ y, ENNReal.ofReal (g y) = f y := fun y =>
+    ENNReal.ofReal_toReal (ne_top_of_le_ne_top ENNReal.one_ne_top (hf1 y))
+  have hgm : Measurable g := hf.ennreal_toReal
+  have hg1 : ∀ y, g y ≤ 1 := fun y => by
+    have := ENNReal.toReal_mono ENNReal.one_ne_top (hf1 y)
+    simpa using this
+  have hgnn : ∀ y, 0 ≤ g y := fun y => ENNReal.toReal_nonneg
+  have hrepr : ∀ μ : Measure Y, ∫⁻ y, f y ∂μ = ∫⁻ t in Set.Ioi 0, μ {a | t < g a} := by
+    intro μ
+    rw [← lintegral_eq_lintegral_meas_lt μ (Filter.Eventually.of_forall hgnn) hgm.aemeasurable]
+    simp only [hfg]
+  rw [hrepr, hrepr]
+  have hpt : ∀ t ∈ Set.Ioi (0 : ℝ), law u {a | t < g a} ≤
+      ENNReal.ofReal (Real.exp ε) * law v {a | t < g a} +
+        (Set.Iio (1 : ℝ)).indicator (fun _ => δ) t := by
+    intro t _
+    by_cases h1 : t < 1
+    · rw [Set.indicator_of_mem (show t ∈ Set.Iio (1 : ℝ) from h1)]
+      exact dp u v huv _ (measurableSet_lt measurable_const hgm)
+    · have : {a | t < g a} = ∅ := by
+        ext a
+        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_lt]
+        exact (hg1 a).trans (not_lt.1 h1)
+      simp [this]
+  calc ∫⁻ t in Set.Ioi 0, law u {a | t < g a}
+      ≤ ∫⁻ t in Set.Ioi 0, (ENNReal.ofReal (Real.exp ε) * law v {a | t < g a} +
+          (Set.Iio (1 : ℝ)).indicator (fun _ => δ) t) :=
+        setLIntegral_mono' measurableSet_Ioi hpt
+    _ = ENNReal.ofReal (Real.exp ε) * (∫⁻ t in Set.Ioi 0, law v {a | t < g a}) +
+          ∫⁻ t in Set.Ioi 0, (Set.Iio (1 : ℝ)).indicator (fun _ => δ) t := by
+        rw [lintegral_add_right _ (measurable_const.indicator measurableSet_Iio),
+          lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    _ = ENNReal.ofReal (Real.exp ε) * (∫⁻ t in Set.Ioi 0, law v {a | t < g a}) + δ := by
+        rw [lintegral_indicator measurableSet_Iio, setLIntegral_const,
+          Measure.restrict_apply measurableSet_Iio, Set.Iio_inter_Ioi, Real.volume_Ioo]
+        norm_num
 
 /-- PT6. Composing a private mechanism with Markov kernels that move each
 event's probability by at most `τ` between neighbouring inputs costs an
@@ -70,7 +106,20 @@ theorem dp_bind {ι Z Y W : Type*} [MeasurableSpace Y] [MeasurableSpace W]
     (hκ : ∀ u v, Privacy.Neighbors u v → ∀ y E, MeasurableSet E → κ u y E ≤ κ v y E + τ) :
     Privacy.DifferentiallyPrivate ε (δ + ENNReal.ofReal (Real.exp ε) * τ)
       (fun u => (law u).bind (κ u)) := by
-  sorry
+  intro u v huv E hE
+  have hm : ∀ w, Measurable fun y => κ w y E := fun w => Kernel.measurable_coe (κ w) hE
+  rw [Measure.bind_apply hE (κ u).measurable.aemeasurable,
+    Measure.bind_apply hE (κ v).measurable.aemeasurable]
+  calc ∫⁻ y, κ u y E ∂(law u)
+      ≤ ENNReal.ofReal (Real.exp ε) * (∫⁻ y, κ u y E ∂(law v)) + δ :=
+        dp_lintegral dp huv (hm u) (fun y => prob_le_one)
+    _ ≤ ENNReal.ofReal (Real.exp ε) * (∫⁻ y, (κ v y E + τ) ∂(law v)) + δ :=
+        add_le_add_right (mul_le_mul_left' (lintegral_mono fun y => hκ u v huv y E hE) _) _
+    _ = ENNReal.ofReal (Real.exp ε) * (∫⁻ y, κ v y E ∂(law v)) +
+          (δ + ENNReal.ofReal (Real.exp ε) * τ) := by
+        rw [lintegral_add_right _ measurable_const, lintegral_const, measure_univ, mul_one,
+          mul_add]
+        ring
 
 /-- PT7. A mixture, with input-independent weights summing to one, of private
 mechanisms is private (averaging over a public seed in Lemma 6.10). -/

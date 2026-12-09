@@ -60,11 +60,23 @@ noncomputable def exclusionKernel [Countable X] {e : X → ℕ} (he : Function.I
   measurable' := by
     sorry
 
+theorem exclusionKernel_apply [Countable X] {e : X → ℕ} (he : Function.Injective e) (b : ℕ)
+    {n : ℕ} (S : Fin n → X) (K : Set X) :
+    exclusionKernel he b S K =
+      ∑ j : Fin b, (b : ℝ≥0∞)⁻¹ • Measure.dirac (residueSet e K b j \ Set.range S) := rfl
+
+theorem natCast_mul_inv_cancel {b : ℕ} (hb : 1 ≤ b) : (b : ℝ≥0∞) * (b : ℝ≥0∞)⁻¹ = 1 :=
+  ENNReal.mul_inv_cancel (by exact_mod_cast (show b ≠ 0 by omega)) (ENNReal.natCast_ne_top b)
+
 /-- EX6. For `b ≥ 1` the exclusion kernel is a Markov kernel. -/
 theorem isMarkovKernel_exclusionKernel [Countable X] {e : X → ℕ} (he : Function.Injective e)
     {b : ℕ} (hb : 1 ≤ b) {n : ℕ} (S : Fin n → X) :
     IsMarkovKernel (exclusionKernel he b S) := by
-  sorry
+  refine ⟨fun K => ⟨?_⟩⟩
+  rw [exclusionKernel_apply]
+  simp only [Measure.coe_finset_sum, Finset.sum_apply, Measure.smul_apply, measure_univ,
+    smul_eq_mul, mul_one, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  exact natCast_mul_inv_cancel hb
 
 /-- EX7. Between neighbouring inputs every event moves by at most `2/b`. -/
 theorem exclusionKernel_le [Countable X] {e : X → ℕ} (he : Function.Injective e) {b : ℕ}
@@ -77,7 +89,16 @@ theorem exclusionKernel_le [Countable X] {e : X → ℕ} (he : Function.Injectiv
 theorem exclusionKernel_good [Countable X] {e : X → ℕ} (he : Function.Injective e) {b : ℕ}
     (hb : 1 ≤ b) {n : ℕ} (S : Fin n → X) {K : Set X} (hK : K.Infinite) :
     exclusionKernel he b S K {Z | Z.Infinite ∧ Z ⊆ K \ Set.range S} = 1 := by
-  sorry
+  rw [exclusionKernel_apply]
+  simp only [Measure.coe_finset_sum, Finset.sum_apply, Measure.smul_apply, smul_eq_mul]
+  have h1 : ∀ j : Fin b, Measure.dirac (residueSet e K b j \ Set.range S)
+      {Z | Z.Infinite ∧ Z ⊆ K \ Set.range S} = 1 := by
+    intro j
+    apply Measure.dirac_apply_of_mem
+    exact ⟨(residueSet_infinite he hK j.2).diff (Set.finite_range S),
+      Set.diff_subset_diff_left (residueSet_subset e K b j)⟩
+  simp only [h1, mul_one, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  exact natCast_mul_inv_cancel hb
 
 /-- EX9 (Theorem 5.17). -/
 theorem exclusion_exists [Countable X] {n : ℕ} {ε δ : ℝ} (A : SetMechanism X n)
@@ -88,6 +109,39 @@ theorem exclusion_exists [Countable X] {n : ℕ} {ε δ : ℝ} (A : SetMechanism
       (∀ S, B.law S = (A.law S).bind (κ S)) ∧
       (∀ S (K : Set X), K.Infinite → κ S K {Z | Z.Infinite ∧ Z ⊆ K \ Set.range S} = 1) ∧
       IsPrivate ε (δ + η) B := by
-  sorry
+  obtain ⟨e, he⟩ := Countable.exists_injective_nat X
+  set b : ℕ := ⌈2 * Real.exp ε / η⌉₊ + 1 with hb
+  have hb1 : 1 ≤ b := by omega
+  haveI : ∀ S : Fin n → X, IsMarkovKernel (exclusionKernel he b S) := fun S =>
+    isMarkovKernel_exclusionKernel he hb1 S
+  haveI : ∀ S, IsProbabilityMeasure (A.law S) := A.prob
+  refine ⟨fun S => exclusionKernel he b S,
+    ⟨fun S => (A.law S).bind (exclusionKernel he b S), fun S => ?_⟩, fun S => inferInstance,
+    fun S => rfl, fun S K hK => exclusionKernel_good he hb1 S hK, ?_⟩
+  · constructor
+    rw [Measure.bind_apply MeasurableSet.univ (Kernel.measurable _).aemeasurable]
+    simp
+  · have h := dp_bind hp (fun S => exclusionKernel he b S) (τ := 2 / (b : ℝ≥0∞))
+      (fun u v huv K E hE => exclusionKernel_le he hb1 huv K hE)
+    refine dp_mono le_rfl ?_ h
+    have hbR : 2 * Real.exp ε / η + 1 ≤ (b : ℝ) := by
+      rw [hb]
+      push_cast
+      linarith [Nat.le_ceil (2 * Real.exp ε / η)]
+    have hbpos : (0 : ℝ) < b := by
+      have : 0 < 2 * Real.exp ε / η := by positivity
+      linarith
+    have hkey : Real.exp ε * (2 / b) ≤ η := by
+      rw [mul_div_assoc', div_le_iff₀ hbpos]
+      have h1 := mul_le_mul_of_nonneg_left hbR hη.le
+      have h2 : η * (2 * Real.exp ε / η + 1) = 2 * Real.exp ε + η := by
+        field_simp
+      linarith
+    have h2b : (2 : ℝ≥0∞) / (b : ℝ≥0∞) = ENNReal.ofReal (2 / b) := by
+      rw [ENNReal.ofReal_div_of_pos hbpos, ENNReal.ofReal_natCast]
+      norm_num
+    rw [h2b, ← ENNReal.ofReal_mul (Real.exp_pos ε).le,
+      ← ENNReal.ofReal_add hδ (by positivity)]
+    exact ENNReal.ofReal_le_ofReal (by linarith)
 
 end GenLimit.PrivateUniformGeneration
