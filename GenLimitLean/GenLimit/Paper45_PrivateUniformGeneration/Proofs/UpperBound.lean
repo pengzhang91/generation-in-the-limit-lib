@@ -241,6 +241,43 @@ theorem eventually_add_mul_logb_le (a b : ℝ) :
 theorem privatelyUniformlyGeneratable_of_finite_dims [Countable X] {C : LanguageClass X}
     (hne : C.Nonempty) (hU : UUS C) (hCD : HasFiniteClosureDimension C) (hD : NBDim C ≠ ⊤) :
     PrivatelyUniformlyGeneratable C := by
-  sorry
+  classical
+  obtain ⟨K, hK, hgen⟩ := private_generator_exists.{u}
+  obtain ⟨c, hc⟩ := hasFiniteClosureDimension_iff_exists_cdimLT'.1 hCD
+  obtain ⟨D, hDD⟩ := ENat.ne_top_iff_exists.1 hD
+  obtain ⟨N, hN⟩ := eventually_add_mul_logb_le
+    ((c : ℝ) + K * ((D : ℝ) * 2 ^ D / (1 / 2)) * D) (K * ((D : ℝ) * 2 ^ D / (1 / 2)))
+  have hex : ∀ n : ℕ, max N 2 ≤ n → ∃ A : SetMechanism X n,
+      IsPrivate (1 / 2) (1 / (n : ℝ) ^ 2) A ∧ IsUniformGenerator C n A := by
+    intro n hn
+    have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast le_of_max_le_right hn
+    have hn0 : (n : ℝ) ≠ 0 := by positivity
+    refine hgen C hne hU c D hc hDD.symm (1 / 2) (1 / (n : ℝ) ^ 2) (by norm_num) (by norm_num)
+      (by positivity) ?_ n ?_
+    · rw [div_lt_one (by positivity)]
+      nlinarith
+    · have h1 := hN n (le_of_max_le_left hn)
+      have he : 1 / (1 / 2 * (1 / (n : ℝ) ^ 2)) = 2 * (n : ℝ) ^ 2 := by
+        field_simp
+      rw [he]
+      calc _ = (c : ℝ) + K * ((D : ℝ) * 2 ^ D / (1 / 2)) * D +
+            K * ((D : ℝ) * 2 ^ D / (1 / 2)) * Real.logb 2 (2 * (n : ℝ) ^ 2) := by ring
+        _ ≤ n := h1
+  let A : (n : ℕ) → SetMechanism X n := fun n =>
+    if h : max N 2 ≤ n then Classical.choose (hex n h)
+    else ⟨fun _ => Measure.dirac Set.univ, fun _ => inferInstance⟩
+  have hAeq : ∀ n (hn : max N 2 ≤ n), A n = Classical.choose (hex n hn) :=
+    fun n hn => dif_pos hn
+  refine ⟨max N 2, le_trans (by norm_num) (le_max_right _ _), A, fun n => 1 / (n : ℝ) ^ 2,
+    fun n => by positivity, ?_, fun n hn => ?_⟩
+  · have : (fun n : ℕ => (n : ℝ) * (1 / (n : ℝ) ^ 2)) =ᶠ[atTop] fun n : ℕ => 1 / (n : ℝ) := by
+      filter_upwards [eventually_ge_atTop 1] with n hn
+      have : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
+      field_simp
+    rw [tendsto_congr' this]
+    exact tendsto_one_div_atTop_nhds_zero_nat
+  · obtain ⟨hp, hg⟩ := Classical.choose_spec (hex n hn)
+    rw [hAeq n hn]
+    exact ⟨hp.mono (by norm_num) le_rfl, hg⟩
 
 end GenLimit.PrivateUniformGeneration

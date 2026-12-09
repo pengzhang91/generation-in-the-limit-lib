@@ -157,7 +157,47 @@ theorem cdimLT_of_subcollectionClosureBound {C : Set (Set X)} {d : ℕ}
 /-- Finite classes have finite nested branching dimension (labels strictly
 decrease along some root-to-leaf path inside the finite family `C∞∩`). -/
 theorem nbdim_ne_top_of_finite {C : LanguageClass X} (hC : C.Finite) : NBDim C ≠ ⊤ := by
-  sorry
+  have hfinI : (infClosure C).Finite := by
+    refine (hC.powerset.image fun F => ⋂₀ F).subset ?_
+    rintro K ⟨F, hF, -, rfl, -⟩
+    exact ⟨F, hF, rfl⟩
+  let N : Set X → ℕ := fun K => {L | L ∈ infClosure C ∧ L ⊆ K}.ncard
+  have hNle : ∀ K, N K ≤ (infClosure C).ncard := fun K =>
+    Set.ncard_le_ncard (fun L hL => hL.1) hfinI
+  have key : ∀ (d : ℕ) (T : LTree X), IsNBTree C ⊤ d T → d ≤ N T.label := by
+    intro d
+    induction d using Nat.strong_induction_on with
+    | _ d ih =>
+      intro T hT
+      rcases d with _ | _ | d
+      · exact Nat.zero_le _
+      · have : N T.label ≠ 0 :=
+          Set.ncard_ne_zero_of_mem ⟨hT.label_mem, le_rfl⟩ (hfinI.subset fun L hL => hL.1)
+        omega
+      · obtain ⟨hl, ⟨i0⟩, -, hsub, hfin, hch⟩ := hT
+        have hex : ∃ i, (T.child i).label ≠ T.label := by
+          by_contra hno
+          push_neg at hno
+          haveI : Nonempty T.Idx := ⟨i0⟩
+          have : (⋂ i, (T.child i).label) = T.label := by
+            simp only [hno, Set.iInter_const]
+          exact infinite_of_mem_infClosure hl (by rw [← this]; exact hfin)
+        obtain ⟨i, hi⟩ := hex
+        have h1 := ih (d + 1) (by omega) (T.child i) (hch i)
+        have hss : {L | L ∈ infClosure C ∧ L ⊆ (T.child i).label} ⊂
+            {L | L ∈ infClosure C ∧ L ⊆ T.label} := by
+          refine ⟨fun L hL => ⟨hL.1, hL.2.trans (hsub i)⟩, fun hle => hi ?_⟩
+          exact (hsub i).antisymm (hle ⟨hl, le_rfl⟩).2
+        have h2 : N (T.child i).label < N T.label :=
+          Set.ncard_lt_ncard hss (hfinI.subset fun L hL => hL.1)
+        omega
+  intro htop
+  have : NBDim C ≤ (infClosure C).ncard := by
+    rw [NBDim, NBDimK_le_iff]
+    intro d T hT
+    exact_mod_cast (key d T hT).trans (hNle _)
+  rw [htop] at this
+  exact ENat.coe_ne_top _ (top_le_iff.1 this)
 
 /-- Finite collections, the setting of P25's finite-collection results, are
 privately uniformly generatable in the sense of Section 3.2. -/

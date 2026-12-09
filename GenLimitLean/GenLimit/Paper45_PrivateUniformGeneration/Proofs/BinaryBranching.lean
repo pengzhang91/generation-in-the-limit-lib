@@ -46,7 +46,36 @@ same root label and depth. -/
 theorem IsNBTree.prune {C : Set (Set X)} {h : ℕ} (h1 : 1 ≤ h)
     (hH : HellyAtMost (infClosure C) h) {k : ℕ∞} {d : ℕ} {T : LTree X}
     (hT : IsNBTree C k d T) : ∃ T' : LTree X, T'.label = T.label ∧ IsNBTree C h d T' := by
-  sorry
+  induction d generalizing T with
+  | zero => exact hT.elim
+  | succ d ih =>
+    rcases d with _ | d
+    · exact ⟨T, rfl, hT⟩
+    · obtain ⟨hl, ⟨i0⟩, -, hsub, hfin, hch⟩ := hT
+      obtain ⟨G, hGF, hGne, hGc, hGfin⟩ := hH (Set.range fun i => (T.child i).label)
+        (Set.range_subset_iff.2 fun i => (hch i).label_mem) ⟨_, Set.mem_range_self i0⟩
+        (by rwa [Set.sInter_range])
+      have hpick : ∀ L : G, ∃ i, (T.child i).label = L := fun L => hGF L.2
+      choose idx hidx using hpick
+      have hpr : ∀ L : G, ∃ T' : LTree X,
+          T'.label = (T.child (idx L)).label ∧ IsNBTree C h (d + 1) T' :=
+        fun L => ih (hch (idx L))
+      choose T' hT'l hT' using hpr
+      refine ⟨LTree.mk T.label G T', rfl, hl, ?_, ?_, fun L => ?_, ?_, hT'⟩
+      · obtain ⟨L, hL⟩ := hGne
+        exact ⟨⟨L, hL⟩⟩
+      · change ENat.card G ≤ h
+        rw [ENat.card_coe_set_eq]
+        exact hGc
+      · change (T' L).label ⊆ T.label
+        rw [hT'l]
+        exact hsub _
+      · change (⋂ L : G, (T' L).label).Finite
+        have : (⋂ L : G, (T' L).label) = ⋂₀ G := by
+          rw [Set.sInter_eq_iInter]
+          exact Set.iInter_congr fun L => by rw [hT'l, hidx]
+        rw [this]
+        exact hGfin
 
 /-- BB4 (proof of Lemma 6.10, first paragraph). A binary nested branching tree
 of depth `4s + 1` gives labels `K_y`, `y ∈ B^{≤ s}` with `B = {0,1}^4` (coded
