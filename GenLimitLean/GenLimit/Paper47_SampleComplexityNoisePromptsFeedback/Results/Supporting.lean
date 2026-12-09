@@ -87,7 +87,11 @@ theorem noisyMGeneratable_mono {C : Generic.LanguageClass α} {k m m' : ℕ} (hm
 theorem promptedMGeneratable_mono {σ : Type*} {C : Set (Set (List σ))} {P : Set (List σ)}
     {m m' : ℕ} (hm : m ≤ m') (h : PromptedMGeneratable C P m) :
     PromptedMGeneratable C P m' := by
-  sorry
+  obtain ⟨G, hG⟩ := h
+  refine ⟨G, fun p hp K hK stream hs t ht s hts => ?_⟩
+  obtain ⟨r, hr, hrc⟩ := Proofs.exists_observedContinuations_card_eq_of_le (stream := stream)
+    (p := p) (t := t) (k := m) (by rw [ht]; exact hm)
+  exact hG p hp K hK stream hs r hrc s (hr.trans hts)
 
 /-- A larger threshold is easier with feedback. -/
 theorem feedbackMGeneratable_mono {C : Generic.LanguageClass α} {f m m' : ℕ} (hm : m ≤ m')
@@ -116,7 +120,58 @@ theorem noisy_obstruction [Countable α] (F : Finset (Set α))
     (hN : N ≤ (Support.classIntersection (F : Set (Set α))).ncard)
     (hnoise : ∀ L ∈ F, (k : ℕ∞) ≤ {x | x ∉ L ∧ ∀ L' ∈ F, L' ≠ L → x ∈ L'}.encard) :
     ¬ NoisyMGeneratable (F : Set (Set α)) k (N + k * F.card) := by
-  sorry
+  set I := Support.classIntersection (F : Set (Set α)) with hIdef
+  obtain ⟨I0, hI0sub, hI0card⟩ : ∃ I0 : Finset α, I0 ⊆ hfin.toFinset ∧ I0.card = N :=
+    Finset.exists_subset_card_eq (by rw [← Set.ncard_eq_toFinset_card _ hfin]; exact hN)
+  have hI0 : ∀ x ∈ I0, ∀ L ∈ F, x ∈ L := fun x hx L hL =>
+    (hfin.mem_toFinset.mp (hI0sub hx)) L hL
+  have hpriv : ∀ L ∈ F, ∃ T : Finset α,
+      (∀ x ∈ T, x ∉ L ∧ ∀ L' ∈ F, L' ≠ L → x ∈ L') ∧ T.card = k := by
+    intro L hL
+    obtain ⟨t, hts, htk⟩ := Set.exists_subset_encard_eq (hnoise L hL)
+    have htfin : t.Finite := Set.finite_of_encard_eq_coe htk
+    refine ⟨htfin.toFinset, fun x hx => hts (htfin.mem_toFinset.mp hx), ?_⟩
+    rw [htfin.encard_eq_coe_toFinset_card] at htk
+    exact_mod_cast htk
+  choose! T hT using hpriv
+  set S : Finset α := I0 ∪ F.biUnion T with hSdef
+  have hdisj1 : Disjoint I0 (F.biUnion T) := by
+    rw [Finset.disjoint_left]
+    intro x hx hx'
+    obtain ⟨L, hL, hxT⟩ := Finset.mem_biUnion.mp hx'
+    exact ((hT L hL).1 x hxT).1 (hI0 x hx L hL)
+  have hdisj2 : ∀ L ∈ F, ∀ L' ∈ F, L ≠ L' → Disjoint (T L) (T L') := by
+    intro L hL L' hL' hne
+    rw [Finset.disjoint_left]
+    intro x hx hx'
+    exact ((hT L' hL').1 x hx').1 (((hT L hL).1 x hx).2 L' hL' (Ne.symm hne))
+  have hcard : S.card = N + k * F.card := by
+    rw [hSdef, Finset.card_union_of_disjoint hdisj1, Finset.card_biUnion hdisj2, hI0card,
+      Finset.sum_congr rfl (fun L hL => (hT L hL).2), Finset.sum_const, smul_eq_mul, mul_comm]
+  have hV : ∀ L ∈ F, L ∈ NoisyExamples.noisyVersionSpace (F : Set (Set α)) S k := by
+    intro L hL
+    refine ⟨hL, ?_⟩
+    simp only [NoisyExamples.positivePart]
+    have hsub : S.filter (· ∉ L) ⊆ T L := by
+      intro x hx
+      rw [Finset.mem_filter] at hx
+      obtain ⟨hxS, hxL⟩ := hx
+      rcases Finset.mem_union.mp hxS with h | h
+      · exact absurd (hI0 x h L hL) hxL
+      · obtain ⟨L', hL', hxT⟩ := Finset.mem_biUnion.mp h
+        by_cases hLL : L' = L
+        · rw [← hLL]
+          exact hxT
+        · exact absurd (((hT L' hL').1 x hxT).2 L hL (Ne.symm hLL)) hxL
+    have a1 := Finset.filter_card_add_filter_neg_card_eq_card (s := S) (fun x => x ∈ L)
+    have a2 := Finset.card_le_card hsub
+    rw [(hT L hL).2] at a2
+    omega
+  have hcore : NoisyExamples.noisyCommonCore (F : Set (Set α)) S k ⊆ I :=
+    fun x hx L hL => hx L (hV L hL)
+  have key := Proofs.not_noisyMGeneratable_of_witness hF k S
+    ⟨_, hV _ hne.choose_spec⟩ (hfin.subset hcore)
+  rwa [hcard] at key
 
 /-- Theorems 9–10 and Corollary 3 (pp. 16–18), proof pattern: two infinite
 languages with a finite intersection of at least `N` strings are not
@@ -124,7 +179,45 @@ languages with a finite intersection of at least `N` strings are not
 theorem pair_noisy_obstruction [Countable α] {L₁ L₂ : Set α} (h₁ : L₁.Infinite)
     (h₂ : L₂.Infinite) (hfin : (L₁ ∩ L₂).Finite) {N : ℕ} (hN : N ≤ (L₁ ∩ L₂).ncard)
     (k : ℕ) : ¬ NoisyMGeneratable {L₁, L₂} k (N + 2 * k) := by
-  sorry
+  have hne : L₁ ≠ L₂ := by
+    rintro rfl
+    exact h₁ (by simpa using hfin)
+  have hFc : ({L₁, L₂} : Finset (Set α)).card = 2 := Finset.card_pair hne
+  have hcoe : (({L₁, L₂} : Finset (Set α)) : Set (Set α)) = {L₁, L₂} := by simp
+  have hI : Support.classIntersection (({L₁, L₂} : Finset (Set α)) : Set (Set α)) = L₁ ∩ L₂ := by
+    ext x
+    simp [Support.classIntersection]
+  have hUUS : Generic.UUS (({L₁, L₂} : Finset (Set α)) : Set (Set α)) := by
+    intro L hL
+    rw [hcoe] at hL
+    rcases hL with rfl | rfl
+    · exact h₁
+    · exact h₂
+  have key := noisy_obstruction {L₁, L₂} hUUS ⟨L₁, by simp⟩ N k (hI ▸ hfin) (hI ▸ hN) ?_
+  · rwa [hcoe, hFc, mul_comm] at key
+  · intro L hL
+    rw [Finset.mem_insert, Finset.mem_singleton] at hL
+    rcases hL with rfl | rfl
+    · have hinf : (L₂ \ (L ∩ L₂)).Infinite := h₂.diff hfin
+      have hsub : L₂ \ (L ∩ L₂) ⊆ {x | x ∉ L ∧ ∀ L' ∈ ({L, L₂} : Finset (Set α)), L' ≠ L → x ∈ L'} := by
+        rintro x ⟨hx2, hx⟩
+        refine ⟨fun hx1 => hx ⟨hx1, hx2⟩, fun L' hL' hne' => ?_⟩
+        rw [Finset.mem_insert, Finset.mem_singleton] at hL'
+        rcases hL' with rfl | rfl
+        · exact absurd rfl hne'
+        · exact hx2
+      rw [(hinf.mono hsub).encard_eq]
+      exact le_top
+    · have hinf : (L₁ \ (L₁ ∩ L)).Infinite := h₁.diff hfin
+      have hsub : L₁ \ (L₁ ∩ L) ⊆ {x | x ∉ L ∧ ∀ L' ∈ ({L₁, L} : Finset (Set α)), L' ≠ L → x ∈ L'} := by
+        rintro x ⟨hx1, hx⟩
+        refine ⟨fun hx2 => hx ⟨hx1, hx2⟩, fun L' hL' hne' => ?_⟩
+        rw [Finset.mem_insert, Finset.mem_singleton] at hL'
+        rcases hL' with rfl | rfl
+        · exact hx1
+        · exact absurd rfl hne'
+      rw [(hinf.mono hsub).encard_eq]
+      exact le_top
 
 end NoisyObstruction
 
@@ -208,13 +301,26 @@ theorem theorem_9_paper_profiles (n : ℕ) (hn : 4 ≤ n) :
 gives an NFA for `L^p` with the same states. -/
 theorem nfaAtMost_quotient {σ : Type*} {s : ℕ} {L : Set (List σ)}
     (h : Automata.NFAAtMost s L) (p : List σ) : Automata.NFAAtMost s (quotient L p) := by
-  sorry
+  obtain ⟨q, hq, M, hM⟩ := h
+  refine ⟨q, hq, ⟨M.step, M.evalFrom M.start p, M.accept⟩, ?_⟩
+  ext w
+  rw [← hM]
+  change (∃ S ∈ M.accept, S ∈ List.foldl M.stepSet (List.foldl M.stepSet M.start p) w) ↔
+    (∃ S ∈ M.accept, S ∈ List.foldl M.stepSet M.start (p ++ w))
+  rw [List.foldl_append]
 
 /-- Appendix E.1 (p. 20), PO languages: the shifted automaton is still
 partially ordered. -/
 theorem poAtMost_quotient {σ : Type*} {s : ℕ} {L : Set (List σ)}
     (h : POAtMost s L) (p : List σ) : POAtMost s (quotient L p) := by
-  sorry
+  obtain ⟨q, hq, M, hPO, hM⟩ := h
+  refine ⟨q, hq, ⟨M.step, M.evalFrom M.start p, M.accept⟩, ?_, ?_⟩
+  · exact hPO
+  · ext w
+    rw [← hM]
+    change (∃ S ∈ M.accept, S ∈ List.foldl M.stepSet (List.foldl M.stepSet M.start p) w) ↔
+      (∃ S ∈ M.accept, S ∈ List.foldl M.stepSet M.start (p ++ w))
+    rw [List.foldl_append]
 
 /-- Appendix E.1 (p. 20), LTT languages: the quotient of a profile language
 by `p` is a finite union of profile languages of size less than twice the
@@ -231,7 +337,19 @@ single prompt `p`, and back. -/
 theorem promptedMGeneratable_prefix_iff {σ : Type*} [Countable σ] {C : Set (Set (List σ))}
     (hC : Generic.UUS C) (p : List σ) (m : ℕ) :
     PromptedMGeneratable ((fun L => (p ++ ·) '' L) '' C) {p} m ↔ MGeneratable C m := by
-  sorry
+  have hq := Proofs.quotientClass_prefix_image C p
+  constructor
+  · intro h
+    have := Proofs.mGeneratable_quotientClass_of_prompted h (Set.mem_singleton p) ?_
+    · rwa [hq] at this
+    · rintro _ ⟨L, hL, rfl⟩
+      rw [Proofs.quotient_prefix_image]
+      exact (hC L hL).nonempty
+  · intro h
+    apply Proofs.promptedMGeneratable_of_quotient
+    intro p' hp'
+    rw [Set.mem_singleton_iff.mp hp', hq]
+    exact h
 
 /-! ## The feedback closure dimension (proof of Proposition 5) -/
 
@@ -242,7 +360,15 @@ variable {α : Type*}
 /-- Proposition 5's proof (p. 22): more queries can only lower `FC(C, f)`. -/
 theorem feedbackClosureDimension_antitone (C : Generic.LanguageClass α) {f f' : ℕ}
     (h : f ≤ f') : feedbackClosureDimension C f' ≤ feedbackClosureDimension C f := by
-  sorry
+  unfold feedbackClosureDimension
+  refine iSup₂_le fun d hd => ?_
+  refine le_iSup₂_of_le d ?_ le_rfl
+  intro G
+  obtain ⟨G', hG'⟩ := Proofs.exists_truncated_feedbackGenerator G h
+  obtain ⟨K, hK, stream, hs, t, ht, hcore⟩ := hd G'
+  refine ⟨K, hK, stream, hs, t, ht, ?_⟩
+  rw [← (hG' K stream t).1]
+  exact hcore
 
 /-- Proposition 5's proof (p. 22): `FC(C, 0)` is the closure dimension
 `C(C)` of Definition 6 (finite case). The domain must be nonempty: over an

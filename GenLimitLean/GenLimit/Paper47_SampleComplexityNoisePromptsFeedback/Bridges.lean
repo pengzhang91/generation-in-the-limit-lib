@@ -44,30 +44,116 @@ variable {α : Type*}
 theorem noisyMGeneratable_toMGeneratable [Countable α] {C : Generic.LanguageClass α}
     (hC : Generic.UUS C) {k m : ℕ} (h : NoisyMGeneratable C k m) :
     MGeneratable C m := by
-  sorry
+  obtain ⟨G, hG⟩ := h
+  refine ⟨fun X => G X.toList.length X.toList.get, fun L hL X hX hm => ?_⟩
+  obtain ⟨stream, hpres, hpre, hsam⟩ := Proofs.exists_presents_list X.toList
+    (fun x hx => hX (Finset.mem_toList.mp hx)) (hC L hL).nonempty
+  have hsamX : Generic.sample stream X.toList.length = X := by
+    ext x
+    rw [hsam]
+    simp
+  have hocc : Generic.OccurrenceContaminatedPresentationAtMost stream L k := by
+    have hv : Generic.ViolationIndices stream (fun x => x ∈ L) = ∅ := by
+      ext n
+      simp only [Generic.ViolationIndices, Set.mem_setOf_eq, Set.mem_empty_iff_false,
+        iff_false, not_not]
+      rw [← hpres]
+      exact ⟨n, rfl⟩
+    refine ⟨by rw [hv]; exact Set.finite_empty, by rw [hv]; simp, ?_⟩
+    intro x hx
+    rw [← hpres] at hx
+    exact hx
+  obtain ⟨r, hr, hrc⟩ := Generic.exists_sample_card_eq_of_le (stream := stream)
+    (t := X.toList.length) (k := m) (by rw [hsamX]; exact hm)
+  have hc := hG L hL stream hocc r hrc _ hr
+  unfold Generic.CorrectAt Generic.output at hc
+  rw [hpre, hsamX] at hc
+  exact hc
 
 /-- Noise level `0` is P16's noiseless threshold. -/
 theorem noisyMGeneratable_zero_iff [Countable α] [Nonempty α] {C : Generic.LanguageClass α}
     (hC : Generic.UUS C) (m : ℕ) :
     NoisyMGeneratable C 0 m ↔ MGeneratable C m := by
-  sorry
+  constructor
+  · exact noisyMGeneratable_toMGeneratable hC
+  · rintro ⟨G, hG⟩
+    refine ⟨fun t xs => G (Generic.sequenceSample xs), fun L hL stream hs t ht s hts => ?_⟩
+    obtain ⟨hfin, hcard, -⟩ := hs
+    have hempty : Generic.ViolationIndices stream (fun x => x ∈ L) = ∅ :=
+      (Set.ncard_eq_zero hfin).mp (Nat.le_zero.mp hcard)
+    have hsub : (Generic.sample stream s : Set α) ⊆ L := by
+      intro x hx
+      obtain ⟨u, -, rfl⟩ := Generic.mem_sample_iff.mp hx
+      by_contra hu
+      have : u ∈ Generic.ViolationIndices stream (fun x => x ∈ L) := hu
+      rw [hempty] at this
+      exact this
+    have hc : m ≤ (Generic.sample stream s).card :=
+      ht ▸ Finset.card_le_card (Generic.sample_mono hts)
+    have := hG L hL _ hsub hc
+    unfold Generic.CorrectAt Generic.output
+    simp only [Generic.sequenceSample_prefix]
+    exact this
 
 /-- A noiseless generator is a feedback generator that never asks. -/
 theorem mGeneratable_toFeedback {C : Generic.LanguageClass α} {m : ℕ}
     (h : MGeneratable C m) (f : ℕ) : FeedbackMGeneratable C f m := by
-  sorry
+  obtain ⟨G, hG⟩ := h
+  refine ⟨⟨fun _ _ _ => none, fun t xs _ => G (Generic.sequenceSample xs)⟩,
+    fun L hL stream hs t ht s hts => ?_⟩
+  have hc : m ≤ (Generic.sample stream s).card :=
+    ht ▸ Finset.card_le_card (Generic.sample_mono hts)
+  have hsub : (Generic.sample stream s : Set α) ⊆ L :=
+    fun x hx => Generic.mem_language_of_mem_sample_of_presents hs hx
+  have := hG L hL _ hsub hc
+  simp only [feedbackOutput, Generic.sequenceSample_prefix]
+  exact this
 
 /-- Budget `0` is P16's noiseless threshold. -/
 theorem feedbackMGeneratable_zero_iff [Countable α] [Nonempty α] {C : Generic.LanguageClass α}
     (hC : Generic.UUS C) (m : ℕ) :
     FeedbackMGeneratable C 0 m ↔ MGeneratable C m := by
-  sorry
+  constructor
+  · rintro ⟨G, hG⟩
+    refine ⟨fun X => G.output X.toList.length X.toList.get [], fun L hL X hX hm => ?_⟩
+    obtain ⟨stream, hpres, hpre, hsam⟩ := Proofs.exists_presents_list X.toList
+      (fun x hx => hX (Finset.mem_toList.mp hx)) (hC L hL).nonempty
+    have hsamX : Generic.sample stream X.toList.length = X := by
+      ext x
+      rw [hsam]
+      simp
+    obtain ⟨r, hr, hrc⟩ := Generic.exists_sample_card_eq_of_le (stream := stream)
+      (t := X.toList.length) (k := m) (by rw [hsamX]; exact hm)
+    have hc := hG L hL stream hpres r hrc _ hr
+    simp only [feedbackOutput, Proofs.transcript_budget_zero] at hc
+    rw [hpre, hsamX] at hc
+    exact hc
+  · intro h
+    exact mGeneratable_toFeedback h 0
 
 /-- The single empty prompt is P16's noiseless threshold. -/
 theorem promptedMGeneratable_nil_iff {σ : Type*} [Countable σ] {C : Set (Set (List σ))}
     (hC : Generic.UUS C) (m : ℕ) :
     PromptedMGeneratable C {[]} m ↔ MGeneratable C m := by
-  sorry
+  have hq : quotientClass C [] = C := by
+    ext L
+    simp only [quotientClass, Set.mem_image]
+    constructor
+    · rintro ⟨L', hL', he⟩
+      rw [← he]
+      exact hL'
+    · intro hL
+      exact ⟨L, hL, rfl⟩
+  constructor
+  · intro h
+    have := Proofs.mGeneratable_quotientClass_of_prompted h (Set.mem_singleton [])
+      (fun L hL => (hC L hL).nonempty)
+    rwa [hq] at this
+  · intro h
+    apply Proofs.promptedMGeneratable_of_quotient
+    intro p hp
+    rw [Set.mem_singleton_iff.mp hp, hq]
+    exact h
 
 end P16
 

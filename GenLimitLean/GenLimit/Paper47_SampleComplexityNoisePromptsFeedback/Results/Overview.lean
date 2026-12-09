@@ -35,7 +35,16 @@ states, that are not `(C(2s, s) - 1)`-generatable. -/
 theorem theorem_7 (s : ℕ) (hs : 2 ≤ s) :
     ∃ L₁ L₂ : Set (List Bool), L₁.Infinite ∧ L₂.Infinite ∧ L₁ ≠ L₂ ∧
       POWith s L₁ ∧ POWith s L₂ ∧ ¬ MGeneratable {L₁, L₂} (Nat.choose (2 * s) s - 1) := by
-  sorry
+  obtain ⟨hw, hfin, hcard⟩ := theorem_7_witness s hs
+  refine ⟨countAtMost true s, countAtMost false s, (hw true).2.2, (hw false).2.2, ?_,
+    ⟨countNFA true s, (hw true).1, (hw true).2.1⟩, ⟨countNFA false s, (hw false).1, (hw false).2.1⟩,
+    pair_obstruction hfin hcard.ge⟩
+  intro heq
+  have h1 : List.replicate s false ∈ countAtMost true s := by
+    simp [countAtMost, List.count_replicate]
+  rw [heq] at h1
+  simp [countAtMost] at h1
+  omega
 
 /-! ## Section 6 and Appendix D: noise -/
 
@@ -54,20 +63,54 @@ theorem proposition_2 [Countable α] [Nonempty α] (F : Finset (Set α))
         (NoisyExamples.noisyVersionSpace (F : Set (Set α)) S k).Nonempty ∧
         (NoisyExamples.noisyCommonCore (F : Set (Set α)) S k).Finite ∧
         m ≤ (NoisyExamples.noisyCommonCore (F : Set (Set α)) S k).ncard + k * F.card := by
-  sorry
+  constructor
+  · intro hnot
+    by_contra hno
+    push_neg at hno
+    apply hnot
+    apply Proofs.noisyMGeneratable_of_core_infinite
+    intro S' hS' hV'
+    by_contra hfin
+    rw [Set.not_infinite] at hfin
+    obtain ⟨S, hSS', hSc⟩ := Finset.exists_subset_card_eq hS'
+    have hV : (NoisyExamples.noisyVersionSpace (F : Set (Set α)) S k).Nonempty :=
+      hV'.mono (Proofs.noisyVersionSpace_anti hSS' k)
+    have hcfin : (NoisyExamples.noisyCommonCore (F : Set (Set α)) S k).Finite :=
+      hfin.subset (Proofs.noisyCommonCore_mono hSS' k)
+    have h4 := Proofs.card_le_card_filter_noisyCommonCore F S k
+    have hcard : (S.filter (· ∈ NoisyExamples.noisyCommonCore (F : Set (Set α)) S k)).card ≤
+        (NoisyExamples.noisyCommonCore (F : Set (Set α)) S k).ncard := by
+      rw [← Set.ncard_coe_finset]
+      exact Set.ncard_le_ncard (fun x hx => (Finset.mem_filter.mp hx).2) hcfin
+    have := hno S hSc hV hcfin
+    omega
+  · rintro ⟨S, hSc, hV, hfin, -⟩
+    rw [← hSc]
+    exact Proofs.not_noisyMGeneratable_of_witness (fun L hL => hF L hL) k S hV hfin
 
 /-- Theorem 3 (p. 7, proof p. 15): a finite collection of infinite languages
 that is `b`-generatable is `(b + k|C|)`-generatable at noise level `k`. -/
 theorem theorem_3 [Nonempty α] (F : Finset (Set α)) (hF : ∀ L ∈ F, L.Infinite)
     {b : ℕ} (hb : MGeneratable (F : Set (Set α)) b) (k : ℕ) :
     NoisyMGeneratable (F : Set (Set α)) k (b + k * F.card) := by
-  sorry
+  apply Proofs.noisyMGeneratable_of_core_infinite
+  intro S hS hV
+  by_contra hfin
+  rw [Set.not_infinite] at hfin
+  have h4 := Proofs.card_le_card_filter_noisyCommonCore F S k
+  have hcard : (S.filter (· ∈ NoisyExamples.noisyCommonCore (F : Set (Set α)) S k)).card ≤
+      (NoisyExamples.noisyCommonCore (F : Set (Set α)) S k).ncard := by
+    rw [← Set.ncard_coe_finset]
+    exact Set.ncard_le_ncard (fun x hx => (Finset.mem_filter.mp hx).2) hfin
+  have hb' : b ≤ (NoisyExamples.noisyCommonCore (F : Set (Set α)) S k).ncard := by omega
+  exact intersection_obstruction (H := (F : Set (Set α))) (fun L hL => hL.1) hV hfin hb' hb
 
 /-- Corollary 2 (p. 15): every finite collection of infinite languages is
 uniformly `m`-generatable at noise level `k` for some `m`, for every `k`. -/
 theorem corollary_2 [Nonempty α] (F : Finset (Set α)) (hF : ∀ L ∈ F, L.Infinite) (k : ℕ) :
     ∃ m, NoisyMGeneratable (F : Set (Set α)) k m := by
-  sorry
+  obtain ⟨b, hb⟩ := Proofs.exists_mGeneratable_of_finset F
+  exact ⟨_, theorem_3 F hF hb k⟩
 
 end Noise
 
@@ -79,7 +122,15 @@ theorem corollary_3 (k : ℕ) :
     ¬ ∃ A : CFG.Description × CFG.Description →. ℕ, Partrec A ∧
       ∀ g h : CFG.Description, (CFG.language g).Infinite → (CFG.language h).Infinite →
         ∃ m ∈ A (g, h), NoisyMGeneratable {CFG.language g, CFG.language h} k m := by
-  sorry
+  rintro ⟨A, hA, hgood⟩
+  apply ComplexityBarriers.Results.theorem_3_1
+  refine ⟨A, hA, fun g h hg hh => ?_⟩
+  obtain ⟨m, hm, hgen⟩ := hgood g h hg hh
+  refine ⟨m, hm, noisyMGeneratable_toMGeneratable ?_ hgen⟩
+  intro L hL
+  rcases hL with rfl | rfl
+  · exact hg
+  · exact hh
 
 /-- Corollary 4 (p. 16): NFAs with at most `s` states give the noisy bound
 `|Σ|^{s^{|C|}} + k|C|`. -/
@@ -88,7 +139,7 @@ theorem corollary_4 {σ : Type} [Fintype σ] (hσ : 2 ≤ Fintype.card σ)
     (hnfa : ∀ L ∈ F, Automata.NFAAtMost s L) (k : ℕ) :
     NoisyMGeneratable (F : Set (Set (List σ))) k
       (Fintype.card σ ^ (s ^ F.card) + k * F.card) := by
-  sorry
+  exact theorem_3 F hinf (Automata.regular_upper hσ F s hnfa) k
 
 /-- Theorem 8 (pp. 16–17): there is `c` such that for all `k` and all
 `ℓ, n ≥ 1` some collection of `2^ℓ` infinite binary regular languages, each
@@ -107,7 +158,7 @@ theorem corollary_5 {σ : Type} [Fintype σ] (hσ : 2 ≤ Fintype.card σ)
     (hltt : ∀ L ∈ F, LTT.LTTAtMost s L) (k : ℕ) :
     NoisyMGeneratable (F : Set (Set (List σ))) k
       (Fintype.card σ ^ (3 * (s * F.card) * ((s * F.card) ^ 2 + 1) ^ 2) + k * F.card) := by
-  sorry
+  exact theorem_3 F hinf (LTT.profile_upper hσ F s hltt) k
 
 /-- Theorem 9 (p. 17): for every `n ≥ 4` two distinct infinite languages over
 an `n`-letter alphabet, each defined by a profile of size at most `7(n+1)`,
@@ -117,7 +168,9 @@ theorem theorem_9 (n : ℕ) (hn : 4 ≤ n) :
     ∃ P Q : LTT.Profile (Fin n), P.size ≤ 7 * (n + 1) ∧ Q.size ≤ 7 * (n + 1) ∧
       P.language.Infinite ∧ Q.language.Infinite ∧ P.language ≠ Q.language ∧
       ∀ k, ¬ NoisyMGeneratable {P.language, Q.language} k (2 ^ n + 2 * k) := by
-  sorry
+  obtain ⟨P, Q, hP, hQ, hPi, hQi, hne, hnot⟩ := LTT.profile_lower n hn
+  obtain ⟨hfin, hcard⟩ := Proofs.pair_inter_of_not_mGeneratable hPi hQi hnot
+  exact ⟨P, Q, hP, hQ, hPi, hQi, hne, fun k => pair_noisy_obstruction hPi hQi hfin hcard k⟩
 
 /-- Corollary 6 (p. 18): PONFAs with at most `s` states give the noisy bound
 `|Σ|^{|C|(s-1)+1} + k|C|`. -/
@@ -126,7 +179,7 @@ theorem corollary_6 {σ : Type} [Fintype σ] (hσ : 2 ≤ Fintype.card σ)
     (hpo : ∀ L ∈ F, POAtMost s L) (k : ℕ) :
     NoisyMGeneratable (F : Set (Set (List σ))) k
       (Fintype.card σ ^ (F.card * (s - 1) + 1) + k * F.card) := by
-  sorry
+  exact theorem_3 F hinf (theorem_2 hσ F s hinf hpo) k
 
 /-- Theorem 10 (p. 18): for every `s ≥ 2` two distinct infinite binary PO
 languages, each recognized by a PONFA with `s` states, are not
@@ -136,7 +189,16 @@ theorem theorem_10 (s : ℕ) (hs : 2 ≤ s) :
     ∃ L₁ L₂ : Set (List Bool), L₁.Infinite ∧ L₂.Infinite ∧ L₁ ≠ L₂ ∧
       POWith s L₁ ∧ POWith s L₂ ∧
       ∀ k, ¬ NoisyMGeneratable {L₁, L₂} k (Nat.choose (2 * s) s - 1 + 2 * k) := by
-  sorry
+  obtain ⟨hw, hfin, hcard⟩ := theorem_7_witness s hs
+  refine ⟨countAtMost true s, countAtMost false s, (hw true).2.2, (hw false).2.2, ?_,
+    ⟨countNFA true s, (hw true).1, (hw true).2.1⟩, ⟨countNFA false s, (hw false).1, (hw false).2.1⟩,
+    fun k => pair_noisy_obstruction (hw true).2.2 (hw false).2.2 hfin hcard.ge k⟩
+  intro heq
+  have h1 : List.replicate s false ∈ countAtMost true s := by
+    simp [countAtMost, List.count_replicate]
+  rw [heq] at h1
+  simp [countAtMost] at h1
+  omega
 
 /-! ## Section 7 and Appendix E: prompts -/
 
@@ -157,7 +219,13 @@ uniformly generatable. -/
 theorem corollary_1 (F : Finset (Set (List σ))) (P : Set (List σ)) (hP : P.Finite)
     (hF : ∀ L ∈ F, L.Infinite) (hA : PromptRobust (F : Set (Set (List σ))) P) :
     PromptedUniformlyGeneratable (F : Set (Set (List σ))) P := by
-  sorry
+  have hex : ∀ p ∈ P, ∃ b, MGeneratable (quotientClass (F : Set (Set (List σ))) p) b := by
+    intro p _
+    rw [Proofs.quotientClass_coe_finset]
+    exact Proofs.exists_mGeneratable_of_finset _
+  choose! b hb using hex
+  refine ⟨hP.toFinset.sup b, Proofs.promptedMGeneratable_of_quotient _ _ _ fun p hp => ?_⟩
+  exact Proofs.mGeneratable_mono (Finset.le_sup (hP.mem_toFinset.mpr hp)) (hb p hp)
 
 /-- Proposition 3 (p. 8, proof pp. 19–20): a finite collection satisfying
 Assumption 1 is not `m`-prompted uniformly generatable iff for some prompt
@@ -169,7 +237,35 @@ theorem proposition_3 [Countable σ] (F : Finset (Set (List σ))) (P : Set (List
       ∃ p ∈ P, ∃ S ⊆ (F : Set (Set (List σ))), S.Nonempty ∧
         (Support.classIntersection (quotientClass S p)).Finite ∧
         m ≤ (Support.classIntersection (quotientClass S p)).ncard := by
-  sorry
+  constructor
+  · intro hnot
+    by_contra hno
+    push_neg at hno
+    apply hnot
+    apply Proofs.promptedMGeneratable_of_quotient
+    intro p hp
+    apply mGeneratable_of_small_intersections
+    intro S'' hS'' hne'' hfin''
+    let S : Set (Set (List σ)) :=
+      {L | L ∈ (F : Set (Set (List σ))) ∧ quotient L p ∈ S''}
+    have hq : quotientClass S p = S'' := by
+      ext L'
+      constructor
+      · rintro ⟨L, ⟨_, hL⟩, rfl⟩
+        exact hL
+      · intro hL'
+        obtain ⟨L, hLF, rfl⟩ := hS'' hL'
+        exact ⟨L, ⟨hLF, hL'⟩, rfl⟩
+    have hSne : S.Nonempty := by
+      obtain ⟨L', hL'⟩ := hne''
+      obtain ⟨L, hLF, rfl⟩ := hS'' hL'
+      exact ⟨L, hLF, hL'⟩
+    have := hno p hp S (fun L hL => hL.1) hSne (hq ▸ hfin'')
+    rwa [hq] at this
+  · rintro ⟨p, hp, S, hSF, hSne, hfin, hm⟩ hgen
+    have hgenq := Proofs.mGeneratable_quotientClass_of_prompted hgen hp
+      (fun L hL => (hA L hL p hp).nonempty)
+    exact intersection_obstruction (Set.image_mono hSF) (hSne.image _) hfin hm hgenq
 
 /-- Theorem 4 (p. 8, proof p. 20): if for every prompt `p ∈ P` the quotient
 collection `{L^p : L ∈ C}` is `m`-generatable, then `C` is `m`-prompted
@@ -178,7 +274,7 @@ theorem theorem_4 (F : Finset (Set (List σ))) (P : Set (List σ))
     (hF : ∀ L ∈ F, L.Infinite) (hA : PromptRobust (F : Set (Set (List σ))) P) (m : ℕ)
     (hm : ∀ p ∈ P, MGeneratable (quotientClass (F : Set (Set (List σ))) p) m) :
     PromptedMGeneratable (F : Set (Set (List σ))) P m := by
-  sorry
+  exact Proofs.promptedMGeneratable_of_quotient _ _ _ hm
 
 end Prompts
 
@@ -188,7 +284,31 @@ theorem corollary_7 {σ : Type} [Fintype σ] (hσ : 2 ≤ Fintype.card σ)
     (F : Finset (Set (List σ))) (P : Set (List σ)) (s : ℕ) (hinf : ∀ L ∈ F, L.Infinite)
     (hA : PromptRobust (F : Set (Set (List σ))) P) (hnfa : ∀ L ∈ F, Automata.NFAAtMost s L) :
     PromptedMGeneratable (F : Set (Set (List σ))) P (Fintype.card σ ^ (s ^ F.card)) := by
-  sorry
+  apply Proofs.promptedMGeneratable_of_quotient
+  intro p _
+  rw [Proofs.quotientClass_coe_finset]
+  set F' := F.image fun L => quotient L p
+  have hF'card : F'.card ≤ F.card := Finset.card_image_le
+  have hnfa' : ∀ L ∈ F', Automata.NFAAtMost s L := by
+    intro L hL
+    obtain ⟨L₀, hL₀, rfl⟩ := Finset.mem_image.mp hL
+    exact nfaAtMost_quotient (hnfa L₀ hL₀) p
+  apply Proofs.mGeneratable_mono _ (Automata.regular_upper hσ F' s hnfa')
+  rcases Nat.eq_zero_or_pos s with rfl | hs
+  · rcases F.eq_empty_or_nonempty with hF | ⟨L₀, hL₀⟩
+    · subst hF
+      simp [F']
+    · exfalso
+      obtain ⟨q, hq, M, hM⟩ := hnfa L₀ hL₀
+      have hq0 : q = 0 := by omega
+      subst hq0
+      apply hinf L₀ hL₀
+      rw [← hM]
+      apply Set.finite_empty.subset
+      intro w hw
+      obtain ⟨S, _, _⟩ := NFA.mem_accepts.mp hw
+      exact Fin.elim0 S
+  · exact Nat.pow_le_pow_right (by omega) (Nat.pow_le_pow_right hs hF'card)
 
 /-- Corollary 8 (p. 21): LTT languages of size at most `s` give the prompted
 bound `|Σ|^{3r(r²+1)²}` with `r = 2s|C|`, for any prompt domain. -/
@@ -215,7 +335,23 @@ theorem corollary_10 {σ : Type} [Fintype σ] (hσ : 2 ≤ Fintype.card σ)
     (F : Finset (Set (List σ))) (P : Set (List σ)) (s : ℕ) (hinf : ∀ L ∈ F, L.Infinite)
     (hA : PromptRobust (F : Set (Set (List σ))) P) (hpo : ∀ L ∈ F, POAtMost s L) :
     PromptedMGeneratable (F : Set (Set (List σ))) P (Fintype.card σ ^ (F.card * (s - 1) + 1)) := by
-  sorry
+  apply Proofs.promptedMGeneratable_of_quotient
+  intro p hp
+  rw [Proofs.quotientClass_coe_finset]
+  set F' := F.image fun L => quotient L p
+  have hF'card : F'.card ≤ F.card := Finset.card_image_le
+  have hpo' : ∀ L ∈ F', POAtMost s L := by
+    intro L hL
+    obtain ⟨L₀, hL₀, rfl⟩ := Finset.mem_image.mp hL
+    exact poAtMost_quotient (hpo L₀ hL₀) p
+  have hinf' : ∀ L ∈ F', L.Infinite := by
+    intro L hL
+    obtain ⟨L₀, hL₀, rfl⟩ := Finset.mem_image.mp hL
+    exact hA L₀ hL₀ p hp
+  apply Proofs.mGeneratable_mono _ (theorem_2 hσ F' s hinf' hpo')
+  exact Nat.pow_le_pow_right (by omega) (by
+    have := Nat.mul_le_mul_right (s - 1) hF'card
+    omega)
 
 /-! ## Section 8 and Appendix F: feedback -/
 
@@ -234,7 +370,8 @@ theorem theorem_12 [Countable α] [Nonempty α] (C : Generic.LanguageClass α)
 uniformly generatable with `f` feedback queries, for every `f`. -/
 theorem proposition_5 [Nonempty α] (F : Finset (Set α)) (hF : ∀ L ∈ F, L.Infinite) (f : ℕ) :
     FeedbackUniformlyGeneratable (F : Set (Set α)) f := by
-  sorry
+  obtain ⟨b, hb⟩ := Proofs.exists_mGeneratable_of_finset F
+  exact ⟨b, mGeneratable_toFeedback hb f⟩
 
 /-- Proposition 4 (p. 9, proof pp. 22–23): a finite collection of infinite
 languages is not `m`-generatable with `f` feedback queries iff against every
@@ -290,7 +427,37 @@ theorem theorem_13 :
     ¬ ∃ A : List CFG.Description × ℕ →. ℕ, Partrec A ∧
       ∀ (gs : List CFG.Description) (f : ℕ), (∀ g ∈ gs, (CFG.language g).Infinite) →
         ∃ m ∈ A (gs, f), FeedbackMGeneratable {L | ∃ g ∈ gs, L = CFG.language g} f m := by
-  sorry
+  rintro ⟨A, hA, hgood⟩
+  apply ComplexityBarriers.Results.theorem_3_1
+  refine ⟨fun x => A ([x.1, x.2], 0), ?_, fun g h hg hh => ?_⟩
+  · exact hA.comp ((Computable.list_cons.comp Computable.fst
+      (Computable.list_cons.comp Computable.snd (Computable.const []))).pair
+        (Computable.const 0))
+  · have hall : ∀ g' ∈ [g, h], (CFG.language g').Infinite := by
+      intro g' hg'
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hg'
+      rcases hg' with rfl | rfl
+      · exact hg
+      · exact hh
+    obtain ⟨m, hm, hgen⟩ := hgood [g, h] 0 hall
+    have hset : {L | ∃ g' ∈ [g, h], L = CFG.language g'} =
+        ({CFG.language g, CFG.language h} : Set (Set (List ℕ))) := by
+      ext L
+      simp only [List.mem_cons, List.not_mem_nil, or_false, Set.mem_setOf_eq,
+        Set.mem_insert_iff, Set.mem_singleton_iff]
+      constructor
+      · rintro ⟨g', rfl | rfl, rfl⟩
+        · exact Or.inl rfl
+        · exact Or.inr rfl
+      · rintro (rfl | rfl)
+        · exact ⟨g, Or.inl rfl, rfl⟩
+        · exact ⟨h, Or.inr rfl, rfl⟩
+    rw [hset] at hgen
+    refine ⟨m, hm, (feedbackMGeneratable_zero_iff ?_ m).mp hgen⟩
+    intro L hL
+    rcases hL with rfl | rfl
+    · exact hg
+    · exact hh
 
 /-- Theorem 13 (p. 23), what the printed proof establishes: already for the
 fixed budget `f = 1` no partial recursive procedure returns a valid
