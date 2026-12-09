@@ -265,6 +265,103 @@ theorem card_round_zero_mistake_ge (w : Word n) :
   have := (Finset.card_le_card hsub).trans (Finset.card_insert_le _ _)
   omega
 
+open Classical in
+/-- `S_k(r)`: the words of `L_r` that vanish from bit `k` on. -/
+noncomputable def parityS (r : Word n) (k : ℕ) : Finset (Word n) :=
+  Finset.univ.filter fun y => xorOn (ones r) y = true ∧ ∀ j : Fin n, k ≤ (j : ℕ) → y j = false
+
+theorem mem_parityS_iff (r : Word n) (k : ℕ) (y : Word n) :
+    y ∈ parityS r k ↔ xorOn (ones r) y = true ∧ ∀ j : Fin n, k ≤ (j : ℕ) → y j = false := by
+  classical
+  simp [parityS]
+
+theorem parityS_mono (r : Word n) : Monotone (parityS r) := by
+  intro k k' hkk' y hy
+  rw [mem_parityS_iff] at hy ⊢
+  exact ⟨hy.1, fun j hj => hy.2 j (by omega)⟩
+
+theorem parityS_n (r : Word n) (y : Word n) : y ∈ parityS r n ↔ xorOn (ones r) y = true := by
+  rw [mem_parityS_iff]
+  exact ⟨fun h => h.1, fun h => ⟨h, fun j hj => absurd j.2 (by omega)⟩⟩
+
+theorem parityS_congr {r r' : Word n} {k : ℕ} (h : ∀ j : Fin n, (j : ℕ) < k → r j = r' j)
+    {j : ℕ} (hj : j ≤ k) : parityS r j = parityS r' j := by
+  ext y
+  rw [mem_parityS_iff, mem_parityS_iff]
+  have hx : (∀ i : Fin n, j ≤ (i : ℕ) → y i = false) → (xorOn (ones r) y = true ↔ xorOn (ones r') y = true) := by
+    intro hy
+    rw [xorOn_ones_eq_true_iff, xorOn_ones_eq_true_iff]
+    have : toVec r ⬝ᵥ toVec y = toVec r' ⬝ᵥ toVec y := by
+      unfold dotProduct
+      apply Finset.sum_congr rfl
+      intro i _
+      by_cases hi : (i : ℕ) < j
+      · rw [show toVec r i = toVec r' i by simp only [toVec, h i (by omega)]]
+      · simp [toVec, hy i (by omega)]
+    rw [this]
+  constructor
+  · rintro ⟨h1, h2⟩; exact ⟨(hx h2).1 h1, h2⟩
+  · rintro ⟨h1, h2⟩; exact ⟨(hx h2).2 h1, h2⟩
+
+/-- A word supported on one bit of a seen-position `j₀` is in `S_k` when `r j₀ = 1`. -/
+theorem single_mem_parityS {r : Word n} {k : ℕ} {j0 : Fin n} (hj0 : (j0 : ℕ) < k) (hr : r j0 = true) :
+    (fun i => decide (i = j0)) ∈ parityS r k := by
+  rw [mem_parityS_iff]
+  refine ⟨?_, fun j hj => ?_⟩
+  · rw [xorOn_ones_eq_true_iff]
+    have : toVec (fun i : Fin n => decide (i = j0)) = Pi.single j0 1 := by
+      funext i
+      by_cases h : i = j0
+      · subst h; simp [toVec]
+      · simp [toVec, h, Pi.single_apply]
+    rw [this, dotProduct_single]
+    simp [toVec, hr]
+  · have : j ≠ j0 := by intro h; subst h; omega
+    simp [this]
+
+theorem parityS_nonempty {r : Word n} {k : ℕ} (hr : ∃ j : Fin n, (j : ℕ) < k ∧ r j = true) :
+    (parityS r k).Nonempty := by
+  obtain ⟨j0, hj0, hr⟩ := hr
+  exact ⟨_, single_mem_parityS hj0 hr⟩
+
+theorem parityS_ssubset {r : Word n} {k : ℕ} (hk : k < n) (hr : ∃ j : Fin n, (j : ℕ) < k ∧ r j = true) :
+    parityS r k ⊂ parityS r (k + 1) := by
+  refine ⟨parityS_mono r (Nat.le_succ k), ?_⟩
+  intro hsub
+  obtain ⟨j0, hj0, hr0⟩ := hr
+  let kf : Fin n := ⟨k, hk⟩
+  have hne : kf ≠ j0 := by intro h; have := congrArg Fin.val h; simp [kf] at this; omega
+  -- a word of S_{k+1} with a one at bit k
+  have hy : (fun i => decide (i = kf ∨ (r kf = false ∧ i = j0))) ∈ parityS r (k + 1) := by
+    rw [mem_parityS_iff]
+    refine ⟨?_, fun j hj => ?_⟩
+    · rw [xorOn_ones_eq_true_iff]
+      have : toVec (fun i : Fin n => decide (i = kf ∨ (r kf = false ∧ i = j0))) =
+          Pi.single kf 1 + (if r kf = false then Pi.single j0 1 else 0) := by
+        funext i
+        cases hrk : r kf
+        · by_cases h1 : i = kf
+          · have h2 : i ≠ j0 := fun h => hne (h1.symm.trans h)
+            simp [toVec, hrk, Pi.single_apply, h1, h2, hne]
+          · by_cases h2 : i = j0
+            · simp [toVec, hrk, Pi.single_apply, h1, h2, hne.symm]
+            · simp [toVec, hrk, Pi.single_apply, h1, h2]
+        · by_cases h1 : i = kf
+          · simp [toVec, hrk, Pi.single_apply, h1]
+          · simp [toVec, hrk, Pi.single_apply, h1]
+      rw [this]
+      cases hrk : r kf
+      · simp [dotProduct_add, dotProduct_single, toVec, hrk, hr0]
+        try decide
+      · simp [dotProduct_add, dotProduct_single, toVec, hrk]
+    · have h1 : j ≠ kf := by intro h; subst h; simp [kf] at hj
+      have h2 : j ≠ j0 := by intro h; subst h; omega
+      simp [h1, h2]
+  have := hsub hy
+  rw [mem_parityS_iff] at this
+  have := this.2 kf (le_refl _)
+  simp at this
+
 /-- PE3. The staged play for one `r ≠ 0`. Against a fixed generator, with `w₀`
 the output at round 0 and `o k r` the output at the end of stage `k` (a function
 of `r_{<k}`), the staged listing of `L_r` has at least as many mistakes as
@@ -281,7 +378,149 @@ theorem parity_staged_play (G : Generic.Generator (Word n)) :
                   ¬ (xorOn (ones r) (o k r) = true ∧
                     ∃ j : Fin n, k ≤ (j : ℕ) ∧ o k r j = true)).card ≤
             mistakes G {y : Word n | xorOn (ones r) y = true} x m := by
-  sorry
+  classical
+  let d : Word n := fun _ => false
+  let o : ℕ → Word n → Word n := fun k r =>
+    G (stagedList (parityS r) k).length
+      (fun i : Fin (stagedList (parityS r) k).length => listStream (stagedList (parityS r) k) d i)
+  let w₀ : Word n := G 0 (fun i : Fin 0 => Fin.elim0 i)
+  refine ⟨w₀, o, ?_, ?_⟩
+  · intro k r r' h
+    have hS : stagedList (parityS r) k = stagedList (parityS r') k :=
+      stagedList_congr fun j hj => parityS_congr h hj
+    show G (stagedList (parityS r) k).length _ = G (stagedList (parityS r') k).length _
+    rw [hS]
+  · intro r hr0
+    have hmono := parityS_mono r
+    obtain ⟨hnodup, hmemS⟩ := stagedList_nodup_mem hmono n
+    set S := stagedList (parityS r) n with hSdef
+    let x : Generic.Stream (Word n) := listStream S d
+    have hLeq : {y : Word n | xorOn (ones r) y = true} = {a | a ∈ S} := by
+      ext y; simp only [Set.mem_setOf_eq]; rw [hmemS, parityS_n]
+    have hlist : ListsExactly x {y : Word n | xorOn (ones r) y = true} S.length := by
+      rw [hLeq]; exact listStream_listsExactly hnodup d
+    refine ⟨x, S.length, hlist, ?_⟩
+    have hrj : ∃ j : Fin n, r j = true := by
+      by_contra h
+      push_neg at h
+      apply hr0
+      funext j
+      simpa using h j
+    obtain ⟨jr, hjr⟩ := hrj
+    let ρ : ℕ → ℕ := fun k => (stagedList (parityS r) k).length
+    have hρ : ∀ k, ρ k = (parityS r k).card := fun k => length_stagedList hmono k
+    have hρlt : ∀ k k', k < k' → k' ≤ n → (∃ j : Fin n, (j : ℕ) < k ∧ r j = true) → ρ k < ρ k' := by
+      intro k k' hkk' hk' hex
+      rw [hρ, hρ]
+      have h1 := Finset.card_lt_card (parityS_ssubset (r := r) (by omega) hex)
+      have h2 := Finset.card_le_card (parityS_mono r (show k + 1 ≤ k' by omega))
+      omega
+    have hρpos : ∀ k, (∃ j : Fin n, (j : ℕ) < k ∧ r j = true) → 1 ≤ ρ k := by
+      intro k hex
+      rw [hρ]
+      exact Finset.card_pos.2 (parityS_nonempty hex)
+    have hSlen : S.length = ρ n := rfl
+    have hm0 : 0 < S.length := by
+      rw [hSlen]
+      exact hρpos n ⟨jr, jr.2, hjr⟩
+    set K := (Finset.Ioo 0 n).filter fun k =>
+      (∃ j : Fin n, (j : ℕ) < k ∧ r j = true) ∧
+        ¬ (xorOn (ones r) (o k r) = true ∧ ∃ j : Fin n, k ≤ (j : ℕ) ∧ o k r j = true) with hK
+    have hKmem : ∀ k ∈ K, 0 < k ∧ k < n ∧ (∃ j : Fin n, (j : ℕ) < k ∧ r j = true) ∧
+        ¬ (xorOn (ones r) (o k r) = true ∧ ∃ j : Fin n, k ≤ (j : ℕ) ∧ o k r j = true) := by
+      intro k hk
+      rw [hK, Finset.mem_filter, Finset.mem_Ioo] at hk
+      exact ⟨hk.1.1, hk.1.2, hk.2.1, hk.2.2⟩
+    have hbad : ∀ k ∈ K, ¬ Generic.CorrectAt G {y : Word n | xorOn (ones r) y = true} x (ρ k) := by
+      intro k hk ⟨hc1, hc2⟩
+      obtain ⟨hk0, hkn, hkex, hkc⟩ := hKmem k hk
+      have hprefix : stagedList (parityS r) k <+: S := stagedList_prefix (parityS r) (show k ≤ n by omega)
+      have hsample : sample x (ρ k) = parityS r k := by
+        have := sample_listStream_prefix hprefix d
+        show sample (listStream S d) (stagedList (parityS r) k).length = parityS r k
+        rw [this]
+        ext a
+        rw [List.mem_toFinset]
+        exact (stagedList_nodup_mem hmono k).2 a
+      have hout : output G x (ρ k) = o k r := by
+        show G (stagedList (parityS r) k).length
+            (fun j : Fin (stagedList (parityS r) k).length => listStream S d j) =
+          G (stagedList (parityS r) k).length
+            (fun j : Fin (stagedList (parityS r) k).length => listStream (stagedList (parityS r) k) d j)
+        congr 1
+        funext j
+        exact listStream_prefix_eq hprefix (List.prefix_refl _) d d j j.2
+      rw [hout] at hc1 hc2
+      rw [hsample] at hc2
+      apply hkc
+      refine ⟨hc1, ?_⟩
+      by_contra hno
+      push_neg at hno
+      apply hc2
+      rw [mem_parityS_iff]
+      exact ⟨hc1, fun j hj => by simpa using hno j hj⟩
+    have hinj : Set.InjOn ρ ↑K := by
+      intro k hk k' hk' h
+      obtain ⟨-, hkn, hkex, -⟩ := hKmem k hk
+      obtain ⟨-, hkn', hkex', -⟩ := hKmem k' hk'
+      rcases lt_trichotomy k k' with hlt | heq | hgt
+      · have := hρlt k k' hlt (by omega) hkex; omega
+      · exact heq
+      · have := hρlt k' k hgt (by omega) hkex'; omega
+    have hKlt : ∀ k ∈ K, ρ k < S.length := by
+      intro k hk
+      obtain ⟨-, hkn, hkex, -⟩ := hKmem k hk
+      exact hρlt k n hkn le_rfl hkex
+    by_cases hw : xorOn (ones r) w₀ = true
+    · rw [if_pos hw, zero_add]
+      calc K.card = (K.image ρ).card := (Finset.card_image_of_injOn hinj).symm
+        _ ≤ ((K.image ρ).filter fun t =>
+              ¬ Generic.CorrectAt G {y : Word n | xorOn (ones r) y = true} x t).card := by
+            apply Finset.card_le_card
+            intro t ht
+            refine Finset.mem_filter.2 ⟨ht, ?_⟩
+            obtain ⟨k, hk, rfl⟩ := Finset.mem_image.1 ht
+            exact hbad k hk
+        _ ≤ _ := by
+            apply card_filter_le_mistakes
+            intro t ht
+            obtain ⟨k, hk, rfl⟩ := Finset.mem_image.1 ht
+            exact hKlt k hk
+    · rw [if_neg hw]
+      have h0 : ¬ Generic.CorrectAt G {y : Word n | xorOn (ones r) y = true} x 0 := by
+        intro hc
+        have hc1 := hc.1
+        have hout0 : output G x 0 = w₀ := by
+          show G 0 (fun i : Fin 0 => x i) = G 0 (fun i : Fin 0 => Fin.elim0 i)
+          congr 1
+          funext i
+          exact i.elim0
+        rw [hout0] at hc1
+        exact hw hc1
+      have hnot : 0 ∉ K.image ρ := by
+        intro h
+        obtain ⟨k, hk, hk0⟩ := Finset.mem_image.1 h
+        obtain ⟨-, -, hkex, -⟩ := hKmem k hk
+        have := hρpos k hkex
+        omega
+      calc 1 + K.card = (insert 0 (K.image ρ)).card := by
+            rw [Finset.card_insert_of_notMem hnot, Finset.card_image_of_injOn hinj]; ring
+        _ ≤ ((insert 0 (K.image ρ)).filter fun t =>
+              ¬ Generic.CorrectAt G {y : Word n | xorOn (ones r) y = true} x t).card := by
+            apply Finset.card_le_card
+            intro t ht
+            refine Finset.mem_filter.2 ⟨ht, ?_⟩
+            rcases Finset.mem_insert.1 ht with rfl | ht
+            · exact h0
+            · obtain ⟨k, hk, rfl⟩ := Finset.mem_image.1 ht
+              exact hbad k hk
+        _ ≤ _ := by
+            apply card_filter_le_mistakes
+            intro t ht
+            rcases Finset.mem_insert.1 ht with rfl | ht
+            · exact hm0
+            · obtain ⟨k, hk, rfl⟩ := Finset.mem_image.1 ht
+              exact hKlt k hk
 
 /-- PE4. Corollary 24 e: summing PE3 over `r ≠ 0` and using PE1, PE2 gives a
 total of at least `(n - 1) 2^(n-1)` mistakes over the `2ⁿ - 1` nonzero `r`, so
