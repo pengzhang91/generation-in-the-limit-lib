@@ -120,26 +120,114 @@ theorem theorem_D_3_proof (k : ℕ) (hk : 1 ≤ k) (C : Generic.LanguageClass �
     ∃ G : Generic.Generator ℕ, ActivelyKGeneratesWithLowerDensity k G C 1 := by
   sorry
 
+/-- An infinite countable language has an enumeration starting with any
+given injective prefix from it. -/
+theorem exists_enumeration_extending [Countable α] {L : Set α} (hL : L.Infinite) (k : ℕ)
+    (p : Fin k → α) (hp : Function.Injective p) (hpL : ∀ i, p i ∈ L) :
+    ∃ x : Generic.Stream α, HallucinationRates.Enumeration x L ∧ ∀ i : Fin k, x i = p i := by
+  classical
+  have hR : (L \ Set.range p).Infinite := hL.diff (Set.finite_range p)
+  let e := infiniteEnumeration (L \ Set.range p) hR
+  have he := infiniteEnumeration_injective (L \ Set.range p) hR
+  have hem := infiniteEnumeration_mem (L \ Set.range p) hR
+  let x : Generic.Stream α := fun n => if h : n < k then p ⟨n, h⟩ else e (n - k)
+  refine ⟨x, ⟨?_, ?_⟩, fun i => by simp [x, i.2]⟩
+  · intro a b hab
+    simp only [x] at hab
+    split_ifs at hab with ha hb hb
+    · exact congrArg Fin.val (hp hab)
+    · exact absurd ⟨_, hab⟩ (hem (b - k)).2
+    · exact absurd ⟨_, hab.symm⟩ (hem (a - k)).2
+    · have := he hab
+      omega
+  · apply Set.Subset.antisymm
+    · rintro _ ⟨n, rfl⟩
+      simp only [x]
+      split_ifs
+      · exact hpL _
+      · exact (hem _).1
+    · intro y hy
+      by_cases hyp : y ∈ Set.range p
+      · obtain ⟨i, rfl⟩ := hyp
+        exact ⟨i, by simp [x, i.2]⟩
+      · obtain ⟨m, hm⟩ := infiniteEnumeration_surjective (L \ Set.range p) hR ⟨hy, hyp⟩
+        exact ⟨m + k, by simpa [x] using hm⟩
+
 /-- SG9: signal strings of Theorem C.2: one string of each language, all distinct. -/
 theorem exists_injective_signals (F : Generic.LanguageFamily α) (hF : ∀ i, (F i).Infinite) :
     ∃ s : ℕ → α, Function.Injective s ∧ ∀ i, s i ∈ F i := by
-  sorry
+  classical
+  let pick : ℕ → Finset α → α := fun n S => ((hF n).diff S.finite_toSet).nonempty.some
+  have hpick : ∀ n S, pick n S ∈ F n ∧ pick n S ∉ S := fun n S =>
+    ((hF n).diff S.finite_toSet).nonempty.some_mem
+  let S : ℕ → Finset α := fun n =>
+    Nat.rec (motive := fun _ => Finset α) ∅ (fun n S => insert (pick n S) S) n
+  have hS : ∀ m n, m < n → pick m (S m) ∈ S n := by
+    intro m n hmn
+    induction n with
+    | zero => omega
+    | succ n ih =>
+      show pick m (S m) ∈ insert (pick n (S n)) (S n)
+      rcases Nat.lt_succ_iff_lt_or_eq.mp hmn with h | rfl
+      · exact Finset.mem_insert_of_mem (ih h)
+      · exact Finset.mem_insert_self _ _
+  refine ⟨fun n => pick n (S n), fun a b hab => ?_, fun n => (hpick n (S n)).1⟩
+  have hab' : pick a (S a) = pick b (S b) := hab
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with h | h
+  · exact (hpick b (S b)).2 (hab' ▸ hS a b h)
+  · exact (hpick a (S a)).2 (hab'.symm ▸ hS b a h)
 
 /-- SG10: Theorem C.2. -/
 theorem theorem_C_2_proof [Countable α] (F : Generic.LanguageFamily α)
     (hF : ∀ i, (F i).Infinite) : ActivelyKIdentifiable F 1 := by
-  sorry
+  obtain ⟨s, hs, hsF⟩ := exists_injective_signals F hF
+  refine ⟨fun t xs => if h : 0 < t then Function.invFun s (xs ⟨0, h⟩) else 0, fun i => ?_⟩
+  obtain ⟨x, hx, hx0⟩ := exists_enumeration_extending (hF i) 1 (fun _ => s i)
+    (fun a b _ => Subsingleton.elim a b) (fun _ => hsF i)
+  refine ⟨x, hx, fun t ht => ?_⟩
+  have h0 : x 0 = s i := hx0 0
+  simp only [Generic.historyOutput, dif_pos (show 0 < t by omega)]
+  rw [show x ((⟨0, by omega⟩ : Fin t) : ℕ) = s i from h0, Function.leftInverse_invFun hs i]
 
 /-- SG11: an indexed family of infinite languages is actively `1`-generatable
 without repetition (the remark after Theorem C.2). -/
 theorem activelyOneGeneratable_NR_of_family [Countable α] (F : Generic.LanguageFamily α)
     (hF : ∀ i, (F i).Infinite) : ActivelyKGeneratable .NR 1 (Set.range F) := by
-  sorry
+  classical
+  obtain ⟨s, hs, hsF⟩ := exists_injective_signals F hF
+  have hex : ∀ i, ∃ x : Generic.Stream α, HallucinationRates.Enumeration x (F i) ∧
+      ∀ j : Fin 1, x j = s i := fun i =>
+    exists_enumeration_extending (hF i) 1 (fun _ => s i)
+      (fun a b _ => Subsingleton.elim a b) (fun _ => hsF i)
+  choose e he he0 using hex
+  have : Nonempty α := ⟨s 0⟩
+  refine ⟨fun t xs => if h : 0 < t then e (Function.invFun s (xs ⟨0, h⟩)) t
+    else Classical.arbitrary α, ?_⟩
+  rintro _ ⟨i, rfl⟩
+  refine ⟨e i, he i, fun t ht => ?_⟩
+  have hout : ∀ t, 1 ≤ t → Generic.output (fun t xs => if h : 0 < t then
+      e (Function.invFun s (xs ⟨0, h⟩)) t else Classical.arbitrary α) (e i) t = e i t := by
+    intro t ht
+    simp only [Generic.output, dif_pos (show 0 < t by omega)]
+    rw [show e i ((⟨0, by omega⟩ : Fin t) : ℕ) = s i from he0 i 0,
+      Function.leftInverse_invFun hs i]
+  refine ⟨⟨?_, ?_⟩, fun r hr hrt => ?_⟩
+  · rw [hout t ht, ← (he i).2]
+    exact Set.mem_range_self t
+  · rw [hout t ht, Generic.mem_sample_iff]
+    rintro ⟨r, hr, hre⟩
+    exact absurd ((he i).1 hre) (by omega)
+  · rw [hout t ht, hout r hr]
+    exact fun h => absurd ((he i).1 h) (by omega)
 
 /-- SG12: the remark after Theorem C.2. -/
 theorem countable_activelyOneGeneratable_NR_proof [Countable α] [Infinite α]
     {C : Generic.LanguageClass α} (hC : C.Countable) (hU : Generic.UUS C) :
     ActivelyKGeneratable .NR 1 C := by
-  sorry
+  rcases C.eq_empty_or_nonempty with rfl | hne
+  · exact ⟨fun _ _ => Classical.arbitrary α, fun L hL => absurd hL (Set.notMem_empty L)⟩
+  · obtain ⟨F, rfl⟩ := hC.exists_eq_range hne
+    exact activelyOneGeneratable_NR_of_family F fun i => hU _ ⟨i, rfl⟩
 
 end GenLimit.BeyondAdversarialGeneration.Proofs
