@@ -10,6 +10,7 @@ import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.ExactlyOnce
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Blocks
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Prefix
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.LTTQuotient
+import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.QuotientCounterexample
 
 /-!
 # Bridges to the library's noiseless, noisy, prompted and feedback notions
