@@ -40,6 +40,11 @@ jobs:
           lake build GenLimit.Paper43_NoRegretLanguageGeneration
           lake env lean GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean
 
+      - name: Build and audit Private Uniform Generation
+        run: |
+          lake build GenLimit.Paper45_PrivateUniformGeneration
+          lake env lean GenLimit/Paper45_PrivateUniformGeneration/Audit.lean
+
       - name: Build
         run: lake build
 

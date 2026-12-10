@@ -43,15 +43,8 @@ theorem cdimLT_iff_closureDimensionAtMost {C : LanguageClass X} {n : ℕ} (hn : 
 
 /-- Finite closure dimension in Core's sense is `CDim(C) < n` for some `n`. -/
 theorem hasFiniteClosureDimension_iff_exists_cdimLT {C : LanguageClass X} :
-    HasFiniteClosureDimension C ↔ ∃ n, CDimLT C n := by
-  constructor
-  · rintro ⟨d, hd⟩
-    exact ⟨d + 1, fun T hT hV => hd.1 T (by omega) hV⟩
-  · rintro ⟨n, h⟩
-    apply finite_closure_dimension_iff_not_infinite.mpr
-    intro hinf
-    obtain ⟨S, hS, hW⟩ := hinf n
-    exact (h S hS hW.1) hW.2
+    HasFiniteClosureDimension C ↔ ∃ n, CDimLT C n :=
+  hasFiniteClosureDimension_iff_exists_cdimLT'
 
 /-- The empty sample has the whole class as version space. -/
 theorem commonCore_empty (C : LanguageClass X) : commonCore C ∅ = ⋂₀ C := by
@@ -157,34 +150,6 @@ theorem private_not_imp_littlestone :
   exact hL
 
 /-! ## P24: discrete privacy on ordered samples -/
-
-/-- Splitting `List.ofFn w` at a coordinate `j` where `w` may differ from `u`. -/
-theorem ofFn_eq_split {Z : Type*} {n : ℕ} (u w : Fin n → Z) (j : Fin n)
-    (hw : ∀ i, i ≠ j → w i = u i) :
-    List.ofFn w = (List.ofFn u).take j ++ w j :: (List.ofFn u).drop (j + 1) := by
-  have htake : (List.ofFn w).take j = (List.ofFn u).take j := by
-    apply List.ext_getElem (by simp)
-    intro i h1 h2
-    simp only [List.getElem_take, List.getElem_ofFn]
-    apply hw
-    intro h
-    simp only [List.length_take, List.length_ofFn] at h1
-    rw [Fin.ext_iff] at h
-    simp only at h
-    omega
-  have hdrop : (List.ofFn w).drop (j + 1) = (List.ofFn u).drop (j + 1) := by
-    apply List.ext_getElem (by simp)
-    intro i h1 h2
-    simp only [List.getElem_drop, List.getElem_ofFn]
-    apply hw
-    intro h
-    rw [Fin.ext_iff] at h
-    simp only at h
-    omega
-  rw [← htake, ← hdrop]
-  conv_lhs => rw [← List.take_append_drop j (List.ofFn w)]
-  rw [List.drop_eq_getElem_cons (by simp)]
-  simp
 
 /-- P24's approximate privacy `PrivateAt ε δ n` for a PMF-valued algorithm on
 lists is the library's replacement privacy on `Fin n`-indexed datasets, for a

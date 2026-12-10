@@ -5,8 +5,12 @@ Its primary entity is a mathematical claim from a pinned source edition, not
 a Lean declaration.  A claim may have several Lean realizations, a partial
 realization, a counterexample, a correction, or no Lean counterpart at all.
 
-The current `0.2.0` registry covers all 37 paper umbrellas imported by
+The current `0.2.0` registry covers all 38 paper umbrellas imported by
 `GenLimit.lean`. P43 has an identity card and a theorem-by-theorem PaperMap.
+P45 has a claim card for each of its numbered items and its unnumbered
+claims. Its two cited interior-point lower bounds of Bun, Nissim, Stemmer and
+Vadhan (Lemma 6.4 for n ≥ 2 and Lemma 6.9) are explicit hypotheses, and the
+cards of the lower-bound results that carry them say they are conditional.
 The other papers have claim inventories for their declared scopes.
 [`registry.json`](registry.json) declares `umbrella-complete`, and CI enforces
 exact agreement with those imports.

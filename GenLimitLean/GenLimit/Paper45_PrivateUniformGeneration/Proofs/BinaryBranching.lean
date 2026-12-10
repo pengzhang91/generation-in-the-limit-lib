@@ -5,6 +5,7 @@ import GenLimit.Paper45_PrivateUniformGeneration.Proofs.HellyObstruction
 import Mathlib.Combinatorics.Hall.Finite
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Data.Set.Finite.List
+import GenLimit.Support.SetFamilies
 
 /-!
 # Binary branching (Lemmas 6.6, 6.7, 6.10 and the pruning step of Corollary 6.8)
@@ -19,6 +20,9 @@ Wang and Ye (arXiv:2611.00797v1), Section 6.2, pp. 23–25.
 * `symbolLabels` regroups a binary tree of depth `4s + 1` into a `16`-ary
   tree of depth `s + 1`, and `interior_mechanism_of_binary_tree` is the
   reduction of Lemma 6.10 to private interior point.
+
+The general facts `ext_nest`, `diverge_finite` and `exists_injective_mem` (Hall's
+theorem for infinite sets) are proved in `GenLimit.Support.SetFamilies`.
 -/
 
 namespace GenLimit.PrivateUniformGeneration
@@ -29,6 +33,8 @@ open scoped ENNReal
 universe u
 
 variable {X : Type u}
+
+export GenLimit.Support.SetFamilies (ext_nest diverge_finite exists_injective_mem)
 
 /-- If no node within `s` edges of the root meets `H` finitely, intersecting
 labels with `H` gives a tree of depth `s + 1` rooted at `T.label ∩ H`. -/
@@ -359,56 +365,6 @@ theorem bitWalk_child {C : Set (Set X)} {d : ℕ} {T : LTree X} (hT : IsNBTree C
   rw [Set.inter_comm]
   exact hp.choose_spec
 
-/-- Nesting along word extensions. -/
-theorem ext_nest {α : Type*} {L : List α → Set X} {D : ℕ}
-    (hnest : ∀ w b, w.length < D → L (w ++ [b]) ⊆ L w) :
-    ∀ (r q : List α), (q ++ r).length ≤ D → L (q ++ r) ⊆ L q := by
-  intro r
-  induction r with
-  | nil => intro q _; simp
-  | cons c r ih =>
-    intro q hq
-    have e : q ++ c :: r = (q ++ [c]) ++ r := by simp
-    rw [e] at hq ⊢
-    refine (ih _ hq).trans (hnest q c ?_)
-    simp at hq ⊢
-    omega
-
-/-- Labels of two distinct words of equal length have finite intersection. -/
-theorem diverge_finite {L : List Bool → Set X} {D : ℕ}
-    (hnest : ∀ w b, w.length < D → L (w ++ [b]) ⊆ L w)
-    (hsib : ∀ w, w.length < D → (L (w ++ [true]) ∩ L (w ++ [false])).Finite) :
-    ∀ (u v q : List Bool), u.length = v.length → u ≠ v → (q ++ u).length ≤ D →
-      (L (q ++ u) ∩ L (q ++ v)).Finite := by
-  intro u
-  induction u with
-  | nil => intro v q hl hne _; exact absurd (List.eq_nil_of_length_eq_zero hl.symm).symm hne
-  | cons b u ih =>
-    intro v q hl hne hq
-    obtain ⟨b', v, rfl⟩ : ∃ b' v', v = b' :: v' := by
-      cases v with
-      | nil => simp at hl
-      | cons b' v' => exact ⟨b', v', rfl⟩
-    simp only [List.length_cons, Nat.add_right_cancel_iff] at hl
-    have hqb : ∀ c : Bool, ∀ r : List Bool, q ++ c :: r = (q ++ [c]) ++ r := fun c r => by simp
-    by_cases hbb : b = b'
-    · subst hbb
-      have hne' : u ≠ v := fun h => hne (by rw [h])
-      rw [hqb b u, hqb b v]
-      exact ih v (q ++ [b]) hl hne' (by rw [← hqb]; exact hq)
-    · have hlen : (q ++ [b]).length ≤ D := by simp at hq ⊢; omega
-      have h1 : L (q ++ b :: u) ⊆ L (q ++ [b]) := by
-        rw [hqb]; exact ext_nest hnest u _ (by rw [← hqb]; exact hq)
-      have h2 : L (q ++ b' :: v) ⊆ L (q ++ [b']) := by
-        rw [hqb]; exact ext_nest hnest v _ (by rw [← hqb]; simp at hq ⊢; omega)
-      have hs := hsib q (by simp at hlen; omega)
-      refine Set.Finite.subset ?_ (Set.inter_subset_inter h1 h2)
-      cases b <;> cases b'
-      · exact absurd rfl hbb
-      · rw [Set.inter_comm]; exact hs
-      · exact hs
-      · exact absurd rfl hbb
-
 /-- A symbol of `B = {0,1}^4`, coded as `Fin 16`, written as four bits. -/
 def symbolBits (a : Fin 16) : List Bool :=
   [a.val % 2 == 1, a.val / 2 % 2 == 1, a.val / 4 % 2 == 1, a.val / 8 % 2 == 1]
@@ -468,19 +424,6 @@ theorem exists_symbolLabels {C : Set (Set X)} {s : ℕ} {T : LTree X}
     rw [List.length_append, length_flatMap_symbolBits]
     simp [symbolBits]
     omega
-
-/-- Distinct representatives in finitely many infinite sets (Hall's theorem). -/
-theorem exists_injective_mem {ι : Type*} [Fintype ι] {K : ι → Set X}
-    (hK : ∀ i, (K i).Infinite) : ∃ f : ι → X, Function.Injective f ∧ ∀ i, f i ∈ K i := by
-  classical
-  choose t ht htc using fun i => (hK i).exists_subset_card_eq (Fintype.card ι)
-  obtain ⟨f, hf, hft⟩ := (Finset.all_card_le_biUnion_card_iff_existsInjective' t).1 (fun s => by
-    rcases s.eq_empty_or_nonempty with rfl | ⟨i, hi⟩
-    · simp
-    · calc s.card ≤ Fintype.card ι := Finset.card_le_univ s
-        _ = (t i).card := (htc i).symm
-        _ ≤ (s.biUnion t).card := Finset.card_le_card (Finset.subset_biUnion_of_mem t hi))
-  exact ⟨f, hf, fun i => ht i (hft i)⟩
 
 /-- BB5 (Lemma 6.10, the reduction). From an `(ε, δ)`-private uniform
 generator with `n ≥ 2`, `0 ≤ ε ≤ 1`, `0 ≤ δ ≤ 1/(12n)` and a binary tree of

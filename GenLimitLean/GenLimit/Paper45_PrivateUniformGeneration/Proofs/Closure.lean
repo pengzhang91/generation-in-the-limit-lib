@@ -1,5 +1,6 @@
 import GenLimit.Paper45_PrivateUniformGeneration.Definitions
 import GenLimit.Core.ClassGeneration
+import GenLimit.Support.RandomSetEvents
 
 /-!
 # The intersection closure, measurable output events, and Lemmas 6.2–6.3
@@ -7,11 +8,12 @@ import GenLimit.Core.ClassGeneration
 Wang and Ye (arXiv:2611.00797v1), Sections 2, 4 and 6 (pp. 4, 9, 21).
 
 Basic facts about `C∞∩`, the measurability of the output events used
-throughout (for countable `X`), the almost-sure containment of a uniform
-generator's output in the closure (Lemma 6.2), the closure-dimension lower
-bound (Lemma 6.3) and the matching deterministic generator (the claim after
-Theorem 1.3). The `Results.Supporting` statements of the same content are
-one-line wrappers around these.
+throughout (for countable `X`; proved in `GenLimit.Support.RandomSetEvents`),
+the almost-sure containment of a uniform generator's output in the closure
+(Lemma 6.2), the closure-dimension lower bound (Lemma 6.3) and the matching
+deterministic generator (the claim after Theorem 1.3). The
+`Results.Supporting` statements of the same content are one-line wrappers
+around these.
 -/
 
 namespace GenLimit.PrivateUniformGeneration
@@ -97,43 +99,13 @@ theorem infClosure_infClosure (C : Set (Set X)) : infClosure (infClosure C) = in
     exact ⟨{K}, Set.singleton_subset_iff.mpr hK, Set.singleton_nonempty K, by simp,
       infinite_of_mem_infClosure hK⟩
 
-/-! ## Measurable output events (countable `X`) -/
+/-! ## Measurable output events (countable `X`)
 
-/-- CL9. `{Z | Z ⊆ L}` is measurable. -/
-theorem measurableSet_setOf_subset [Countable X] (L : Set X) :
-    MeasurableSet {Z : Set X | Z ⊆ L} := by
-  have : {Z : Set X | Z ⊆ L} = ⋂ x ∈ Lᶜ, {Z : Set X | x ∉ Z} := by
-    ext Z
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_compl_iff]
-    exact ⟨fun h x hx hxZ => hx (h hxZ), fun h x hxZ => by_contra fun hx => h x hx hxZ⟩
-  rw [this]
-  exact MeasurableSet.biInter (Set.to_countable _) fun x _ => measurableSet_notMem x
+CL9, CL10 and the two helpers that follow them are general and are proved in
+`GenLimit.Support.RandomSetEvents`. -/
 
-/-- CL10. If no point outside `L` is output with positive probability, the
-output is almost surely contained in `L`. -/
-theorem measure_setOf_subset_eq_one [Countable X] (μ : Measure (Set X)) [IsProbabilityMeasure μ]
-    {L : Set X} (h : ∀ x ∉ L, μ {Z | x ∈ Z} = 0) : μ {Z | Z ⊆ L} = 1 := by
-  have hc : {Z : Set X | Z ⊆ L}ᶜ = ⋃ x ∈ Lᶜ, {Z : Set X | x ∈ Z} := by
-    ext Z
-    simp only [Set.mem_compl_iff, Set.mem_setOf_eq, Set.mem_iUnion, Set.not_subset,
-      exists_prop]
-    exact ⟨fun ⟨x, h1, h2⟩ => ⟨x, h2, h1⟩, fun ⟨x, h1, h2⟩ => ⟨x, h2, h1⟩⟩
-  have h0 : μ {Z : Set X | Z ⊆ L}ᶜ = 0 := by
-    rw [hc]
-    exact (measure_biUnion_null_iff (Set.to_countable _)).2 fun x hx => h x hx
-  rwa [prob_compl_eq_zero_iff (measurableSet_setOf_subset L)] at h0
-
-/-- Two almost-sure measurable events hold together almost surely. -/
-theorem measure_inter_eq_one_of_eq_one {Y : Type*} [MeasurableSpace Y] (μ : Measure Y)
-    [IsProbabilityMeasure μ] {s t : Set Y} (hs : MeasurableSet s) (ht : MeasurableSet t)
-    (h1 : μ s = 1) (h2 : μ t = 1) : μ (s ∩ t) = 1 := by
-  rw [← prob_compl_eq_zero_iff (hs.inter ht), Set.compl_inter]
-  exact measure_union_null ((prob_compl_eq_zero_iff hs).2 h1) ((prob_compl_eq_zero_iff ht).2 h2)
-
-/-- The event "infinite and contained in `L`" is measurable. -/
-theorem measurableSet_infinite_subset [Countable X] (L : Set X) :
-    MeasurableSet {Z : Set X | Z.Infinite ∧ Z ⊆ L} :=
-  MeasurableSet.setOf_infinite.inter (measurableSet_setOf_subset L)
+export GenLimit.Support.RandomSetEvents (measurableSet_setOf_subset measure_setOf_subset_eq_one
+  measure_inter_eq_one_of_eq_one measurableSet_infinite_subset)
 
 /-! ## Lemmas 6.2 and 6.3, and the matching generator -/
 

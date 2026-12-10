@@ -41,6 +41,7 @@ GenLimit.Paper32_InfinitelyManyHallucinations
 GenLimit.Paper38_HallucinationRates
 GenLimit.Paper39_DenseGeneration
 GenLimit.Paper43_NoRegretLanguageGeneration
+GenLimit.Paper45_PrivateUniformGeneration
 
 GenLimit.Bridges  (explicit cross-paper results)
 ```
@@ -93,6 +94,7 @@ GenLimit/Paper30_TimeSensitiveLanguageGeneration/  #30 randomized timely-density
 GenLimit/Paper31_BoundedMemory/             #31 memoryless, density, buffer, and incremental results
 GenLimit/Paper32_InfinitelyManyHallucinations/  #32 precision, recall, novelty, and sparse exploration
 GenLimit/Paper39_DenseGeneration/           #39 exact- and partial-enumeration patient-scope results
+GenLimit/Paper45_PrivateUniformGeneration/  #45 private uniform generation: closure and nested branching dimensions
 GenLimit/Bridges/                           explicit cross-paper comparisons
 ```
 
@@ -133,6 +135,7 @@ GenLimit/Bridges/                           explicit cross-paper comparisons
 | **#32 Infinitely Many Hallucinations** | Precision, strict and fractional novelty, batched recall, and appendix sharpness | `GenLimit.Paper32_InfinitelyManyHallucinations` | [#32 map](PaperMaps/Paper32_InfinitelyManyHallucinations.md) | Algorithm 7 proves 4.9. Counterexamples to the recall of Algorithms 2 and 6 in 4.5 and 4.8, and to the raw-batch reading of 3.3. An independent generator attains the 4.8 guarantee. |
 | **#39 Dense Generation** | Earlier-manuscript patient-scope Lemma 3.11 and Theorem 3.14; partial-enumeration Example 3.15, Lemma 3.16, and Theorem 3.17 (arXiv v1 Example 3.17, Lemma 3.18, and Theorem 3.19) | `GenLimit.Paper39_DenseGeneration` | [#39 map](PaperMaps/Paper39_DenseGeneration.md) | Complete for the listed earlier-manuscript theorem paths; public arXiv v1 has a different criticality definition and is not yet formalized |
 | **#43 No-Regret Language Generation** | Realizable and agnostic minimax characterizations, anytime generation, and prediction comparisons | `GenLimit.Paper43_NoRegretLanguageGeneration` | [#43 map](PaperMaps/Paper43_NoRegretLanguageGeneration.md) | The map records the authors’ checked results and qualifications. |
+| **#45 Private Uniform Generation** | Theorems 1.1–1.3, 3.3, 5.16, 5.17 and 6.1, Lemma 4.5, Corollary 6.8, every numbered lemma, fact and definition of Sections 3–6, and Appendices A, C and D | `GenLimit.Paper45_PrivateUniformGeneration` | [#45 map](PaperMaps/Paper45_PrivateUniformGeneration.md) | The cited interior-point lower bounds of Bun, Nissim, Stemmer and Vadhan (Lemma 6.4 for n ≥ 2 and Lemma 6.9) are explicit hypotheses, so the lower bounds (Lemmas 6.5 and 6.10, Theorems 6.1 and 1.3, Theorem 1.1 (⇒)) are conditional on them; Theorem 1.1 (⇐) and the upper bound are unconditional. No printed error. |
 
 Human correspondence status does not live in this paper registry. The
 authoritative completed-audit ledger and pending ChatGPT Pro checks are in
@@ -214,6 +217,7 @@ lake build GenLimit.Paper31_BoundedMemory
 lake build GenLimit.Paper32_InfinitelyManyHallucinations
 lake build GenLimit.Paper39_DenseGeneration
 lake build GenLimit.Paper39_DenseGeneration.Partial
+lake build GenLimit.Paper45_PrivateUniformGeneration
 lake build GenLimit.Bridges.Paper04ToPaper05
 lake build GenLimit.Bridges
 ```

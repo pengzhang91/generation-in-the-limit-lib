@@ -5,7 +5,11 @@ import GenLimit.Paper45_PrivateUniformGeneration.Proofs.Exclusion
 import GenLimit.Paper45_PrivateUniformGeneration.Proofs.HellyObstruction
 import GenLimit.Paper45_PrivateUniformGeneration.Proofs.BinaryBranching
 import GenLimit.Paper45_PrivateUniformGeneration.Examples
+import GenLimit.Paper45_PrivateUniformGeneration.Proofs.ProfileOrder
+import GenLimit.Paper45_PrivateUniformGeneration.Proofs.StrictChains
+import GenLimit.Paper45_PrivateUniformGeneration.Proofs.AppendixExamples
 import GenLimit.Paper02_LearningTheory.Prediction
+import GenLimit.Paper02_LearningTheory.EventuallyUnboundedClosure
 
 /-!
 # Private uniform generation: supporting results
@@ -19,6 +23,13 @@ Standing hypotheses follow the paper: `[Countable X]` where countability is
 used, `C.Nonempty` and `Generic.UUS C` (languages are infinite). Section 5
 also assumes `NBDim(C) < ∞`, and Sections 5.2–5.4 assume `0 ≤ CDim(C) < ∞`;
 these are explicit hypotheses below.
+
+Helper lemmas live in `Proofs/` (`ProfileOrder`, `StrictChains`,
+`AppendixExamples` and the files they import) and in the general files
+`GenLimit.Support.ApproximatePrivacy`, `RandomSetEvents`, `SetFamilies` and
+`LogarithmEstimates`. Monotonicity of `⟨T⟩_C` in `T` and of Littlestone
+shattering in the class are P02's `LiRamanTewari.commonCore_mono_sample` and
+`LiRamanTewari.littlestoneShattered_mono`.
 -/
 
 namespace GenLimit.PrivateUniformGeneration.Results
@@ -243,53 +254,6 @@ theorem iteratedCore_mem {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {K : Set X
       obtain ⟨h1, h2⟩ := ih _ hlt (core C K) hcK rfl
       exact ⟨h1, h2.trans (core_subset hK)⟩
 
-theorem Xi_zero : Xi 0 = {[]} := by
-  ext σ
-  simp only [Xi, Set.mem_setOf_eq, Set.mem_singleton_iff]
-  constructor
-  · rintro ⟨-, h⟩
-    rcases σ with _ | ⟨a, σ⟩
-    · rfl
-    · have := h a (by simp)
-      omega
-  · rintro rfl
-    simp
-
-theorem Xi_succ (d : ℕ) : Xi (d + 1) = Xi d ∪ (List.cons (d + 1)) '' Xi d := by
-  ext σ
-  simp only [Xi, Set.mem_setOf_eq, Set.mem_union, Set.mem_image]
-  constructor
-  · rintro ⟨hp, hb⟩
-    by_cases hmem : d + 1 ∈ σ
-    · right
-      rcases σ with _ | ⟨a, τ⟩
-      · simp at hmem
-      · rw [List.pairwise_cons] at hp
-        have ha : a = d + 1 := by
-          rcases List.mem_cons.1 hmem with h | h
-          · exact h.symm
-          · have h1 := hp.1 _ h
-            have h2 := (hb a (by simp)).2
-            omega
-        subst ha
-        refine ⟨τ, ⟨hp.2, fun x hx => ⟨(hb x (by simp [hx])).1, ?_⟩⟩, rfl⟩
-        have := hp.1 x hx
-        omega
-    · left
-      refine ⟨hp, fun x hx => ⟨(hb x hx).1, ?_⟩⟩
-      have := (hb x hx).2
-      have : x ≠ d + 1 := fun h => hmem (h ▸ hx)
-      omega
-  · rintro (⟨hp, hb⟩ | ⟨τ, ⟨hp, hb⟩, rfl⟩)
-    · exact ⟨hp, fun x hx => ⟨(hb x hx).1, by have := (hb x hx).2; omega⟩⟩
-    · refine ⟨List.pairwise_cons.2 ⟨fun x hx => ?_, hp⟩, fun x hx => ?_⟩
-      · have := (hb x hx).2
-        omega
-      · rcases List.mem_cons.1 hx with rfl | hx
-        · refine ⟨?_, ?_⟩ <;> omega
-        · have := hb x hx
-          refine ⟨?_, ?_⟩ <;> omega
-
 /-- Section 5.1 (p. 12): `|Ξ_d| = 2^d`. -/
 theorem Xi_ncard (d : ℕ) : (Xi d).Finite ∧ (Xi d).ncard = 2 ^ d := by
   induction d with
@@ -307,40 +271,6 @@ theorem Xi_ncard (d : ℕ) : (Xi d).Finite ∧ (Xi d).ncard = 2 ^ d := by
     refine ⟨hf.union (hf.image _), ?_⟩
     rw [Set.ncard_union_eq hdisj hf (hf.image _), Set.ncard_image_of_injOn hinj, hc, pow_succ]
     ring
-
-/-- Members of `Ξ_d` do not start with `d + 1`. -/
-theorem head_ne_of_mem_Xi {d : ℕ} {σ : List ℕ} (h : σ ∈ Xi d) : σ.head? ≠ some (d + 1) := by
-  intro hh
-  rcases σ with _ | ⟨a, σ⟩
-  · simp at hh
-  · simp only [List.head?_cons, Option.some.injEq] at hh
-    have := (h.2 a (by simp)).2
-    omega
-
-/-- `⪯_{d+1}` restricted to `Ξ_d` is `⪯_d` (one step). -/
-theorem profLEb_succ_of_mem {d : ℕ} {σ τ : List ℕ} (hσ : σ ∈ Xi d) (hτ : τ ∈ Xi d) :
-    profLEb (d + 1) σ τ = profLEb d σ τ := by
-  simp [profLEb, head_ne_of_mem_Xi hσ, head_ne_of_mem_Xi hτ]
-
-/-- A sequence starting with `d + 1` precedes every member of `Ξ_d`. -/
-theorem profLEb_succ_cons_left {d : ℕ} {a τ : List ℕ} (hτ : τ ∈ Xi d) :
-    profLEb (d + 1) ((d + 1) :: a) τ = true := by
-  simp [profLEb, head_ne_of_mem_Xi hτ]
-
-/-- No member of `Ξ_d` precedes a sequence starting with `d + 1`. -/
-theorem profLEb_succ_cons_right {d : ℕ} {σ b : List ℕ} (hσ : σ ∈ Xi d) :
-    profLEb (d + 1) σ ((d + 1) :: b) = false := by
-  simp [profLEb, head_ne_of_mem_Xi hσ]
-
-/-- Two sequences starting with `d + 1`: the third case of the order. -/
-theorem profLEb_succ_cons_cons {d : ℕ} {a b : List ℕ} :
-    profLEb (d + 1) ((d + 1) :: a) ((d + 1) :: b) =
-      (b.isEmpty || (!a.isEmpty && profLEb d b a)) := by
-  simp [profLEb]
-
-/-- `Ξ_d ⊆ Ξ_{d'}` for `d ≤ d'`. -/
-theorem Xi_mono {d d' : ℕ} (h : d ≤ d') : Xi d ⊆ Xi d' :=
-  fun _ hσ => ⟨hσ.1, fun a ha => ⟨(hσ.2 a ha).1, (hσ.2 a ha).2.trans h⟩⟩
 
 /-- Section 5.1 (p. 12): `⪯_d` is a total order on `Ξ_d`, with the empty
 sequence as greatest element. -/
@@ -650,11 +580,6 @@ theorem two_le_hfin {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
     rw [this]
   exact hU L (hGC hLG) (hGfin.subset hsub)
 
-/-- `⟨T⟩_C` is monotone in `T`. -/
-theorem commonCore_anti {C : LanguageClass X} {T T' : Finset X} (h : T' ⊆ T) :
-    commonCore C T' ⊆ commonCore C T :=
-  fun _ hx L hL => hx L ⟨hL.1, (Finset.coe_subset.2 h).trans hL.2⟩
-
 /-- Lemma 5.10: in the second case of Definition 5.9 the robust closure is in
 `C∞∩`. -/
 theorem lemma_5_10 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h : ℕ}
@@ -734,7 +659,7 @@ theorem lemma_5_10 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h : 
     apply hc.1 Tstar hcardTs hcons
     refine hGfin.subset (Set.subset_sInter fun K hK => ?_)
     rw [← hτK K hK]
-    exact commonCore_anti (fun x hx => (Finset.mem_filter.1 hx).2 K hK)
+    exact LiRamanTewari.commonCore_mono_sample (fun x hx => (Finset.mem_filter.1 hx).2 K hK)
   unfold robustClosure
   rw [if_neg hnot, if_pos hR]
   have : (⋂ T ∈ robustFamily C Shat t, commonCore C T) = ⋂₀ F := by
@@ -814,7 +739,7 @@ theorem robustClosure_succ_subset [DecidableEq X] {C : LanguageClass X} {c h : �
   rw [if_pos ⟨T0, hT0⟩]
   refine Set.subset_iInter₂ fun T' hT' => ?_
   obtain ⟨T, hT, hTT'⟩ := hpick T' hT'
-  exact (Set.biInter_subset_of_mem hT).trans (commonCore_anti hTT')
+  exact (Set.biInter_subset_of_mem hT).trans (LiRamanTewari.commonCore_mono_sample hTT')
 
 /-- Robust closures are nested in `t` (Lemma 5.11 with `S' = S`). -/
 theorem robustClosure_anti {C : LanguageClass X} {c h : ℕ} (h1 : 1 ≤ h) (Sh : Finset X)
@@ -824,19 +749,6 @@ theorem robustClosure_anti {C : LanguageClass X} {c h : ℕ} (h1 : 1 ≤ h) (Sh 
   induction t', htt using Nat.le_induction with
   | base => exact le_rfl
   | succ t' _ ih => exact (robustClosure_succ_subset h1 (by simp) t').trans ih
-
-/-- Neighbouring datasets have `|Ŝ ∖ Ŝ'| ≤ 1`. -/
-theorem neighbors_sdiff_card [DecidableEq X] {n : ℕ} {S S' : Fin n → X}
-    (hSS : Privacy.Neighbors S S') : (sequenceSample S \ sequenceSample S').card ≤ 1 := by
-  obtain ⟨j, hj⟩ := hSS
-  refine (Finset.card_le_card (t := {S j}) ?_).trans (by simp)
-  intro x hx
-  rw [Finset.mem_sdiff, mem_sequenceSample_iff, mem_sequenceSample_iff] at hx
-  obtain ⟨⟨i, rfl⟩, hn⟩ := hx
-  by_cases hij : i = j
-  · subst hij
-    simp
-  · exact absurd ⟨i, (hj i hij).symm⟩ hn
 
 /-- Lemma 5.11: for datasets differing in at most one entry,
 `Q_{t+1}(S) ⊆ Q_t(S')` whenever `t + 1 < N(C, m)`. With `S' = S` this is
@@ -1238,178 +1150,7 @@ theorem lemma_6_10 (h69 : BNSV15Lemma69) : ∃ c : ℝ, 0 < c ∧
           add_le_add (mul_le_mul_of_nonneg_right hm0 hLs) (by linarith)
       _ ≤ n := by linarith
 
-/-! ## Strict chains in nested branching trees (Appendices C and D) -/
-
-/-- Following at each internal node a child with a strictly smaller label
-gives a strict chain of `d` members of `C∞∩` (proofs of Lemmas C.3, D.1, D.2). -/
-theorem exists_strictChain_of_isNBTree {C : Set (Set X)} {k : ℕ∞} :
-    ∀ (d : ℕ) (T : LTree X), IsNBTree C k d T →
-      ∃ c : ℕ → Set X, c 0 = T.label ∧ (∀ i, i < d → c i ∈ infClosure C) ∧
-        ∀ i, i + 1 < d → c (i + 1) ⊂ c i := by
-  intro d
-  induction d with
-  | zero => intro T hT; exact hT.elim
-  | succ d ih =>
-    intro T hT
-    rcases d with _ | d
-    · exact ⟨fun _ => T.label, rfl, fun i hi => by
-        obtain rfl : i = 0 := by omega
-        exact hT.label_mem, fun i hi => by omega⟩
-    · have hT' := hT
-      obtain ⟨hl, ⟨i0⟩, -, hsub, hfin, hch⟩ := hT
-      have hex : ∃ i, (T.child i).label ≠ T.label := by
-        by_contra hno
-        push_neg at hno
-        haveI : Nonempty T.Idx := ⟨i0⟩
-        have : (⋂ i, (T.child i).label) = T.label := by
-          simp only [hno, Set.iInter_const]
-        exact infinite_of_mem_infClosure hl (by rw [← this]; exact hfin)
-      obtain ⟨i, hi⟩ := hex
-      obtain ⟨c, hc0, hcm, hcs⟩ := ih (T.child i) (hch i)
-      refine ⟨fun j => Nat.casesOn j T.label c, rfl, fun j hj => ?_, fun j hj => ?_⟩
-      · rcases j with _ | j
-        · exact hl
-        · exact hcm j (by omega)
-      · rcases j with _ | j
-        · show c 0 ⊂ T.label
-          rw [hc0]
-          exact (hsub i).ssubset_of_ne hi
-        · exact hcs j (by omega)
-
-/-- A strict chain is antitone on its range. -/
-theorem strictChain_anti {c : ℕ → Set X} {d : ℕ} (hcs : ∀ i, i + 1 < d → c (i + 1) ⊂ c i)
-    {i j : ℕ} (hij : i ≤ j) (hj : j < d) : c j ⊆ c i := by
-  induction j, hij using Nat.le_induction with
-  | base => exact subset_rfl
-  | succ j hij ih => exact (hcs j hj).subset.trans (ih (by omega))
-
-/-- Shattering is monotone in the class. -/
-theorem littlestoneShattered_mono {H H' : LanguageClass X} (hHH : H ⊆ H') :
-    ∀ {d : ℕ} (T : LiRamanTewari.LittlestoneTree X d),
-      LiRamanTewari.LittlestoneShattered T H → LiRamanTewari.LittlestoneShattered T H' := by
-  intro d T
-  induction T generalizing H H' with
-  | leaf => exact fun h => h.mono hHH
-  | node x l r ihl ihr =>
-    rintro ⟨hl, hr⟩
-    exact ⟨ihl (fun L hL => ⟨hHH hL.1, hL.2⟩) hl, ihr (fun L hL => ⟨hHH hL.1, hL.2⟩) hr⟩
-
-/-- A strict chain of `2^m` members of `H` gives a shattered Littlestone tree
-of depth `m` (proof of Lemma C.3): query a point separating the two middle
-members, then recurse into each half. -/
-theorem littlestone_of_strictChain {c : ℕ → Set X} {d : ℕ}
-    (hcs : ∀ i, i + 1 < d → c (i + 1) ⊂ c i) :
-    ∀ (m a : ℕ) (H : LanguageClass X), a + 2 ^ m ≤ d →
-      (∀ j, a ≤ j → j < a + 2 ^ m → c j ∈ H) →
-      LiRamanTewari.HasShatteredLittlestoneTree H m := by
-  intro m
-  induction m with
-  | zero =>
-    intro a H _ hH
-    exact ⟨.leaf, c a, hH a le_rfl (by simp)⟩
-  | succ m ih =>
-    intro a H had hH
-    have hp : 2 ^ (m + 1) = 2 ^ m + 2 ^ m := by rw [pow_succ]; ring
-    have hpos : 1 ≤ 2 ^ m := Nat.one_le_two_pow
-    obtain ⟨x, hx1, hx2⟩ := Set.exists_of_ssubset (hcs (a + 2 ^ m - 1) (by omega))
-    rw [show a + 2 ^ m - 1 + 1 = a + 2 ^ m by omega] at hx2
-    obtain ⟨Tl, hTl⟩ := ih (a + 2 ^ m) (LiRamanTewari.labelClass H x false) (by omega)
-      fun j hj1 hj2 => ⟨hH j (by omega) (by omega), by
-        simp only [Bool.false_eq_true, iff_false]
-        exact fun hxj => hx2 (strictChain_anti hcs hj1 (by omega) hxj)⟩
-    obtain ⟨Tr, hTr⟩ := ih a (LiRamanTewari.labelClass H x true) (by omega)
-      fun j hj1 hj2 => ⟨hH j hj1 (by omega), by
-        simp only [iff_true]
-        exact strictChain_anti hcs (by omega) (by omega) hx1⟩
-    exact ⟨.node x Tl Tr, hTl, hTr⟩
-
-/-- A strictly decreasing natural measure along a chain of length `d`. -/
-theorem chain_measure_le {c : ℕ → Set X} {d : ℕ} (f : Set X → ℕ)
-    (hf : ∀ i, i + 1 < d → f (c (i + 1)) < f (c i)) :
-    ∀ j, j < d → f (c j) + j ≤ f (c 0) := by
-  intro j
-  induction j with
-  | zero => intro _; simp
-  | succ j ih =>
-    intro hj
-    have := hf j hj
-    have := ih (by omega)
-    omega
-
-/-- An upper bound on `NBDim` from a strictly monotone measure on `C∞∩` with
-values in `[lo, hi]`. -/
-theorem nbdim_le_of_measure {C : Set (Set X)} (f : Set X → ℕ) {lo hi : ℕ}
-    (hlo : ∀ K ∈ infClosure C, lo ≤ f K) (hhi : ∀ K ∈ infClosure C, f K ≤ hi)
-    (hmono : ∀ K ∈ infClosure C, ∀ K' ∈ infClosure C, K ⊂ K' → f K < f K') :
-    NBDim C ≤ ((hi - lo + 1 : ℕ) : ℕ∞) := by
-  rw [NBDim, NBDimK_le_iff]
-  intro d T hT
-  obtain ⟨c, -, hcm, hcs⟩ := exists_strictChain_of_isNBTree d T hT
-  have h1 := hT.one_le
-  have h2 := chain_measure_le f (fun i hi => hmono _ (hcm _ hi) _ (hcm _ (by omega)) (hcs i hi))
-    (d - 1) (by omega)
-  have h3 := hlo _ (hcm (d - 1) (by omega))
-  have h4 := hhi _ (hcm 0 (by omega))
-  exact_mod_cast (show d ≤ hi - lo + 1 by omega)
-
-/-- Trees of every depth give `NBDim = ⊤`. -/
-theorem nbdim_eq_top_of_forall {C : Set (Set X)}
-    (h : ∀ d : ℕ, ∃ T : LTree X, IsNBTree C ⊤ (d + 1) T) : NBDim C = ⊤ := by
-  by_contra hne
-  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.1 hne
-  obtain ⟨T, hT⟩ := h n
-  have h1 := (le_krank_of_isNBTree hT).trans (krank_le_NBDimK hT.label_mem)
-  change ((n + 1 : ℕ) : ℕ∞) ≤ NBDim C at h1
-  rw [← hn] at h1
-  have : n + 1 ≤ n := by exact_mod_cast h1
-  omega
-
 /-! ## Appendix A: the two separating classes of Lemma 4.5 -/
-
-/-- Halve the interval at each level (proof of Lemma A.1). -/
-def intervalTree : ℕ → ℚ → ℚ → LTree ℚ
-  | 0, a, b => LTree.leaf (Set.Ioo a b)
-  | r + 1, a, b => LTree.mk (Set.Ioo a b) Bool fun t =>
-      if t then intervalTree r a ((a + b) / 2) else intervalTree r ((a + b) / 2) b
-
-/-- The root label of `intervalTree`. -/
-theorem intervalTree_label (r : ℕ) (a b : ℚ) : (intervalTree r a b).label = Set.Ioo a b := by
-  cases r <;> rfl
-
-/-- `intervalTree r a b` is a binary nested branching tree of depth `r + 1`. -/
-theorem isNBTree_intervalTree :
-    ∀ (r : ℕ) (a b : ℚ), a < b → IsNBTree Examples.intervalClass ⊤ (r + 1) (intervalTree r a b) := by
-  have hmem : ∀ a b : ℚ, a < b → Set.Ioo a b ∈ infClosure Examples.intervalClass :=
-    fun a b hab => ⟨{Set.Ioo a b}, Set.singleton_subset_iff.2 ⟨a, b, hab, rfl⟩,
-      Set.singleton_nonempty _, Set.sInter_singleton _, Set.Ioo_infinite hab⟩
-  intro r
-  induction r with
-  | zero =>
-    intro a b hab
-    exact ⟨hmem a b hab, show IsEmpty PEmpty from inferInstance⟩
-  | succ r ih =>
-    intro a b hab
-    have h1 : a < (a + b) / 2 := left_lt_add_div_two.2 hab
-    have h2 : (a + b) / 2 < b := add_div_two_lt_right.2 hab
-    refine ⟨hmem a b hab, ⟨true⟩, le_top, fun (t : Bool) => ?_, ?_, fun (t : Bool) => ?_⟩
-    · cases t
-      · change (intervalTree r ((a + b) / 2) b).label ⊆ Set.Ioo a b
-        rw [intervalTree_label]
-        exact Set.Ioo_subset_Ioo h1.le le_rfl
-      · change (intervalTree r a ((a + b) / 2)).label ⊆ Set.Ioo a b
-        rw [intervalTree_label]
-        exact Set.Ioo_subset_Ioo le_rfl h2.le
-    · refine Set.finite_empty.subset fun z hz => ?_
-      rw [Set.mem_iInter] at hz
-      have hf := hz false
-      have ht := hz true
-      change z ∈ (intervalTree r ((a + b) / 2) b).label at hf
-      change z ∈ (intervalTree r a ((a + b) / 2)).label at ht
-      rw [intervalTree_label] at hf ht
-      exact absurd (ht.2.trans hf.1) (lt_irrefl _)
-    · cases t
-      · exact ih _ _ h2
-      · exact ih _ _ h1
 
 /-- Lemma A.1: open rational intervals form a countable class with
 `CDim = 1` and `NBDim = ∞`. -/
@@ -1434,44 +1175,6 @@ theorem lemma_A_1 :
     have hpos : 0 < |z| := abs_pos.2 hz0
     have := hz (Set.Ioo (-|z|) |z|) ⟨⟨-|z|, |z|, by linarith, rfl⟩, by simp [hpos]⟩
     exact lt_irrefl _ (abs_lt.2 this)
-
-/-- Two distinct spine languages meet only in the spine `{0} × [n]`. -/
-theorem spineLanguage_inter_subset {n m : ℕ} (hn : 1 ≤ n) (hnm : n ≠ m) :
-    Examples.spineLanguage n ∩ Examples.spineLanguage m ⊆ {p | p.1 = 0 ∧ p.2 ≤ n} := by
-  rintro p ⟨h1, h2⟩
-  simp only [Examples.spineLanguage, Set.mem_setOf_eq] at h1 h2 ⊢
-  omega
-
-/-- The spine segment `{0} × [0, n]` is finite. -/
-theorem finite_spine (n : ℕ) : {p : ℕ × ℕ | p.1 = 0 ∧ p.2 ≤ n}.Finite :=
-  ((Set.finite_singleton 0).prod (Set.finite_Iic n)).subset fun p hp => ⟨hp.1, hp.2⟩
-
-/-- Every spine language is infinite. -/
-theorem spineLanguage_infinite (n : ℕ) : (Examples.spineLanguage n).Infinite :=
-  Set.infinite_of_injective_forall_mem (f := fun k : ℕ => (n, k))
-    (fun a b h => by simpa using h) fun _ => Or.inr rfl
-
-/-- Nested spine languages are equal. -/
-theorem spineLanguage_subset_iff {n m : ℕ} (hm : 1 ≤ m)
-    (h : Examples.spineLanguage m ⊆ Examples.spineLanguage n) : m = n := by
-  have := h (show ((m, 0) : ℕ × ℕ) ∈ Examples.spineLanguage m from Or.inr rfl)
-  simp only [Examples.spineLanguage, Set.mem_setOf_eq] at this
-  omega
-
-/-- `(C₂)∞∩ = C₂` for the spine class. -/
-theorem infClosure_spineClass_subset :
-    infClosure Examples.spineClass ⊆ Examples.spineClass := by
-  rintro K ⟨F, hF, ⟨L0, hL0⟩, rfl, hinf⟩
-  obtain ⟨n, hn, rfl⟩ := hF hL0
-  have hall : ∀ L ∈ F, L = Examples.spineLanguage n := by
-    intro L hL
-    obtain ⟨m, hm, rfl⟩ := hF hL
-    by_contra hne
-    have hnm : n ≠ m := fun h => hne (h ▸ rfl)
-    exact hinf ((finite_spine n).subset ((Set.subset_inter (Set.sInter_subset_of_mem hL0)
-      (Set.sInter_subset_of_mem hL)).trans (spineLanguage_inter_subset hn hnm)))
-  refine ⟨n, hn, Set.Subset.antisymm (Set.sInter_subset_of_mem hL0) fun x hx => ?_⟩
-  exact Set.mem_sInter.2 fun L hL => (hall L hL) ▸ hx
 
 /-- Lemma A.2: the spine class is countable with `CDim = ∞` and `NBDim = 1`. -/
 theorem lemma_A_2 :
@@ -1507,58 +1210,6 @@ theorem lemma_A_2 :
     simpa using h
 
 /-! ## Appendix C: Littlestone dimension (P02's `LittlestoneShattered`) -/
-
-/-- The rows outside a finite set `A`. -/
-def rowsOutside (A : Finset ℕ) : Set (ℕ × ℕ) := {p | p.1 ∉ A}
-
-/-- Remove one more row at each level (proof of Lemma C.1). -/
-def omitRowTree : ℕ → Finset ℕ → LTree (ℕ × ℕ)
-  | 0, A => LTree.leaf (rowsOutside A)
-  | r + 1, A => LTree.mk (rowsOutside A) {i // i ∉ A} fun i => omitRowTree r (insert i.1 A)
-
-/-- The root label of `omitRowTree`. -/
-theorem omitRowTree_label (r : ℕ) (A : Finset ℕ) : (omitRowTree r A).label = rowsOutside A := by
-  cases r <;> rfl
-
-/-- `omitRowTree r A` is a nested branching tree of depth `r + 1`. -/
-theorem isNBTree_omitRowTree :
-    ∀ (r : ℕ) (A : Finset ℕ), A.Nonempty →
-      IsNBTree Examples.omitRowClass ⊤ (r + 1) (omitRowTree r A) := by
-  have hmem : ∀ A : Finset ℕ, A.Nonempty →
-      rowsOutside A ∈ infClosure Examples.omitRowClass := by
-    intro A hA
-    refine ⟨Examples.omitRowLanguage '' ↑A, by rintro _ ⟨i, -, rfl⟩; exact ⟨i, rfl⟩,
-      ?_, ?_, ?_⟩
-    · obtain ⟨i, hi⟩ := hA
-      exact ⟨_, i, hi, rfl⟩
-    · ext p
-      simp [rowsOutside, Examples.omitRowLanguage]
-    · obtain ⟨m, hm⟩ := Infinite.exists_notMem_finset A
-      exact Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (m, n))
-        (fun a b h => by simpa using h) fun n => hm
-  intro r
-  induction r with
-  | zero =>
-    intro A hA
-    exact ⟨hmem A hA, show IsEmpty PEmpty from inferInstance⟩
-  | succ r ih =>
-    intro A hA
-    obtain ⟨m, hm⟩ := Infinite.exists_notMem_finset A
-    refine ⟨hmem A hA, ⟨⟨m, hm⟩⟩, le_top, fun i => ?_, ?_, fun i => ih _ (Finset.insert_nonempty _ _)⟩
-    · change (omitRowTree r (insert i.1 A)).label ⊆ _
-      rw [omitRowTree_label]
-      exact fun p hp h => hp (Finset.mem_insert_of_mem h)
-    · refine Set.finite_empty.subset fun p hp => ?_
-      rw [Set.mem_iInter] at hp
-      by_cases hpA : p.1 ∈ A
-      · have h := hp ⟨m, hm⟩
-        change p ∈ (omitRowTree r (insert m A)).label at h
-        rw [omitRowTree_label] at h
-        exact h (Finset.mem_insert_of_mem hpA)
-      · have h := hp ⟨p.1, hpA⟩
-        change p ∈ (omitRowTree r (insert p.1 A)).label at h
-        rw [omitRowTree_label] at h
-        exact h (Finset.mem_insert_self _ _)
 
 /-- Lemma C.1: `CDim(C₁) = 0`, `Ldim(C₁) = 1` and `NBDim(C₁) = ∞`. -/
 theorem lemma_C_1 :
@@ -1597,37 +1248,6 @@ theorem lemma_C_1 :
       subst hxM2
       exact hyM2 hyM1
   · refine nbdim_eq_top_of_forall fun d => ⟨_, isNBTree_omitRowTree d {0} ⟨0, by simp⟩⟩
-
-/-- The languages `B ∪ F` with `G ⊆ F ⊆ A` finite and `F` disjoint from `E`
-shatter Littlestone trees of every depth (proof of Lemma C.2). -/
-theorem finiteExtension_shatters {A B : Set X} (hA : A.Infinite) (hAB : Disjoint A B) :
-    ∀ (m : ℕ) (G E : Set X), G.Finite → E.Finite → G ⊆ A → Disjoint G E →
-      LiRamanTewari.HasShatteredLittlestoneTree
-        {L | ∃ F ⊆ A, F.Finite ∧ G ⊆ F ∧ Disjoint F E ∧ L = B ∪ F} m := by
-  intro m
-  induction m with
-  | zero =>
-    intro G E hG _ hGA hGE
-    exact ⟨.leaf, B ∪ G, G, hGA, hG, subset_rfl, hGE, rfl⟩
-  | succ m ih =>
-    intro G E hG hE hGA hGE
-    obtain ⟨x, hxA, hx⟩ := (hA.diff (hG.union hE)).nonempty
-    rw [Set.mem_union, not_or] at hx
-    obtain ⟨Tl, hTl⟩ := ih G (insert x E) hG (hE.insert x) hGA
-      (Set.disjoint_insert_right.2 ⟨hx.1, hGE⟩)
-    obtain ⟨Tr, hTr⟩ := ih (insert x G) E (hG.insert x) hE (Set.insert_subset hxA hGA)
-      (Set.disjoint_insert_left.2 ⟨hx.2, hGE⟩)
-    refine ⟨.node x Tl Tr, littlestoneShattered_mono ?_ Tl hTl,
-      littlestoneShattered_mono ?_ Tr hTr⟩
-    · rintro _ ⟨F, hFA, hF, hGF, hFE, rfl⟩
-      refine ⟨⟨F, hFA, hF, hGF, Set.disjoint_of_subset_right (Set.subset_insert _ _) hFE, rfl⟩, ?_⟩
-      simp only [Bool.false_eq_true, iff_false, Set.mem_union, not_or]
-      exact ⟨Set.disjoint_left.1 hAB hxA, fun hxF =>
-        Set.disjoint_left.1 hFE hxF (Set.mem_insert _ _)⟩
-    · rintro _ ⟨F, hFA, hF, hGF, hFE, rfl⟩
-      refine ⟨⟨F, hFA, hF, (Set.subset_insert _ _).trans hGF, hFE, rfl⟩, ?_⟩
-      simp only [iff_true]
-      exact Or.inr (hGF (Set.mem_insert _ _))
 
 /-- Lemma C.2: for disjoint countably infinite `A, B, D` covering `X`,
 `C₂ = {B ∪ F : F ⊆ A finite} ∪ {D}` has `CDim = 0`, `NBDim = 1`, infinite
@@ -1735,95 +1355,11 @@ theorem lemma_C_2 [Countable X] {A B D : Set X} (hA : A.Infinite) (hB : B.Infini
     intro m
     obtain ⟨T, hT⟩ := finiteExtension_shatters hA hAB m ∅ ∅ Set.finite_empty Set.finite_empty
       (Set.empty_subset _) (Set.disjoint_empty _)
-    refine ⟨T, littlestoneShattered_mono ?_ T hT⟩
+    refine ⟨T, LiRamanTewari.littlestoneShattered_mono ?_ hT⟩
     rintro _ ⟨F, hFA, hF, -, -, rfl⟩
     exact (hmem _).2 (Or.inl ⟨F, hFA, hF, rfl⟩)
 
 /-! ## Appendix D: Helly number versus nested branching dimension -/
-
-/-- Pad a word of length at most `q` with `false` to a point of `{0,1}^q`. -/
-def padWord (q : ℕ) (s : List Bool) : Fin q → Bool := fun i => s.getD i false
-
-/-- A word is a prefix of its padding. -/
-theorem prefix_padWord {q : ℕ} {s : List Bool} (hs : s.length ≤ q) :
-    s <+: List.ofFn (padWord q s) := by
-  rw [List.prefix_iff_eq_take]
-  apply List.ext_getElem (by simp; omega)
-  intro i h1 h2
-  simp [padWord, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h1]
-
-/-- Every `L_s` is infinite. -/
-theorem prefixLanguage_infinite {q : ℕ} {s : List Bool} (hs : s.length ≤ q) :
-    (Examples.prefixLanguage q s).Infinite :=
-  Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (padWord q s, n))
-    (fun a b h => by simpa using h) fun _ => prefix_padWord hs
-
-/-- Two prefix languages meeting in a point have comparable words. -/
-theorem prefix_comparable {q : ℕ} {s t : List Bool} {p : (Fin q → Bool) × ℕ}
-    (hs : p ∈ Examples.prefixLanguage q s) (ht : p ∈ Examples.prefixLanguage q t)
-    (hst : t.length ≤ s.length) : t <+: s :=
-  List.prefix_of_prefix_length_le ht hs hst
-
-/-- Longer words give smaller languages. -/
-theorem prefixLanguage_mono {q : ℕ} {s t : List Bool} (hts : t <+: s) :
-    Examples.prefixLanguage q s ⊆ Examples.prefixLanguage q t :=
-  fun _ hp => hts.trans hp
-
-/-- A subfamily of `C_bin,q` with pairwise infinite intersections contains its
-longest word's language in its intersection. -/
-theorem prefixClass_sInter_of_pairwise {q : ℕ} {F : Set (Set ((Fin q → Bool) × ℕ))}
-    (hF : F ⊆ Examples.prefixClass q) (hne : F.Nonempty)
-    (hpair : ∀ L ∈ F, ∀ L' ∈ F, (L ∩ L').Nonempty) :
-    ∃ s : List Bool, s.length ≤ q ∧ Examples.prefixLanguage q s ⊆ ⋂₀ F := by
-  have hfin : {s : List Bool | s.length ≤ q ∧ Examples.prefixLanguage q s ∈ F}.Finite :=
-    (List.finite_length_le Bool q).subset fun s hs => hs.1
-  obtain ⟨L, hL⟩ := hne
-  obtain ⟨s0, hs0, rfl⟩ := hF hL
-  obtain ⟨s, ⟨hsq, hsF⟩, hmax⟩ := Set.exists_max_image _ List.length hfin ⟨s0, hs0, hL⟩
-  refine ⟨s, hsq, fun p hp M hM => ?_⟩
-  obtain ⟨t, htq, rfl⟩ := hF hM
-  obtain ⟨p', hp1, hp2⟩ := hpair _ hsF _ hM
-  exact prefixLanguage_mono (prefix_comparable hp1 hp2 (hmax t ⟨htq, hM⟩)) hp
-
-/-- The complete binary prefix tree below `L_s`. -/
-def prefixTree (q : ℕ) : ℕ → List Bool → LTree ((Fin q → Bool) × ℕ)
-  | 0, s => LTree.leaf (Examples.prefixLanguage q s)
-  | r + 1, s => LTree.mk (Examples.prefixLanguage q s) Bool fun b => prefixTree q r (s ++ [b])
-
-/-- The root label of `prefixTree`. -/
-theorem prefixTree_label (q r : ℕ) (s : List Bool) :
-    (prefixTree q r s).label = Examples.prefixLanguage q s := by
-  cases r <;> rfl
-
-/-- The prefix tree below a word of length `|s| ≤ q - r` has depth `r + 1`. -/
-theorem isNBTree_prefixTree {q : ℕ} :
-    ∀ (r : ℕ) (s : List Bool), s.length + r ≤ q →
-      IsNBTree (Examples.prefixClass q) ⊤ (r + 1) (prefixTree q r s) := by
-  have hmem : ∀ s : List Bool, s.length ≤ q →
-      Examples.prefixLanguage q s ∈ infClosure (Examples.prefixClass q) := fun s hs =>
-    ⟨{Examples.prefixLanguage q s}, by simpa using ⟨s, hs, rfl⟩, by simp, by simp,
-      prefixLanguage_infinite hs⟩
-  intro r
-  induction r with
-  | zero =>
-    intro s hs
-    exact ⟨hmem s (by omega), show IsEmpty PEmpty from inferInstance⟩
-  | succ r ih =>
-    intro s hs
-    refine ⟨hmem s (by omega), ⟨true⟩, le_top, fun (b : Bool) => ?_, ?_,
-      fun (b : Bool) => ih (s ++ [b]) (by simp; omega)⟩
-    · change (prefixTree q r (s ++ [b])).label ⊆ _
-      rw [prefixTree_label]
-      exact prefixLanguage_mono (List.prefix_append _ _)
-    · refine Set.finite_empty.subset fun p hp => ?_
-      rw [Set.mem_iInter] at hp
-      have h1 := hp true
-      have h0 := hp false
-      change p ∈ (prefixTree q r (s ++ [true])).label at h1
-      change p ∈ (prefixTree q r (s ++ [false])).label at h0
-      rw [prefixTree_label] at h1 h0
-      have := prefix_comparable h1 h0 (by simp)
-      simp at this
 
 /-- Lemma D.1: for `q ≥ 1`, `CDim(C_bin,q) = 0`, `h_fin(C_bin,q) = 2` and
 `NBDim(C_bin,q) = q + 1`. -/
@@ -1925,34 +1461,6 @@ theorem lemma_D_1 {q : ℕ} (hq : 1 ≤ q) :
     have h2 := h.trans (krank_le_NBDimK hm)
     show _ ≤ NBDimK C ⊤
     exact_mod_cast h2
-
-/-- Distinct indices omit distinct rows. -/
-theorem omitLanguage_injective (k : ℕ) : Function.Injective (Examples.omitLanguage k) := by
-  intro i j h
-  have : ((i, 0) : Fin k × ℕ) ∈ Examples.omitLanguage k j ↔ (i, 0) ∈ Examples.omitLanguage k i := by
-    rw [h]
-  simp only [Examples.omitLanguage, Set.mem_setOf_eq, ne_eq, not_true_eq_false, iff_false,
-    not_not] at this
-  exact this
-
-/-- Members of `(C_omit,k)∞∩` are unions of rows, omit some row and contain some
-row. -/
-theorem omitClass_rows {k : ℕ} {K : Set (Fin k × ℕ)} (hK : K ∈ infClosure (Examples.omitClass k)) :
-    (∀ p, p ∈ K ↔ (p.1, 0) ∈ K) ∧ (∃ i, (i, 0) ∉ K) ∧ ∃ i, (i, 0) ∈ K := by
-  obtain ⟨F, hF, ⟨L, hL⟩, rfl, hinf⟩ := hK
-  refine ⟨fun p => ?_, ?_, ?_⟩
-  · simp only [Set.mem_sInter]
-    refine forall₂_congr fun M hM => ?_
-    obtain ⟨i, rfl⟩ := hF hM
-    simp [Examples.omitLanguage]
-  · obtain ⟨i, rfl⟩ := hF hL
-    exact ⟨i, fun h => by simpa [Examples.omitLanguage] using h _ hL⟩
-  · obtain ⟨p, hp⟩ := hinf.nonempty
-    refine ⟨p.1, ?_⟩
-    simp only [Set.mem_sInter] at hp ⊢
-    intro M hM
-    obtain ⟨i, rfl⟩ := hF hM
-    simpa [Examples.omitLanguage] using hp _ hM
 
 /-- Lemma D.2: for `k ≥ 2`, `CDim(C_omit,k) = 0`, `h_fin(C_omit,k) = k` and
 `NBDim(C_omit,k) = k - 1`. -/

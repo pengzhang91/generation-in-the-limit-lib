@@ -1,4 +1,5 @@
 import GenLimit.Paper45_PrivateUniformGeneration.InteriorPoint
+import GenLimit.Support.ApproximatePrivacy
 import Mathlib.Probability.Kernel.Defs
 import Mathlib.MeasureTheory.Measure.GiryMonad
 import Mathlib.MeasureTheory.Integral.Layercake
@@ -6,14 +7,16 @@ import Mathlib.MeasureTheory.Integral.Layercake
 /-!
 # Tools for approximate differential privacy
 
-General facts about the library's `Privacy.DifferentiallyPrivate` used in
-Sections 5 and 6 of Wang and Ye (arXiv:2611.00797v1): post-processing,
-re-encoding of inputs, monotonicity in the parameters, the bound on
-expectations of `[0, 1]`-valued functions (the "level sets" step in the proof
-of Theorem 5.17, p. 20), composition with a Markov kernel that is nearly
-insensitive to the input, and mixtures over a public seed (Lemma 6.10).
-P25's `PrivateLimit.private_transcript_map` is the post-processing lemma for
-`ℕ`-indexed inputs; `dp_map` is the same statement for any index type.
+The general facts about the library's `Privacy.DifferentiallyPrivate` used in
+Sections 5 and 6 of Wang and Ye (arXiv:2611.00797v1) are proved in
+`GenLimit.Support.ApproximatePrivacy` and exported here: post-processing
+(`dp_map`), re-encoding of inputs (`dp_comp`), monotonicity in the parameters
+(`dp_mono`), the bound on expectations of `[0, 1]`-valued functions (the
+"level sets" step in the proof of Theorem 5.17, p. 20, `dp_lintegral`),
+composition with a Markov kernel that is nearly insensitive to the input
+(`dp_bind`), mixtures over a public seed (Lemma 6.10, `dp_mixture`), and two
+facts about neighbouring datasets (`neighbors_sdiff_card`, `ofFn_eq_split`).
+This file adds monotonicity of the paper's `IsPrivate`.
 -/
 
 namespace GenLimit.PrivateUniformGeneration
@@ -21,120 +24,12 @@ namespace GenLimit.PrivateUniformGeneration
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal
 
-/-- PT1. Post-processing by a measurable map. -/
-theorem dp_map {ι Z Y W : Type*} [MeasurableSpace Y] [MeasurableSpace W]
-    {law : (ι → Z) → Measure Y} {ε : ℝ} {δ : ℝ≥0∞}
-    (dp : Privacy.DifferentiallyPrivate ε δ law) {f : Y → W} (hf : Measurable f) :
-    Privacy.DifferentiallyPrivate ε δ (fun u => (law u).map f) := by
-  intro u v adj E hE
-  simp only [Measure.map_apply hf hE]
-  exact dp u v adj _ (hf hE)
-
-/-- PT2. Re-encoding the input by a map that sends neighbours to neighbours. -/
-theorem dp_comp {ι ι' Z Z' Y : Type*} [MeasurableSpace Y]
-    {law : (ι → Z) → Measure Y} {ε : ℝ} {δ : ℝ≥0∞}
-    (dp : Privacy.DifferentiallyPrivate ε δ law) (g : (ι' → Z') → (ι → Z))
-    (hg : ∀ u v, Privacy.Neighbors u v → Privacy.Neighbors (g u) (g v)) :
-    Privacy.DifferentiallyPrivate ε δ (fun u => law (g u)) :=
-  fun u v huv E hE => dp _ _ (hg u v huv) E hE
-
-/-- PT3. Privacy is monotone in both parameters. -/
-theorem dp_mono {ι Z Y : Type*} [MeasurableSpace Y] {law : (ι → Z) → Measure Y}
-    {ε ε' : ℝ} {δ δ' : ℝ≥0∞} (hε : ε ≤ ε') (hδ : δ ≤ δ')
-    (dp : Privacy.DifferentiallyPrivate ε δ law) : Privacy.DifferentiallyPrivate ε' δ' law := by
-  intro u v huv E hE
-  calc law u E ≤ ENNReal.ofReal (Real.exp ε) * law v E + δ := dp u v huv E hE
-    _ ≤ ENNReal.ofReal (Real.exp ε') * law v E + δ' := by
-      gcongr
+export GenLimit.Support.ApproximatePrivacy (dp_map dp_comp dp_mono dp_lintegral dp_bind
+  dp_mixture neighbors_sdiff_card ofFn_eq_split)
 
 /-- PT4. `IsPrivate` is monotone in both (real) parameters. -/
 theorem IsPrivate.mono {X : Type*} {n : ℕ} {A : SetMechanism X n} {ε ε' δ δ' : ℝ}
     (h : IsPrivate ε δ A) (hε : ε ≤ ε') (hδ : δ ≤ δ') : IsPrivate ε' δ' A :=
   dp_mono hε (ENNReal.ofReal_le_ofReal hδ) h
-
-/-- PT5. Privacy bounds expectations of measurable `[0, 1]`-valued functions
-(integrate the event inequality over the level sets `{f > t}`, `t ∈ [0, 1]`). -/
-theorem dp_lintegral {ι Z Y : Type*} [MeasurableSpace Y] {law : (ι → Z) → Measure Y}
-    {ε : ℝ} {δ : ℝ≥0∞} (dp : Privacy.DifferentiallyPrivate ε δ law) {u v : ι → Z}
-    (huv : Privacy.Neighbors u v) {f : Y → ℝ≥0∞} (hf : Measurable f) (hf1 : ∀ y, f y ≤ 1) :
-    ∫⁻ y, f y ∂(law u) ≤ ENNReal.ofReal (Real.exp ε) * ∫⁻ y, f y ∂(law v) + δ := by
-  set g : Y → ℝ := fun y => (f y).toReal with hg
-  have hfg : ∀ y, ENNReal.ofReal (g y) = f y := fun y =>
-    ENNReal.ofReal_toReal (ne_top_of_le_ne_top ENNReal.one_ne_top (hf1 y))
-  have hgm : Measurable g := hf.ennreal_toReal
-  have hg1 : ∀ y, g y ≤ 1 := fun y => by
-    have := ENNReal.toReal_mono ENNReal.one_ne_top (hf1 y)
-    simpa using this
-  have hgnn : ∀ y, 0 ≤ g y := fun y => ENNReal.toReal_nonneg
-  have hrepr : ∀ μ : Measure Y, ∫⁻ y, f y ∂μ = ∫⁻ t in Set.Ioi 0, μ {a | t < g a} := by
-    intro μ
-    rw [← lintegral_eq_lintegral_meas_lt μ (Filter.Eventually.of_forall hgnn) hgm.aemeasurable]
-    simp only [hfg]
-  rw [hrepr, hrepr]
-  have hpt : ∀ t ∈ Set.Ioi (0 : ℝ), law u {a | t < g a} ≤
-      ENNReal.ofReal (Real.exp ε) * law v {a | t < g a} +
-        (Set.Iio (1 : ℝ)).indicator (fun _ => δ) t := by
-    intro t _
-    by_cases h1 : t < 1
-    · rw [Set.indicator_of_mem (show t ∈ Set.Iio (1 : ℝ) from h1)]
-      exact dp u v huv _ (measurableSet_lt measurable_const hgm)
-    · have : {a | t < g a} = ∅ := by
-        ext a
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_lt]
-        exact (hg1 a).trans (not_lt.1 h1)
-      simp [this]
-  calc ∫⁻ t in Set.Ioi 0, law u {a | t < g a}
-      ≤ ∫⁻ t in Set.Ioi 0, (ENNReal.ofReal (Real.exp ε) * law v {a | t < g a} +
-          (Set.Iio (1 : ℝ)).indicator (fun _ => δ) t) :=
-        setLIntegral_mono' measurableSet_Ioi hpt
-    _ = ENNReal.ofReal (Real.exp ε) * (∫⁻ t in Set.Ioi 0, law v {a | t < g a}) +
-          ∫⁻ t in Set.Ioi 0, (Set.Iio (1 : ℝ)).indicator (fun _ => δ) t := by
-        rw [lintegral_add_right _ (measurable_const.indicator measurableSet_Iio),
-          lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-    _ = ENNReal.ofReal (Real.exp ε) * (∫⁻ t in Set.Ioi 0, law v {a | t < g a}) + δ := by
-        rw [lintegral_indicator measurableSet_Iio, setLIntegral_const,
-          Measure.restrict_apply measurableSet_Iio, Set.Iio_inter_Ioi, Real.volume_Ioo]
-        norm_num
-
-/-- PT6. Composing a private mechanism with Markov kernels that move each
-event's probability by at most `τ` between neighbouring inputs costs an
-additive `e^ε τ` (the proof of Theorem 5.17, p. 20). -/
-theorem dp_bind {ι Z Y W : Type*} [MeasurableSpace Y] [MeasurableSpace W]
-    {law : (ι → Z) → Measure Y} [∀ u, IsProbabilityMeasure (law u)] {ε : ℝ} {δ : ℝ≥0∞}
-    (dp : Privacy.DifferentiallyPrivate ε δ law) (κ : (ι → Z) → Kernel Y W)
-    [∀ u, IsMarkovKernel (κ u)] {τ : ℝ≥0∞}
-    (hκ : ∀ u v, Privacy.Neighbors u v → ∀ y E, MeasurableSet E → κ u y E ≤ κ v y E + τ) :
-    Privacy.DifferentiallyPrivate ε (δ + ENNReal.ofReal (Real.exp ε) * τ)
-      (fun u => (law u).bind (κ u)) := by
-  intro u v huv E hE
-  have hm : ∀ w, Measurable fun y => κ w y E := fun w => Kernel.measurable_coe (κ w) hE
-  rw [Measure.bind_apply hE (κ u).measurable.aemeasurable,
-    Measure.bind_apply hE (κ v).measurable.aemeasurable]
-  calc ∫⁻ y, κ u y E ∂(law u)
-      ≤ ENNReal.ofReal (Real.exp ε) * (∫⁻ y, κ u y E ∂(law v)) + δ :=
-        dp_lintegral dp huv (hm u) (fun y => prob_le_one)
-    _ ≤ ENNReal.ofReal (Real.exp ε) * (∫⁻ y, (κ v y E + τ) ∂(law v)) + δ :=
-        add_le_add_right (mul_le_mul_left' (lintegral_mono fun y => hκ u v huv y E hE) _) _
-    _ = ENNReal.ofReal (Real.exp ε) * (∫⁻ y, κ v y E ∂(law v)) +
-          (δ + ENNReal.ofReal (Real.exp ε) * τ) := by
-        rw [lintegral_add_right _ measurable_const, lintegral_const, measure_univ, mul_one,
-          mul_add]
-        ring
-
-/-- PT7. A mixture, with input-independent weights summing to one, of private
-mechanisms is private (averaging over a public seed in Lemma 6.10). -/
-theorem dp_mixture {ι Z Y Θ : Type*} [Fintype Θ] [MeasurableSpace Y]
-    {law : Θ → (ι → Z) → Measure Y} {ε : ℝ} {δ : ℝ≥0∞}
-    (dp : ∀ θ, Privacy.DifferentiallyPrivate ε δ (law θ)) {w : Θ → ℝ≥0∞} (hw : ∑ θ, w θ = 1) :
-    Privacy.DifferentiallyPrivate ε δ (fun u => ∑ θ, w θ • law θ u) := by
-  intro u v huv E hE
-  simp only [Measure.coe_finset_sum, Finset.sum_apply, Measure.smul_apply, smul_eq_mul]
-  calc ∑ θ, w θ * law θ u E
-      ≤ ∑ θ, w θ * (ENNReal.ofReal (Real.exp ε) * law θ v E + δ) :=
-        Finset.sum_le_sum fun θ _ => by gcongr; exact dp θ u v huv E hE
-    _ = ENNReal.ofReal (Real.exp ε) * ∑ θ, w θ * law θ v E + δ * ∑ θ, w θ := by
-        rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-        exact Finset.sum_congr rfl fun θ _ => by ring
-    _ = _ := by rw [hw, mul_one]
 
 end GenLimit.PrivateUniformGeneration

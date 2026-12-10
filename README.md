@@ -76,6 +76,7 @@ We follow the order in the
 | **#38&nbsp;—&nbsp;Hallucination&nbsp;Rates** [\[PWZ 26\]](https://arxiv.org/abs/2607.23361v1) | [Theorems 1.1–1.7](GenLimitLean/GenLimit/Paper38_HallucinationRates/Results/Overview.lean) cover hallucination rates and breadth, including joint hierarchies with and without repeated outputs. [Paper map](GenLimitLean/PaperMaps/Paper38_HallucinationRates.md). |
 | **#39&nbsp;—&nbsp;Dense&nbsp;Generation** [\[CLSWZ 26\]](https://arxiv.org/abs/2608.01320v2) | [Optimal lower densities](GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean) are `1/2` for deterministic generators and `1−1/e` in expectation for randomized generators against oblivious presentations, even for finitely many orders at once. [Paper map](GenLimitLean/PaperMaps/Paper39_DenseGeneration.md). |
 | **#43&nbsp;—&nbsp;No-Regret&nbsp;Language&nbsp;Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1) | [Finite-horizon and anytime no-regret generation](GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Results/Overview.lean) in the realizable and agnostic settings. [Paper map](GenLimitLean/PaperMaps/Paper43_NoRegretLanguageGeneration.md). |
+| **#45&nbsp;—&nbsp;Private&nbsp;Uniform&nbsp;Generation** [\[WY 26\]](https://arxiv.org/abs/2611.00797v1) | [A class is privately uniformly generatable if and only if its closure dimension and nested branching dimension are finite](GenLimitLean/GenLimit/Paper45_PrivateUniformGeneration/Results/Overview.lean), with the upper bound of Theorems 1.2, 5.16 and 5.17 and the lower bounds of Theorems 1.3 and 6.1. The cited interior-point lower bounds of Bun, Nissim, Stemmer and Vadhan are explicit hypotheses, so the lower bounds and the (⇒) direction are conditional on them; the (⇐) direction and the upper bound are unconditional. [Paper map](GenLimitLean/PaperMaps/Paper45_PrivateUniformGeneration.md). |
 
 The Lean formalization for this research topic is surprisingly short. Building
 on the shared definitions in [`Core`](GenLimitLean/GenLimit/Core/), the
@@ -320,6 +321,12 @@ points and module-level reading order.
 
 - **#43 — No-Regret Language Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1).
   Jiaxun Li, Vinod Raman, and Ambuj Tewari. arXiv:2610.23641v1, 2026.
+
+- **#45 — Private Uniform Language Generation** [\[WY 26\]](https://arxiv.org/abs/2611.00797v1).
+  Di Wang and Peng Ye.
+  arXiv:2611.00797v1, 31 October 2026.
+  [arXiv v1](https://arxiv.org/abs/2611.00797v1) ·
+  [DOI](https://doi.org/10.48550/arXiv.2611.00797).
 
 Bibliographic entries for the source papers are collected in
 [`GenLimitLean/CITATION.bib`](GenLimitLean/CITATION.bib).

@@ -2,6 +2,7 @@ import GenLimit.Paper45_PrivateUniformGeneration.Results.Supporting
 import GenLimit.Paper45_PrivateUniformGeneration.Proofs.Exclusion
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.Complex.ExponentialBounds
+import GenLimit.Support.LogarithmEstimates
 
 /-!
 # The upper bound (Theorems 5.16, 1.2 and 1.1 (⇐))
@@ -24,6 +25,9 @@ open scoped ENNReal
 universe u
 
 variable {X : Type u}
+
+export GenLimit.Support.LogarithmEstimates (log_two_le_one log_le_logb_two
+  eventually_add_mul_logb_le)
 
 open Classical in
 /-- The occurring barred profiles `P_S = {σ : λ_S(σ) > 0}`. -/
@@ -459,7 +463,7 @@ theorem selection_utility [Countable X] {C : LanguageClass X} (hne : C.Nonempty)
     obtain ⟨T, hT⟩ := hR
     unfold robustClosure
     rw [if_neg (not_le.2 hsize), if_pos ⟨T, hT⟩]
-    exact (Set.biInter_subset_of_mem hT).trans (Results.commonCore_anti hT.1)
+    exact (Set.biInter_subset_of_mem hT).trans (LiRamanTewari.commonCore_mono_sample hT.1)
   have hall : ∀ σ ∈ occurring C c h D m S, Measure.dirac (blockCore C c h D m S σ)
       {Z | Z.Infinite ∧ Z ⊆ commonCore C (sequenceSample S)} = 1 := by
     intro σ hσ
@@ -519,17 +523,6 @@ theorem selection_exists [Countable X] {C : LanguageClass X} (hne : C.Nonempty) 
     selection_private hne hU hc hfin0 hh hD hε hε1 hδ hδ1 hm n,
     fun S => selection_infinite hne hU hc hfin0 hh hD hN ε S,
     fun S hS hmS => selection_utility hne hU hc hfin0 hh hD hcm ε S hS hmS⟩
-
-theorem log_two_le_one : Real.log 2 ≤ 1 := by
-  have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num)
-  linarith
-
-/-- `ln x ≤ log₂ x` for `x ≥ 1`. -/
-theorem log_le_logb_two {x : ℝ} (hx : 1 ≤ x) : Real.log x ≤ Real.logb 2 x := by
-  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have hlx : 0 ≤ Real.log x := Real.log_nonneg hx
-  rw [Real.logb, le_div_iff₀ hl2]
-  nlinarith [log_two_le_one]
 
 /-- UB10 (Theorem 5.16, "in particular"). -/
 theorem threshold_sufficient : ∃ K : ℝ, 0 < K ∧
@@ -722,46 +715,6 @@ theorem private_generator_exists : ∃ K : ℝ, 0 < K ∧
           refine measure_mono fun Z hZ => ?_
           exact ⟨hZ.1, hZ.2.trans (Set.diff_subset_diff_left (hK.2.trans hcoreL))⟩
   rw [heq, lintegral_const, measure_univ, one_mul]
-
-/-- UB14. For fixed `a, b`, `a + b log₂(2n²) ≤ n` for all large `n`. -/
-theorem eventually_add_mul_logb_le (a b : ℝ) :
-    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → a + b * Real.logb 2 (2 * (n : ℝ) ^ 2) ≤ n := by
-  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  set K : ℝ := 2 * |b| / Real.log 2 with hK
-  have hK0 : 0 ≤ K := by positivity
-  have hK1 : 0 < K + 1 := by linarith
-  have h1 : ∀ᶠ x : ℝ in atTop, ‖Real.log x‖ ≤ (1 / (2 * (K + 1))) * ‖x‖ :=
-    Real.isLittleO_log_id_atTop.bound (by positivity)
-  have h2 : ∀ᶠ n : ℕ in atTop, ‖Real.log n‖ ≤ (1 / (2 * (K + 1))) * ‖(n : ℝ)‖ :=
-    tendsto_natCast_atTop_atTop.eventually h1
-  have h3 : ∀ᶠ n : ℕ in atTop, 2 * (|a| + |b| + 1) ≤ (n : ℝ) :=
-    tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop _)
-  obtain ⟨N, hN⟩ := eventually_atTop.1 (h2.and h3)
-  refine ⟨N, fun n hn => ?_⟩
-  obtain ⟨hlog, hbig⟩ := hN n hn
-  have hnpos : (0 : ℝ) < n := by linarith [abs_nonneg a, abs_nonneg b]
-  have hlogb : Real.logb 2 (2 * (n : ℝ) ^ 2) = 1 + 2 * Real.log n / Real.log 2 := by
-    rw [Real.logb, Real.log_mul (by norm_num) (by positivity), Real.log_pow]
-    field_simp
-    push_cast
-    ring
-  rw [hlogb]
-  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hnpos] at hlog
-  have e1 : b * (1 + 2 * Real.log n / Real.log 2) ≤ |b| + K * |Real.log n| := by
-    have : b * (2 * Real.log n / Real.log 2) ≤ K * |Real.log n| := by
-      calc b * (2 * Real.log n / Real.log 2) ≤ |b * (2 * Real.log n / Real.log 2)| :=
-            le_abs_self _
-        _ = K * |Real.log n| := by
-          rw [hK, abs_mul, abs_div, abs_mul, abs_of_pos hl2, abs_two]
-          ring
-    nlinarith [le_abs_self b]
-  have e2 : K * |Real.log n| ≤ n / 2 := by
-    calc K * |Real.log n| ≤ K * (1 / (2 * (K + 1)) * n) := mul_le_mul_of_nonneg_left hlog hK0
-      _ = n / 2 * (K / (K + 1)) := by field_simp
-      _ ≤ n / 2 * 1 :=
-          mul_le_mul_of_nonneg_left ((div_le_one hK1).2 (by linarith)) (by positivity)
-      _ = n / 2 := mul_one _
-  linarith [le_abs_self a]
 
 /-- UB15 (Theorem 1.1, ⇐). -/
 theorem privatelyUniformlyGeneratable_of_finite_dims [Countable X] {C : LanguageClass X}
