@@ -360,7 +360,9 @@ theorem corollary_8 {σ : Type} [Fintype σ] (hσ : 2 ≤ Fintype.card σ)
     (hA : PromptRobust (F : Set (Set (List σ))) P) (hltt : ∀ L ∈ F, LTT.LTTAtMost s L) :
     PromptedMGeneratable (F : Set (Set (List σ))) P
       (Fintype.card σ ^ (3 * (2 * s * F.card) * ((2 * s * F.card) ^ 2 + 1) ^ 2)) := by
-  sorry
+  apply Proofs.promptedMGeneratable_of_quotient
+  intro p _
+  exact Proofs.quotientClass_ltt_mGeneratable hσ F s hltt p
 
 /-- Corollary 9 (p. 21): for every prompt `p`, no algorithm outputs, for every
 two grammars generating infinite languages that satisfy Assumption 1 for
