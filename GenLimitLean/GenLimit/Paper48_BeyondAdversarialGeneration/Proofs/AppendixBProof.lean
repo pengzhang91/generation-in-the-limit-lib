@@ -2,6 +2,7 @@ import GenLimit.Paper48_BeyondAdversarialGeneration.Examples
 import GenLimit.Support.InfiniteRamsey
 import GenLimit.Support.FreeSets
 import Mathlib.Data.Fintype.CardEmbedding
+import Mathlib.Order.Interval.Set.Infinite
 
 /-!
 # Beyond adversarial generation: Lemma B.6 without the canonical Ramsey theorem
@@ -309,7 +310,11 @@ noncomputable def sortTuple (r : ℕ) (A : Finset ℕ) (i : Fin r) : ℕ :=
 /-- Every rearrangement of an injective tuple's increasing listing. -/
 theorem exists_sortTuple_comp {r : ℕ} (y : Fin r → ℕ) (hy : Function.Injective y) :
     ∃ σ : Fin r → Fin r, ∀ i, sortTuple r (univ.image y) (σ i) = y i := by
-  sorry
+  have hA : (univ.image y).card = r := by
+    rw [Finset.card_image_of_injective _ hy, Finset.card_univ, Fintype.card_fin]
+  refine ⟨fun i => ((univ.image y).orderIsoOfFin hA).symm
+    ⟨y i, Finset.mem_image_of_mem y (Finset.mem_univ i)⟩, fun i => ?_⟩
+  rw [sortTuple, dif_pos hA, ← Finset.coe_orderIsoOfFin_apply, OrderIso.apply_symm_apply]
 
 /-- Homogeneity (in place of Lemma B.9): one infinite `M ⊆ (N, ∞)` on which,
 for every template, the truncated value of `g` is one of `r ^ r` fixed values. -/
@@ -318,13 +323,33 @@ theorem exists_homogeneous {r : ℕ} (g : (Fin r → ℕ) → ℕ) (N : ℕ) :
       ∃ κ : (Fin r → Option (Fin (N + 1))) → (Fin r → Fin r) → Option (Fin (N + 1)),
         ∀ c (y : Fin r → ℕ), Function.Injective y → (∀ i, y i ∈ M) →
           ∃ σ, truncVal N (g (fillTemplate c y)) = κ c σ := by
-  sorry
+  classical
+  let χ : Finset ℕ → (Fin r → Option (Fin (N + 1))) → (Fin r → Fin r) → Option (Fin (N + 1)) :=
+    fun A c σ => truncVal N (g (fillTemplate c fun i => sortTuple r A (σ i)))
+  obtain ⟨M, hMX, hM, κ, hκ⟩ := Support.infiniteRamsey r χ (Set.Ioi_infinite N)
+  refine ⟨M, hMX, hM, κ, fun c y hy hyM => ?_⟩
+  obtain ⟨σ, hσ⟩ := exists_sortTuple_comp y hy
+  refine ⟨σ, ?_⟩
+  have hA : (univ.image y).card = r := by
+    rw [Finset.card_image_of_injective _ hy, Finset.card_univ, Fintype.card_fin]
+  have hAM : ↑(univ.image y) ⊆ M := by
+    intro v hv
+    rw [Finset.coe_image] at hv
+    obtain ⟨i, -, rfl⟩ := hv
+    exact hyM i
+  rw [← hκ _ hA hAM]
+  show truncVal N (g (fillTemplate c y)) =
+    truncVal N (g (fillTemplate c fun i => sortTuple r (univ.image y) (σ i)))
+  simp only [hσ]
 
 /-- The tail (Lemma 3.3 on all templates). -/
 theorem exists_free_tail {r : ℕ} (g : (Fin r → ℕ) → ℕ) (N : ℕ) {M : Set ℕ} (hM : M.Infinite) :
     ∃ Y ⊆ M, Y.Infinite ∧ ∀ (c : Fin r → Option (Fin (N + 1))) (y : Fin r → ℕ),
       Function.Injective y → (∀ i, y i ∈ Y) → g (fillTemplate c y) ∉ Y \ Set.range y := by
-  sorry
+  classical
+  obtain ⟨Y, hYM, hY, hfree⟩ := Support.exists_infinite_closedOff
+    (ι := Fin r → Option (Fin (N + 1))) (fun _ => r) (fun c y => g (fillTemplate c y)) hM
+  exact ⟨Y, hYM, hY, fun c y hy hyY => hfree c y hy hyY⟩
 
 /-- Fill the positions outside `P` with fresh points of `Y` avoiding `F`. -/
 theorem exists_dummy_fill {r : ℕ} {Y : Set ℕ} (hY : Y.Infinite) (x : Fin r → ℕ)
@@ -332,7 +357,32 @@ theorem exists_dummy_fill {r : ℕ} {Y : Set ℕ} (hY : Y.Infinite) (x : Fin r �
     (hP : ∀ i, P i → x i ∈ Y) :
     ∃ y : Fin r → ℕ, Function.Injective y ∧ (∀ i, y i ∈ Y) ∧ (∀ i, P i → y i = x i) ∧
       ∀ i, ¬ P i → y i ∉ F ∧ y i ∉ Set.range x := by
-  sorry
+  have hZ : (Y \ (↑F ∪ Set.range x)).Infinite :=
+    hY.diff (F.finite_toSet.union (Set.finite_range x))
+  let e := hZ.natEmbedding _
+  have he : ∀ n, (e n : ℕ) ∈ Y ∧ (e n : ℕ) ∉ F ∧ (e n : ℕ) ∉ Set.range x := by
+    intro n
+    have h := (e n).2
+    simp only [Set.mem_diff, Set.mem_union, Finset.mem_coe, not_or] at h
+    exact ⟨h.1, h.2.1, h.2.2⟩
+  refine ⟨fun i => if P i then x i else (e (i : ℕ) : ℕ), ?_, ?_, ?_, ?_⟩
+  · intro i j hij
+    by_cases hi : P i <;> by_cases hj : P j <;> simp only [hi, hj, if_true, if_false] at hij
+    · exact hx hij
+    · exact ((he j).2.2 ⟨i, hij⟩).elim
+    · exact ((he i).2.2 ⟨j, hij.symm⟩).elim
+    · exact Fin.ext (e.injective (Subtype.ext hij))
+  · intro i
+    by_cases hi : P i
+    · simp only [hi, if_true]
+      exact hP i hi
+    · simp only [hi, if_false]
+      exact (he i).1
+  · intro i hi
+    simp only [hi, if_true]
+  · intro i hi
+    simp only [hi, if_false]
+    exact (he i).2
 
 /-- The anti-closed language of Lemma B.6 for the time-`r` map `g`. -/
 theorem exists_antiClosed {r : ℕ} (hr : 1 ≤ r) (g : (Fin r → ℕ) → ℕ) :
@@ -340,11 +390,87 @@ theorem exists_antiClosed {r : ℕ} (hr : 1 ≤ r) (g : (Fin r → ℕ) → ℕ)
       (∃ q : Fin (r + 1 + 1) → ℕ, Function.Injective q ∧ (∀ i, q i ∈ L) ∧
         ∑ i : Fin (r + 1), q i.castSucc = q (Fin.last _)) ∧
       ∀ x : Fin r → ℕ, Function.Injective x → (∀ i, x i ∈ L) → g x ∉ L \ Set.range x := by
-  sorry
+  classical
+  obtain ⟨N, hN⟩ := seed_exists hr (Fin r → Fin r)
+  obtain ⟨M, hMX, hM, κ, hκ⟩ := exists_homogeneous g N
+  let cut : (Fin r → Option ℕ) → Fin r → Option (Fin (N + 1)) := fun c i => (c i).bind (truncVal N)
+  let W : (Fin r → Option ℕ) → (Fin r → Fin r) → ℕ := fun c σ =>
+    ((κ (cut c) σ).map Fin.val).getD 0
+  obtain ⟨q, hqinj, hqb, hqsum, hqgood⟩ := hN W
+  obtain ⟨Y, hYM, hY, hYfree⟩ := exists_free_tail g N hM
+  have hYN : ∀ v ∈ Y, N < v := fun v hv => hMX (hYM hv)
+  have hqN : ∀ v ∈ Set.range q, v ≤ N := by
+    rintro _ ⟨i, rfl⟩
+    exact (hqb i).2
+  refine ⟨Set.range q ∪ Y, hY.mono Set.subset_union_right, ?_,
+    ⟨q, hqinj, fun i => Or.inl ⟨i, rfl⟩, hqsum⟩, ?_⟩
+  · rintro (⟨i, hi⟩ | h0)
+    · have := (hqb i).1
+      omega
+    · have := hYN 0 h0
+      omega
+  · intro x hx hxL hgxL
+    obtain ⟨hgL, hgx⟩ := hgxL
+    have hxq : ∀ i, x i ≤ N → x i ∈ Set.range q := by
+      intro i hi
+      rcases hxL i with h | h
+      · exact h
+      · exact absurd (hYN _ h) (not_lt.mpr hi)
+    let c' : Fin r → Option ℕ := fun i => if x i ≤ N then some (x i) else none
+    obtain ⟨y, hyinj, hyY, hyeq, hydum⟩ := exists_dummy_fill hY x hx {g x} (fun i => N < x i)
+      (fun i hi => by
+        rcases hxL i with h | h
+        · exact absurd (hqN _ h) (not_le.mpr hi)
+        · exact h)
+    have hfill : fillTemplate (cut c') y = x := by
+      funext i
+      by_cases hi : x i ≤ N
+      · simp [fillTemplate, cut, c', hi, truncVal, Nat.lt_succ_of_le hi]
+      · simp [fillTemplate, cut, c', hi, hyeq i (not_le.mp hi)]
+    rcases hgL with hgq | hgY
+    · obtain ⟨σ, hσ⟩ := hκ (cut c') y hyinj fun i => hYM (hyY i)
+      rw [hfill] at hσ
+      have hgN : g x ≤ N := hqN _ hgq
+      have hW : W c' σ = g x := by
+        simp only [W]
+        rw [← hσ]
+        simp [truncVal, Nat.lt_succ_of_le hgN]
+      have hconst : ∀ p v, c' p = some v → v ∈ Set.range q := by
+        intro p v hp
+        simp only [c'] at hp
+        split_ifs at hp with h
+        cases hp
+        exact hxq p h
+      refine hqgood ⟨c', hconst, σ, by rw [hW]; exact hgq, fun p hp => hgx ⟨p, ?_⟩⟩
+      rw [hW] at hp
+      simp only [c'] at hp
+      split_ifs at hp
+      exact Option.some_injective _ hp
+    · have hfree := hYfree (cut c') y hyinj hyY
+      rw [hfill] at hfree
+      refine hfree ⟨hgY, ?_⟩
+      rintro ⟨i, hi⟩
+      by_cases hPi : N < x i
+      · exact hgx ⟨i, by rw [← hyeq i hPi]; exact hi⟩
+      · exact (hydum i hPi).1 (by rw [hi]; exact Finset.mem_singleton_self _)
 
 /-- Lemma B.6, proved without the canonical Ramsey theorem. -/
 theorem lemma_B_6_core (k : ℕ) (hk : 2 ≤ k) :
     ¬ ActivelyKGeneratable .R (k - 1) (sumClass k) := by
-  sorry
+  obtain ⟨r, rfl⟩ : ∃ r, k = r + 1 := ⟨k - 1, by omega⟩
+  have hr : 1 ≤ r := by omega
+  rintro ⟨G, hG⟩
+  obtain ⟨L, hLinf, hL0, ⟨q, hqinj, hqL, hqsum⟩, hanti⟩ := exists_antiClosed hr (G r)
+  have hLC : L ∈ sumClass (r + 1) := ⟨hLinf, hL0, q, hqinj, hqL, hqsum⟩
+  obtain ⟨x, ⟨hxinj, hxL⟩, hcorr⟩ := hG L hLC
+  obtain ⟨hmem, hfresh⟩ := hcorr r (by omega)
+  have hxL' : ∀ i : Fin r, x i ∈ L := fun i => by
+    rw [← hxL]
+    exact ⟨i, rfl⟩
+  refine hanti (fun i => x i) (hxinj.comp Fin.val_injective) hxL' ⟨hmem, ?_⟩
+  rintro ⟨i, hi⟩
+  apply hfresh
+  rw [Generic.mem_sample_iff]
+  exact ⟨i, i.isLt, hi⟩
 
 end GenLimit.BeyondAdversarialGeneration.Proofs
