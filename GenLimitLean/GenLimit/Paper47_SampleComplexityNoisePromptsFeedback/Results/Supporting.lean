@@ -350,8 +350,8 @@ theorem example_3 :
             quotient (exampleThreeLanguage 1) (exampleThreePrompt n) = exampleThreeBlock n ∧
           (exampleThreeBlock n).ncard = n) ∧
       ¬ PromptedUniformlyGeneratable {exampleThreeLanguage 0, exampleThreeLanguage 1}
-        exampleThreePrompts := by
-  sorry
+        exampleThreePrompts :=
+  Proofs.exampleThree_all
 
 /-! ## Concrete witnesses -/
 
