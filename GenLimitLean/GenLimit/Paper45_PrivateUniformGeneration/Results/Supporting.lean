@@ -1378,6 +1378,37 @@ theorem lemma_C_1 :
       NBDim Examples.omitRowClass = ⊤ := by
   sorry
 
+/-- The languages `B ∪ F` with `G ⊆ F ⊆ A` finite and `F` disjoint from `E`
+shatter Littlestone trees of every depth (proof of Lemma C.2). -/
+theorem finiteExtension_shatters {A B : Set X} (hA : A.Infinite) (hAB : Disjoint A B) :
+    ∀ (m : ℕ) (G E : Set X), G.Finite → E.Finite → G ⊆ A → Disjoint G E →
+      LiRamanTewari.HasShatteredLittlestoneTree
+        {L | ∃ F ⊆ A, F.Finite ∧ G ⊆ F ∧ Disjoint F E ∧ L = B ∪ F} m := by
+  intro m
+  induction m with
+  | zero =>
+    intro G E hG _ hGA hGE
+    exact ⟨.leaf, B ∪ G, G, hGA, hG, subset_rfl, hGE, rfl⟩
+  | succ m ih =>
+    intro G E hG hE hGA hGE
+    obtain ⟨x, hxA, hx⟩ := (hA.diff (hG.union hE)).nonempty
+    rw [Set.mem_union, not_or] at hx
+    obtain ⟨Tl, hTl⟩ := ih G (insert x E) hG (hE.insert x) hGA
+      (Set.disjoint_insert_right.2 ⟨hx.1, hGE⟩)
+    obtain ⟨Tr, hTr⟩ := ih (insert x G) E (hG.insert x) hE (Set.insert_subset hxA hGA)
+      (Set.disjoint_insert_left.2 ⟨hx.2, hGE⟩)
+    refine ⟨.node x Tl Tr, littlestoneShattered_mono ?_ Tl hTl,
+      littlestoneShattered_mono ?_ Tr hTr⟩
+    · rintro _ ⟨F, hFA, hF, hGF, hFE, rfl⟩
+      refine ⟨⟨F, hFA, hF, hGF, Set.disjoint_of_subset_right (Set.subset_insert _ _) hFE, rfl⟩, ?_⟩
+      simp only [Bool.false_eq_true, iff_false, Set.mem_union, not_or]
+      exact ⟨Set.disjoint_left.1 hAB hxA, fun hxF =>
+        Set.disjoint_left.1 hFE hxF (Set.mem_insert _ _)⟩
+    · rintro _ ⟨F, hFA, hF, hGF, hFE, rfl⟩
+      refine ⟨⟨F, hFA, hF, (Set.subset_insert _ _).trans hGF, hFE, rfl⟩, ?_⟩
+      simp only [iff_true]
+      exact Or.inr (hGF (Set.mem_insert _ _))
+
 /-- Lemma C.2: for disjoint countably infinite `A, B, D` covering `X`,
 `C₂ = {B ∪ F : F ⊆ A finite} ∪ {D}` has `CDim = 0`, `NBDim = 1`, infinite
 Littlestone dimension and `(C₂)∞∩ = C₂`. -/
@@ -1389,7 +1420,104 @@ theorem lemma_C_2 [Countable X] {A B D : Set X} (hA : A.Infinite) (hB : B.Infini
       NBDim (Examples.finiteExtensionClass A B D) = 1 ∧
       LiRamanTewari.HasInfiniteLittlestoneDimension (Examples.finiteExtensionClass A B D) ∧
       infClosure (Examples.finiteExtensionClass A B D) = Examples.finiteExtensionClass A B D := by
-  sorry
+  set C := Examples.finiteExtensionClass A B D with hC
+  have hmem : ∀ L, L ∈ C ↔ (∃ F ⊆ A, F.Finite ∧ L = B ∪ F) ∨ L = D := fun L => Iff.rfl
+  have hBC : B ∈ C := (hmem B).2 (Or.inl ⟨∅, Set.empty_subset _, Set.finite_empty, by simp⟩)
+  have hDC : D ∈ C := (hmem D).2 (Or.inr rfl)
+  -- `D` meets no other member
+  have hDdisj : ∀ F ⊆ A, Disjoint (B ∪ F) D := fun F hFA =>
+    Disjoint.union_left hBD (Set.disjoint_of_subset_left hFA hAD)
+  have hU : UUS C := by
+    intro L hL
+    rcases (hmem L).1 hL with ⟨F, -, -, rfl⟩ | rfl
+    · exact hB.mono Set.subset_union_left
+    · exact hDinf
+  have hinter : ⋂₀ C ⊆ ∅ := fun x hx =>
+    Set.disjoint_left.1 hBD (Set.mem_sInter.1 hx B hBC) (Set.mem_sInter.1 hx D hDC)
+  -- nested members
+  have hnest : ∀ L ∈ C, ∀ L' ∈ C, L ⊆ L' → (L' = D → L = D) ∧ (L' ≠ D → B ⊆ L) := by
+    intro L hL L' hL' hLL'
+    rcases (hmem L).1 hL with ⟨F, hFA, -, rfl⟩ | rfl
+    · refine ⟨fun hL'D => ?_, fun _ => Set.subset_union_left⟩
+      subst hL'D
+      obtain ⟨b, hb⟩ := hB.nonempty
+      exact absurd (hLL' (Or.inl hb)) (Set.disjoint_left.1 hBD hb)
+    · refine ⟨fun _ => rfl, fun hL'D => ?_⟩
+      rcases (hmem L').1 hL' with ⟨F', hF'A, -, rfl⟩ | rfl
+      · obtain ⟨d, hd⟩ := hDinf.nonempty
+        exact absurd (hLL' hd) (Set.disjoint_right.1 (hDdisj F' hF'A) hd)
+      · exact absurd rfl hL'D
+  have hclos : infClosure C = C := by
+    refine Set.Subset.antisymm ?_ (subset_infClosure' hU)
+    rintro K ⟨F, hF, ⟨L0, hL0⟩, rfl, hinf⟩
+    by_cases hDF : D ∈ F
+    · have hFD : F = {D} := by
+        refine Set.eq_singleton_iff_unique_mem.2 ⟨hDF, fun L hL => ?_⟩
+        rcases (hmem L).1 (hF hL) with ⟨F', hF'A, -, rfl⟩ | rfl
+        · exfalso
+          refine hinf (Set.finite_empty.subset fun x hx => ?_)
+          exact Set.disjoint_left.1 (hDdisj F' hF'A) (Set.mem_sInter.1 hx _ hL)
+            (Set.mem_sInter.1 hx _ hDF)
+        · rfl
+      rw [hFD, Set.sInter_singleton]
+      exact hDC
+    · have hFB : ∀ L ∈ F, ∃ F' ⊆ A, F'.Finite ∧ L = B ∪ F' := fun L hL =>
+        ((hmem L).1 (hF hL)).resolve_right fun h => hDF (h ▸ hL)
+      obtain ⟨F0, hF0A, hF0, rfl⟩ := hFB L0 hL0
+      refine (hmem _).2 (Or.inl ⟨⋂₀ F ∩ A, Set.inter_subset_right,
+        (hF0.subset fun x hx => ?_), ?_⟩)
+      · rcases Set.mem_sInter.1 hx.1 _ hL0 with h | h
+        · exact absurd h (Set.disjoint_left.1 hAB hx.2)
+        · exact h
+      · ext x
+        constructor
+        · intro hx
+          rcases Set.mem_sInter.1 hx _ hL0 with h | h
+          · exact Or.inl h
+          · exact Or.inr ⟨hx, hF0A h⟩
+        · rintro (h | h)
+          · exact Set.mem_sInter.2 fun L hL => by
+              obtain ⟨F', -, -, rfl⟩ := hFB L hL
+              exact Or.inl h
+          · exact h.1
+  refine ⟨⟨fun S hS ⟨L, hL, hSL⟩ => ?_, Or.inl rfl⟩, Set.finite_empty.subset hinter, ?_, ?_,
+    hclos⟩
+  · -- closure dimension `0`
+    obtain ⟨s, hs⟩ := Finset.card_pos.1 hS
+    by_cases hSD : (↑S : Set X) ⊆ D
+    · refine hDinf.mono fun x hx L' hL' => ?_
+      rcases (hmem L').1 hL'.1 with ⟨F', hF'A, -, rfl⟩ | rfl
+      · exact absurd (hL'.2 hs) (Set.disjoint_right.1 (hDdisj F' hF'A) (hSD hs))
+      · exact hx
+    · refine hB.mono fun x hx L' hL' => ?_
+      rcases (hmem L').1 hL'.1 with ⟨F', -, -, rfl⟩ | rfl
+      · exact Or.inl hx
+      · exact absurd hL'.2 hSD
+  · -- `NBDim = 1`
+    refine le_antisymm ?_ (one_le_NBDimK ⟨B, hBC⟩ hU ⊤)
+    rw [NBDim, NBDimK_le_iff]
+    intro d T hT
+    rcases d with _ | _ | d
+    · exact hT.elim
+    · rfl
+    · exfalso
+      obtain ⟨hl, ⟨i0⟩, -, hsub, hfin, hch⟩ := hT
+      rw [hclos] at hl
+      have hchC : ∀ i, (T.child i).label ∈ C := fun i => hclos ▸ (hch i).label_mem
+      by_cases hTD : T.label = D
+      · have : ∀ i, (T.child i).label = D := fun i =>
+          (hnest _ (hchC i) _ hl (hsub i)).1 hTD
+        refine hDinf (hfin.subset fun x hx => Set.mem_iInter.2 fun i => ?_)
+        rw [this i]; exact hx
+      · refine hB (hfin.subset fun x hx => Set.mem_iInter.2 fun i => ?_)
+        exact (hnest _ (hchC i) _ hl (hsub i)).2 hTD hx
+  · -- infinite Littlestone dimension
+    intro m
+    obtain ⟨T, hT⟩ := finiteExtension_shatters hA hAB m ∅ ∅ Set.finite_empty Set.finite_empty
+      (Set.empty_subset _) (Set.disjoint_empty _)
+    refine ⟨T, littlestoneShattered_mono ?_ T hT⟩
+    rintro _ ⟨F, hFA, hF, -, -, rfl⟩
+    exact (hmem _).2 (Or.inl ⟨F, hFA, hF, rfl⟩)
 
 /-! ## Appendix D: Helly number versus nested branching dimension -/
 

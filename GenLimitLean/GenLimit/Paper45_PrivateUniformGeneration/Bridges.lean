@@ -130,9 +130,61 @@ theorem private_not_imp_littlestone :
     ∃ (Y : Type) (_ : Countable Y) (C : LanguageClass Y), C.Nonempty ∧ UUS C ∧
       PrivatelyUniformlyGeneratable C ∧
       LiRamanTewari.HasInfiniteLittlestoneDimension (infClosure C) := by
-  sorry
+  let R : ℕ → Set ℕ := fun r => {n | n % 3 = r}
+  have hR : ∀ r, r < 3 → (R r).Infinite := fun r hr =>
+    Set.infinite_of_injective_forall_mem (f := fun k : ℕ => 3 * k + r)
+      (fun a b h => by simp only at h; omega) fun k => by
+        show (3 * k + r) % 3 = r
+        omega
+  have hdisj : ∀ r r', r ≠ r' → Disjoint (R r) (R r') := fun r r' h =>
+    Set.disjoint_left.2 fun n h1 h2 => h (h1.symm.trans h2)
+  have hcover : R 0 ∪ R 1 ∪ R 2 = Set.univ := by
+    ext n
+    simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_univ, iff_true, R]
+    omega
+  obtain ⟨hCD, -, hNB, hL, hclos⟩ := Results.lemma_C_2 (hR 0 (by norm_num)) (hR 1 (by norm_num))
+    (hR 2 (by norm_num)) (hdisj 0 1 (by norm_num)) (hdisj 0 2 (by norm_num))
+    (hdisj 1 2 (by norm_num)) hcover
+  set C := Examples.finiteExtensionClass (R 0) (R 1) (R 2)
+  have hU : UUS C := by
+    rintro L (⟨F, -, -, rfl⟩ | hL)
+    · exact (hR 1 (by norm_num)).mono Set.subset_union_left
+    · rw [Set.mem_singleton_iff.1 hL]; exact hR 2 (by norm_num)
+  have hne : C.Nonempty := ⟨R 2, Or.inr rfl⟩
+  refine ⟨ℕ, inferInstance, C, hne, hU,
+    Results.theorem_1_1_mpr hne hU ⟨⟨0, hCD⟩, by rw [hNB]; exact ENat.one_ne_top⟩, ?_⟩
+  rw [hclos]
+  exact hL
 
 /-! ## P24: discrete privacy on ordered samples -/
+
+/-- Splitting `List.ofFn w` at a coordinate `j` where `w` may differ from `u`. -/
+theorem ofFn_eq_split {Z : Type*} {n : ℕ} (u w : Fin n → Z) (j : Fin n)
+    (hw : ∀ i, i ≠ j → w i = u i) :
+    List.ofFn w = (List.ofFn u).take j ++ w j :: (List.ofFn u).drop (j + 1) := by
+  have htake : (List.ofFn w).take j = (List.ofFn u).take j := by
+    apply List.ext_getElem (by simp)
+    intro i h1 h2
+    simp only [List.getElem_take, List.getElem_ofFn]
+    apply hw
+    intro h
+    simp only [List.length_take, List.length_ofFn] at h1
+    rw [Fin.ext_iff] at h
+    simp only at h
+    omega
+  have hdrop : (List.ofFn w).drop (j + 1) = (List.ofFn u).drop (j + 1) := by
+    apply List.ext_getElem (by simp)
+    intro i h1 h2
+    simp only [List.getElem_drop, List.getElem_ofFn]
+    apply hw
+    intro h
+    rw [Fin.ext_iff] at h
+    simp only at h
+    omega
+  rw [← htake, ← hdrop]
+  conv_lhs => rw [← List.take_append_drop j (List.ofFn w)]
+  rw [List.drop_eq_getElem_cons (by simp)]
+  simp
 
 /-- P24's approximate privacy `PrivateAt ε δ n` for a PMF-valued algorithm on
 lists is the library's replacement privacy on `Fin n`-indexed datasets, for a
@@ -143,7 +195,52 @@ theorem privateAt_iff_differentiallyPrivate {Z Y : Type*} [MeasurableSpace Y]
     PriceOfPrivacy.PrivateAt ε δ n A ↔
       Privacy.DifferentiallyPrivate ε (ENNReal.ofReal δ)
         (fun S : Fin n → Z => (A (List.ofFn S)).toMeasure) := by
-  sorry
+  have hmeas : ∀ (p : PMF Y) (E : Set Y), p.toMeasure E = p.toOuterMeasure E := fun p E =>
+    p.toMeasure_apply_eq_toOuterMeasure_apply (DiscreteMeasurableSpace.forall_measurableSet E)
+  have key : ∀ (p p' : PMF Y) (E : Set Y),
+      DiscreteIID.probability p E ≤ Real.exp ε * DiscreteIID.probability p' E + δ ↔
+      p.toMeasure E ≤ ENNReal.ofReal (Real.exp ε) * p'.toMeasure E + ENNReal.ofReal δ := by
+    intro p p' E
+    have h1 : p.toOuterMeasure E ≠ ⊤ := by rw [← hmeas]; exact measure_ne_top _ _
+    have h2 : p'.toOuterMeasure E ≠ ⊤ := by rw [← hmeas]; exact measure_ne_top _ _
+    have e1 : p.toMeasure E = ENNReal.ofReal (DiscreteIID.probability p E) := by
+      rw [hmeas, DiscreteIID.probability, ENNReal.ofReal_toReal h1]
+    have e2 : p'.toMeasure E = ENNReal.ofReal (DiscreteIID.probability p' E) := by
+      rw [hmeas, DiscreteIID.probability, ENNReal.ofReal_toReal h2]
+    have hnn : 0 ≤ DiscreteIID.probability p' E := ENNReal.toReal_nonneg
+    rw [e1, e2, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
+      ← ENNReal.ofReal_add (mul_nonneg (Real.exp_pos _).le hnn) hδ,
+      ENNReal.ofReal_le_ofReal_iff (add_nonneg (mul_nonneg (Real.exp_pos _).le hnn) hδ)]
+  constructor
+  · rintro h u v ⟨j, hj⟩ E -
+    have hu := ofFn_eq_split u u j fun _ _ => rfl
+    have hv := ofFn_eq_split u v j fun i hi => (hj i hi).symm
+    simp only
+    rw [hu, hv]
+    exact (key _ _ E).1 (h _ _ _ _ (by simp; omega) E)
+  · intro h pre x y post hlen F
+    subst hlen
+    let u : Fin (pre.length + post.length + 1) → Z := fun i =>
+      (pre ++ x :: post)[i.val]'(by simp; omega)
+    let v : Fin (pre.length + post.length + 1) → Z := fun i =>
+      (pre ++ y :: post)[i.val]'(by simp; omega)
+    have hu : List.ofFn u = pre ++ x :: post :=
+      List.ext_getElem (by simp; omega) fun i h1 h2 => by rw [List.getElem_ofFn]
+    have hv : List.ofFn v = pre ++ y :: post :=
+      List.ext_getElem (by simp; omega) fun i h1 h2 => by rw [List.getElem_ofFn]
+    have hnb : Privacy.Neighbors u v := by
+      refine ⟨⟨pre.length, by omega⟩, fun i hi => ?_⟩
+      have hi' : i.val ≠ pre.length := fun h => hi (Fin.ext h)
+      simp only [u, v, List.getElem_append]
+      split_ifs with h
+      · rfl
+      · rw [List.getElem_cons, List.getElem_cons]
+        split_ifs with h'
+        · omega
+        · rfl
+    have := h u v hnb F (DiscreteMeasurableSpace.forall_measurableSet F)
+    simp only [hu, hv] at this
+    exact (key _ _ F).2 this
 
 /-! ## P25: closure bounds and finite collections -/
 
