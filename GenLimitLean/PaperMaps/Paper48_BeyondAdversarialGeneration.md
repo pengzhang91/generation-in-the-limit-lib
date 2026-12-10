@@ -2,7 +2,7 @@
 
 Debmalya Panigrahi, Fan Wei and Ian Zhang. [arXiv:2612.00881v1](https://arxiv.org/abs/2612.00881v1) (1 December 2026, cs.DS). The library registers this paper as P48 [PWZ 26b]. It introduces two models of language generation in the limit besides the adversarial one: in **active** generation the enumeration of the target is chosen in favour of the generator, and in **neutral** generation it is induced by a fixed global ordering of the universe. It proves the hierarchy `Adv_NR = Adv_R ⊊ Neu_NR ⊊ Neu_R ⊊ Act_NR ⊊ Act_R = All`, with and without repeated outputs, and strict active and neutral `k`-generation hierarchies.
 
-Every numbered theorem, corollary and definition is proved, and so are Lemmas 3.3, 3.10 and B.4–B.6. Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` ([`Audit.lean`](../GenLimit/Paper48_BeyondAdversarialGeneration/Audit.lean)). Two cited theorems are proved in the library rather than assumed: the infinite hypergraph Ramsey theorem (Theorem B.3) and the Erdős–Hajnal free-set theorem. The third, the Erdős–Rado canonical Ramsey theorem (Theorem B.8), is not proved. It is the proposition `ErdosRado1950`, and the frozen statements of Lemma B.6 and Theorem B.1 still take it as a hypothesis. Their proofs do not use it: Lemma B.6 is proved without it as `Proofs.lemma_B_6_core`. Whether to drop the unused hypothesis from the frozen statements is the user's decision (see Level 1 decision 3). No printed statement is false.
+Every numbered theorem, corollary and definition is proved, and so are Lemmas 3.3, 3.10 and B.4–B.6. Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` ([`Audit.lean`](../GenLimit/Paper48_BeyondAdversarialGeneration/Audit.lean)). Two cited theorems are proved in the library rather than assumed: the infinite hypergraph Ramsey theorem (Theorem B.3) and the Erdős–Hajnal free-set theorem. The third, the Erdős–Rado canonical Ramsey theorem (Theorem B.8), is not proved; it is the proposition `ErdosRado1950`, and no Lean result uses it: Lemma B.6 and Theorem B.1 are proved without it (`Proofs.lemma_B_6_core`), and their statements take no hypothesis for it. No printed statement is false.
 
 From GenLimitLean, build this development with
 
@@ -63,12 +63,12 @@ The 40 numbered items, as formalized (F), cited and not proved (C) or not stated
 | Theorem 4.2 | 20 | F | `theorem_4_2`; `theorem_4_2_witness` (Supporting) | witness on `ℕ × Finset ℕ`, transported to `ℕ` |
 | Theorem 5.1 | 21 | F | `theorem_5_1`; `theorem_5_1_witness` (Supporting) | natural order |
 | Theorem 5.2 | 21 | F | `theorem_5_2`; `theorem_5_2_witness` (Supporting) | natural order |
-| Theorem B.1 | 26 | F | `lemma_B_5` and `Proofs.lemma_B_6_core`; `theorem_B_1` (Supporting) | unconditional through `lemma_B_6_core`; the frozen `theorem_B_1` takes the unused `hER : ErdosRado1950` |
+| Theorem B.1 | 26 | F | `theorem_B_1` (Supporting), from `lemma_B_5` and `lemma_B_6` | unconditional: Lemma B.6 is proved without Theorem B.8 |
 | Theorem B.2 | 26 | F | `theorem_B_2` (Supporting) | names the witness, all infinite subsets of `ℕ` |
 | Theorem B.3 | 27 | F | `theorem_B_3` (Supporting); `Support.infiniteRamsey` | [Ram30], proved |
 | Lemma B.4 | 28 | F | `lemma_B_4` (Supporting) | `[Countable α] [Infinite α]`, `1 ≤ k` |
 | Lemma B.5 | 28 | F | `lemma_B_5` (Supporting) | proved from Lemma B.4 |
-| Lemma B.6 | 28–33 | F | `Proofs.lemma_B_6_core`; `lemma_B_6` (Supporting) | proved without Theorem B.8; the frozen `lemma_B_6` takes the unused `hER : ErdosRado1950` |
+| Lemma B.6 | 28–33 | F | `lemma_B_6` (Supporting), proof `Proofs.lemma_B_6_core` | proved without Theorem B.8 |
 | Claim B.7 | 29 | N | none (`Proofs.exists_antiClosed` replaces it) | a step inside the proof of Lemma B.6 |
 | Theorem B.8 | 30 | C | `ErdosRado1950`, `IsCanonicalOn` (Examples) | [ER50, Theorem I], cited and not proved; used by no Lean proof |
 | Lemma B.9 | 30 | N | none (`Proofs.exists_homogeneous` replaces it) | a step inside the proof of Lemma B.6 |
@@ -99,9 +99,9 @@ The user accepted the four recommended answers of the step-2 review. The stateme
 
 1. **`[Infinite α]` stays where it was added**: `theorem_3_1`, the last conjunct of `theorem_1_1`, `lemma_B_4` and `countable_activelyOneGeneratable_NR`. It is the paper's countably infinite universe.
 2. **Infinite hypergraph Ramsey (Theorem B.3) and the Erdős–Hajnal free-set theorem are proved, not assumed.** The general results are in [`Support/InfiniteRamsey.lean`](../GenLimit/Support/InfiniteRamsey.lean) (`infiniteRamsey_nat`, `infiniteRamsey`) and [`Support/FreeSets.lean`](../GenLimit/Support/FreeSets.lean) (`exists_infinite_freeSet_nat`, `exists_infinite_freeSet`, and the general Lemma 3.3: `exists_infinite_closedOff_one`, `exists_infinite_closedOff`). The paper-facing `theorem_B_3`, `erdos_hajnal_free_set` and `lemma_3_3` are one-line applications. `erdos_hajnal_free_set` and `lemma_3_3` keep the hypotheses `1 ≤ a`, `1 ≤ b` and `1 ≤ r i` of the printed statements, which the proofs do not use.
-3. **Erdős–Rado (Theorem B.8) is the named proposition `ErdosRado1950`** (in `Examples.lean`, next to `IsCanonicalOn`), with the source in its docstring. Only `lemma_B_6` and `theorem_B_1` take it, as their first argument `hER`.
+3. **Erdős–Rado (Theorem B.8) is the named proposition `ErdosRado1950`** (in `Examples.lean`, next to `IsCanonicalOn`), with the source in its docstring. At Level 1, `lemma_B_6` and `theorem_B_1` took it as their first argument `hER`.
    - After the decision, step 3 proved Lemma B.6 **without** it: `Proofs.lemma_B_6_core : ∀ k ≥ 2, ¬ ActivelyKGeneratable .R (k - 1) (sumClass k)` uses one finite-colour infinite Ramsey theorem, Lemma 3.3 and the counting of Lemma B.10 (see Proof files). `lemma_B_6` and `theorem_B_1` are proved through it.
-   - **The frozen statements still carry the unused hypothesis `hER : ErdosRado1950`, pending the user's decision** whether to drop it. The claim cards of Lemma B.6 and Theorem B.1 link `lemma_B_6_core` and are full and unconditional. The card of Theorem B.8 itself has none coverage: the cited general theorem is not proved.
+   - **The user approved dropping the unused hypothesis `hER : ErdosRado1950` (10 December 2026)**, so `lemma_B_6` and `theorem_B_1` now state the printed results with no cited hypothesis. The card of Theorem B.8 itself has none coverage: the cited general theorem is not proved.
    - `lemma_B_6_core` is linked with the role `formalizes`: it states the printed lemma exactly. It is stronger than the frozen `lemma_B_6`, which is linked as `formalizes-weaker-result`, but not stronger than the paper.
 4. **The strictness conjunct `Act_NR ≠ Act_R` of `theorem_1_1`** reads `∃ C, UUS C ∧ ActivelyGeneratable .R C ∧ ¬ ActivelyGeneratable .NR C`, so that each strictness conjunct carries both sides.
 
@@ -199,7 +199,7 @@ The statements are unchanged; these are differences between the Lean constructio
 | --- | --- | --- |
 | Infinite hypergraph Ramsey theorem (Frank P. Ramsey 1930, Theorem A) | Theorem B.3; Theorem B.2 | **proved**: `Support.infiniteRamsey`, `theorem_B_3` |
 | Erdős–Hajnal free-set theorem (Paul Erdős and András Hajnal 1958, Theorem 10) | proof of Lemma 3.3 | **proved**: `Support.exists_infinite_freeSet`, `erdos_hajnal_free_set` |
-| Erdős–Rado canonical Ramsey theorem (Paul Erdős and Richard Rado 1950, Theorem I) | Theorem B.8, proof of Lemma B.6 | **cited, not proved**: the proposition `ErdosRado1950`, a hypothesis of the frozen `lemma_B_6` and `theorem_B_1` and unused by their proofs; Lemma B.6 is proved without it |
+| Erdős–Rado canonical Ramsey theorem (Paul Erdős and Richard Rado 1950, Theorem I) | Theorem B.8, proof of Lemma B.6 | **cited, not proved**: the proposition `ErdosRado1950`, a hypothesis of no Lean result; Lemma B.6 is proved without it |
 | Steve Hanneke, Amin Karbasi, Anay Mehrotra and Grigoris Velegkas [HKMV25] (P10): a union that is not generatable in the limit | Theorem 3.8 | reused from the library (`p10_union_not_adversariallyGeneratable`) |
 | Moses Charikar and Chirag Pabbaraju [CP24] (P04): countable collections without repetition | Theorem 5.2 | reused from the library (`countable_adversariallyGeneratable_NR`) |
 

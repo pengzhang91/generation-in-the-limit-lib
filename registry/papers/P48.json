@@ -37,17 +37,17 @@
     ],
     "formalization_scope": {
       "coverage": "partial",
-      "summary": "Every numbered theorem, corollary and definition, and Lemmas 3.3, 3.10 and B.4–B.6, is proved, together with four unnumbered claims (the Erdős–Hajnal free-set theorem, finite unions, the converse of Lemma B.4 and the remark after Theorem C.2). The infinite hypergraph Ramsey theorem (B.3) and the Erdős–Hajnal theorem are proved in GenLimit.Support. Lemma B.6 and Theorem B.1 are proved without the cited Erdős–Rado theorem (Proofs.lemma_B_6_core); the frozen Results.lemma_B_6 and Results.theorem_B_1 still take it as the unused hypothesis ErdosRado1950. Not formalized: the Erdős–Rado theorem itself (B.8, cited) and the proof-internal Claim B.7 and Lemmas B.9–B.11.",
+      "summary": "Every numbered theorem, corollary and definition, and Lemmas 3.3, 3.10 and B.4–B.6, is proved, together with four unnumbered claims (the Erdős–Hajnal free-set theorem, finite unions, the converse of Lemma B.4 and the remark after Theorem C.2). The infinite hypergraph Ramsey theorem (B.3) and the Erdős–Hajnal theorem are proved in GenLimit.Support. Lemma B.6 and Theorem B.1 are proved without the cited Erdős–Rado theorem (Proofs.lemma_B_6_core), so their statements take no hypothesis for it. Not formalized: the Erdős–Rado theorem itself (B.8, cited) and the proof-internal Claim B.7 and Lemmas B.9–B.11.",
       "specializations": [
         "The universe is a type α; [Countable α] is added where the proofs use countability (Theorems 3.1, 3.9, C.2, Lemma B.4, Adv ⊆ Act) and [Infinite α] where the paper's countably infinite universe is needed for a generator to exist (Theorem 3.1, Act_R = All in Theorem 1.1, Lemma B.4, the remark after C.2; Level 1 decision 1). Separations are stated over Lean's ℕ, which contains 0; witnesses avoid 0 where the arithmetic needs positive integers.",
         "Enumerations are injective (P38's HallucinationRates.Enumeration). Lean time t is the paper's time t; Lean generators also have an output on the empty history, which no statement uses. k = 0 appears only inside ∀ k, ¬ …, where it follows from k = 1.",
         "A global ordering is GlobalOrder α := α ↪ ℕ (order type ω). Neutral inclusions hold for every ordering; Theorem 3.8 and the Adv_R ⊊ Neu_NR and Neu_R ⊊ Act_NR witnesses of Theorem 1.1 hold for every ordering (stronger than printed for 3.8); Theorems 3.5, 5.1, 5.2 and Neu_NR ⊊ Neu_R use the natural order of ℕ.",
         "Witnesses on other universes are transported to ℕ: Theorem 3.5 codes the paper's strings by their rank (hashCode), Theorem 3.8 uses P10's witness on ℤ, Theorem 4.1 lives on Finset ℕ (equation (9) with a card = k premise) and Theorem 4.2 on ℕ × Finset ℕ.",
         "Theorem C.2 takes an ℕ-indexed family with semantic success. Appendix D (Definition D.1, Theorems D.2 and D.3) is stated on ℕ with the natural order; Theorem D.3 adds 1 ≤ k.",
-        "Unused hypotheses kept in frozen statements: 1 ≤ a and 1 ≤ b in erdos_hajnal_free_set, 1 ≤ r i in lemma_3_3, C.Nonempty in Theorem 4.1, hER : ErdosRado1950 in lemma_B_6 and theorem_B_1."
+        "Unused hypotheses kept in frozen statements: 1 ≤ a and 1 ≤ b in erdos_hajnal_free_set, 1 ≤ r i in lemma_3_3 and C.Nonempty in Theorem 4.1. The hypothesis hER : ErdosRado1950 frozen at Level 1 in lemma_B_6 and theorem_B_1 was dropped with the user's approval (2026-12-10), since no proof uses it."
       ],
       "gaps": [
-        "The Erdős–Rado canonical Ramsey theorem (Theorem B.8, [ER50, Theorem I]) is not proved: it is the proposition ErdosRado1950, taken by the frozen Results.lemma_B_6 and Results.theorem_B_1 and unused by their proofs. Whether to drop the hypothesis is the user's decision.",
+        "The Erdős–Rado canonical Ramsey theorem (Theorem B.8, [ER50, Theorem I]) is not proved: it is the proposition ErdosRado1950, which no Lean result uses, since Lemma B.6 is proved without it.",
         "Claim B.7 and Lemmas B.9–B.11 are steps inside the paper's proof of Lemma B.6 and are not stated; the Lean proof uses different steps (exists_homogeneous, seed_exists, exists_free_tail, exists_antiClosed).",
         "The remark that Theorem 3.4 is the strongest possible statement (p. 10) is informal and not stated.",
         "No human correspondence audit has been recorded."
@@ -2552,7 +2552,7 @@
         "coverage": "full",
         "disposition": "maintained",
         "reason_codes": [],
-        "notes": "Unconditional through Lemma B.5 and Proofs.lemma_B_6_core, which does not use the Erdős–Rado theorem. The frozen Results.theorem_B_1 still takes hER : ErdosRado1950, which its proof does not use; whether to drop it is the user's decision.",
+        "notes": "Unconditional: Results.theorem_B_1 combines Lemma B.5 and Lemma B.6, and Lemma B.6 is proved without the Erdős–Rado theorem (Proofs.lemma_B_6_core). The hypothesis hER : ErdosRado1950 frozen at Level 1 was dropped with the user's approval (2026-12-10).",
         "components": [
           {
             "id": "upper-bound",
@@ -2585,8 +2585,8 @@
           "notes": "The upper bound: ActivelyKGeneratable .R k (sumClass k)."
         },
         {
-          "declaration": "GenLimit.BeyondAdversarialGeneration.Proofs.lemma_B_6_core",
-          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.AppendixBProof",
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.lemma_B_6",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
           "role": "formalizes",
           "source_editions": [
             "arxiv-2612-00881-v1"
@@ -2595,18 +2595,21 @@
           "covers_components": [
             "lower-bound"
           ],
-          "notes": "The lower bound with no cited hypothesis: ∀ k ≥ 2, ¬ ActivelyKGeneratable .R (k − 1) (sumClass k)."
+          "notes": "The lower bound: ∀ k ≥ 2, ¬ ActivelyKGeneratable .R (k − 1) (sumClass k)."
         },
         {
           "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_B_1",
           "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
-          "role": "formalizes-weaker-result",
+          "role": "formalizes",
           "source_editions": [
             "arxiv-2612-00881-v1"
           ],
-          "source_relationship": "weakened-special-case",
-          "covers_components": [],
-          "notes": "The frozen statement: UUS (sumClass k) ∧ upper bound ∧ lower bound, under the hypothesis hER : ErdosRado1950, which the proof does not use."
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "upper-bound",
+            "lower-bound"
+          ],
+          "notes": "UUS (sumClass k) ∧ ActivelyKGeneratable .R k (sumClass k) ∧ ¬ ActivelyKGeneratable .R (k − 1) (sumClass k), for k ≥ 2."
         },
         {
           "declaration": "GenLimit.BeyondAdversarialGeneration.sumClass",
@@ -3027,10 +3030,21 @@
         "coverage": "full",
         "disposition": "maintained",
         "reason_codes": [],
-        "notes": "Proved unconditionally: Proofs.lemma_B_6_core uses one finite-colour infinite Ramsey theorem over all templates (in place of B.8 and B.9), Lemma 3.3 for the tail (in place of B.11) and the counting of Lemma B.10 (seed_exists). The frozen Results.lemma_B_6 still takes hER : ErdosRado1950 (Level 1 decision 3); its proof is lemma_B_6_core and does not use the hypothesis. Whether to drop the hypothesis from the frozen statements is the user's decision.",
+        "notes": "Proved unconditionally: Results.lemma_B_6 is Proofs.lemma_B_6_core, which uses one finite-colour infinite Ramsey theorem over all templates (in place of B.8 and B.9), Lemma 3.3 for the tail (in place of B.11) and the counting of Lemma B.10 (seed_exists). The hypothesis hER : ErdosRado1950 frozen at Level 1 (decision 3) was dropped with the user's approval (2026-12-10), since the proof does not use it.",
         "components": []
       },
       "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.lemma_B_6",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∀ k ≥ 2, ¬ ActivelyKGeneratable .R (k − 1) (sumClass k): the printed lemma, with no cited hypothesis."
+        },
         {
           "declaration": "GenLimit.BeyondAdversarialGeneration.Proofs.lemma_B_6_core",
           "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.AppendixBProof",
@@ -3040,18 +3054,7 @@
           ],
           "source_relationship": "faithful-equivalent",
           "covers_components": [],
-          "notes": "∀ k ≥ 2, ¬ ActivelyKGeneratable .R (k − 1) (sumClass k), with no cited hypothesis. It is stronger than the frozen Results.lemma_B_6 and states the printed lemma exactly."
-        },
-        {
-          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.lemma_B_6",
-          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
-          "role": "formalizes-weaker-result",
-          "source_editions": [
-            "arxiv-2612-00881-v1"
-          ],
-          "source_relationship": "weakened-special-case",
-          "covers_components": [],
-          "notes": "The frozen statement: the same conclusion under hER : ErdosRado1950, which the proof does not use."
+          "notes": "The same statement, proved in Proofs.AppendixBProof; Results.lemma_B_6 is this term."
         },
         {
           "declaration": "GenLimit.BeyondAdversarialGeneration.Proofs.exists_antiClosed",
@@ -3175,7 +3178,7 @@
         "reason_codes": [
           "cited-external-result"
         ],
-        "notes": "Not proved: the cited general theorem is not formalized. It is the named proposition ErdosRado1950 (Examples.lean, for V ⊆ ℕ with the natural order, the only case used), which the frozen Results.lemma_B_6 and Results.theorem_B_1 take as a hypothesis (Level 1 decision 3). Their proofs do not use it: Lemma B.6 is proved without it (Proofs.lemma_B_6_core), so no Lean result depends on this cited theorem.",
+        "notes": "Not proved: the cited general theorem is not formalized. It is the named proposition ErdosRado1950 (Examples.lean, for V ⊆ ℕ with the natural order, the only case the paper uses). No Lean result depends on it: Lemma B.6 is proved without it (Proofs.lemma_B_6_core). Results.lemma_B_6 and Results.theorem_B_1 took it as a hypothesis at Level 1 (decision 3); the user approved dropping it (2026-12-10).",
         "components": []
       },
       "lean_links": [
@@ -3188,7 +3191,7 @@
           ],
           "source_relationship": "faithful-specialization",
           "covers_components": [],
-          "notes": "The printed statement for V ⊆ ℕ as a Prop, not proved; taken by the frozen lemma_B_6 and theorem_B_1 and unused by their proofs."
+          "notes": "The printed statement for V ⊆ ℕ as a Prop; not proved and not used by any Lean proof."
         },
         {
           "declaration": "GenLimit.BeyondAdversarialGeneration.IsCanonicalOn",

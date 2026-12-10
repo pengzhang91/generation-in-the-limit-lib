@@ -10,9 +10,8 @@ added under `GenLimit.Support` (`InfiniteRamsey`, `FreeSets`,
 uses only the standard logical axioms `propext`, `Classical.choice` and
 `Quot.sound`; no declaration in those namespaces is postulated. The cited
 Erdős–Rado canonical Ramsey theorem is a definition of a proposition
-(`ErdosRado1950`). The frozen `Results.lemma_B_6` and `Results.theorem_B_1`
-take it as a hypothesis, and their proofs do not use it
-(`Proofs.lemma_B_6_core` has no such hypothesis).
+(`ErdosRado1950`), which no theorem takes as a hypothesis: Lemma B.6 and
+Theorem B.1 are proved without it.
 
 The Support files use the flat namespace `GenLimit.Support`, so their
 declarations are listed by name.

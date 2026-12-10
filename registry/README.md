@@ -8,9 +8,8 @@ realization, a counterexample, a correction, or no Lean counterpart at all.
 The current `0.2.0` registry covers all 38 paper umbrellas imported by
 `GenLimit.lean`. P43 has an identity card and a theorem-by-theorem PaperMap.
 P48 has a claim card for each of its numbered items and its cited results.
-Lemma B.6 and Theorem B.1 are linked to `Proofs.lemma_B_6_core`, which does
-not use the cited Erdős–Rado theorem; the frozen statements still take it as
-an unused hypothesis, and the Erdős–Rado card itself has none coverage.
+Lemma B.6 and Theorem B.1 are proved without the cited Erdős–Rado theorem,
+whose card has none coverage.
 The other papers have claim inventories for their declared scopes.
 [`registry.json`](registry.json) declares `umbrella-complete`, and CI enforces
 exact agreement with those imports.

@@ -376,18 +376,17 @@ theorem lemma_B_5 (k : ℕ) (hk : 2 ≤ k) : ActivelyKGeneratable .R k (sumClass
   Proofs.lemma_B_5_proof k hk
 
 /-- Lemma B.6 (p. 28): `C_k` is not actively `(k - 1)`-generatable. The
-paper's proof uses the Erdős–Rado canonical Ramsey theorem (B.8), taken here
-as the hypothesis `ErdosRado1950`. -/
-theorem lemma_B_6 (hER : ErdosRado1950) (k : ℕ) (hk : 2 ≤ k) :
+paper's proof uses the Erdős–Rado canonical Ramsey theorem (B.8); the Lean
+proof does not. -/
+theorem lemma_B_6 (k : ℕ) (hk : 2 ≤ k) :
     ¬ ActivelyKGeneratable .R (k - 1) (sumClass k) :=
-  Proofs.lemma_B_6_proof hER k hk
+  Proofs.lemma_B_6_proof k hk
 
-/-- Theorem B.1 (p. 26), assuming the Erdős–Rado canonical Ramsey theorem
-(`ErdosRado1950`) through Lemma B.6. -/
-theorem theorem_B_1 (hER : ErdosRado1950) (k : ℕ) (hk : 2 ≤ k) :
+/-- Theorem B.1 (p. 26). -/
+theorem theorem_B_1 (k : ℕ) (hk : 2 ≤ k) :
     Generic.UUS (sumClass k) ∧ ActivelyKGeneratable .R k (sumClass k) ∧
       ¬ ActivelyKGeneratable .R (k - 1) (sumClass k) :=
-  ⟨fun _ hL => hL.1, lemma_B_5 k hk, lemma_B_6 hER k hk⟩
+  ⟨fun _ hL => hL.1, lemma_B_5 k hk, lemma_B_6 k hk⟩
 
 /-! ## Appendix C -/
 
