@@ -296,4 +296,404 @@ theorem parityProfile_size (n : ℕ) (b : Bool) : (parityProfile n b).size = 7 *
     List.length_finRange]
   ring
 
+/-! ## Audit probes (step 5)
+
+Adopted from the independent audit; see the PaperMap's Probes section. -/
+
+section AuditProbes
+
+open scoped Classical
+open GenLimit.ComplexityBarriers
+
+/-! ## Probe 1: time 0 for outputs -/
+
+section TimeZero
+
+variable {α : Type*}
+
+/-- Definition 13 read with paper times `t* ≥ 1` only (no output on the
+empty history is ever checked). -/
+def NoisyMGeneratableFromOne (C : Generic.LanguageClass α) (k m : ℕ) : Prop :=
+  ∃ G : Generic.Generator α, ∀ L ∈ C, ∀ stream : Generic.Stream α,
+    Generic.OccurrenceContaminatedPresentationAtMost stream L k →
+      ∀ t, 1 ≤ t → (Generic.sample stream t).card = m →
+        ∀ s, t ≤ s → Generic.CorrectAt G L stream s
+
+theorem sample_card_pos (stream : Generic.Stream α) {t : ℕ} (ht : 1 ≤ t) :
+    0 < (Generic.sample stream t).card :=
+  Finset.card_pos.mpr ⟨stream 0, Generic.mem_sample_iff.mpr ⟨0, by omega, rfl⟩⟩
+
+theorem sample_card_zero (stream : Generic.Stream α) :
+    (Generic.sample stream 0).card = 0 := by
+  rw [Finset.card_eq_zero]
+  ext x
+  simp [Generic.mem_sample_iff]
+
+/-- Probe 1a: for `m ≥ 1` the two readings coincide. -/
+theorem noisy_fromOne_iff {C : Generic.LanguageClass α} {k m : ℕ} (hm : 1 ≤ m) :
+    NoisyMGeneratable C k m ↔ NoisyMGeneratableFromOne C k m := by
+  constructor
+  · rintro ⟨G, hG⟩
+    exact ⟨G, fun L hL stream hs t _ ht s hts => hG L hL stream hs t ht s hts⟩
+  · rintro ⟨G, hG⟩
+    refine ⟨G, fun L hL stream hs t ht s hts => hG L hL stream hs t ?_ ht s hts⟩
+    by_contra h0
+    have : t = 0 := by omega
+    subst this
+    rw [sample_card_zero] at ht
+    omega
+
+/-- Probe 1b: with paper times `t* ≥ 1` only, every collection is
+`0`-generatable at every noise level. -/
+theorem noisy_fromOne_zero [Nonempty α] (C : Generic.LanguageClass α) (k : ℕ) :
+    NoisyMGeneratableFromOne C k 0 := by
+  refine ⟨fun _ _ => Classical.arbitrary α, fun L _ stream _ t ht hc s _ => ?_⟩
+  have := sample_card_pos stream ht
+  omega
+
+/-- Probe 1c: so under the `t* ≥ 1` reading Corollary 3 is false: the
+constant algorithm `0` is a valid threshold procedure. -/
+theorem corollary_3_false_fromOne (k : ℕ) :
+    ∃ A : CFG.Description × CFG.Description →. ℕ, Partrec A ∧
+      ∀ g h : CFG.Description, (CFG.language g).Infinite → (CFG.language h).Infinite →
+        ∃ m ∈ A (g, h), NoisyMGeneratableFromOne {CFG.language g, CFG.language h} k m := by
+  refine ⟨fun _ => Part.some 0, (Computable.const 0 :
+    Computable fun _ : CFG.Description × CFG.Description => (0 : ℕ)), fun g h _ _ => ?_⟩
+  exact ⟨0, Part.mem_some 0, noisy_fromOne_zero _ k⟩
+
+/-- Definition 16 read with paper times `t* ≥ 1` only. -/
+def FeedbackMGeneratableFromOne (C : Generic.LanguageClass α) (f m : ℕ) : Prop :=
+  ∃ G : FeedbackGenerator α, ∀ L ∈ C, ∀ stream : Generic.Stream α, Generic.Presents stream L →
+    ∀ t, 1 ≤ t → (Generic.sample stream t).card = m → ∀ s, t ≤ s →
+      feedbackOutput G f L stream s ∈ L ∧ feedbackOutput G f L stream s ∉ Generic.sample stream s
+
+/-- Probe 1e: under the `t* ≥ 1` reading Theorem 13 (every budget) and its
+fixed-budget form are false as well: the constant algorithm `0` works. -/
+theorem theorem_13_false_fromOne :
+    ∃ A : List CFG.Description × ℕ →. ℕ, Partrec A ∧
+      ∀ (gs : List CFG.Description) (f : ℕ), (∀ g ∈ gs, (CFG.language g).Infinite) →
+        ∃ m ∈ A (gs, f), FeedbackMGeneratableFromOne {L | ∃ g ∈ gs, L = CFG.language g} f m := by
+  refine ⟨fun _ => Part.some 0, (Computable.const 0 :
+    Computable fun _ : List CFG.Description × ℕ => (0 : ℕ)), fun gs f _ => ?_⟩
+  refine ⟨0, Part.mem_some 0, ⟨⟨fun _ _ _ => none, fun _ _ _ => []⟩,
+    fun L _ stream _ t ht hc s _ => ?_⟩⟩
+  have := sample_card_pos stream ht
+  omega
+
+end TimeZero
+
+/-! ## Streams for `evens` and `odds` (defined above) -/
+
+/-- The stream `0, 2, 4, …`. -/
+def evenStream : Generic.Stream ℕ := fun n => 2 * n
+
+/-- The stream `1, 3, 5, …`. -/
+def oddStream : Generic.Stream ℕ := fun n => 2 * n + 1
+
+theorem evenStream_presents : Generic.Presents evenStream evens := by
+  ext x
+  simp only [Set.mem_range, evenStream, evens, Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨n, rfl⟩
+    omega
+  · intro hx
+    exact ⟨x / 2, by omega⟩
+
+theorem oddStream_presents : Generic.Presents oddStream odds := by
+  ext x
+  simp only [Set.mem_range, oddStream, odds, Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨n, rfl⟩
+    omega
+  · intro hx
+    exact ⟨x / 2, by omega⟩
+
+theorem clean_of_presents {stream : Generic.Stream ℕ} {L : Set ℕ}
+    (h : Generic.Presents stream L) (k : ℕ) :
+    Generic.OccurrenceContaminatedPresentationAtMost stream L k := by
+  have hv : Generic.ViolationIndices stream (fun x => x ∈ L) = ∅ := by
+    ext t
+    simp only [Generic.ViolationIndices, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false,
+      not_not]
+    rw [← h]
+    exact ⟨t, rfl⟩
+  refine ⟨by rw [hv]; exact Set.finite_empty, by rw [hv]; simp, ?_⟩
+  rw [h]
+
+/-- Probe 1d: Lean's `m = 0` is a real condition: `{evens, odds}` is not
+`0`-generatable at any noise level (the output on the empty history cannot
+lie in both languages). -/
+theorem not_noisy_zero_evens_odds (k : ℕ) :
+    ¬ NoisyMGeneratable ({evens, odds} : Set (Set ℕ)) k 0 := by
+  rintro ⟨G, hG⟩
+  have he := (hG evens (by simp) evenStream (clean_of_presents evenStream_presents k) 0
+    (sample_card_zero _) 0 le_rfl).1
+  have ho := (hG odds (by simp) oddStream (clean_of_presents oddStream_presents k) 0
+    (sample_card_zero _) 0 le_rfl).1
+  have hsame : Generic.output G evenStream 0 = Generic.output G oddStream 0 := by
+    simp only [Generic.output]
+    congr 1
+    funext i
+    exact i.elim0
+  rw [hsame] at he
+  simp only [evens, odds, Set.mem_setOf_eq] at he ho
+  omega
+
+theorem evens_infinite : evens.Infinite := by
+  rw [← evenStream_presents]
+  exact Set.infinite_range_of_injective fun a b h => by simp only [evenStream] at h; omega
+
+theorem odds_infinite : odds.Infinite := by
+  rw [← oddStream_presents]
+  exact Set.infinite_range_of_injective fun a b h => by simp only [oddStream] at h; omega
+
+/-! ## Probe 2: time 0 for queries -/
+
+/-- Probe 2: a feedback generator that asks nothing at time 0 (the paper's
+first round is `t = 1`) cannot `0`-generate `{evens, odds}` with one query. -/
+theorem no_time_zero_query_fails (G : FeedbackGenerator ℕ)
+    (hG : ∀ xs tr, G.query 0 xs tr = none) :
+    ¬ IsFeedbackUniformGeneratorAt G 1 ({evens, odds} : Set (Set ℕ)) 0 := by
+  intro h
+  have htr : ∀ (L : Set ℕ) (stream : Generic.Stream ℕ), transcript G 1 L stream 0 = [] := by
+    intro L stream
+    simp [transcript, queryPhase, hG]
+  have he := (h evens (by simp) evenStream evenStream_presents 0 (sample_card_zero _) 0 le_rfl).1
+  have ho := (h odds (by simp) oddStream oddStream_presents 0 (sample_card_zero _) 0 le_rfl).1
+  have hsame : feedbackOutput G 1 evens evenStream 0 = feedbackOutput G 1 odds oddStream 0 := by
+    simp only [feedbackOutput, htr]
+    congr 1
+    funext i
+    exact i.elim0
+  rw [hsame] at he
+  simp only [evens, odds, Set.mem_setOf_eq] at he ho
+  omega
+
+/-! ## Probe 3: Theorem 5 at a large budget -/
+
+/-- Probe 3a: with `f + 1 ≥ |F|` queries a finite collection of infinite
+languages is `0`-generatable (Lean's Theorem 5 with `B = 0`; the queries
+are asked at time 0). -/
+theorem large_budget_zero {α : Type*} [Nonempty α] (F : Finset (Set α))
+    (hF : ∀ L ∈ F, L.Infinite) (f : ℕ) (hf : F.card ≤ f + 1) :
+    FeedbackMGeneratable (F : Set (Set α)) f 0 := by
+  have key := Results.theorem_5 F hF f (fun _ => 0) (fun C' hC' hcard => by
+    apply mGeneratable_of_small_intersections
+    intro S hS hne hfin
+    exfalso
+    obtain ⟨L, hL⟩ := hne
+    have hLC : L ∈ C' := hS hL
+    have hle : C'.card ≤ 1 := by omega
+    apply hF L (hC' hLC)
+    apply hfin.subset
+    intro x hx L' hL'
+    have : L' = L := Finset.card_le_one.mp hle L' (hS hL') L hLC
+    rw [this]
+    exact hx)
+  exact Results.feedbackMGeneratable_mono (Finset.sup_le fun _ _ => le_rfl) key
+
+/-- Probe 3b: so `{evens, odds}` is `0`-generatable with one query in Lean's
+model, while Probe 2 shows no generator without a time-0 query does it. -/
+theorem evens_odds_one_query : FeedbackMGeneratable ({evens, odds} : Set (Set ℕ)) 1 0 := by
+  have h := large_budget_zero ({evens, odds} : Finset (Set ℕ))
+    (by
+      intro L hL
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hL
+      rcases hL with rfl | rfl
+      · exact evens_infinite
+      · exact odds_infinite) 1
+    (by
+      refine (Finset.card_insert_le _ _).trans ?_
+      simp)
+  simpa using h
+
+/-! ## Probe 4: Proposition 2's size conjunct is automatic -/
+
+/-- Probe 4a: every observed set `S` with a finite noisy closure satisfies
+`|S| ≤ |⟨S, k⟩| + k|C|`; this is the paper's "Size" step, and it needs no
+other hypothesis. -/
+theorem proposition_2_size_automatic {α : Type*} (F : Finset (Set α)) (S : Finset α) (k : ℕ)
+    (hfin : (NoisyExamples.noisyCommonCore (F : Set (Set α)) S k).Finite) :
+    S.card ≤ (NoisyExamples.noisyCommonCore (F : Set (Set α)) S k).ncard + k * F.card := by
+  have h4 := Proofs.card_le_card_filter_noisyCommonCore F S k
+  have hcard : (S.filter (· ∈ NoisyExamples.noisyCommonCore (F : Set (Set α)) S k)).card ≤
+      (NoisyExamples.noisyCommonCore (F : Set (Set α)) S k).ncard := by
+    rw [← Set.ncard_coe_finset]
+    exact Set.ncard_le_ncard (fun x hx => (Finset.mem_filter.mp hx).2) hfin
+  omega
+
+/-- Probe 4b: Proposition 2 without the size conjunct. -/
+theorem proposition_2_without_size {α : Type*} [Countable α] [Nonempty α]
+    (F : Finset (Set α)) (hF : ∀ L ∈ F, L.Infinite) (k m : ℕ) :
+    ¬ NoisyMGeneratable (F : Set (Set α)) k m ↔
+      ∃ S : Finset α, S.card = m ∧
+        (NoisyExamples.noisyVersionSpace (F : Set (Set α)) S k).Nonempty ∧
+        (NoisyExamples.noisyCommonCore (F : Set (Set α)) S k).Finite := by
+  rw [Results.proposition_2 F hF k m]
+  constructor
+  · rintro ⟨S, h1, h2, h3, -⟩
+    exact ⟨S, h1, h2, h3⟩
+  · rintro ⟨S, h1, h2, h3⟩
+    exact ⟨S, h1, h2, h3, h1 ▸ proposition_2_size_automatic F S k h3⟩
+
+/-! ## Probe 5: Proposition 4's finiteness and size conjuncts are automatic -/
+
+/-- Probe 5: Proposition 4 with only "at least `m` observations" and "the
+closure contains only observed strings". -/
+theorem proposition_4_simplified {α : Type*} [Countable α] [Nonempty α]
+    (F : Finset (Set α)) (hF : ∀ L ∈ F, L.Infinite) (f m : ℕ) :
+    ¬ FeedbackMGeneratable (F : Set (Set α)) f m ↔
+      ∀ G : FeedbackGenerator α, ∃ K ∈ (F : Set (Set α)), ∃ stream : Generic.Stream α,
+        Generic.Presents stream K ∧ ∃ t, m ≤ (Generic.sample stream t).card ∧
+          feedbackClosureCore (F : Set (Set α)) (Generic.sample stream t)
+            (transcript G f K stream t) ⊆ ↑(Generic.sample stream t) := by
+  rw [Results.proposition_4 F hF f m]
+  constructor
+  · intro h G
+    obtain ⟨K, hK, stream, hs, t, ht, -, -, hc⟩ := h G
+    exact ⟨K, hK, stream, hs, t, ht, hc⟩
+  · intro h G
+    obtain ⟨K, hK, stream, hs, t, ht, hc⟩ := h G
+    have heq := Set.Subset.antisymm hc
+      (CharikarPabbaraju.sample_subset_feedbackCommonCore _ _ _ _)
+    refine ⟨K, hK, stream, hs, t, ht, ?_, ?_, hc⟩
+    · rw [heq]
+      exact Finset.finite_toSet _
+    · rw [heq, Set.ncard_coe_finset]
+      exact ht
+
+/-! ## Probe 6: Theorem 4 in the printed form -/
+
+/-- Probe 6: the printed Theorem 4, `m = sup_{p ∈ P} B({L^p})` with
+`m < ∞` (here: `BddAbove`), follows from Lean's arbitrary-bound form. -/
+theorem theorem_4_sup {σ : Type*} (F : Finset (Set (List σ))) (P : Set (List σ))
+    (hF : ∀ L ∈ F, L.Infinite) (hA : PromptRobust (F : Set (Set (List σ))) P)
+    (b : List σ → ℕ)
+    (hb : ∀ p ∈ P, MGeneratable (quotientClass (F : Set (Set (List σ))) p) (b p))
+    (hbdd : BddAbove (b '' P)) :
+    PromptedMGeneratable (F : Set (Set (List σ))) P (sSup (b '' P)) :=
+  Results.theorem_4 F P hF hA _ fun p hp =>
+    Proofs.mGeneratable_mono (le_csSup hbdd ⟨p, hp, rfl⟩) (hb p hp)
+
+/-! ## Probe 7: the fixed-budget Theorem 13 implies the printed one -/
+
+/-- Probe 7: `theorem_13_budget_one` implies `theorem_13` (restrict any
+algorithm for all budgets to `f = 1`). -/
+theorem theorem_13_of_budget_one :
+    ¬ ∃ A : List CFG.Description × ℕ →. ℕ, Partrec A ∧
+      ∀ (gs : List CFG.Description) (f : ℕ), (∀ g ∈ gs, (CFG.language g).Infinite) →
+        ∃ m ∈ A (gs, f), FeedbackMGeneratable {L | ∃ g ∈ gs, L = CFG.language g} f m := by
+  rintro ⟨A, hA, hgood⟩
+  exact Results.theorem_13_budget_one ⟨fun gs => A (gs, 1),
+    hA.comp (Computable.id.pair (Computable.const 1)), fun gs hgs => hgood gs 1 hgs⟩
+
+/-! ## Probe 8: Theorem 9 with the printed profiles -/
+
+/-- Probe 8: the printed profiles (10)–(11) themselves are not
+`(2ⁿ + 2k)`-generatable at noise level `k` (Lean's `theorem_9` uses P16's
+witness profiles instead). -/
+theorem theorem_9_printed (n : ℕ) (hn : 4 ≤ n) (k : ℕ) :
+    ¬ NoisyMGeneratable {(parityProfile n true).language, (parityProfile n false).language} k
+      (2 ^ n + 2 * k) := by
+  obtain ⟨-, -, h1, h2, -, hcard⟩ := Results.theorem_9_paper_profiles n hn
+  have hfin : ((parityProfile n true).language ∩ (parityProfile n false).language).Finite :=
+    Set.finite_of_ncard_ne_zero (by rw [hcard]; exact (Nat.factorial_pos n).ne')
+  exact Results.pair_noisy_obstruction h1 h2 hfin
+    (by rw [hcard]; exact Support.two_pow_le_factorial hn) k
+
+/-! ## Probe 9: Theorem 8 at noise level 0 -/
+
+/-- Probe 9: Theorem 8 at `k = 0` is the noiseless lower bound of P16's
+Theorem 4.1 (DFA part). -/
+theorem theorem_8_noiseless :
+    ∃ c : ℕ, ∀ ℓ n : ℕ, 0 < ℓ → 0 < n → ∃ F : Finset (Set (List Bool)),
+      F.card = 2 ^ ℓ ∧ (∀ L ∈ F, L.Infinite ∧ Blocks.DFAAtMost (c * ℓ * n) L) ∧
+        ¬ MGeneratable (F : Set (Set (List Bool))) (2 ^ (n ^ F.card)) := by
+  obtain ⟨c, hc⟩ := Results.theorem_8
+  refine ⟨c, fun ℓ n hl hn => ?_⟩
+  obtain ⟨F, hF, hL, hnot⟩ := hc 0 ℓ n hl hn
+  refine ⟨F, hF, hL, fun hgen => hnot ?_⟩
+  simpa using (noisyMGeneratable_zero_iff (fun L hL' => (hL L hL').1) _).mpr hgen
+
+/-! ## Probe 10: the four-language card claims one example too many -/
+
+section FourLanguages
+
+variable {τ : Type*}
+
+theorem four_pair_sub_hBlocks {A B : Set (List τ)} :
+    ∀ L ∈ fourLanguages A B, ∀ L' ∈ fourLanguages A B, L ≠ L' →
+      L ∩ L' ⊆ Proofs.hBlocks A B := by
+  intro L hL L' hL' hne
+  simp only [fourLanguages, Set.mem_insert_iff, Set.mem_singleton_iff] at hL hL'
+  rcases hL with rfl | rfl | rfl | rfl <;> rcases hL' with rfl | rfl | rfl | rfl <;>
+    first
+    | exact absurd rfl hne
+    | exact Proofs.inter12 A B | exact fun x hx => Proofs.inter12 A B ⟨hx.2, hx.1⟩
+    | exact Proofs.inter13 A B | exact fun x hx => Proofs.inter13 A B ⟨hx.2, hx.1⟩
+    | exact Proofs.inter14 A B | exact fun x hx => Proofs.inter14 A B ⟨hx.2, hx.1⟩
+    | exact Proofs.inter23 A B | exact fun x hx => Proofs.inter23 A B ⟨hx.2, hx.1⟩
+    | exact Proofs.inter24 A B | exact fun x hx => Proofs.inter24 A B ⟨hx.2, hx.1⟩
+    | exact Proofs.inter34 A B | exact fun x hx => Proofs.inter34 A B ⟨hx.2, hx.1⟩
+
+/-- Probe 10a: if `A ∩ B = ∅`, the four languages are `1`-generatable with
+one query (even with none): every two of them are disjoint. -/
+theorem four_one_generatable_of_disjoint {A B : Set (List τ)} (hA : A.Infinite)
+    (hB : B.Infinite) (hAB : A ∩ B = ∅) :
+    FeedbackMGeneratable (fourLanguages A B) 1 ((A ∩ B).ncard + 1) := by
+  have hfacts := Results.fourLanguages_facts hA hB (by rw [hAB]; exact Set.finite_empty)
+  rw [hAB, Set.ncard_empty]
+  apply mGeneratable_toFeedback
+  apply mGeneratable_of_small_intersections
+  intro S hS hne hfin
+  obtain ⟨L, hL⟩ := hne
+  by_cases hall : ∀ L' ∈ S, L' = L
+  · exfalso
+    apply hfacts.2.1 L (hS hL)
+    apply hfin.subset
+    intro x hx L' hL'
+    rw [hall L' hL']
+    exact hx
+  · push_neg at hall
+    obtain ⟨L', hL', hne'⟩ := hall
+    have hsub : Support.classIntersection S ⊆ Proofs.hBlocks A B := fun x hx =>
+      four_pair_sub_hBlocks L (hS hL) L' (hS hL') (Ne.symm hne') ⟨hx L hL, hx L' hL'⟩
+    have hempty : Proofs.hBlocks A B = ∅ := by
+      ext u
+      simp only [Set.mem_empty_iff_false, iff_false]
+      rintro ⟨w₁, -, -, -, -, h1, -⟩
+      rw [hAB] at h1
+      exact h1
+    rw [hempty, Set.subset_empty_iff] at hsub
+    rw [hsub, Set.ncard_empty]
+    exact Nat.one_pos
+
+end FourLanguages
+
+/-- Probe 10b: a concrete instance. The P47.json card "Theorem 13, proof:
+the four languages and the one-query adversary" says the collection is
+"not (|H| + 1)-generatable with one query" for every infinite `A`, `B` with
+finite `H = A ∩ B`; this fails here. Lean's `theorem_13_adversary` states
+"not `|H|`-generatable", as the paper does. -/
+theorem four_card_summary_false :
+    ∃ A B : Set (List Bool), A.Infinite ∧ B.Infinite ∧ (A ∩ B).Finite ∧
+      FeedbackMGeneratable (fourLanguages A B) 1 ((A ∩ B).ncard + 1) := by
+  let A : Set (List Bool) := Set.range fun n : ℕ => List.replicate (n + 1) true
+  let B : Set (List Bool) := Set.range fun n : ℕ => List.replicate (n + 1) false
+  have hA : A.Infinite := Set.infinite_range_of_injective fun a b h => by
+    simpa using congrArg List.length h
+  have hB : B.Infinite := Set.infinite_range_of_injective fun a b h => by
+    simpa using congrArg List.length h
+  have hAB : A ∩ B = ∅ := by
+    ext u
+    simp only [A, B, Set.mem_inter_iff, Set.mem_range, Set.mem_empty_iff_false, iff_false,
+      not_and, forall_exists_index]
+    rintro a rfl ⟨b, h⟩
+    have := congrArg List.head? h
+    simp [List.replicate_succ] at this
+  exact ⟨A, B, hA, hB, by rw [hAB]; exact Set.finite_empty,
+    four_one_generatable_of_disjoint hA hB hAB⟩
+
+end AuditProbes
+
 end GenLimit.SampleComplexityNPF.Probes

@@ -2,7 +2,7 @@
 
 Alexandra Butoi and Ryan Cotterell. [arXiv:2611.39753v1](https://arxiv.org/abs/2611.39753v1) (29 November 2026, cs.CL). The library registers this paper as P47 [BC 26]. It counts the distinct examples a uniform generator needs before it can produce unseen strings of the target, in three extensions of the model: **noise** (at most `k` examples outside the target), **prompts** (outputs must continue a given prefix) and **feedback** (at most `f` membership queries). For finite collections of regular, locally threshold testable (LTT), partially-ordered (PO) and context-free languages it gives upper and lower bounds and uncomputability results, each built on the threshold characterization of Arenas et al. (P16).
 
-Every numbered theorem, corollary and proposition is proved, and so are the numbered definitions except Definition 12 (Turing machines), Assumption 1, Examples 1–3 and the left-quotient constructions of Appendix E.1. Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` ([`Audit.lean`](../GenLimit/Paper47_SampleComplexityNoisePromptsFeedback/Audit.lean)). The two cited results with a number, Theorem 1 (Li, Raman and Tewari; P02) and Proposition 1 (Arenas et al.; P16), are proved by reuse of the library. The cited Lemma 1 (Arenas et al. Lemma 3.2) is not stated: the results that cite it (Corollaries 3 and 9, Theorem 13) are proved through P16's own uncomputability theorem instead. No printed statement is false.
+Every numbered theorem, corollary and proposition is proved, and so are all numbered definitions except Definition 12 (Turing machines); Assumption 1, Examples 1–3 and the regular, PO and LTT left quotients of Appendix E.1 are formalized too. Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` ([`Audit.lean`](../GenLimit/Paper47_SampleComplexityNoisePromptsFeedback/Audit.lean)). The two cited results with a number, Theorem 1 (Li, Raman and Tewari; P02) and Proposition 1 (Arenas et al.; P16), are proved by reuse of the library. The cited Lemma 1 (Arenas et al. Lemma 3.2) is not stated: the results that cite it (Corollaries 3 and 9, Theorem 13) are proved through P16's own uncomputability theorem instead. No printed statement is false.
 
 From GenLimitLean, build this development with
 
@@ -22,7 +22,7 @@ Page numbers are PDF pages, which are also the printed ones (arXiv v1, SHA-256 `
 ## Conventions
 
 - **Noiseless threshold.** "`C` is `m`-generatable" (p. 5) is P16's set-driven `ComplexityBarriers.MGeneratable C m`: some `G : Finset α → α` returns, for every `L ∈ C` and finite `X ⊆ L` with `|X| ≥ m`, a string of `L ∖ X`. For collections of infinite languages it is Definition 4 with threshold `m` (`ComplexityBarriers.mGeneratable_iff_uniform_at`).
-- **Time.** Core's `output G stream t` sees `stream 0, …, stream (t − 1)`, so the paper's time `t` (after `x₁ … x_t`) is Lean time `t`. Lean generators also answer at time `0`, on the empty history. This changes only the meaning of the threshold `m = 0`, which is then "correct from the start"; every statement that allows `m = 0` (Theorems 3, 4 and 5) remains true in this stronger reading.
+- **Time.** Core's `output G stream t` sees `stream 0, …, stream (t − 1)`, so the paper's time `t` (after `x₁ … x_t`) is Lean time `t`. Lean generators also answer at time `0`, on the empty history. This changes only the meaning of the threshold `m = 0`, which is then "correct from the start". Every statement that allows `m = 0` (Theorems 3–5, Propositions 2–4, Corollaries 3 and 9, Theorem 13 and `theorem_13_budget_one`) remains true in this reading, and for Corollary 3 and Theorem 13 it is needed: the paper's `t* ∈ ℕ` must include `t* = 0`, because if `t* ≥ 1` the threshold `m = 0` is vacuous and both fail (the constant algorithm `0`; `Probes.corollary_3_false_fromOne`, `Probes.theorem_13_false_fromOne`). Time-0 queries are needed for Theorem 5 at `f ≥ |C| − 1` (`Probes.no_time_zero_query_fails`, `Probes.large_budget_zero`).
 - **Enumerations** are `Generic.Presents stream K`: every string of `K` occurs, nothing else occurs, and repetitions are allowed. Thresholds count distinct observations, `(Generic.sample stream t).card`.
 - **Noise (Definition 13)** is Core's `Generic.OccurrenceContaminatedPresentationAtMost stream L k`: at most `k` positions of the stream lie outside `L` (counted with repetition), and the stream covers `L`. The noisy closure (Definition 8) is P06's `noisyVersionSpace` and `noisyCommonCore`.
 - **Prompts** are prefixes. `L^p` is Mathlib's left quotient `Language.leftQuotient L p` (`quotient`). A prompted generator maps a history and a prompt `p` to a continuation `a`; it succeeds when `p ++ a ∈ K` and `p ++ a` has not been observed. Prompted thresholds count the distinct observed continuations of `p` (`observedContinuations`).
@@ -63,7 +63,7 @@ The 53 numbered items, as formalized (F), cited and not proved (C) or not stated
 | Example 1 | 13 | F | `example_1` (Supporting); `anbnGrammar` | `S → ε ∣ aSb` generates `{aⁿbⁿ}` |
 | Definition 12 | 13 | N | none | Turing machines; not needed, since P16 proves the uncomputability results by another reduction |
 | Theorem 7 | 14 | F | `theorem_7`; `theorem_7_witness` (Supporting) | `L₁ ≠ L₂` added |
-| Definition 13 | 14 | F | `IsNoisyUniformGeneratorAt`, `NoisyMGeneratable`, `NoisyUniformlyGeneratable` | occurrence-counted noise |
+| Definition 13 | 14 | F | `IsNoisyUniformGeneratorAt`, `NoisyMGeneratable`, `NoisyUniformlyGeneratable` | occurrence-counted noise; `t* = 0` must be allowed (`Probes.noisy_fromOne_iff`, `noisy_fromOne_zero`, `corollary_3_false_fromOne`, `not_noisy_zero_evens_odds`) |
 | Corollary 2 | 15 | F | `corollary_2` | as printed |
 | Example 2 | 15 | F | `example_2` (Supporting) | the noisy closure of the example |
 | Lemma 1 | 16 | C | none | Arenas et al. Lemma 3.2; not used by any Lean proof |
@@ -71,7 +71,7 @@ The 53 numbered items, as formalized (F), cited and not proved (C) or not stated
 | Corollary 4 | 16 | F | `corollary_4` | as printed |
 | Theorem 8 | 16–17 | F | `theorem_8` | on P16's `Blocks.family`, `c = 13` |
 | Corollary 5 | 17 | F | `corollary_5` | total LTT size |
-| Theorem 9 | 17 | F | `theorem_9`; `theorem_9_paper_profiles` (Supporting) | stronger: one pair for all `k` |
+| Theorem 9 | 17 | F | `theorem_9`; `theorem_9_paper_profiles` (Supporting) | stronger: one pair for all `k`; `L₁ ≠ L₂` added; the printed profiles are not `(2ⁿ + 2k)`-generatable (`Probes.theorem_9_printed`) |
 | Corollary 6 | 18 | F | `corollary_6` | as printed |
 | Theorem 10 | 18 | F | `theorem_10` | stronger: one pair for all `k`; `L₁ ≠ L₂` added |
 | Definition 14 | 18 | F | `PromptedGenerator`, `promptedOutput`, `IsPromptedUniformGeneratorAt`, `PromptedMGeneratable`, `PromptedUniformlyGeneratable` | faithful |
@@ -79,10 +79,10 @@ The 53 numbered items, as formalized (F), cited and not proved (C) or not stated
 | Theorem 11 | 18–19 | F | `theorem_11` | any collection with `UUS` |
 | Example 3 | 19 | F | `example_3` (Supporting); `exampleThreeLanguage`, `exampleThreePrompts` | `n ≥ 1` in the languages |
 | Corollary 7 | 21 | F | `corollary_7` | any prompt domain |
-| Corollary 8 | 21 | F | `corollary_8` | total LTT size; proved without `lttProfile_quotient` |
+| Corollary 8 | 21 | F | `corollary_8` | total LTT size (the per-profile reading also holds but is not stated); proved without `lttProfile_quotient` |
 | Corollary 9 | 21 | F | `corollary_9`; `promptedMGeneratable_prefix_iff` (Supporting) | through P16 `theorem_3_1`, not Lemma 1 |
 | Corollary 10 | 21 | F | `corollary_10` | any prompt domain |
-| Definition 16 | 21 | F | `QueryRecord`, `FeedbackGenerator`, `queryPhase`, `transcript`, `feedbackOutput`, `IsFeedbackUniformGeneratorAt`, `FeedbackMGeneratable`, `FeedbackUniformlyGeneratable` | budget-enforced; queries at time `0` allowed |
+| Definition 16 | 21 | F | `QueryRecord`, `FeedbackGenerator`, `queryPhase`, `transcript`, `feedbackOutput`, `IsFeedbackUniformGeneratorAt`, `FeedbackMGeneratable`, `FeedbackUniformlyGeneratable` | budget-enforced; queries at time `0` allowed, and needed (`Probes.theorem_13_false_fromOne`, `no_time_zero_query_fails`, `large_budget_zero`, `evens_odds_one_query`) |
 | Definition 17 | 22 | F | `IsFeedbackClosureWitness`, `feedbackClosureDimension` | supremum in `ℕ∞` |
 | Theorem 12 | 22 | F | `theorem_12` | `UUS`, `[Countable α]`, `[Nonempty α]` |
 | Proposition 5 | 22 | F | `proposition_5` | for every budget `f` |
@@ -195,9 +195,16 @@ No statement in `Results/` or `Bridges.lean` changed in step 4.
 - the budget is enforced and answers are truthful (`transcript_length_le`, `transcript_silent`, `transcript_ask_five`);
 - Theorem 9's profiles have size exactly `7(n + 1)` in P16's measure (`parityProfile_size`).
 
+Adopted from the independent audit (step 5, 10 December 2026; probe numbers are the audit's):
+
+- **Time 0 for outputs (Probes 1a–1e):** `noisy_fromOne_iff` (for `m ≥ 1` the `t* ≥ 1` reading of Definition 13 agrees with Lean), `noisy_fromOne_zero`, `corollary_3_false_fromOne` and `theorem_13_false_fromOne` (under `t* ≥ 1` every collection is `0`-generatable and Corollary 3 and Theorem 13 are false), and `not_noisy_zero_evens_odds` (in Lean `m = 0` is a real condition). The definitions `NoisyMGeneratableFromOne` and `FeedbackMGeneratableFromOne` state the `t* ≥ 1` readings.
+- **Time 0 for queries (Probes 2, 3a, 3b):** `no_time_zero_query_fails`, `large_budget_zero` and `evens_odds_one_query`.
+- **Redundant clauses and printed forms (Probes 4–9):** `proposition_2_size_automatic` and `proposition_2_without_size`; `proposition_4_simplified`; `theorem_4_sup`; `theorem_13_of_budget_one`; `theorem_9_printed`; `theorem_8_noiseless`.
+- **The four languages (Probes 10a, 10b):** `four_one_generatable_of_disjoint` and `four_card_summary_false` show that the four languages can be `(|H| + 1)`-generatable with one query (when `A ∩ B = ∅`), so the proof's conclusion is "not `|H|`-generatable", not "not `(|H| + 1)`-generatable"; `four_pair_sub_hBlocks` is the helper.
+
 ## Printed errors and qualifications
 
-No printed statement is false. The step-1 table, the step-2 pre-audit and the step-3 proofs found the following qualifications, recorded on the cards:
+No printed *statement* is false (items 12–15 are slips in proofs, definitions and wording). The step-1 table, the step-2 pre-audit and the step-3 proofs found the following qualifications, recorded on the cards:
 
 1. **Theorem 13 as printed is weaker than its proof** (Level 1 decision 1): with `f` part of the input it follows from P16 at `f = 0`. `theorem_13_budget_one` carries the content of the proof.
 2. **Proposition 2.** The clause "size at least `m − k|C|`" follows from the other clauses. The (⇒) direction must pass to an `m`-element subset, because the paper's generator `G*` fails at a time with at least `m` distinct strings rather than exactly `m`; this works since the noisy family is antitone in the sample.
@@ -206,10 +213,14 @@ No printed statement is false. The step-1 table, the step-2 pre-audit and the st
 5. **Theorems 3, 4 and 5** use `B(C)`, which the paper describes through the recipe but does not define as a function. Lean takes any valid bound. With `f ≥ |C|` in Theorem 5 the bound is `B ∅`, still true.
 6. **Proposition 5's proof** says `C(C) = FC(C, 0)`; this needs a nonempty domain (Level 1 decision 2). It also says that `FC(C, f)` decreases in `f` because "the consistent set shrinks"; the Lean proof uses instead that a budget-`f` run is the budget-`f′` run of the generator truncated at `f`.
 7. **Appendix E.1, LTT languages** is a paragraph-long argument. It checks in P16's size measure: `size(P_y) ≤ size(P) + λ − 1 < 2·size(P)`, and the finite alphabet is needed (Level 1 decision 3).
-8. **LTT size.** Corollary 8 says "profiles of size at most `s`", while Corollary 5 and Theorem 15 say "an LTT of size at most `s`". Lean uses P16's total size throughout, as P16's Theorem 5.1 does; the bounds hold in both readings.
+8. **LTT size.** Corollary 8 says "profiles of size at most `s`", while Corollary 5 and Theorem 15 say "an LTT of size at most `s`". Lean uses P16's total size throughout, as P16's Theorem 5.1 does; Lean states only the total-size reading; the bound also holds in the per-profile reading by the same argument, which is not formalized.
 9. **Example 3** writes `n ∈ ℕ` in the languages (14)–(15); Lean uses `n ≥ 1`. If `ℕ` contains `0`, the paper's `L₁` also contains `#aᵏ`, which changes no quotient by a prompt `pₙ` with `n ≥ 1` and no claim.
 10. **Definition 16** does not say whether queries may be asked before `x₁`. Lean allows queries and an output at time `0`; they can be postponed to time `1`, and only the threshold `m = 0` is affected.
-11. **Theorems 7 and 10** add `L₁ ≠ L₂`, since the collection has two languages; **Theorems 9 and 10** are stronger than printed (Level 1 decision 4).
+11. **Theorems 7, 9 and 10** add `L₁ ≠ L₂`, since the collection has two languages; **Theorems 9 and 10** are stronger than printed (Level 1 decision 4).
+12. **`t* ∈ ℕ` at `m = 0` (Definitions 4, 13 and 16).** The thresholds are equalities `|{x₁, …, x_{t*}}| = m`. If `t* ≥ 1`, then `m = 0` is vacuous, every collection is `0`-generatable, and Corollary 3 and Theorem 13 are false (`Probes.noisy_fromOne_zero`, `corollary_3_false_fromOne`, `theorem_13_false_fromOne`). The statements need `t* = 0` allowed, which Lean uses; the (⇐) directions of Propositions 2–4 at `m = 0` and the remark that a collection can "trivially become `0`-generatable" rely on it too. Definition 16 must also allow queries before `x₁`, for that remark and for Theorem 5 at `f ≥ |C| − 1` (`Probes.no_time_zero_query_fails`, `large_budget_zero`, `evens_odds_one_query`).
+13. **Theorem 2's proof (p. 14)** says "the longest accepting path of each PONFA is at most `s − 1`". This is false for an infinite PO language, whose PONFA has a self-loop on an accepting path; it should say longest simple path (the sentence is not used later). The p. 6 sketch's "any transition strictly increases" likewise fails for self-loops of the product; it holds along simple paths, as the appendix proof argues. Minor, p. 3: "FAs recognizing finite languages do not have cycles" should say "on accepting paths".
+14. **Theorem 5's proof (p. 23)** takes `D ⊆ C'` with `|C'| = |C| − f`. At `f ≥ |C|` querying stops at a singleton `D` and no such `C'` exists; at `f > |C|` the family in the statement is empty and the `max` is undefined. The statement is fine once `|C| − f` is truncated: the bound is `B(∅)`, and `theorem_5` proves it.
+15. **Typos.** Definition 13 (p. 14) says "there exists `t ∈ ℕ`" but then uses `x_{t*}`; Definition 17 (p. 22) has "feedback-augumented".
 
 ### Construction changes recorded for review
 
