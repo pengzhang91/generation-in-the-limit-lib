@@ -1352,22 +1352,213 @@ theorem nbdim_le_of_measure {C : Set (Set X)} (f : Set X → ℕ) {lo hi : ℕ}
   have h4 := hhi _ (hcm 0 (by omega))
   exact_mod_cast (show d ≤ hi - lo + 1 by omega)
 
+/-- Trees of every depth give `NBDim = ⊤`. -/
+theorem nbdim_eq_top_of_forall {C : Set (Set X)}
+    (h : ∀ d : ℕ, ∃ T : LTree X, IsNBTree C ⊤ (d + 1) T) : NBDim C = ⊤ := by
+  by_contra hne
+  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.1 hne
+  obtain ⟨T, hT⟩ := h n
+  have h1 := (le_krank_of_isNBTree hT).trans (krank_le_NBDimK hT.label_mem)
+  change ((n + 1 : ℕ) : ℕ∞) ≤ NBDim C at h1
+  rw [← hn] at h1
+  have : n + 1 ≤ n := by exact_mod_cast h1
+  omega
+
 /-! ## Appendix A: the two separating classes of Lemma 4.5 -/
+
+/-- Halve the interval at each level (proof of Lemma A.1). -/
+def intervalTree : ℕ → ℚ → ℚ → LTree ℚ
+  | 0, a, b => LTree.leaf (Set.Ioo a b)
+  | r + 1, a, b => LTree.mk (Set.Ioo a b) Bool fun t =>
+      if t then intervalTree r a ((a + b) / 2) else intervalTree r ((a + b) / 2) b
+
+/-- The root label of `intervalTree`. -/
+theorem intervalTree_label (r : ℕ) (a b : ℚ) : (intervalTree r a b).label = Set.Ioo a b := by
+  cases r <;> rfl
+
+/-- `intervalTree r a b` is a binary nested branching tree of depth `r + 1`. -/
+theorem isNBTree_intervalTree :
+    ∀ (r : ℕ) (a b : ℚ), a < b → IsNBTree Examples.intervalClass ⊤ (r + 1) (intervalTree r a b) := by
+  have hmem : ∀ a b : ℚ, a < b → Set.Ioo a b ∈ infClosure Examples.intervalClass :=
+    fun a b hab => ⟨{Set.Ioo a b}, Set.singleton_subset_iff.2 ⟨a, b, hab, rfl⟩,
+      Set.singleton_nonempty _, Set.sInter_singleton _, Set.Ioo_infinite hab⟩
+  intro r
+  induction r with
+  | zero =>
+    intro a b hab
+    exact ⟨hmem a b hab, show IsEmpty PEmpty from inferInstance⟩
+  | succ r ih =>
+    intro a b hab
+    have h1 : a < (a + b) / 2 := left_lt_add_div_two.2 hab
+    have h2 : (a + b) / 2 < b := add_div_two_lt_right.2 hab
+    refine ⟨hmem a b hab, ⟨true⟩, le_top, fun (t : Bool) => ?_, ?_, fun (t : Bool) => ?_⟩
+    · cases t
+      · change (intervalTree r ((a + b) / 2) b).label ⊆ Set.Ioo a b
+        rw [intervalTree_label]
+        exact Set.Ioo_subset_Ioo h1.le le_rfl
+      · change (intervalTree r a ((a + b) / 2)).label ⊆ Set.Ioo a b
+        rw [intervalTree_label]
+        exact Set.Ioo_subset_Ioo le_rfl h2.le
+    · refine Set.finite_empty.subset fun z hz => ?_
+      rw [Set.mem_iInter] at hz
+      have hf := hz false
+      have ht := hz true
+      change z ∈ (intervalTree r ((a + b) / 2) b).label at hf
+      change z ∈ (intervalTree r a ((a + b) / 2)).label at ht
+      rw [intervalTree_label] at hf ht
+      exact absurd (ht.2.trans hf.1) (lt_irrefl _)
+    · cases t
+      · exact ih _ _ h2
+      · exact ih _ _ h1
 
 /-- Lemma A.1: open rational intervals form a countable class with
 `CDim = 1` and `NBDim = ∞`. -/
 theorem lemma_A_1 :
     Examples.intervalClass.Countable ∧ UUS Examples.intervalClass ∧
       HasClosureDimension Examples.intervalClass 1 ∧ NBDim Examples.intervalClass = ⊤ := by
-  sorry
+  classical
+  refine ⟨(Set.countable_range fun p : ℚ × ℚ => Set.Ioo p.1 p.2).mono
+      (by rintro L ⟨a, b, -, rfl⟩; exact ⟨(a, b), rfl⟩), ?_, ⟨fun S hS ⟨L, hL, hSL⟩ => ?_, ?_⟩,
+    nbdim_eq_top_of_forall fun d => ⟨_, isNBTree_intervalTree d 0 1 one_pos⟩⟩
+  · rintro _ ⟨a, b, hab, rfl⟩
+    exact Set.Ioo_infinite hab
+  · obtain ⟨x, hx, y, hy, hxy⟩ := Finset.one_lt_card.1 hS
+    refine (Set.Ioo_infinite (min_lt_max.2 hxy)).mono fun z hz M hM => ?_
+    obtain ⟨⟨c, d, -, rfl⟩, hSM⟩ := hM
+    have hcx := hSM (Finset.mem_coe.2 hx)
+    have hcy := hSM (Finset.mem_coe.2 hy)
+    exact ⟨(lt_min hcx.1 hcy.1).trans hz.1, hz.2.trans (max_lt hcx.2 hcy.2)⟩
+  · refine Or.inr ⟨{0}, Finset.card_singleton _, ⟨Set.Ioo (-1) 1, ⟨-1, 1, by norm_num, rfl⟩,
+      by simp⟩, (Set.finite_singleton (0 : ℚ)).subset fun z hz => ?_⟩
+    by_contra hz0
+    have hpos : 0 < |z| := abs_pos.2 hz0
+    have := hz (Set.Ioo (-|z|) |z|) ⟨⟨-|z|, |z|, by linarith, rfl⟩, by simp [hpos]⟩
+    exact lt_irrefl _ (abs_lt.2 this)
+
+/-- Two distinct spine languages meet only in the spine `{0} × [n]`. -/
+theorem spineLanguage_inter_subset {n m : ℕ} (hn : 1 ≤ n) (hnm : n ≠ m) :
+    Examples.spineLanguage n ∩ Examples.spineLanguage m ⊆ {p | p.1 = 0 ∧ p.2 ≤ n} := by
+  rintro p ⟨h1, h2⟩
+  simp only [Examples.spineLanguage, Set.mem_setOf_eq] at h1 h2 ⊢
+  omega
+
+/-- The spine segment `{0} × [0, n]` is finite. -/
+theorem finite_spine (n : ℕ) : {p : ℕ × ℕ | p.1 = 0 ∧ p.2 ≤ n}.Finite :=
+  ((Set.finite_singleton 0).prod (Set.finite_Iic n)).subset fun p hp => ⟨hp.1, hp.2⟩
+
+/-- Every spine language is infinite. -/
+theorem spineLanguage_infinite (n : ℕ) : (Examples.spineLanguage n).Infinite :=
+  Set.infinite_of_injective_forall_mem (f := fun k : ℕ => (n, k))
+    (fun a b h => by simpa using h) fun _ => Or.inr rfl
+
+/-- Nested spine languages are equal. -/
+theorem spineLanguage_subset_iff {n m : ℕ} (hm : 1 ≤ m)
+    (h : Examples.spineLanguage m ⊆ Examples.spineLanguage n) : m = n := by
+  have := h (show ((m, 0) : ℕ × ℕ) ∈ Examples.spineLanguage m from Or.inr rfl)
+  simp only [Examples.spineLanguage, Set.mem_setOf_eq] at this
+  omega
+
+/-- `(C₂)∞∩ = C₂` for the spine class. -/
+theorem infClosure_spineClass_subset :
+    infClosure Examples.spineClass ⊆ Examples.spineClass := by
+  rintro K ⟨F, hF, ⟨L0, hL0⟩, rfl, hinf⟩
+  obtain ⟨n, hn, rfl⟩ := hF hL0
+  have hall : ∀ L ∈ F, L = Examples.spineLanguage n := by
+    intro L hL
+    obtain ⟨m, hm, rfl⟩ := hF hL
+    by_contra hne
+    have hnm : n ≠ m := fun h => hne (h ▸ rfl)
+    exact hinf ((finite_spine n).subset ((Set.subset_inter (Set.sInter_subset_of_mem hL0)
+      (Set.sInter_subset_of_mem hL)).trans (spineLanguage_inter_subset hn hnm)))
+  refine ⟨n, hn, Set.Subset.antisymm (Set.sInter_subset_of_mem hL0) fun x hx => ?_⟩
+  exact Set.mem_sInter.2 fun L hL => (hall L hL) ▸ hx
 
 /-- Lemma A.2: the spine class is countable with `CDim = ∞` and `NBDim = 1`. -/
 theorem lemma_A_2 :
     Examples.spineClass.Countable ∧ UUS Examples.spineClass ∧
       HasInfiniteClosureDimension Examples.spineClass ∧ NBDim Examples.spineClass = 1 := by
-  sorry
+  classical
+  have hU : UUS Examples.spineClass := by
+    rintro _ ⟨n, -, rfl⟩
+    exact spineLanguage_infinite n
+  refine ⟨(Set.countable_range Examples.spineLanguage).mono (by rintro L ⟨n, -, hL⟩; exact ⟨n, hL.symm⟩),
+    hU, fun d => ?_, ?_⟩
+  · let S : Finset (ℕ × ℕ) := (Finset.Icc 1 (d + 1)).image fun j => ((0, j) : ℕ × ℕ)
+    have hSL : ∀ m, d + 1 ≤ m → (↑S : Set (ℕ × ℕ)) ⊆ Examples.spineLanguage m := by
+      intro m hm p hp
+      simp only [S, Finset.coe_image, Finset.coe_Icc, Set.mem_image, Set.mem_Icc] at hp
+      obtain ⟨j, ⟨hj1, hj2⟩, rfl⟩ := hp
+      exact Or.inl ⟨rfl, hj1, by omega⟩
+    refine ⟨S, ?_, ⟨Examples.spineLanguage (d + 1), ⟨d + 1, by omega, rfl⟩, hSL _ le_rfl⟩, ?_⟩
+    · rw [Finset.card_image_of_injective _ (fun a b h => by simpa using h), Nat.card_Icc]
+      omega
+    · refine (finite_spine (d + 1)).subset fun p hp => ?_
+      have h1 := hp _ ⟨⟨d + 1, by omega, rfl⟩, hSL _ le_rfl⟩
+      have h2 := hp _ ⟨⟨d + 2, by omega, rfl⟩, hSL _ (by omega)⟩
+      exact spineLanguage_inter_subset (by omega) (by omega) ⟨h1, h2⟩
+  · refine le_antisymm ?_ (one_le_NBDimK (C := Examples.spineClass) ⟨Examples.spineLanguage 1, 1, le_rfl, rfl⟩ hU ⊤)
+    have h := nbdim_le_of_measure (C := Examples.spineClass) (fun _ => 0) (lo := 0) (hi := 0)
+      (fun _ _ => le_rfl) (fun _ _ => le_rfl) (fun K hK K' hK' hss => by
+        exfalso
+        obtain ⟨m, hm, rfl⟩ := infClosure_spineClass_subset hK
+        obtain ⟨n, -, rfl⟩ := infClosure_spineClass_subset hK'
+        obtain rfl := spineLanguage_subset_iff hm hss.subset
+        exact hss.ne rfl)
+    simpa using h
 
 /-! ## Appendix C: Littlestone dimension (P02's `LittlestoneShattered`) -/
+
+/-- The rows outside a finite set `A`. -/
+def rowsOutside (A : Finset ℕ) : Set (ℕ × ℕ) := {p | p.1 ∉ A}
+
+/-- Remove one more row at each level (proof of Lemma C.1). -/
+def omitRowTree : ℕ → Finset ℕ → LTree (ℕ × ℕ)
+  | 0, A => LTree.leaf (rowsOutside A)
+  | r + 1, A => LTree.mk (rowsOutside A) {i // i ∉ A} fun i => omitRowTree r (insert i.1 A)
+
+/-- The root label of `omitRowTree`. -/
+theorem omitRowTree_label (r : ℕ) (A : Finset ℕ) : (omitRowTree r A).label = rowsOutside A := by
+  cases r <;> rfl
+
+/-- `omitRowTree r A` is a nested branching tree of depth `r + 1`. -/
+theorem isNBTree_omitRowTree :
+    ∀ (r : ℕ) (A : Finset ℕ), A.Nonempty →
+      IsNBTree Examples.omitRowClass ⊤ (r + 1) (omitRowTree r A) := by
+  have hmem : ∀ A : Finset ℕ, A.Nonempty →
+      rowsOutside A ∈ infClosure Examples.omitRowClass := by
+    intro A hA
+    refine ⟨Examples.omitRowLanguage '' ↑A, by rintro _ ⟨i, -, rfl⟩; exact ⟨i, rfl⟩,
+      ?_, ?_, ?_⟩
+    · obtain ⟨i, hi⟩ := hA
+      exact ⟨_, i, hi, rfl⟩
+    · ext p
+      simp [rowsOutside, Examples.omitRowLanguage]
+    · obtain ⟨m, hm⟩ := Infinite.exists_notMem_finset A
+      exact Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (m, n))
+        (fun a b h => by simpa using h) fun n => hm
+  intro r
+  induction r with
+  | zero =>
+    intro A hA
+    exact ⟨hmem A hA, show IsEmpty PEmpty from inferInstance⟩
+  | succ r ih =>
+    intro A hA
+    obtain ⟨m, hm⟩ := Infinite.exists_notMem_finset A
+    refine ⟨hmem A hA, ⟨⟨m, hm⟩⟩, le_top, fun i => ?_, ?_, fun i => ih _ (Finset.insert_nonempty _ _)⟩
+    · change (omitRowTree r (insert i.1 A)).label ⊆ _
+      rw [omitRowTree_label]
+      exact fun p hp h => hp (Finset.mem_insert_of_mem h)
+    · refine Set.finite_empty.subset fun p hp => ?_
+      rw [Set.mem_iInter] at hp
+      by_cases hpA : p.1 ∈ A
+      · have h := hp ⟨m, hm⟩
+        change p ∈ (omitRowTree r (insert m A)).label at h
+        rw [omitRowTree_label] at h
+        exact h (Finset.mem_insert_of_mem hpA)
+      · have h := hp ⟨p.1, hpA⟩
+        change p ∈ (omitRowTree r (insert p.1 A)).label at h
+        rw [omitRowTree_label] at h
+        exact h (Finset.mem_insert_self _ _)
 
 /-- Lemma C.1: `CDim(C₁) = 0`, `Ldim(C₁) = 1` and `NBDim(C₁) = ∞`. -/
 theorem lemma_C_1 :
@@ -1376,7 +1567,36 @@ theorem lemma_C_1 :
       LiRamanTewari.HasShatteredLittlestoneTree Examples.omitRowClass 1 ∧
       ¬ LiRamanTewari.HasShatteredLittlestoneTree Examples.omitRowClass 2 ∧
       NBDim Examples.omitRowClass = ⊤ := by
-  sorry
+  refine ⟨?_, ⟨fun S hS ⟨L, hL, hSL⟩ => ?_, Or.inl rfl⟩, ?_, ?_, ?_, ?_⟩
+  · rintro _ ⟨i, rfl⟩
+    exact Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (i + 1, n))
+      (fun a b h => by simpa using h) fun n => by simp [Examples.omitRowLanguage]
+  · obtain ⟨s, hs⟩ := Finset.card_pos.1 hS
+    refine Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (s.1, n))
+      (fun a b h => by simpa using h) fun n => ?_
+    intro M ⟨hM, hSM⟩
+    obtain ⟨i, rfl⟩ := hM
+    have := hSM (Finset.mem_coe.2 hs)
+    simpa [Examples.omitRowLanguage] using this
+  · refine Set.finite_empty.subset fun p hp => ?_
+    have := Set.mem_sInter.1 hp _ ⟨p.1, rfl⟩
+    simp [Examples.omitRowLanguage] at this
+  · refine ⟨.node (0, 0) .leaf .leaf, ⟨Examples.omitRowLanguage 0, ⟨0, rfl⟩, ?_⟩,
+      ⟨Examples.omitRowLanguage 1, ⟨1, rfl⟩, ?_⟩⟩ <;>
+      simp [Examples.omitRowLanguage]
+  · rintro ⟨T, hT⟩
+    match T with
+    | .node x (.node y .leaf .leaf) _ =>
+      simp only [LiRamanTewari.LittlestoneShattered] at hT
+      obtain ⟨⟨⟨M1, ⟨hM1, hxM1⟩, hyM1⟩, ⟨M2, ⟨hM2, hxM2⟩, hyM2⟩⟩, -⟩ := hT
+      obtain ⟨i, rfl⟩ := hM1
+      obtain ⟨j, rfl⟩ := hM2
+      simp only [Examples.omitRowLanguage, Set.mem_setOf_eq, Bool.false_eq_true, iff_false,
+        not_not, iff_true] at hxM1 hxM2 hyM1 hyM2
+      subst hxM1
+      subst hxM2
+      exact hyM2 hyM1
+  · refine nbdim_eq_top_of_forall fun d => ⟨_, isNBTree_omitRowTree d {0} ⟨0, by simp⟩⟩
 
 /-- The languages `B ∪ F` with `G ⊆ F ⊆ A` finite and `F` disjoint from `E`
 shatter Littlestone trees of every depth (proof of Lemma C.2). -/
