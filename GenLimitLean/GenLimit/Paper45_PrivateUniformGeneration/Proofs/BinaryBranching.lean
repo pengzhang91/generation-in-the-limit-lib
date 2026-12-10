@@ -79,12 +79,168 @@ theorem nodeWithin_of_krank_le {C : Set (Set X)} {k s : ℕ} (hk : 2 ≤ k) (hs 
   have : s + 1 ≤ s := by exact_mod_cast h2
   omega
 
+/-- A node satisfying `P` within `s` edges of the root of a tree of depth
+`d + s` roots a subtree of depth `d`. -/
+theorem exists_subtree_of_nodeWithin {C : Set (Set X)} {k : ℕ∞} {P : Set X → Prop} :
+    ∀ (s d : ℕ) (T : LTree X), IsNBTree C k (d + s) T → NodeWithin P s T → 1 ≤ d →
+      ∃ T' : LTree X, P T'.label ∧ T'.label ⊆ T.label ∧ IsNBTree C k d T' := by
+  intro s
+  induction s with
+  | zero => intro d T hT hP _; exact ⟨T, hP, subset_rfl, hT⟩
+  | succ s ih =>
+    intro d T hT hP hd
+    rcases hP with hP | ⟨i, hP⟩
+    · obtain ⟨T', hT'l, hT'⟩ := hT.truncate hd (by omega)
+      exact ⟨T', hT'l ▸ hP, hT'l.le, hT'⟩
+    · obtain ⟨d', hd'⟩ : ∃ d', d + (s + 1) = d' + 2 := ⟨d + s - 1, by omega⟩
+      rw [hd'] at hT
+      obtain ⟨-, -, -, hsub, -, hch⟩ := hT
+      obtain ⟨T', hP', hsub', hT'⟩ := ih d (T.child i)
+        (by rw [show d + s = d' + 1 by omega]; exact hch i) hP hd
+      exact ⟨T', hP', hsub'.trans (hsub i), hT'⟩
+
+/-- Two binary trees of depth `q + 1` with nested roots `B, Q ⊆ K` and
+`B ∩ Q` finite glue under `K` into a binary tree of depth `q + 2`. -/
+theorem two_le_krank_glue {C : Set (Set X)} {K B Q : Set X} (hK : K ∈ infClosure C)
+    (hB : B ⊆ K) (hQ : Q ⊆ K) (hfin : (B ∩ Q).Finite) {q : ℕ}
+    (hrB : ((q + 1 : ℕ) : ℕ∞) ≤ krank C 2 B) (hrQ : ((q + 1 : ℕ) : ℕ∞) ≤ krank C 2 Q) :
+    ((q + 2 : ℕ) : ℕ∞) ≤ krank C 2 K := by
+  obtain ⟨T1, hT1l, hT1⟩ := exists_isNBTree_of_le_krank (by omega) hrB
+  obtain ⟨T2, hT2l, hT2⟩ := exists_isNBTree_of_le_krank (by omega) hrQ
+  let T : LTree X := LTree.mk K (ULift.{u} Bool) fun b => if b.down then T1 else T2
+  have hT : IsNBTree C 2 (q + 2) T := by
+    refine ⟨hK, ⟨⟨true⟩⟩, show ENat.card (ULift.{u} Bool) ≤ 2 by simp, fun b => ?_, ?_, fun b => ?_⟩
+    · change (if b.down then T1 else T2).label ⊆ K
+      split_ifs
+      · rw [hT1l]; exact hB
+      · rw [hT2l]; exact hQ
+    · refine hfin.subset fun x hx => ?_
+      rw [Set.mem_iInter] at hx
+      have h1 := hx ⟨true⟩
+      have h2 := hx ⟨false⟩
+      change x ∈ (if true then T1 else T2).label at h1
+      change x ∈ (if false then T1 else T2).label at h2
+      simp only [if_true, Bool.false_eq_true, if_false, hT1l, hT2l] at h1 h2
+      exact ⟨h1, h2⟩
+    · change IsNBTree C 2 (q + 1) (if b.down then T1 else T2)
+      split_ifs
+      · exact hT1
+      · exact hT2
+  exact le_krank_of_isNBTree hT
+
+/-- Lemma 6.7 for every `q ≥ 0` (the case `q = 0` is vacuous). The descent
+over the children runs over a finset of indices, so the paper's minimal
+family is not needed: when the partial intersection `Q` is finite, the next
+child label takes the role of `B`. -/
+theorem krank_le_two_pow_aux {C : Set (Set X)} {k : ℕ} (q : ℕ) :
+    ∀ K ∈ infClosure C, krank C 2 K ≤ q → krank C k K ≤ ((2 ^ q - 1 : ℕ) : ℕ∞) := by
+  classical
+  induction q with
+  | zero =>
+    intro K hK h
+    have := (one_le_krank (k := 2) hK).trans h
+    norm_num at this
+  | succ q ih =>
+    intro K hK h2
+    set s := 2 ^ q - 1 with hs
+    have hpow : 2 ^ (q + 1) - 1 = 2 * s + 1 := by
+      have : 1 ≤ 2 ^ q := Nat.one_le_two_pow
+      rw [pow_succ]; omega
+    rw [hpow]
+    -- IH, contrapositive form
+    have hlift : ∀ B ∈ infClosure C, ((s + 1 : ℕ) : ℕ∞) ≤ krank C k B →
+        ((q + 1 : ℕ) : ℕ∞) ≤ krank C 2 B := by
+      intro B hB hBk
+      by_contra hlt
+      rw [not_le, Nat.cast_add, Nat.cast_one, ENat.lt_coe_add_one_iff] at hlt
+      have := (hBk.trans (ih B hB hlt))
+      have : s + 1 ≤ s := by exact_mod_cast this
+      omega
+    -- the binary rank of `K` forbids gluing
+    have hglue : ∀ B Q, B ∈ infClosure C → Q ∈ infClosure C → B ⊆ K → Q ⊆ K →
+        (B ∩ Q).Finite → ((q + 1 : ℕ) : ℕ∞) ≤ krank C 2 B → krank C k Q ≤ s := by
+      intro B Q hB hQ hBK hQK hfin hrB
+      rw [hs]
+      refine ih Q hQ ?_
+      by_contra hlt
+      rw [not_le, ← ENat.add_one_le_iff (ENat.coe_ne_top _)] at hlt
+      have := (two_le_krank_glue hK hBK hQK hfin hrB (by exact_mod_cast hlt)).trans h2
+      have : q + 2 ≤ q + 1 := by exact_mod_cast this
+      omega
+    by_contra hcon
+    rw [not_le, ← ENat.add_one_le_iff (ENat.coe_ne_top _)] at hcon
+    obtain ⟨T, hTl, hT⟩ := exists_isNBTree_of_le_krank (d := 2 * s + 2) (by omega)
+      (by exact_mod_cast hcon)
+    obtain ⟨-, ⟨i0⟩, hcard, hsub, hfinT, hch⟩ := hT
+    haveI : Finite T.Idx := by
+      by_contra hinf
+      rw [not_finite_iff_infinite] at hinf
+      rw [ENat.card_eq_top_of_infinite] at hcard
+      exact ENat.coe_ne_top _ (top_le_iff.1 hcard)
+    haveI := Fintype.ofFinite T.Idx
+    let A : T.Idx → Set X := fun i => (T.child i).label
+    have hAmem : ∀ i, A i ∈ infClosure C := fun i => (hch i).label_mem
+    have hAK : ∀ i, A i ⊆ K := fun i => hTl ▸ hsub i
+    have hA2 : ∀ i, ((q + 1 : ℕ) : ℕ∞) ≤ krank C 2 (A i) := fun i =>
+      hlift _ (hAmem i) ((Nat.cast_le.2 (by omega)).trans (le_krank_of_isNBTree (hch i)))
+    -- Lemma 6.6 inside a child
+    have hnode : ∀ i H, H ∈ infClosure C → H ⊆ A i → krank C k H ≤ s →
+        ∃ B, B ∈ infClosure C ∧ B ⊆ A i ∧ (B ∩ H).Finite ∧
+          ((q + 1 : ℕ) : ℕ∞) ≤ krank C 2 B := by
+      intro i H hH hHA hHk
+      have hN : NodeWithin (fun L => (L ∩ H).Finite) s (T.child i) := by
+        by_contra hN
+        obtain ⟨T', hT'l, hT'⟩ := interTree_exists hH s (2 * s + 1) (T.child i) (hch i)
+          (by omega) hN
+        have h1 := le_krank_of_isNBTree hT'
+        rw [hT'l, Set.inter_eq_right.2 hHA] at h1
+        have : s + 1 ≤ s := by exact_mod_cast h1.trans hHk
+        omega
+      obtain ⟨T', hP, hsub', hT'⟩ := exists_subtree_of_nodeWithin s (s + 1) (T.child i)
+        (by rw [show s + 1 + s = 2 * s + 1 by omega]; exact hch i) hN (by omega)
+      exact ⟨T'.label, hT'.label_mem, hsub', hP, hlift _ hT'.label_mem (le_krank_of_isNBTree hT')⟩
+    -- the descent along the children (no minimal family needed)
+    have hclaim : ∀ F : Finset T.Idx, ∀ B, B ∈ infClosure C → B ⊆ K →
+        ((q + 1 : ℕ) : ℕ∞) ≤ krank C 2 B → (B ∩ ⋂ i ∈ F, A i).Finite → False := by
+      intro F
+      induction F using Finset.induction_on with
+      | empty =>
+        intro B hB _ _ hfin
+        simp only [Finset.notMem_empty, Set.iInter_of_empty, Set.iInter_univ,
+          Set.inter_univ] at hfin
+        exact infinite_of_mem_infClosure hB hfin
+      | insert a F haF ihF =>
+        intro B hB hBK hB2 hfin
+        set Q := A a ∩ ⋂ i ∈ F, A i with hQ
+        have hQe : (⋂ i ∈ insert a F, A i) = Q := by
+          rw [hQ, Finset.set_biInter_insert]
+        rw [hQe] at hfin
+        by_cases hQf : Q.Finite
+        · exact ihF (A a) (hAmem a) (hAK a) (hA2 a) hQf
+        · have hQmem : Q ∈ infClosure C := by
+            have e : Q = ⋂₀ (A '' ↑(insert a F)) := by
+              rw [Set.sInter_image, ← hQe]; simp
+            rw [e] at hQf ⊢
+            exact sInter_mem_infClosure' (by rintro _ ⟨i, -, rfl⟩; exact hAmem i)
+              ⟨A a, a, by simp, rfl⟩ hQf
+          have hQk := hglue B Q hB hQmem hBK (Set.inter_subset_left.trans (hAK a)) hfin hB2
+          obtain ⟨B', hB', hB'A, hB'fin, hB'2⟩ := hnode a Q hQmem Set.inter_subset_left hQk
+          refine ihF B' hB' (hB'A.trans (hAK a)) hB'2 ?_
+          refine hB'fin.subset fun x hx => ⟨hx.1, hB'A hx.1, hx.2⟩
+    refine hclaim Finset.univ (A i0) (hAmem i0) (hAK i0) (hA2 i0) (hfinT.subset ?_)
+    intro x hx
+    rw [Set.mem_iInter]
+    intro i
+    have := hx.2
+    simp only [Set.mem_iInter] at this
+    exact this i (Finset.mem_univ i)
+
 /-- BB2 (Lemma 6.7, the induction): for `q ≥ 1`, `ρ₂(K) ≤ q` implies
 `ρ_k(K) ≤ 2^q - 1`. -/
 theorem krank_le_two_pow {C : Set (Set X)} {k : ℕ} (hk : 2 ≤ k) {q : ℕ} (hq : 1 ≤ q)
     {K : Set X} (hK : K ∈ infClosure C) (h2 : krank C 2 K ≤ q) :
-    krank C k K ≤ ((2 ^ q - 1 : ℕ) : ℕ∞) := by
-  sorry
+    krank C k K ≤ ((2 ^ q - 1 : ℕ) : ℕ∞) :=
+  krank_le_two_pow_aux q K hK h2
 
 /-- BB3 (proof of Corollary 6.8). With the Helly property at `h ≥ 1` on
 `C∞∩`, every nested branching tree can be pruned to an `h`-ary one with the
