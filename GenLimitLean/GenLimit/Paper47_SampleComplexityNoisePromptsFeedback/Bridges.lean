@@ -14,6 +14,7 @@ import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.QuotientCoun
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.ExampleThree
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.FourLanguages
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.OneQueryPerRound
+import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Dedup
 
 /-!
 # Bridges to the library's noiseless, noisy, prompted and feedback notions
@@ -237,8 +238,8 @@ noise, distinct-count threshold) iff it exists in P19's model (injective
 streams, distinct-value noise, time threshold). -/
 theorem noisyUniformlyGeneratable_iff_uniformGeneratableAtNoiseLevel {α : Type*}
     {C : Generic.LanguageClass α} (hC : Generic.UUS C) (k : ℕ) :
-    NoisyUniformlyGeneratable C k ↔ QuantifyingNoise.UniformGeneratableAtNoiseLevel C k := by
-  sorry
+    NoisyUniformlyGeneratable C k ↔ QuantifyingNoise.UniformGeneratableAtNoiseLevel C k :=
+  Proofs.noisy_iff_atNoiseLevel hC k
 
 /-! ## P12: one query per round -/
 
