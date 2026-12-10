@@ -41,6 +41,7 @@ GenLimit.Paper32_InfinitelyManyHallucinations
 GenLimit.Paper38_HallucinationRates
 GenLimit.Paper39_DenseGeneration
 GenLimit.Paper43_NoRegretLanguageGeneration
+GenLimit.Paper46_PACLearningToSample
 
 GenLimit.Bridges  (explicit cross-paper results)
 ```
@@ -93,6 +94,7 @@ GenLimit/Paper30_TimeSensitiveLanguageGeneration/  #30 randomized timely-density
 GenLimit/Paper31_BoundedMemory/             #31 memoryless, density, buffer, and incremental results
 GenLimit/Paper32_InfinitelyManyHallucinations/  #32 precision, recall, novelty, and sparse exploration
 GenLimit/Paper39_DenseGeneration/           #39 exact- and partial-enumeration patient-scope results
+GenLimit/Paper46_PACLearningToSample/       #46 time-free cores of PAC learning to sample: densifier, filtering, separations
 GenLimit/Bridges/                           explicit cross-paper comparisons
 ```
 
@@ -133,6 +135,7 @@ GenLimit/Bridges/                           explicit cross-paper comparisons
 | **#32 Infinitely Many Hallucinations** | Precision, strict and fractional novelty, batched recall, and appendix sharpness | `GenLimit.Paper32_InfinitelyManyHallucinations` | [#32 map](PaperMaps/Paper32_InfinitelyManyHallucinations.md) | Algorithm 7 proves 4.9. Counterexamples to the recall of Algorithms 2 and 6 in 4.5 and 4.8, and to the raw-batch reading of 3.3. An independent generator attains the 4.8 guarantee. |
 | **#39 Dense Generation** | Earlier-manuscript patient-scope Lemma 3.11 and Theorem 3.14; partial-enumeration Example 3.15, Lemma 3.16, and Theorem 3.17 (arXiv v1 Example 3.17, Lemma 3.18, and Theorem 3.19) | `GenLimit.Paper39_DenseGeneration` | [#39 map](PaperMaps/Paper39_DenseGeneration.md) | Complete for the listed earlier-manuscript theorem paths; public arXiv v1 has a different criticality definition and is not yet formalized |
 | **#43 No-Regret Language Generation** | Realizable and agnostic minimax characterizations, anytime generation, and prediction comparisons | `GenLimit.Paper43_NoRegretLanguageGeneration` | [#43 map](PaperMaps/Paper43_NoRegretLanguageGeneration.md) | The map records the authors’ checked results and qualifications. |
+| **#46 PAC Learning to Sample** | Proposition A.1 and Definitions 17–19, Theorem 5.1, Theorem 6.12 for the count-first order of Algorithm 2, Lemmas 6.13, 6.14, 6.18 and 6.21, and the combinatorial cores of Lemma 6.4, Observation 6.6, Theorem 6.8 and Theorem 6.20 | `GenLimit.Paper46_PACLearningToSample` | [#46 map](PaperMaps/Paper46_PACLearningToSample.md) | Running time, pseudorandomness and signature security are not modelled; those results have none cards. The cited ε-net theorem is an explicit hypothesis of Theorem 5.1. A Lean counterexample refutes the printed order of Algorithm 2. |
 
 Human correspondence status does not live in this paper registry. The
 authoritative completed-audit ledger and pending ChatGPT Pro checks are in
@@ -214,6 +217,7 @@ lake build GenLimit.Paper31_BoundedMemory
 lake build GenLimit.Paper32_InfinitelyManyHallucinations
 lake build GenLimit.Paper39_DenseGeneration
 lake build GenLimit.Paper39_DenseGeneration.Partial
+lake build GenLimit.Paper46_PACLearningToSample
 lake build GenLimit.Bridges.Paper04ToPaper05
 lake build GenLimit.Bridges
 ```

@@ -198,12 +198,6 @@ theorem mass_le_one [Fintype α] (s : Finset α) : mass s ≤ 1 := by
 theorem mass_nonneg [Fintype α] (s : Finset α) : 0 ≤ mass s := by
   unfold mass; positivity
 
-theorem probability_pure_of_not_mem {β : Type*} (b : β) (E : Set β) (h : b ∉ E) :
-    probability (PMF.pure b) E = 0 := by
-  unfold probability
-  rw [PMF.toOuterMeasure_pure_apply, if_neg h]
-  rfl
-
 /-- A list of concepts of `C`, each positive on the positives, of length at most
 `n + 1`, with small mass, meets the success event (Lemma 6.13's event on the
 positives gives the breadth). -/

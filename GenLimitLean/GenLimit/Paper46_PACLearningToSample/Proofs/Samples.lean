@@ -3,8 +3,12 @@ import GenLimit.Paper46_PACLearningToSample.Proofs.Uniform
 /-!
 # P46 proofs: i.i.d. samples (blueprint SA1–SA7)
 
-Subadditivity of total variation over i.i.d. samples, Claim 3.3,
-Lemmas 6.13 and 6.14, and Remark 1 without conditioning.
+Claim 3.3, Lemmas 6.13 and 6.14, and Remark 1 without conditioning. The
+general steps are in the library: subadditivity of total variation over
+i.i.d. samples (SA1, `Support.TotalVariation.tvDist_samples_le`, restated as
+`tvDist_samples_le'` in `Proofs/TV`), the exponential bound for "all draws in a
+set" (SA3) and the expected count of a value in `n` draws (SA6) in
+`Support.DiscreteSampleEstimates`.
 -/
 
 namespace GenLimit.PACLearningToSample.Proofs
@@ -17,26 +21,6 @@ noncomputable section
 universe u
 
 variable {α : Type u}
-
-/-- SA1 (`tvDist_samples_le`). -/
-theorem tvDist_samples_le' (p q : PMF α) (N : ℕ) :
-    tvDist (samples p N) (samples q N) ≤ N * tvDist p q := by
-  induction N with
-  | zero =>
-    simp only [samples, Nat.cast_zero, zero_mul]
-    rw [tvDist_eq_probability_sub, sub_self]
-  | succ N ih =>
-    simp only [samples]
-    calc tvDist (p.bind fun x => (samples p N).map (List.cons x))
-          (q.bind fun x => (samples q N).map (List.cons x))
-        ≤ tvDist (p.bind fun x => (samples p N).map (List.cons x))
-            (q.bind fun x => (samples p N).map (List.cons x)) +
-          tvDist (q.bind fun x => (samples p N).map (List.cons x))
-            (q.bind fun x => (samples q N).map (List.cons x)) := tvDist_triangle' _ _ _
-      _ ≤ tvDist p q + N * tvDist p q :=
-          add_le_add (tvDist_bind_left_le _ _ _)
-            (tvDist_bind_right_le _ _ _ _ fun a _ => (tvDist_map_le' _ _ _).trans ih)
-      _ = ((N + 1 : ℕ) : ℝ) * tvDist p q := by push_cast; ring
 
 /-- SA2 (`claim_3_3`). -/
 theorem claim_3_3' [DecidableEq α] [Inhabited α] (L g : Finset α) (hg : g.Nonempty) (D : PMF α)
@@ -61,19 +45,6 @@ theorem claim_3_3' [DecidableEq α] [Inhabited α] (L g : Finset α) (hg : g.Non
   have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
   have : (N : ℝ) * (-β - η) ≤ N * (P - 1) := mul_le_mul_of_nonneg_left (by linarith) hN0
   nlinarith
-
-/-- SA3: all `N` draws land in a set of probability at most `1 − ε`. -/
-theorem probability_all_mem_le_exp (p : PMF α) (A : Set α) (ε : ℝ)
-    (h : probability p A ≤ 1 - ε) (N : ℕ) :
-    probability (samples p N) {S | ∀ x ∈ S, x ∈ A} ≤ Real.exp (-(ε * N)) := by
-  have hall : probability (samples p N) {S | ∀ x ∈ S, x ∈ A} = (probability p A) ^ N := by
-    unfold probability
-    rw [samples_all, ENNReal.toReal_pow]
-  rw [hall]
-  have h0 := probability_nonneg p A
-  calc probability p A ^ N ≤ (Real.exp (-ε)) ^ N :=
-        pow_le_pow_left₀ h0 (h.trans (by linarith [Real.add_one_le_exp (-ε)])) N
-    _ = Real.exp (-(ε * N)) := by rw [← Real.exp_nat_mul]; ring_nf
 
 /-- Union bound over a finite class: draws all landing in a set of
 probability at most `1 − ε` attached to a bad concept. -/
@@ -107,24 +78,6 @@ theorem union_bound_exp [Fintype α] (C : Set (Concept α)) (p : PMF α) (bad : 
     _ = T.card * Real.exp (-(ε * N)) := by rw [Finset.sum_const, nsmul_eq_mul]
     _ ≤ C.ncard * Real.exp (-(ε * N)) :=
         mul_le_mul_of_nonneg_right hTcard (Real.exp_pos _).le
-
-/-- The sample-size arithmetic: `N ≥ (1/ε) log(K/δ)` gives `K e^{−εN} ≤ δ`. -/
-theorem mul_exp_le_of_log_le (K : ℕ) (ε δ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) (N : ℕ)
-    (hN : (1 / ε) * Real.log (K / δ) ≤ N) : (K : ℝ) * Real.exp (-(ε * N)) ≤ δ := by
-  rcases Nat.eq_zero_or_pos K with h0 | hpos
-  · rw [h0]; simp; linarith
-  · have hc : (0 : ℝ) < K := by exact_mod_cast hpos
-    have hlog : Real.log (K / δ) ≤ ε * N := by
-      have := mul_le_mul_of_nonneg_left hN hε.le
-      rwa [← mul_assoc, mul_one_div_cancel hε.ne', one_mul] at this
-    have hexp : Real.exp (-(ε * N)) ≤ δ / K := by
-      rw [show δ / K = Real.exp (Real.log (δ / K)) from (Real.exp_log (by positivity)).symm]
-      apply Real.exp_le_exp.mpr
-      rw [Real.log_div hδ.ne' hc.ne']
-      rw [Real.log_div hc.ne' hδ.ne'] at hlog
-      linarith
-    calc (K : ℝ) * Real.exp (-(ε * N)) ≤ K * (δ / K) := mul_le_mul_of_nonneg_left hexp hc.le
-      _ = δ := by field_simp
 
 /-- SA4 (`lemma_6_13`). -/
 theorem lemma_6_13' [Fintype α] [Inhabited α] (C : Set (Concept α)) (L : Finset α)
@@ -222,50 +175,6 @@ theorem lemma_6_14' [Fintype α] [Inhabited α] (C : Set (Concept α)) (g : Fins
       rw [show (C.ncard : ℝ) / (δ / 2) = 2 * C.ncard / δ by field_simp]
       exact hN
     linarith
-
-theorem tsum_bind_mul {β γ : Type*} (p : PMF β) (f : β → PMF γ) (g : γ → ℝ≥0∞) :
-    ∑' b, p.bind f b * g b = ∑' a, p a * ∑' b, f a b * g b := by
-  simp_rw [PMF.bind_apply, ← ENNReal.tsum_mul_right]
-  rw [ENNReal.tsum_comm]
-  congr 1
-  funext a
-  rw [← ENNReal.tsum_mul_left]
-  congr 1
-  funext b
-  ring
-
-theorem tsum_map_mul {β γ : Type*} (p : PMF β) (h : β → γ) (g : γ → ℝ≥0∞) :
-    ∑' b, p.map h b * g b = ∑' a, p a * g (h a) := by
-  rw [← PMF.bind_pure_comp, tsum_bind_mul]
-  congr 1
-  funext a
-  congr 1
-  rw [tsum_eq_single (h a) (fun b hb => by simp [PMF.pure_apply, hb])]
-  simp
-
-/-- SA6: the expected number of copies of `y` in `n` draws is `n · p(y)`. -/
-theorem tsum_samples_count [DecidableEq α] (p : PMF α) (n : ℕ) (y : α) :
-    ∑' xs, samples p n xs * (xs.count y : ℝ≥0∞) = n * p y := by
-  induction n with
-  | zero => simp [samples, PMF.pure_apply]
-  | succ n ih =>
-    rw [samples, tsum_bind_mul]
-    have hin : ∀ x, ∑' b, ((samples p n).map (List.cons x)) b * ((b.count y : ℕ) : ℝ≥0∞) =
-        n * p y + if x = y then 1 else 0 := by
-      intro x
-      rw [tsum_map_mul]
-      simp_rw [List.count_cons, Nat.cast_add, mul_add]
-      rw [ENNReal.tsum_add, ih, ENNReal.tsum_mul_right, PMF.tsum_coe, one_mul]
-      congr 1
-      by_cases hxy : x = y
-      · simp [hxy]
-      · simp [hxy]
-    simp_rw [hin, mul_add]
-    rw [ENNReal.tsum_add, ENNReal.tsum_mul_right, PMF.tsum_coe, one_mul]
-    rw [tsum_eq_single y (fun b hb => by simp [hb])]
-    simp only [if_true, mul_one]
-    push_cast
-    ring
 
 /-- The empirical distribution of a nonempty sample (the same function as
 `Results.empirical`, which is stated after this file). -/

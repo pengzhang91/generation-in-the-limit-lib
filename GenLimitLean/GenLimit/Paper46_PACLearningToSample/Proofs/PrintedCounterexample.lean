@@ -80,12 +80,6 @@ theorem pc_NMinus : alg2NMinus 1 2 (1 / 2) = 7 := by
   norm_num
   constructor <;> nlinarith
 
-theorem probability_pure_of_mem' {β : Type*} (b : β) (E : Set β) (h : b ∈ E) :
-    probability (PMF.pure b) E = 1 := by
-  unfold probability
-  rw [PMF.toOuterMeasure_pure_apply, if_pos h]
-  rfl
-
 /-- PC4: the oracles meet Definitions 9–11 (for intersections of up to two
 concepts). -/
 theorem pc_oracles_spec :
@@ -130,7 +124,7 @@ theorem pc_oracles_spec :
     unfold CountSpec
     simp only [pcOracles]
     have hm : 0 ≤ mass (interLang fs) := by unfold mass; positivity
-    rw [probability_pure_of_mem']
+    rw [probability_pure_of_mem]
     · linarith
     · constructor
       · rw [div_le_iff₀ (by linarith)]

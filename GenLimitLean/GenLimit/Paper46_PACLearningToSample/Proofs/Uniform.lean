@@ -5,6 +5,8 @@ import GenLimit.Paper46_PACLearningToSample.Proofs.TV
 
 Probabilities and total variation of `uniformOn`, Proposition A.1, the
 remark after Definition 11, Remark 1 (memorizer) and the freshness bridge.
+`uniformOn` is Mathlib's `PMF.uniformOfFinset` on a nonempty set, and its
+facts are read off Mathlib's lemmas for it.
 -/
 
 namespace GenLimit.PACLearningToSample.Proofs
@@ -44,25 +46,6 @@ theorem probability_uniformOn_finset [DecidableEq α] [Inhabited α] (s t : Fins
   classical
   rw [probability_uniformOn s hs]
   congr 2
-
-/-- `tvDist p q = 1 − ∑ min(p, q)`. -/
-theorem tvDist_eq_one_sub_tsum_min (p q : PMF α) :
-    tvDist p q = 1 - ∑' x, min (p x).toReal (q x).toReal := by
-  have hp := toReal_summable p
-  have hq := toReal_summable q
-  have hm : Summable fun x => min (p x).toReal (q x).toReal :=
-    Summable.of_nonneg_of_le (fun x => le_min ENNReal.toReal_nonneg ENNReal.toReal_nonneg)
-      (fun x => min_le_left _ _) hp
-  have key : ∀ x, |(p x).toReal - (q x).toReal| =
-      (p x).toReal + (q x).toReal - 2 * min (p x).toReal (q x).toReal := by
-    intro x
-    rcases le_total (p x).toReal (q x).toReal with h | h
-    · rw [min_eq_left h, abs_of_nonpos (by linarith)]; ring
-    · rw [min_eq_right h, abs_of_nonneg (by linarith)]; ring
-  unfold tvDist
-  rw [tsum_congr key, Summable.tsum_sub (hp.add hq) (hm.mul_left 2), Summable.tsum_add hp hq,
-    tsum_mul_left, tsum_toReal, tsum_toReal]
-  ring
 
 /-- UN5 (`tvDist_uniformOn`). -/
 theorem tvDist_uniformOn' [DecidableEq α] [Inhabited α] (S L : Finset α) (hS : S.Nonempty)

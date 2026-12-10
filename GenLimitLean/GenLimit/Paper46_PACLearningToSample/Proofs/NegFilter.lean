@@ -40,79 +40,10 @@ def filteredOne [Inhabited α] [DecidableEq α] (Lstar g : Finset α) (w p : ℝ
 def keptMultiset (l : List (Option (α × Bool))) : Multiset (α × Bool) :=
   ((l.filterMap id : List (α × Bool)) : Multiset (α × Bool))
 
-theorem bind_congr_support {β γ : Type*} (q : PMF β) (f f' : β → PMF γ)
-    (h : ∀ a ∈ q.support, f a = f' a) : q.bind f = q.bind f' := by
-  ext y
-  simp only [PMF.bind_apply]
-  congr 1
-  funext a
-  by_cases ha : q a = 0
-  · simp [ha]
-  · rw [h a ((PMF.mem_support_iff _ _).mpr ha)]
+/-! ### Binomial counts (for NF1)
 
-/-! ### Binomial counts as laws on `ℕ` (for NF1) -/
-
-/-- `Bin(n, w)` as a law on `ℕ`. -/
-def binN (w : ℝ≥0) (hw : w ≤ 1) (n : ℕ) : PMF ℕ := (PMF.binomial w hw n).map Fin.val
-
-theorem binN_apply (w : ℝ≥0) (hw : w ≤ 1) (n k : ℕ) :
-    binN w hw n k = (w : ℝ≥0∞) ^ k * (1 - (w : ℝ≥0∞)) ^ (n - k) * (n.choose k : ℝ≥0∞) := by
-  unfold binN
-  rw [PMF.map_apply]
-  by_cases hk : k ≤ n
-  · rw [tsum_eq_single (⟨k, by omega⟩ : Fin (n + 1))]
-    · rw [if_pos rfl, PMF.binomial_apply]
-      simp
-    · intro i hi
-      rw [if_neg]
-      intro h
-      exact hi (Fin.ext h.symm)
-  · rw [Nat.choose_eq_zero_of_lt (by omega)]
-    simp only [Nat.cast_zero, mul_zero]
-    apply ENNReal.tsum_eq_zero.mpr
-    intro i
-    rw [if_neg]
-    intro h
-    have := i.isLt
-    omega
-
-theorem le_of_mem_support_binN (w : ℝ≥0) (hw : w ≤ 1) (n a : ℕ) (ha : a ∈ (binN w hw n).support) :
-    a ≤ n := by
-  by_contra h
-  rw [PMF.mem_support_iff, binN_apply, Nat.choose_eq_zero_of_lt (by omega)] at ha
-  simp at ha
-
-theorem map_add_apply (q : PMF ℕ) (m k : ℕ) :
-    (q.map fun j => j + m) k = if m ≤ k then q (k - m) else 0 := by
-  rw [PMF.map_apply]
-  split_ifs with h
-  · rw [tsum_eq_single (k - m)]
-    · rw [if_pos (by omega)]
-    · intro j hj
-      rw [if_neg (by omega)]
-  · exact ENNReal.tsum_eq_zero.mpr fun j => if_neg (by omega)
-
-/-- Pascal's rule for the binomial law. -/
-theorem binN_succ (w : ℝ≥0) (hw : w ≤ 1) (n : ℕ) :
-    binN w hw (n + 1) =
-      (PMF.bernoulli w hw).bind fun c => (binN w hw n).map fun j => j + cond c 1 0 := by
-  ext k
-  rw [PMF.bind_apply, tsum_fintype, Fintype.sum_bool]
-  simp only [cond_true, cond_false, map_add_apply, PMF.bernoulli_apply, zero_le, if_true,
-    Nat.sub_zero, binN_apply, ENNReal.coe_sub, ENNReal.coe_one]
-  rcases k with _ | j
-  · simp only [Nat.choose_zero_right, pow_zero, Nat.sub_zero, Nat.cast_one, mul_one, one_mul,
-      Nat.le_zero, one_ne_zero, if_false]
-    ring
-  · rw [if_pos (by omega), Nat.add_sub_cancel, Nat.choose_succ_succ', Nat.succ_sub_succ]
-    by_cases hj : j < n
-    · obtain ⟨m, rfl⟩ : ∃ m, n = j + 1 + m := ⟨n - (j + 1), by omega⟩
-      rw [show j + 1 + m - j = m + 1 by omega, show j + 1 + m - (j + 1) = m by omega]
-      push_cast
-      ring
-    · rw [Nat.choose_eq_zero_of_lt (show n < j + 1 by omega)]
-      push_cast
-      ring
+`binN` (`Bin(n, w)` on `ℕ`) and Pascal's rule `binN_succ` are in
+`Support.BinomialPascal`. -/
 
 /-- The simulated data with fixed counts. -/
 def simCounts [Inhabited α] (Lstar : Finset α) (Dgen : PMF α) (a b : ℕ) :
@@ -156,7 +87,7 @@ theorem simulatedData_eq_binN [Inhabited α] (Lstar : Finset α) (Dgen : PMF α)
     (hw : w ≤ 1) (hp : p ≤ 1) (N : ℕ) :
     simulatedData Lstar Dgen w p hw hp N =
       (binN w hw N).bind fun a => (binN p hp (N - a)).bind fun b => simCounts Lstar Dgen a b := by
-  unfold simulatedData binN simCounts
+  unfold simulatedData Support.BinomialPascal.binN simCounts
   simp only [PMF.bind_map, Function.comp_def]
 
 /-- The kernel of `filteredOne`. -/
@@ -188,11 +119,6 @@ theorem negFilter_cons_label [DecidableEq α] (Lstar : Finset α) (p : ℝ≥0) 
     congr 1
     funext keep
     cases keep <;> rfl
-
-theorem bind_map_comm {β γ δ : Type*} (S : PMF β) (Q : PMF γ) (f : γ → β → δ) :
-    (S.bind fun T => Q.map fun o => f o T) = Q.bind fun o => S.map (f o) := by
-  simp only [← PMF.bind_pure_comp]
-  exact PMF.bind_comm S Q _
 
 theorem samples_map_kept_succ (q : PMF (Option (α × Bool))) (n : ℕ) :
     (samples q (n + 1)).map keptMultiset =
@@ -333,26 +259,6 @@ theorem filteredData_eq [Inhabited α] [DecidableEq α] (Lstar g : Finset α) (w
 
 theorem tvDist_self' {β : Type*} (q : PMF β) : tvDist q q = 0 := by
   simp [tvDist]
-
-/-- Weighted version of TV11 over a finite index type. -/
-theorem tvDist_bind_weighted {β γ : Type*} [Fintype β] (q : PMF β) (K₁ K₂ : β → PMF γ)
-    (c : β → ℝ) (hc : ∀ a, tvDist (K₁ a) (K₂ a) ≤ c a) :
-    tvDist (q.bind K₁) (q.bind K₂) ≤ ∑' a, (q a).toReal * c a := by
-  apply tvDist_le_of_forall
-  intro E
-  rw [probability_bind_eq_tsum, probability_bind_eq_tsum, tsum_fintype, tsum_fintype,
-    tsum_fintype, ← Finset.sum_sub_distrib]
-  apply Finset.sum_le_sum
-  intro a _
-  rw [← mul_sub]
-  exact mul_le_mul_of_nonneg_left ((probability_sub_le_tvDist _ _ E).trans (hc a))
-    ENNReal.toReal_nonneg
-
-theorem tsum_bernoulli_mul (w : ℝ≥0) (hw : w ≤ 1) (c : Bool → ℝ) :
-    ∑' b, ((PMF.bernoulli w hw) b).toReal * c b = w * c true + (1 - w) * c false := by
-  rw [tsum_fintype, Fintype.sum_bool]
-  simp only [PMF.bernoulli_apply, cond_true, cond_false, ENNReal.coe_toReal]
-  rw [NNReal.coe_sub hw, NNReal.coe_one]
 
 /-- NF3: the one-draw laws are within `(1 − w)(α_g + p δ_gen)`. -/
 theorem tvDist_simOne_filteredOne [Fintype α] [DecidableEq α] [Inhabited α]

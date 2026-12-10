@@ -16,5 +16,13 @@ hypothesis, Theorem 6.12 for the corrected order of Algorithm 2 (and a
 counterexample to the printed order), Lemmas 6.13, 6.14, 6.18 and 6.21, and
 the combinatorial cores of Lemma 6.4, Theorem 6.8 and Theorem 6.20. The
 probability layer is the library's `DiscreteIID` on Mathlib's `PMF`; total
-variation is defined locally.
+variation is defined locally and is definitionally the general one in
+`GenLimit.Support.TotalVariation` (bridge `tvDist_eq_support`). The proofs are
+in `Proofs/` (total variation, uniform laws, sample bounds, the densifier and
+Algorithm 2, negative filtering, the Blum class and the forger counting step).
+Three general files live in `GenLimit.Support`: total variation of `PMF`s
+(`TotalVariation`), sample-count and exponential estimates
+(`DiscreteSampleEstimates`) and binomial counts with Pascal's rule
+(`BinomialPascal`). `Audit.lean` checks the logical dependencies of all of
+them.
 -/

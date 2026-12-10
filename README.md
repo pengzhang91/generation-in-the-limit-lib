@@ -76,6 +76,7 @@ We follow the order in the
 | **#38&nbsp;—&nbsp;Hallucination&nbsp;Rates** [\[PWZ 26\]](https://arxiv.org/abs/2607.23361v1) | [Theorems 1.1–1.7](GenLimitLean/GenLimit/Paper38_HallucinationRates/Results/Overview.lean) cover hallucination rates and breadth, including joint hierarchies with and without repeated outputs. [Paper map](GenLimitLean/PaperMaps/Paper38_HallucinationRates.md). |
 | **#39&nbsp;—&nbsp;Dense&nbsp;Generation** [\[CLSWZ 26\]](https://arxiv.org/abs/2608.01320v2) | [Optimal lower densities](GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean) are `1/2` for deterministic generators and `1−1/e` in expectation for randomized generators against oblivious presentations, even for finitely many orders at once. [Paper map](GenLimitLean/PaperMaps/Paper39_DenseGeneration.md). |
 | **#43&nbsp;—&nbsp;No-Regret&nbsp;Language&nbsp;Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1) | [Finite-horizon and anytime no-regret generation](GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Results/Overview.lean) in the realizable and agnostic settings. [Paper map](GenLimitLean/PaperMaps/Paper43_NoRegretLanguageGeneration.md). |
+| **#46&nbsp;—&nbsp;PAC&nbsp;Learning&nbsp;to&nbsp;Sample** [\[KLZ 26\]](https://arxiv.org/abs/2611.33464v1) | [Time-free cores of the oracle reductions](GenLimitLean/GenLimit/Paper46_PACLearningToSample/Results/Overview.lean): Proposition A.1, Theorem 5.1 with the cited ε-net theorem as an explicit hypothesis, the densifier of Theorem 6.12 for the count-first order of Algorithm 2 (a Lean counterexample refutes the printed order), Lemmas 6.13, 6.14, 6.18 and 6.21, and the combinatorial cores of Lemma 6.4, Theorem 6.8 and Theorem 6.20. Running time, pseudorandomness and signature security are not modelled, so the cryptographic separations are not formalized. [Paper map](GenLimitLean/PaperMaps/Paper46_PACLearningToSample.md). |
 
 The Lean formalization for this research topic is surprisingly short. Building
 on the shared definitions in [`Core`](GenLimitLean/GenLimit/Core/), the
@@ -320,6 +321,12 @@ points and module-level reading order.
 
 - **#43 — No-Regret Language Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1).
   Jiaxun Li, Vinod Raman, and Ambuj Tewari. arXiv:2610.23641v1, 2026.
+
+- **#46 — PAC Learning to Sample: On Computational Aspects of Language Generation** [\[KLZ 26\]](https://arxiv.org/abs/2611.33464v1).
+  Alkis Kalavasis, Shuchen Li, and Manolis Zampetakis.
+  arXiv:2611.33464v1, 24 November 2026.
+  [arXiv v1](https://arxiv.org/abs/2611.33464v1) ·
+  [DOI](https://doi.org/10.48550/arXiv.2611.33464).
 
 Bibliographic entries for the source papers are collected in
 [`GenLimitLean/CITATION.bib`](GenLimitLean/CITATION.bib).
