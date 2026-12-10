@@ -119,6 +119,152 @@ theorem IsNBTree.prune {C : Set (Set X)} {h : ℕ} (h1 : 1 ≤ h)
         rw [this]
         exact hGfin
 
+open Classical in
+/-- Descend a binary tree along a bit word; each bit picks one of two children
+whose labels have finite intersection (when such a pair exists). -/
+noncomputable def bitWalk : LTree X → List Bool → LTree X
+  | T, [] => T
+  | T, b :: w =>
+    if h : ∃ p : T.Idx × T.Idx, ((T.child p.1).label ∩ (T.child p.2).label).Finite then
+      bitWalk (T.child (if b then h.choose.2 else h.choose.1)) w
+    else bitWalk T w
+
+/-- Walking along a concatenation. -/
+theorem bitWalk_append (w w' : List Bool) (T : LTree X) :
+    bitWalk T (w ++ w') = bitWalk (bitWalk T w) w' := by
+  induction w generalizing T with
+  | nil => rfl
+  | cons b w ih =>
+    simp only [List.cons_append, bitWalk]
+    split_ifs <;> exact ih _
+
+/-- An internal node of a binary tree has two children with finite label
+intersection. -/
+theorem IsNBTree.exists_finite_pair {C : Set (Set X)} {d : ℕ} {T : LTree X}
+    (hT : IsNBTree C 2 (d + 2) T) :
+    ∃ p : T.Idx × T.Idx, ((T.child p.1).label ∩ (T.child p.2).label).Finite := by
+  obtain ⟨-, ⟨i⟩, hk, -, hfin, hch⟩ := hT
+  by_cases hall : ∀ j, j = i
+  · exfalso
+    apply infinite_of_mem_infClosure (hch i).label_mem
+    refine hfin.subset fun x hx => Set.mem_iInter.2 fun j => ?_
+    rw [hall j]
+    exact hx
+  push_neg at hall
+  obtain ⟨j, hji⟩ := hall
+  have hcover : ∀ k, k = i ∨ k = j := by
+    intro k
+    by_contra hk'
+    push_neg at hk'
+    have h3 : ({k, i, j} : Set T.Idx).encard = 3 := by
+      rw [Set.encard_insert_of_notMem (by simp [hk'.1, hk'.2]), Set.encard_pair hji.symm]
+      rfl
+    have := (Set.encard_le_encard (Set.subset_univ ({k, i, j} : Set T.Idx))).trans
+      (le_of_eq (Set.encard_univ T.Idx))
+    rw [h3] at this
+    have := this.trans hk
+    norm_num at this
+  refine ⟨(i, j), hfin.subset fun x hx => Set.mem_iInter.2 fun k => ?_⟩
+  rcases hcover k with rfl | rfl
+  · exact hx.1
+  · exact hx.2
+
+/-- Walking `|w|` steps down a deep enough binary tree stays inside it. -/
+theorem isNBTree_bitWalk {C : Set (Set X)} :
+    ∀ (w : List Bool) (d : ℕ) (T : LTree X), IsNBTree C 2 (d + 1 + w.length) T →
+      IsNBTree C 2 (d + 1) (bitWalk T w) := by
+  intro w
+  induction w with
+  | nil => intro d T hT; exact hT
+  | cons b w ih =>
+    intro d T hT
+    have e : d + 1 + (b :: w).length = (d + w.length) + 2 := by simp; omega
+    rw [e] at hT
+    have hp := hT.exists_finite_pair
+    simp only [bitWalk, dif_pos hp]
+    apply ih
+    have := hT.2.2.2.2.2 (if b then hp.choose.2 else hp.choose.1)
+    rwa [show d + w.length + 1 = d + 1 + w.length by omega] at this
+
+/-- One step of the walk: nesting and finite sibling intersection. -/
+theorem bitWalk_child {C : Set (Set X)} {d : ℕ} {T : LTree X} (hT : IsNBTree C 2 (d + 2) T)
+    (b : Bool) :
+    (bitWalk T [b]).label ⊆ T.label ∧
+      ((bitWalk T [true]).label ∩ (bitWalk T [false]).label).Finite := by
+  have hp := hT.exists_finite_pair
+  simp only [bitWalk, dif_pos hp]
+  refine ⟨hT.2.2.2.1 _, ?_⟩
+  simp only [if_true, if_false, Bool.false_eq_true]
+  rw [Set.inter_comm]
+  exact hp.choose_spec
+
+/-- Nesting along word extensions. -/
+theorem ext_nest {L : List Bool → Set X} {D : ℕ}
+    (hnest : ∀ w b, w.length < D → L (w ++ [b]) ⊆ L w) :
+    ∀ (r q : List Bool), (q ++ r).length ≤ D → L (q ++ r) ⊆ L q := by
+  intro r
+  induction r with
+  | nil => intro q _; simp
+  | cons c r ih =>
+    intro q hq
+    have e : q ++ c :: r = (q ++ [c]) ++ r := by simp
+    rw [e] at hq ⊢
+    refine (ih _ hq).trans (hnest q c ?_)
+    simp at hq ⊢
+    omega
+
+/-- Labels of two distinct words of equal length have finite intersection. -/
+theorem diverge_finite {L : List Bool → Set X} {D : ℕ}
+    (hnest : ∀ w b, w.length < D → L (w ++ [b]) ⊆ L w)
+    (hsib : ∀ w, w.length < D → (L (w ++ [true]) ∩ L (w ++ [false])).Finite) :
+    ∀ (u v q : List Bool), u.length = v.length → u ≠ v → (q ++ u).length ≤ D →
+      (L (q ++ u) ∩ L (q ++ v)).Finite := by
+  intro u
+  induction u with
+  | nil => intro v q hl hne _; exact absurd (List.eq_nil_of_length_eq_zero hl.symm).symm hne
+  | cons b u ih =>
+    intro v q hl hne hq
+    obtain ⟨b', v, rfl⟩ : ∃ b' v', v = b' :: v' := by
+      cases v with
+      | nil => simp at hl
+      | cons b' v' => exact ⟨b', v', rfl⟩
+    simp only [List.length_cons, Nat.add_right_cancel_iff] at hl
+    have hqb : ∀ c : Bool, ∀ r : List Bool, q ++ c :: r = (q ++ [c]) ++ r := fun c r => by simp
+    by_cases hbb : b = b'
+    · subst hbb
+      have hne' : u ≠ v := fun h => hne (by rw [h])
+      rw [hqb b u, hqb b v]
+      exact ih v (q ++ [b]) hl hne' (by rw [← hqb]; exact hq)
+    · have hlen : (q ++ [b]).length ≤ D := by simp at hq ⊢; omega
+      have h1 : L (q ++ b :: u) ⊆ L (q ++ [b]) := by
+        rw [hqb]; exact ext_nest hnest u _ (by rw [← hqb]; exact hq)
+      have h2 : L (q ++ b' :: v) ⊆ L (q ++ [b']) := by
+        rw [hqb]; exact ext_nest hnest v _ (by rw [← hqb]; simp at hq ⊢; omega)
+      have hs := hsib q (by simp at hlen; omega)
+      refine Set.Finite.subset ?_ (Set.inter_subset_inter h1 h2)
+      cases b <;> cases b'
+      · exact absurd rfl hbb
+      · rw [Set.inter_comm]; exact hs
+      · exact hs
+      · exact absurd rfl hbb
+
+/-- A symbol of `B = {0,1}^4`, coded as `Fin 16`, written as four bits. -/
+def symbolBits (a : Fin 16) : List Bool :=
+  [a.val % 2 == 1, a.val / 2 % 2 == 1, a.val / 4 % 2 == 1, a.val / 8 % 2 == 1]
+
+/-- Distinct symbols have distinct bit strings. -/
+theorem symbolBits_injective : Function.Injective symbolBits := by
+  intro a a' h
+  revert a a'
+  decide
+
+/-- Length of a coded word. -/
+theorem length_flatMap_symbolBits (y : List (Fin 16)) :
+    (y.flatMap symbolBits).length = 4 * y.length := by
+  induction y with
+  | nil => rfl
+  | cons a y ih => simp [List.flatMap_cons, ih, symbolBits]; ring
+
 /-- BB4 (proof of Lemma 6.10, first paragraph). A binary nested branching tree
 of depth `4s + 1` gives labels `K_y`, `y ∈ B^{≤ s}` with `B = {0,1}^4` (coded
 as `Fin 16`), all in `C∞∩`, nested along prefixes, with siblings of finite
@@ -130,7 +276,37 @@ theorem exists_symbolLabels {C : Set (Set X)} {s : ℕ} {T : LTree X}
       (∀ (y : List (Fin 16)) (a : Fin 16), y.length < s → K (y ++ [a]) ⊆ K y) ∧
       (∀ (y : List (Fin 16)) (a a' : Fin 16), y.length < s → a ≠ a' →
         (K (y ++ [a]) ∩ K (y ++ [a'])).Finite) := by
-  sorry
+  let L : List Bool → Set X := fun w => (bitWalk T w).label
+  have hwalk : ∀ w : List Bool, w.length ≤ 4 * s →
+      IsNBTree C 2 (4 * s - w.length + 1) (bitWalk T w) := fun w hw =>
+    isNBTree_bitWalk w _ T (by rwa [show 4 * s - w.length + 1 + w.length = 4 * s + 1 by omega])
+  have hnest : ∀ w b, w.length < 4 * s → L (w ++ [b]) ⊆ L w := by
+    intro w b hw
+    have h := hwalk w hw.le
+    rw [show 4 * s - w.length + 1 = (4 * s - w.length - 1) + 2 by omega] at h
+    simp only [L, bitWalk_append]
+    exact (bitWalk_child h b).1
+  have hsib : ∀ w, w.length < 4 * s → (L (w ++ [true]) ∩ L (w ++ [false])).Finite := by
+    intro w hw
+    have h := hwalk w hw.le
+    rw [show 4 * s - w.length + 1 = (4 * s - w.length - 1) + 2 by omega] at h
+    simp only [L, bitWalk_append]
+    exact (bitWalk_child h true).2
+  refine ⟨fun y => L (y.flatMap symbolBits), rfl, fun y hy => ?_, fun y a hy => ?_,
+    fun y a a' hy hne => ?_⟩
+  · have hl := length_flatMap_symbolBits y
+    exact (hwalk _ (by omega)).label_mem
+  · simp only [List.flatMap_append, List.flatMap_singleton]
+    refine ext_nest hnest _ _ ?_
+    rw [List.length_append, length_flatMap_symbolBits]
+    simp [symbolBits]
+    omega
+  · simp only [List.flatMap_append, List.flatMap_singleton]
+    refine diverge_finite hnest hsib _ _ _ (by simp [symbolBits])
+      (fun h => hne (symbolBits_injective h)) ?_
+    rw [List.length_append, length_flatMap_symbolBits]
+    simp [symbolBits]
+    omega
 
 /-- BB5 (Lemma 6.10, the reduction). From an `(ε, δ)`-private uniform
 generator with `n ≥ 2`, `0 ≤ ε ≤ 1`, `0 ≤ δ ≤ 1/(12n)` and a binary tree of
