@@ -13,6 +13,7 @@ import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.LTTQuotient
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.QuotientCounterexample
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.ExampleThree
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.FourLanguages
+import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.OneQueryPerRound
 
 /-!
 # Bridges to the library's noiseless, noisy, prompted and feedback notions
@@ -271,7 +272,14 @@ theorem ofOneQueryPerRound_output [Inhabited α] (g : NoiseLossFeedback.Feedback
     (stream : Generic.Stream α) (t : ℕ) :
     feedbackOutput (ofOneQueryPerRound g) f L stream (t + 1) =
       NoiseLossFeedback.actualFeedbackOutput g L stream t := by
-  sorry
+  obtain ⟨-, hb, -⟩ := Proofs.oneQuery_invariant (ofOneQueryPerRound g) g f L stream
+    (fun _ _ => rfl) (fun _ _ _ => rfl) (Proofs.actual_queries_le hg L stream) (t + 1)
+  show g.output t (fun i => stream i)
+      (fun i => roundResponse (transcript (ofOneQueryPerRound g) f L stream (t + 1)) (i.val + 1)) =
+    g.output t (fun i => stream i) (fun i => NoiseLossFeedback.actualFeedbackResponse g L stream i)
+  congr 1
+  funext i
+  exact hb i i.isLt
 
 end P12
 
