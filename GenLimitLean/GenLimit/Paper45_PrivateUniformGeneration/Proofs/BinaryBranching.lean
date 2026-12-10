@@ -1,6 +1,9 @@
 import GenLimit.Paper45_PrivateUniformGeneration.Proofs.Trees
 import GenLimit.Paper45_PrivateUniformGeneration.Proofs.PrivacyTools
 import GenLimit.Paper45_PrivateUniformGeneration.Proofs.LogStar
+import GenLimit.Paper45_PrivateUniformGeneration.Proofs.HellyObstruction
+import Mathlib.Combinatorics.Hall.Finite
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # Binary branching (Lemmas 6.6, 6.7, 6.10 and the pruning step of Corollary 6.8)
@@ -20,6 +23,7 @@ Wang and Ye (arXiv:2611.00797v1), Section 6.2, pp. 23–25.
 namespace GenLimit.PrivateUniformGeneration
 
 open MeasureTheory GenLimit.Generic
+open scoped ENNReal
 
 universe u
 
@@ -199,9 +203,9 @@ theorem bitWalk_child {C : Set (Set X)} {d : ℕ} {T : LTree X} (hT : IsNBTree C
   exact hp.choose_spec
 
 /-- Nesting along word extensions. -/
-theorem ext_nest {L : List Bool → Set X} {D : ℕ}
+theorem ext_nest {α : Type*} {L : List α → Set X} {D : ℕ}
     (hnest : ∀ w b, w.length < D → L (w ++ [b]) ⊆ L w) :
-    ∀ (r q : List Bool), (q ++ r).length ≤ D → L (q ++ r) ⊆ L q := by
+    ∀ (r q : List α), (q ++ r).length ≤ D → L (q ++ r) ⊆ L q := by
   intro r
   induction r with
   | nil => intro q _; simp
@@ -308,6 +312,19 @@ theorem exists_symbolLabels {C : Set (Set X)} {s : ℕ} {T : LTree X}
     simp [symbolBits]
     omega
 
+/-- Distinct representatives in finitely many infinite sets (Hall's theorem). -/
+theorem exists_injective_mem {ι : Type*} [Fintype ι] {K : ι → Set X}
+    (hK : ∀ i, (K i).Infinite) : ∃ f : ι → X, Function.Injective f ∧ ∀ i, f i ∈ K i := by
+  classical
+  choose t ht htc using fun i => (hK i).exists_subset_card_eq (Fintype.card ι)
+  obtain ⟨f, hf, hft⟩ := (Finset.all_card_le_biUnion_card_iff_existsInjective' t).1 (fun s => by
+    rcases s.eq_empty_or_nonempty with rfl | ⟨i, hi⟩
+    · simp
+    · calc s.card ≤ Fintype.card ι := Finset.card_le_univ s
+        _ = (t i).card := (htc i).symm
+        _ ≤ (s.biUnion t).card := Finset.card_le_card (Finset.subset_biUnion_of_mem t hi))
+  exact ⟨f, hf, fun i => ht i (hft i)⟩
+
 /-- BB5 (Lemma 6.10, the reduction). From an `(ε, δ)`-private uniform
 generator with `n ≥ 2`, `0 ≤ ε ≤ 1`, `0 ≤ δ ≤ 1/(12n)` and a binary tree of
 depth `4s + 1`, `s ≥ 2`, build an `(ε, δ)`-private interior-point mechanism
@@ -318,6 +335,310 @@ theorem interior_mechanism_of_binary_tree [Countable X] {C : LanguageClass X} {n
     (hA : IsUniformGenerator C n A) {s : ℕ} (hs : 2 ≤ s) {T : LTree X}
     (hT : IsNBTree C 2 (4 * s + 1) T) :
     ∃ M : FinMechanism (n - 1) s, M.IsPrivate ε δ ∧ ∀ y, 2 / 3 ≤ interiorProb M y := by
-  sorry
+  classical
+  obtain ⟨K, -, hKmem, hKnest, hKsib⟩ := exists_symbolLabels hT
+  let word : ℕ → (Fin s → Fin 16) → List (Fin 16) := fun r Y => (List.ofFn Y).take r
+  have hword_len : ∀ r Y, (word r Y).length ≤ s := fun r Y => by simp [word]
+  have hKw : ∀ r Y, K (word r Y) ∈ infClosure C := fun r Y => hKmem _ (hword_len r Y)
+  have hKanti : ∀ Y r r', r ≤ r' → K (word r' Y) ⊆ K (word r Y) := by
+    intro Y r r' hrr'
+    have e : word r Y = (word r' Y).take r := by simp [word, List.take_take, min_eq_left hrr']
+    rw [e]
+    conv_lhs => rw [← List.take_append_drop r (word r' Y)]
+    exact ext_nest hKnest _ _ (by rw [List.take_append_drop]; exact hword_len _ _)
+  -- points
+  obtain ⟨u, hu_inj, hu_mem⟩ := exists_injective_mem (ι := Fin n × (Fin s → Fin 16))
+    (K := fun p => K (word s p.2)) (fun p => infinite_of_mem_infClosure (hKw s p.2))
+  -- seeds and encodings
+  let pred' : Fin n → Fin (n - 1) := fun t => ⟨t.val - 1, by have := t.isLt; omega⟩
+  let Yrow : (Fin (n - 1) → Fin s) → (Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16) →
+      Fin (n - 1) → Fin s → Fin 16 :=
+    fun x θ i j => if j.val < (x i).val then θ.1 j else θ.2 i j
+  let Ysel : (Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16) → (Fin (n - 1) → Fin s) →
+      Fin n → Fin s → Fin 16 :=
+    fun θ x t => if t.val = 0 then θ.1 else Yrow x θ (pred' t)
+  let S : (Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16) → (Fin (n - 1) → Fin s) →
+      Fin n → X := fun θ x t => u (t, Ysel θ x t)
+  have hSinj : ∀ θ x, Function.Injective (S θ x) := fun θ x t t' h =>
+    (Prod.ext_iff.1 (hu_inj h)).1
+  have hSnb : ∀ θ, ∀ x x' : Fin (n - 1) → Fin s, Privacy.Neighbors x x' →
+      Privacy.Neighbors (S θ x) (S θ x') := by
+    rintro θ x x' ⟨j, hj⟩
+    have hrow : ∀ i, i ≠ j → Yrow x θ i = Yrow x' θ i := fun i hi => by
+      funext j'
+      simp only [Yrow, hj i hi]
+    refine ⟨⟨j.val + 1, by have := j.isLt; omega⟩, fun t ht => ?_⟩
+    simp only [S, Ysel]
+    split_ifs with h0
+    · rfl
+    · have hne : pred' t ≠ j := by
+        intro h
+        apply ht
+        apply Fin.ext
+        have := congrArg Fin.val h
+        simp only [pred'] at this
+        simp only
+        omega
+      rw [hrow _ hne]
+  -- the decoder
+  let P : (Fin s → Fin 16) → Set X → ℕ → Prop := fun Y Z j =>
+    s ≤ j + 1 ∨ Z ⊆ K (word (s - 1 - j) Y)
+  have hPex : ∀ Y Z, ∃ j, P Y Z j := fun Y Z => ⟨s, Or.inl (by omega)⟩
+  have hfind_le : ∀ Y Z, Nat.find (hPex Y Z) ≤ s - 1 := fun Y Z =>
+    Nat.find_min' _ (Or.inl (by omega))
+  let dec : (Fin s → Fin 16) → Set X → Fin s := fun Y Z =>
+    ⟨s - 1 - Nat.find (hPex Y Z), by omega⟩
+  have hPmeas : ∀ Y j, MeasurableSet {Z : Set X | P Y Z j} := fun Y j =>
+    (MeasurableSet.const _).union (measurableSet_setOf_subset _)
+  have hdec : ∀ Y, Measurable (dec Y) := by
+    intro Y
+    apply measurable_to_countable'
+    intro i
+    have : dec Y ⁻¹' {i} = {Z | P Y Z (s - 1 - i.val)} ∩
+        ⋂ j ∈ Finset.range (s - 1 - i.val), {Z | ¬ P Y Z j} := by
+      ext Z
+      simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_inter_iff, Set.mem_setOf_eq,
+        Set.mem_iInter, Finset.mem_range, dec, Fin.ext_iff]
+      rw [← Nat.find_eq_iff (hPex Y Z)]
+      have := hfind_le Y Z
+      have := i.isLt
+      omega
+    rw [this]
+    exact (hPmeas _ _).inter (Finset.measurableSet_biInter _ fun j _ => (hPmeas _ _).compl)
+  have hdec_ge : ∀ Y Z (m : ℕ), m < s → Z ⊆ K (word m Y) → m ≤ (dec Y Z).val := by
+    intro Y Z m hm hZ
+    have := Nat.find_min' (hPex Y Z) (show P Y Z (s - 1 - m) from
+      Or.inr (by rwa [show s - 1 - (s - 1 - m) = m by omega]))
+    simp only [dec]
+    omega
+  have hdec_gt : ∀ Y Z (w : ℕ), w < (dec Y Z).val → Z ⊆ K (word (w + 1) Y) := by
+    intro Y Z w hw
+    simp only [dec] at hw
+    rcases Nat.find_spec (hPex Y Z) with h | h
+    · omega
+    · exact h.trans (hKanti Y _ _ (by omega))
+  -- the mixture
+  let lawθ : (Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16) → (Fin (n - 1) → Fin s) →
+      Measure (Fin s) := fun θ x => (A.law (S θ x)).map (dec θ.1)
+  have hprob : ∀ θ x, IsProbabilityMeasure (lawθ θ x) := fun θ x => by
+    haveI := A.prob (S θ x)
+    exact Measure.isProbabilityMeasure_map (hdec θ.1).aemeasurable
+  let card := Fintype.card ((Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16))
+  have hcard0 : card ≠ 0 := Fintype.card_ne_zero
+  let wt : ℝ≥0∞ := (card : ℝ≥0∞)⁻¹
+  have hwt : ∑ _θ : (Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16), wt = 1 := by
+    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    exact ENNReal.mul_inv_cancel (by exact_mod_cast hcard0) (ENNReal.natCast_ne_top _)
+  let M : FinMechanism (n - 1) s := ⟨fun x => ∑ θ, wt • lawθ θ x, fun x => by
+    constructor
+    rw [Measure.coe_finset_sum, Finset.sum_apply]
+    simp only [Measure.smul_apply, smul_eq_mul]
+    rw [Finset.sum_congr rfl fun θ _ => by rw [(hprob θ x).measure_univ, mul_one]]
+    exact hwt⟩
+  refine ⟨M, ?_, ?_⟩
+  · exact dp_mixture (law := lawθ) (w := fun _ => wt)
+      (fun θ => dp_map (dp_comp hp (S θ) (hSnb θ)) (hdec θ.1)) hwt
+  intro x
+  have hn1 : 0 < n - 1 := by omega
+  obtain ⟨i0, -, hi0⟩ := Finset.exists_min_image Finset.univ x
+    (Finset.univ_nonempty_iff.2 ⟨⟨0, hn1⟩⟩)
+  obtain ⟨i1, -, hi1⟩ := Finset.exists_max_image Finset.univ x
+    (Finset.univ_nonempty_iff.2 ⟨⟨0, hn1⟩⟩)
+  set mn := (x i0).val with hmn
+  set w := (x i1).val with hwdef
+  have hw : w < s := (x i1).isLt
+  have hmn_le : ∀ i, mn ≤ (x i).val := fun i => hi0 i (Finset.mem_univ _)
+  have hle_w : ∀ i, (x i).val ≤ w := fun i => hi1 i (Finset.mem_univ _)
+  let wf : Fin s := ⟨w, hw⟩
+  -- words
+  have hN2 : ∀ θ i, word (x i).val (Yrow x θ i) = word (x i).val θ.1 := by
+    intro θ i
+    apply List.ext_getElem (by simp [word])
+    intro j h1 h2
+    simp only [word, List.getElem_take, List.getElem_ofFn, Yrow]
+    rw [if_pos]
+    simp [word] at h1
+    omega
+  have hK1 : ∀ (Y : Fin s → Fin 16) v, word w (Function.update Y wf v) = word w Y := by
+    intro Y v
+    apply List.ext_getElem (by simp [word])
+    intro j h1 h2
+    simp only [word, List.getElem_take, List.getElem_ofFn]
+    rw [Function.update_of_ne]
+    intro h
+    have := congrArg Fin.val h
+    simp [word] at h1
+    simp [wf] at this
+    omega
+  have hK2 : ∀ Y : Fin s → Fin 16, word (w + 1) Y = word w Y ++ [Y wf] := by
+    intro Y
+    simp only [word, List.take_succ, List.getElem?_ofFn, wf]
+    simp [hw]
+  -- ranges
+  have hrange : ∀ θ, Set.range (S θ x) ⊆ K (word mn θ.1) := by
+    rintro θ _ ⟨t, rfl⟩
+    have hm := hu_mem (t, Ysel θ x t)
+    simp only at hm
+    simp only [S]
+    by_cases h0 : t.val = 0
+    · have e : Ysel θ x t = θ.1 := by simp only [Ysel, if_pos h0]
+      rw [e] at hm ⊢
+      exact hKanti _ _ _ (by omega) hm
+    · have e : Ysel θ x t = Yrow x θ (pred' t) := by simp only [Ysel, if_neg h0]
+      rw [e] at hm ⊢
+      have h1 := hKanti (Yrow x θ (pred' t)) (x (pred' t)).val s (by omega) hm
+      rw [hN2] at h1
+      exact hKanti _ _ _ (hmn_le _) h1
+  have hnull : ∀ θ, A.law (S θ x) {Z | ¬ (Z.Infinite ∧ Z ⊆ K (word mn θ.1))} = 0 := by
+    intro θ
+    haveI := A.prob (S θ x)
+    have h := law_infinite_subset_eq_one hA (hKw mn θ.1) (hSinj θ x) (hrange θ)
+    exact (prob_compl_eq_zero_iff (measurableSet_infinite_subset _)).2 h
+  let E : (Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16) → Set (Set X) :=
+    fun θ => {Z | Z.Infinite ∧ Z ⊆ K (word (w + 1) θ.1)}
+  let Ev : (Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16) → Fin 16 → Set (Set X) :=
+    fun θ v => {Z | Z.Infinite ∧ Z ⊆ K (word w θ.1 ++ [v])}
+  have hEvm : ∀ θ v, MeasurableSet (Ev θ v) := fun θ v => measurableSet_infinite_subset _
+  have hEeq : ∀ θ, E θ = Ev θ (θ.1 wf) := fun θ => by simp only [E, Ev, hK2]
+  have hbad : ∀ θ, dec θ.1 ⁻¹' {r | InteriorAt x r}ᶜ ⊆
+      {Z | ¬ (Z.Infinite ∧ Z ⊆ K (word mn θ.1))} ∪ E θ := by
+    intro θ Z hZ
+    by_contra hcon
+    rw [Set.mem_union, not_or] at hcon
+    obtain ⟨h1, h2⟩ := hcon
+    simp only [Set.mem_setOf_eq, not_not] at h1
+    apply hZ
+    have hge := hdec_ge θ.1 Z mn (x i0).isLt h1.2
+    refine ⟨⟨i0, Fin.le_def.2 hge⟩, ⟨i1, ?_⟩⟩
+    rw [Fin.le_def]
+    by_contra hlt
+    push_neg at hlt
+    exact h2 ⟨h1.1, hdec_gt θ.1 Z w hlt⟩
+  -- privacy in real form
+  have hreal_dp : ∀ S1 S2 : Fin n → X, Privacy.Neighbors S1 S2 → ∀ F : Set (Set X),
+      MeasurableSet F → (A.law S1).real F ≤ Real.exp ε * (A.law S2).real F + δ := by
+    intro S1 S2 hnb F hF
+    haveI := A.prob S1
+    haveI := A.prob S2
+    have h := hp S1 S2 hnb F hF
+    have h' := ENNReal.toReal_mono (by finiteness) h
+    rwa [ENNReal.toReal_add (by finiteness) ENNReal.ofReal_ne_top, ENNReal.toReal_mul,
+      ENNReal.toReal_ofReal (Real.exp_pos _).le, ENNReal.toReal_ofReal hδ0] at h'
+  let upd : (Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16) → Fin 16 →
+      (Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16) :=
+    fun θ v => (Function.update θ.1 wf v, θ.2)
+  have hupd_nb : ∀ θ v, Privacy.Neighbors (S θ x) (S (upd θ v) x) := by
+    intro θ v
+    have hrow : ∀ i, Yrow x (upd θ v) i = Yrow x θ i := by
+      intro i
+      funext j
+      simp only [Yrow, upd]
+      split_ifs with h
+      · rw [Function.update_of_ne]
+        intro hj
+        have := congrArg Fin.val hj
+        simp [wf] at this
+        have := hle_w i
+        omega
+      · rfl
+    refine ⟨⟨0, by omega⟩, fun t ht => ?_⟩
+    have h0 : t.val ≠ 0 := fun h => ht (Fin.ext h)
+    simp only [S, Ysel, if_neg h0, hrow]
+  have hEv_upd : ∀ θ v a, Ev (upd θ v) a = Ev θ a := fun θ v a => by
+    simp only [Ev, upd, hK1]
+  let G : (Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16) → Fin 16 → ℝ :=
+    fun θ v => (A.law (S θ x)).real (Ev θ v)
+  have hone : ∀ θ v, (A.law (S θ x)).real (E θ) ≤ Real.exp ε * G (upd θ v) (θ.1 wf) + δ := by
+    intro θ v
+    rw [hEeq]
+    have := hreal_dp _ _ (hupd_nb θ v) _ (hEvm θ (θ.1 wf))
+    simp only [G, hEv_upd]
+    exact this
+  have hdisj : ∀ θ, ∑ v : Fin 16, G θ v ≤ 1 := by
+    intro θ
+    haveI := A.prob (S θ x)
+    have hpd : Pairwise (Function.onFun Disjoint (Ev θ)) := by
+      intro v v' hvv'
+      rw [Function.onFun, Set.disjoint_left]
+      intro Z hZ hZ'
+      apply hZ.1
+      exact (hKsib (word w θ.1) v v' (by simp [word]; omega) hvv').subset
+        (Set.subset_inter hZ.2 hZ'.2)
+    simp only [G]
+    rw [← measureReal_iUnion_fintype hpd (hEvm θ)]
+    exact measureReal_le_one
+  let σ : ((Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16)) × Fin 16 →
+      ((Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16)) × Fin 16 :=
+    fun p => (upd p.1 p.2, p.1.1 wf)
+  have hσ : Function.Involutive σ := by
+    rintro ⟨θ, v⟩
+    simp only [σ, upd, Function.update_self, Function.update_idem, Function.update_eq_self]
+  have hswap : ∑ θ, ∑ v : Fin 16, G (upd θ v) (θ.1 wf) = ∑ θ, ∑ v : Fin 16, G θ v := by
+    rw [← Fintype.sum_prod_type' (fun θ v => G (upd θ v) (θ.1 wf)),
+      ← Fintype.sum_prod_type' G]
+    exact Equiv.sum_comp (hσ.toPerm σ) (fun p => G p.1 p.2)
+  have hstep : ∀ θ, 16 * (A.law (S θ x)).real (E θ) ≤
+      Real.exp ε * ∑ v : Fin 16, G (upd θ v) (θ.1 wf) + 16 * δ := by
+    intro θ
+    have h := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin 16))) fun v _ => hone θ v
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, nsmul_eq_mul] at h
+    push_cast at h
+    linarith
+  have htot : 16 * ∑ θ, (A.law (S θ x)).real (E θ) ≤
+      Real.exp ε * card + 16 * card * δ := by
+    have h1 := Finset.sum_le_sum (s := Finset.univ) fun θ _ => hstep θ
+    rw [← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.mul_sum, hswap, Finset.sum_const,
+      Finset.card_univ, nsmul_eq_mul] at h1
+    have h2 : ∑ θ, ∑ v : Fin 16, G θ v ≤ card := by
+      calc ∑ θ, ∑ v : Fin 16, G θ v ≤ ∑ _θ : (Fin s → Fin 16) × (Fin (n - 1) → Fin s → Fin 16),
+            (1 : ℝ) := Finset.sum_le_sum fun θ _ => hdisj θ
+        _ = card := by simp [card]
+    have := mul_le_mul_of_nonneg_left h2 (Real.exp_pos ε).le
+    linarith
+  -- the bad event under the mixture
+  haveI := M.prob x
+  have hGm : MeasurableSet {r : Fin s | InteriorAt x r} := MeasurableSet.of_discrete
+  have hMbad : M.law x {r | InteriorAt x r}ᶜ ≤
+      ∑ θ, wt * A.law (S θ x) (E θ) := by
+    show (∑ θ, wt • lawθ θ x) {r | InteriorAt x r}ᶜ ≤ _
+    rw [Measure.coe_finset_sum, Finset.sum_apply]
+    refine Finset.sum_le_sum fun θ _ => ?_
+    rw [Measure.smul_apply, smul_eq_mul]
+    refine mul_le_mul_left' ?_ _
+    rw [Measure.map_apply (hdec θ.1) hGm.compl]
+    calc A.law (S θ x) (dec θ.1 ⁻¹' {r | InteriorAt x r}ᶜ)
+        ≤ A.law (S θ x) ({Z | ¬ (Z.Infinite ∧ Z ⊆ K (word mn θ.1))} ∪ E θ) :=
+          measure_mono (hbad θ)
+      _ ≤ A.law (S θ x) {Z | ¬ (Z.Infinite ∧ Z ⊆ K (word mn θ.1))} + A.law (S θ x) (E θ) :=
+          measure_union_le _ _
+      _ = A.law (S θ x) (E θ) := by rw [hnull, zero_add]
+  have hcardR : (0 : ℝ) < card := by exact_mod_cast Nat.pos_of_ne_zero hcard0
+  have hMbadR : (M.law x).real {r | InteriorAt x r}ᶜ ≤ Real.exp ε / 16 + δ := by
+    have h1 : (M.law x).real {r | InteriorAt x r}ᶜ ≤
+        (∑ θ, wt * A.law (S θ x) (E θ)).toReal :=
+      ENNReal.toReal_mono (ENNReal.sum_ne_top.2 fun θ _ => ENNReal.mul_ne_top
+        (ENNReal.inv_ne_top.2 (by exact_mod_cast hcard0)) (by haveI := A.prob (S θ x); finiteness))
+        hMbad
+    rw [ENNReal.toReal_sum (fun θ _ => ENNReal.mul_ne_top
+        (ENNReal.inv_ne_top.2 (by exact_mod_cast hcard0)) (by haveI := A.prob (S θ x); finiteness))]
+      at h1
+    simp only [ENNReal.toReal_mul, ENNReal.toReal_inv, ENNReal.toReal_natCast] at h1
+    rw [← Finset.mul_sum] at h1
+    refine h1.trans ?_
+    rw [inv_mul_le_iff₀ hcardR]
+    have : ∑ θ, (A.law (S θ x) (E θ)).toReal = ∑ θ, (A.law (S θ x)).real (E θ) := rfl
+    rw [this]
+    linarith
+  have hsum := measureReal_add_measureReal_compl (μ := M.law x) hGm
+  rw [measureReal_univ_eq_one] at hsum
+  have he : Real.exp ε ≤ Real.exp 1 := Real.exp_le_exp.2 hε1
+  have he1 := Real.exp_one_lt_d9
+  have hn2 : (24 : ℝ) ≤ 12 * n := by
+    have : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  have hδ24 : δ ≤ 1 / 24 := hδ.trans (one_div_le_one_div_of_le (by norm_num) hn2)
+  show 2 / 3 ≤ (M.law x).real {r | InteriorAt x r}
+  linarith
 
 end GenLimit.PrivateUniformGeneration
