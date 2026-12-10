@@ -213,7 +213,34 @@ uniformly generatable iff its prompted closure dimension is finite. -/
 theorem theorem_11 [Countable σ] (C : Set (Set (List σ))) (P : Set (List σ))
     (hC : Generic.UUS C) :
     PromptedUniformlyGeneratable C P ↔ promptedClosureDimension C P < ⊤ := by
-  sorry
+  have hne : ∀ L ∈ C, L.Nonempty := fun L hL => (hC L hL).nonempty
+  constructor
+  · rintro ⟨m, G, hG⟩
+    refine lt_of_le_of_lt (b := (m : ℕ∞)) ?_ (ENat.coe_lt_top m)
+    unfold promptedClosureDimension
+    refine iSup₂_le fun p hp => ?_
+    unfold promptedClosureDimensionAt
+    refine iSup₂_le fun d hd => ?_
+    obtain ⟨K, hK, stream, hs, t, ht, hcore⟩ := hd
+    by_contra hlt
+    have : m < d := by
+      have : (m : ℕ∞) < d := lt_of_not_ge hlt
+      exact_mod_cast this
+    exact Proofs.not_promptedCore_subset_of_generator hne hG hp hK hs (by omega) hcore
+  · intro hlt
+    set D := (promptedClosureDimension C P).toNat with hD
+    have hDeq : promptedClosureDimension C P = D := (ENat.coe_toNat hlt.ne).symm
+    refine ⟨D + 1, Proofs.promptedMGeneratable_of_core_not_subset C P (D + 1) (by omega) ?_⟩
+    intro p hp K hK stream hs t ht hcore
+    have hw : IsPromptedClosureWitness C p (D + 1) := ⟨K, hK, stream, hs, t, ht, hcore⟩
+    have hle : ((D + 1 : ℕ) : ℕ∞) ≤ promptedClosureDimension C P := by
+      unfold promptedClosureDimension
+      refine le_iSup₂_of_le p hp ?_
+      unfold promptedClosureDimensionAt
+      exact le_iSup₂_of_le (D + 1) hw le_rfl
+    rw [hDeq] at hle
+    have : D + 1 ≤ D := by exact_mod_cast hle
+    omega
 
 /-- Corollary 1 (p. 8, proof p. 19): for a finite prompt domain, every finite
 collection of infinite languages satisfying Assumption 1 is prompted
@@ -470,7 +497,14 @@ theorem theorem_6 (n : ℕ) (hn : 4 ≤ n) :
       (∀ L ∈ F, L.Infinite ∧ ∃ P : LTT.Profile (Fin n), P.language = L) ∧
       ∀ f, f + 1 < F.card →
         ¬ FeedbackMGeneratable (F : Set (Set (List (Fin n)))) f (2 ^ n) := by
-  sorry
+  obtain ⟨hcard, hinf, -, -⟩ := theorem_6_witness n hn
+  refine ⟨exactlyOnceExceptClass n, hcard, ?_, ?_⟩
+  · intro L hL
+    obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hL
+    exact ⟨hinf i, _, rfl⟩
+  · intro f hf
+    rw [hcard] at hf
+    exact Proofs.not_feedbackMGeneratable_exactlyOnce hn f hf
 
 /-- Theorem 13 (pp. 23–24): no algorithm outputs, for every finite list of
 grammars generating infinite languages and every budget `f`, a threshold at

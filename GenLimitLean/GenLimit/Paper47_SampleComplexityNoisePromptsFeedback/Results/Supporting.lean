@@ -330,7 +330,38 @@ theorem theorem_6_witness (n : ℕ) (hn : 4 ≤ n) :
       (∀ x : List (Fin n), (∀ i, x ∈ (exactlyOnceExcept n i).language) ∨
         ∀ i j, x ∈ (exactlyOnceExcept n i).language →
           x ∈ (exactlyOnceExcept n j).language → i = j) := by
-  sorry
+  have hmem : ∀ L ∈ (exactlyOnceExceptClass n : Set (Set (List (Fin n)))),
+      ∃ i, (exactlyOnceExcept n i).language = L := by
+    intro L hL
+    simpa [exactlyOnceExceptClass] using hL
+  refine ⟨?_, fun i => Proofs.exactlyOnceExcept_infinite i, ?_, ?_⟩
+  · rw [exactlyOnceExceptClass, Finset.card_image_of_injective _
+      Proofs.exactlyOnceExcept_injective, Finset.card_univ, Fintype.card_fin]
+  · intro S hS h2
+    have hSfin : S.Finite := (Finset.finite_toSet _).subset hS
+    obtain ⟨L₁, hL₁, L₂, hL₂, hne⟩ := (Set.one_lt_ncard hSfin).mp (by omega)
+    obtain ⟨i, rfl⟩ := hmem L₁ (hS hL₁)
+    obtain ⟨j, rfl⟩ := hmem L₂ (hS hL₂)
+    have hij : i ≠ j := fun h => hne (h ▸ rfl)
+    ext w
+    simp only [Support.classIntersection, Set.mem_setOf_eq]
+    constructor
+    · intro hw
+      exact Proofs.perm_of_mem_two hij (hw _ hL₁) (hw _ hL₂)
+    · intro hw L hL
+      obtain ⟨k, rfl⟩ := hmem L (hS hL)
+      exact Proofs.mem_exactlyOnceExcept_of_perm hw k
+  · intro x
+    by_cases h : ∃ i j, i ≠ j ∧ x ∈ (exactlyOnceExcept n i).language ∧
+        x ∈ (exactlyOnceExcept n j).language
+    · obtain ⟨i, j, hij, hi, hj⟩ := h
+      left
+      intro k
+      exact Proofs.mem_exactlyOnceExcept_of_perm (Proofs.perm_of_mem_two hij hi hj) k
+    · right
+      intro i j hi hj
+      by_contra hij
+      exact h ⟨i, j, hij, hi, hj⟩
 
 /-- Theorem 9 (p. 17), the printed construction: the profiles `P₁, P₂` of
 equations (10)–(11) have size at most `7(n+1)` in P16's size measure,

@@ -6,6 +6,7 @@ import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Prompts
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Feedback
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.PartialOrder
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Witnesses
+import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.ExactlyOnce
 
 /-!
 # Bridges to the library's noiseless, noisy, prompted and feedback notions
