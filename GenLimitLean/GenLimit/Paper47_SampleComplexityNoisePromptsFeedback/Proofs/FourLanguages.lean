@@ -306,38 +306,42 @@ theorem fourLanguageDiagonal_finite {A B : Set (List τ)} (hfin : (A ∩ B).Fini
   rintro _ ⟨x, hx, rfl⟩
   exact ⟨x, hx, rfl⟩
 
-/-- FA4: Theorem 13's adversary. Present `D` first. If no query has been
-asked by then, the common output lies in all four languages, hence in `D`.
-Otherwise two languages agree on the single query; present their (finite)
-intersection, after which both runs coincide and the output must be new. -/
-theorem not_feedbackMGeneratable_four [Countable τ] {A B : Set (List τ)} (hA : A.Infinite)
-    (hB : B.Infinite) (hfin : (A ∩ B).Finite) :
-    ¬ FeedbackMGeneratable (fourLanguages A B) 1 (A ∩ B).ncard := by
-  obtain ⟨-, hinf, hpair, hci, hDcard, hsplit⟩ := fourLanguages_facts' hA hB hfin
+/-- FA4: the one-query adversary for any finite collection of infinite
+languages with finite pairwise intersections in which every string lies in
+at least two members or outside at least two members (Theorem 13's proof).
+Present the common part `D` first. If no query has been asked by then, the
+common output lies in every member, hence in `D`. Otherwise two members agree
+on the single query; present their (finite) intersection, after which both
+runs coincide and the output must be new. -/
+theorem not_feedbackMGeneratable_of_split {β : Type*} [Countable β] {F : Set (Set β)}
+    (hF : F.Finite) (hne : F.Nonempty) (hinf : ∀ L ∈ F, L.Infinite)
+    (hpair : ∀ L ∈ F, ∀ L' ∈ F, L ≠ L' → (L ∩ L').Finite)
+    (hsplit : ∀ x, 2 ≤ {L | L ∈ F ∧ x ∈ L}.ncard ∨ 2 ≤ {L | L ∈ F ∧ x ∉ L}.ncard)
+    (hDfin : (Support.classIntersection F).Finite) :
+    ¬ FeedbackMGeneratable F 1 (Support.classIntersection F).ncard := by
   rintro ⟨G, hG⟩
-  set D := fourLanguageDiagonal A B with hDdef
-  have hDfin : D.Finite := fourLanguageDiagonal_finite hfin
+  set D := Support.classIntersection F with hDdef
+  have hci : Support.classIntersection F = D := rfl
   set dl := hDfin.toFinset.toList with hdl
   have hdl_mem : ∀ x, x ∈ dl ↔ x ∈ D := fun x => by simp [dl]
   have hdl_nodup : dl.Nodup := Finset.nodup_toList _
-  have hdl_len : dl.length = (A ∩ B).ncard := by
-    rw [← hDcard, Set.ncard_eq_toFinset_card D hDfin, Finset.length_toList]
-  have hDsub : ∀ L ∈ fourLanguages A B, D ⊆ L := by
+  have hdl_len : dl.length = D.ncard := by
+    rw [Set.ncard_eq_toFinset_card D hDfin, Finset.length_toList]
+  have hDsub : ∀ L ∈ F, D ⊆ L := by
     intro L hL
     rw [← hci]
     exact Support.classIntersection_subset_of_mem hL
-  have h3 : (fourLanguageThree : Set (List (Option τ))) ∈ fourLanguages A B := by
-    simp [fourLanguages]
+  obtain ⟨L₀, h3⟩ := hne
   obtain ⟨s0, -, hs0pre, -⟩ := exists_presents_list dl
-    (fun x hx => hDsub _ h3 ((hdl_mem x).mp hx)) (hinf _ h3).nonempty
+    (fun x hx => hDsub L₀ h3 ((hdl_mem x).mp hx)) (hinf L₀ h3).nonempty
   set m := dl.length with hm
   have hs0 : ∀ i (hi : i < m), s0 i = dl.get ⟨i, hi⟩ := fun i hi => congrFun hs0pre ⟨i, hi⟩
   set T0 := transcript G 1 ∅ s0 m with hT0
   -- a presentation of `L` starting with `el ⊇ dl`
-  have hstream : ∀ L ∈ fourLanguages A B, ∀ rest : List (List (Option τ)),
-      (∀ x ∈ rest, x ∈ L) → ∃ s : Generic.Stream (List (Option τ)), Generic.Presents s L ∧
+  have hstream : ∀ L ∈ F, ∀ rest : List (β),
+      (∀ x ∈ rest, x ∈ L) → ∃ s : Generic.Stream (β), Generic.Presents s L ∧
         (∀ i (hi : i < (dl ++ rest).length), s i = (dl ++ rest).get ⟨i, hi⟩) ∧
-        (∀ i, i < m → s i = s0 i) ∧ (Generic.sample s m).card = (A ∩ B).ncard ∧
+        (∀ i, i < m → s i = s0 i) ∧ (Generic.sample s m).card = D.ncard ∧
         transcript G 1 ∅ s m = T0 := by
     intro L hL rest hrest
     have hel : ∀ x ∈ dl ++ rest, x ∈ L := by
@@ -363,8 +367,8 @@ theorem not_feedbackMGeneratable_four [Countable τ] {A B : Set (List τ)} (hA :
     · exact transcript_congr G 1 m hagree (fun _ _ => Iff.rfl)
   rcases hT0c : T0 with _ | ⟨r, rest0⟩
   · -- no query by time `m`
-    have hout : ∀ L ∈ fourLanguages A B, ∃ s : Generic.Stream (List (Option τ)),
-        Generic.Presents s L ∧ (Generic.sample s m).card = (A ∩ B).ncard ∧
+    have hout : ∀ L ∈ F, ∃ s : Generic.Stream (β),
+        Generic.Presents s L ∧ (Generic.sample s m).card = D.ncard ∧
           (∀ x, x ∈ Generic.sample s m ↔ x ∈ D) ∧
           feedbackOutput G 1 L s m = G.output m dl.get [] := by
       intro L hL
@@ -390,8 +394,8 @@ theorem not_feedbackMGeneratable_four [Countable τ] {A B : Set (List τ)} (hA :
       obtain ⟨s, hs, hcard, -, ho⟩ := hout L hL
       have := (hG L hL s hs m hcard m le_rfl).1
       rwa [ho] at this
-    obtain ⟨s, hs, hcard, hsam, ho⟩ := hout _ h3
-    have := (hG _ h3 s hs m hcard m le_rfl).2
+    obtain ⟨s, hs, hcard, hsam, ho⟩ := hout L₀ h3
+    have := (hG L₀ h3 s hs m hcard m le_rfl).2
     rw [ho, hsam] at this
     exact this hin
   · -- one query `q`, and two languages agreeing on it
@@ -401,13 +405,10 @@ theorem not_feedbackMGeneratable_four [Countable τ] {A B : Set (List τ)} (hA :
       simpa using this
     subst hT0len
     set q := r.query with hq
-    have hF : (fourLanguages A B).Finite := by
-      unfold fourLanguages
-      exact Set.toFinite _
-    have hpairq : ∃ L ∈ fourLanguages A B, ∃ L' ∈ fourLanguages A B, L ≠ L' ∧
+    have hpairq : ∃ L ∈ F, ∃ L' ∈ F, L ≠ L' ∧
         (q ∈ L ↔ q ∈ L') := by
-      have hf1 : {L | L ∈ fourLanguages A B ∧ q ∈ L}.Finite := hF.subset fun _ h => h.1
-      have hf2 : {L | L ∈ fourLanguages A B ∧ q ∉ L}.Finite := hF.subset fun _ h => h.1
+      have hf1 : {L | L ∈ F ∧ q ∈ L}.Finite := hF.subset fun _ h => h.1
+      have hf2 : {L | L ∈ F ∧ q ∉ L}.Finite := hF.subset fun _ h => h.1
       rcases hsplit q with h | h
       · obtain ⟨L, L', ⟨hL, hqL⟩, ⟨hL', hqL'⟩, hne⟩ :=
           (Set.one_lt_ncard_iff hf1).mp (by omega)
@@ -471,5 +472,17 @@ theorem not_feedbackMGeneratable_four [Countable τ] {A B : Set (List τ)} (hA :
     apply h1.2
     rw [hk, mem_sample_of_prefix hget, hel]
     exact ⟨h1.1, h2⟩
+
+/-- FA5: Theorem 13's adversary for the four languages. -/
+theorem not_feedbackMGeneratable_four [Countable τ] {A B : Set (List τ)} (hA : A.Infinite)
+    (hB : B.Infinite) (hfin : (A ∩ B).Finite) :
+    ¬ FeedbackMGeneratable (fourLanguages A B) 1 (A ∩ B).ncard := by
+  obtain ⟨-, hinf, hpair, hci, hDcard, hsplit⟩ := fourLanguages_facts' hA hB hfin
+  have hF : (fourLanguages A B).Finite := by
+    unfold fourLanguages
+    exact Set.toFinite _
+  have h := not_feedbackMGeneratable_of_split hF ⟨_, Set.mem_insert _ _⟩ hinf hpair hsplit
+    (hci ▸ fourLanguageDiagonal_finite hfin)
+  rwa [hci, hDcard] at h
 
 end GenLimit.SampleComplexityNPF.Proofs
