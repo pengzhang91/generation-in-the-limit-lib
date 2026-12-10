@@ -151,7 +151,21 @@ theorem theorem_8 :
     ∃ c : ℕ, ∀ k ℓ n : ℕ, 0 < ℓ → 0 < n → ∃ F : Finset (Set (List Bool)),
       F.card = 2 ^ ℓ ∧ (∀ L ∈ F, L.Infinite ∧ Blocks.DFAAtMost (c * ℓ * n) L) ∧
         ¬ NoisyMGeneratable (F : Set (Set (List Bool))) k (2 ^ (n ^ F.card) + k * F.card) := by
-  sorry
+  refine ⟨13, fun k ℓ n hl hn => ⟨Blocks.family ℓ n, Blocks.family_card ℓ n, ?_, ?_⟩⟩
+  · intro L hL
+    obtain ⟨d, _, rfl⟩ := Finset.mem_image.mp hL
+    exact ⟨Blocks.family_infinite hl n d, Blocks.binary_dfa hl hn d⟩
+  · refine noisy_obstruction _ ?_ ?_ _ k (Proofs.family_inter_finite n ℓ)
+      (Proofs.family_inter_ncard n ℓ) ?_
+    · intro L hL
+      obtain ⟨d, _, rfl⟩ := Finset.mem_image.mp hL
+      exact Blocks.family_infinite hl n d
+    · rw [← Finset.card_pos, Blocks.family_card]
+      positivity
+    · intro L hL
+      obtain ⟨d, _, rfl⟩ := Finset.mem_image.mp hL
+      rw [(Proofs.family_private_infinite d).encard_eq]
+      exact le_top
 
 /-- Corollary 5 (p. 17): LTT languages of size at most `s` (P16's total
 size) give the noisy bound `|Σ|^{3s|C|((s|C|)²+1)²} + k|C|`. -/
