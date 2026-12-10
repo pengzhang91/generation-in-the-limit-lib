@@ -345,7 +345,7 @@
       ],
       "source_assessment": {
         "status": "no-known-issue",
-        "notes": "Ω̃(VC(C)/ε) is a sufficient sample size; no lower bound is claimed. The letter n also denotes the sample size. Appendix B cites Proposition A.1 as 'Theorem A.1'. The ε-net bound it uses without a reference has the form of Blumer, Ehrenfeucht, Haussler and Warmuth (1989, Theorem A2.1). The seed bound m = poly(n) of Definition 1 is not addressed by the rejection-sampling step."
+        "notes": "Ω̃(VC(C)/ε) is a sufficient sample size; no lower bound is claimed. The letter n also denotes the sample size. Appendix B cites Proposition A.1 as 'Theorem A.1'. The ε-net bound it uses without a reference has the form of Blumer, Ehrenfeucht, Haussler and Warmuth (1989, Theorem A2.1). The seed bound m = poly(n) of Definition 1 is not addressed by the rejection-sampling step. Appendix B writes 'VC(C)/ε' for the hallucination step, which follows from breadth plus minimality."
       },
       "result_kinds": [
         "sample-complexity",
@@ -894,7 +894,7 @@
         "coverage": "full",
         "disposition": "maintained",
         "reason_codes": [],
-        "notes": "IsSTATOracle D f O says that the strategy O answers every [−1,1]-valued query within its tolerance; an oracle is any such strategy (the answers may be adversarial within tolerance).",
+        "notes": "IsSTATOracle D f O says that the strategy O answers every [−1,1]-valued query within its tolerance; an oracle is any such strategy (the answers may be adversarial within tolerance). Oracle strategies are memoryless: the answer depends on (q, τ) only, not on the history of queries. This is harmless for Theorem 6.20 item 3, whose proof uses only per-answer accuracy, and for learnability, since an algorithm can cache repeated queries.",
         "components": []
       },
       "lean_links": [
@@ -905,9 +905,9 @@
           "source_editions": [
             "arxiv-2611-33464-v1"
           ],
-          "source_relationship": "faithful-equivalent",
+          "source_relationship": "faithful-specialization",
           "covers_components": [],
-          "notes": "∀ q τ, (∀ x b, |q x b| ≤ 1) → 0 < τ → |E_D[q(x, f(x))] − O q τ| ≤ τ, on any type with a discrete law D."
+          "notes": "∀ q τ, (∀ x b, |q x b| ≤ 1) → 0 < τ → |E_D[q(x, f(x))] − O q τ| ≤ τ, on any type with a discrete law D. The oracle is a memoryless strategy (the answer depends on (q, τ) only)."
         }
       ],
       "relations": [],
@@ -1715,7 +1715,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "Read with one algorithm for all seeds: the literal order 'for any s* ∈ S_good, there exists an algorithm' is trivial. The conclusion mixes a single output x with its law; it is read as the conditional distance TV(U⁺_h, U⁺_{c_s}) ≤ ε, which the proof computes (M′/M) before sampling U⁺_h by rejection."
+        "notes": "Read with one algorithm for all seeds (theorem_6_8_seed_free): the literal order 'for any s* ∈ S_good, there exists an algorithm' is trivial. The conclusion mixes a single output x with its law; it is read as the conditional distance TV(U⁺_h, U⁺_{c_s}) ≤ ε, which the proof computes (M′/M) before sampling U⁺_h by rejection. Further slips: the rejection range {i*, …, 2^k} should end at 2^k − 1, and 'Pr[M′ ≥ εM] = (1 − ε)^m' is an equality only when εM is an integer (≤ holds in general)."
       },
       "result_kinds": [
         "efficient-algorithm",
@@ -1738,7 +1738,7 @@
           "polynomial-time-not-modelled",
           "cryptographic-assumption-not-modelled"
         ],
-        "notes": "Core only: for every length-doubling G and every seed with a nonempty c_s (not only S_good), N ≥ (1/ε) log(1/δ) samples give TV(U⁺_{blumLearner G s S}, U⁺_{c_s}) ≤ ε with probability at least 1 − δ, for the one fixed learner blumLearner. Efficient sampling from U⁺_h (which needs s ∈ S_good) and running time are dropped. The learner takes s as an argument, but its output depends only on the minimal training point (blumHyp_seed_free).",
+        "notes": "Core only: for every length-doubling G and every seed with a nonempty c_s (not only S_good), N ≥ (1/ε) log(1/δ) samples give TV(U⁺_{blumLearner G s S}, U⁺_{c_s}) ≤ ε with probability at least 1 − δ, for the learner blumLearner G s. Efficient sampling from U⁺_h (which needs s ∈ S_good) and running time are dropped. The learner blumLearner G s takes s as an argument, but on samples from c_s its output does not depend on s (blumHyp_seed_free). The form with one learner for all seeds, ∃ A ∀ s, is theorem_6_8_seed_free (Probes).",
         "components": [
           {
             "id": "tv-guarantee",
@@ -1771,7 +1771,7 @@
           "covers_components": [
             "tv-guarantee"
           ],
-          "notes": "∀ G s, lang c_s ≠ ∅ → ∀ ε δ > 0, N ≥ (1/ε) log(1/δ) → 1 − δ ≤ Pr_S[TV(uniformOn (lang (blumLearner G s S)), uniformOn (lang (blumConcept G s))) ≤ ε]. Stronger in G and s, without time."
+          "notes": "∀ G s, lang c_s ≠ ∅ → ∀ ε δ > 0, N ≥ (1/ε) log(1/δ) → 1 − δ ≤ Pr_S[TV(uniformOn (lang (blumLearner G s S)), uniformOn (lang (blumConcept G s))) ≤ ε]. Stronger in G and s, without time. The learner takes s; the seed-free form is theorem_6_8_seed_free."
         },
         {
           "declaration": "GenLimit.PACLearningToSample.blumConcept",
@@ -1805,6 +1805,19 @@
           "source_relationship": "faithful-specialization",
           "covers_components": [],
           "notes": "The learner: smallest index i* among the training points, then h_{s, x_s^{i*}, 1}."
+        },
+        {
+          "declaration": "GenLimit.PACLearningToSample.Probes.theorem_6_8_seed_free",
+          "module": "GenLimit.Paper46_PACLearningToSample.Probes",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2611-33464-v1"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "tv-guarantee"
+          ],
+          "notes": "∀ G, ∃ A, ∀ s with lang c_s ≠ ∅, ∀ ε δ > 0, N ≥ (1/ε) log(1/δ) → 1 − δ ≤ Pr_S[TV(uniformOn (lang (A S)), uniformOn (lang (blumConcept G s))) ≤ ε]. One learner for all seeds, built from G alone (seed_free_learner); the ∃A ∀s order, without time."
         }
       ],
       "relations": [
@@ -2409,7 +2422,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "The proof (pp. 27-28) does not prove the theorem for Algorithm 2 as printed: round 1 draws artificial negatives from h⁰ before any count, and the proof's α̂₀ is never computed; Algorithm 2 as printed fails (claim:klz26:algorithm-2-printed-order). The statement holds for the count-first order (count ⋂_{j<i} h^j at the start of round i), which also keeps every count to at most n concepts. The printed γ = δ/(128 n log(8n|C|/δ)) differs from Algorithm 2's δ/(64 n N⁻); 'at most n ERM queries' is n + 1 (h⁰ included), and 'n generation queries' are n batches of N⁻ draws."
+        "notes": "The proof (pp. 27-28) does not prove the theorem for Algorithm 2 as printed: round 1 draws artificial negatives from h⁰ before any count, and the proof's α̂₀ is never computed; Algorithm 2 as printed fails (claim:klz26:algorithm-2-printed-order). The statement holds for the count-first order (count ⋂_{j<i} h^j at the start of round i), which also keeps every count to at most n concepts. The printed γ = δ/(128 n log(8n|C|/δ)) differs from Algorithm 2's δ/(64 n N⁻); 'at most n ERM queries' is n + 1 (h⁰ included), and 'n generation queries' are n batches of N⁻ draws. In the ERM step, 'since L* achieves this minimum' needs the event that the round's negatives miss L* (Claim 3.3's event); the Lean proof conditions on it. The γ comparison is gamma_vs_printed."
       },
       "result_kinds": [
         "densifier",
@@ -2437,7 +2450,7 @@
           "polynomial-time-not-modelled",
           "oracle-call-counts-not-stated"
         ],
-        "notes": "Level 1 decision (9 December 2026): stated for the count-first order of Algorithm 2 (algorithm2), with γ = alg2Gamma n |C| δ = δ/(64 n ⌈2 ln(8n|C|/δ)⌉), the same γ as the algorithm's threshold. The mass bound α/γ is at most 1.24 times the printed one (weaker, never stronger). The theorem quantifies over every oracle triple meeting Definitions 9-11 with K = n and every failure point x₀; the oracle calls are visible in algorithm2 but their numbers are not stated as a theorem, and running time is dropped.",
+        "notes": "Level 1 decision (9 December 2026): stated for the count-first order of Algorithm 2 (algorithm2), with γ = alg2Gamma n |C| δ = δ/(64 n ⌈2 ln(8n|C|/δ)⌉), the same γ as the algorithm's threshold. The mass bound α/γ is weaker than the printed one by a factor of at most 1.25 (really about 1.21) and never stronger: gamma_vs_printed (Probes) shows (4/5)·γ_printed ≤ γ ≤ γ_printed for γ_printed = δ/(128 n log(8n|C|/δ)). The theorem quantifies over every oracle triple meeting Definitions 9-11 with K = n and every failure point x₀; the oracle calls are visible in algorithm2 but their numbers are not stated as a theorem, and running time is dropped. The oracle hypotheses can be met for every nonempty class, so the theorem applies to every class: theorem_6_12_every_class (Probes); theorem_6_12_hypotheses_satisfiable covers one class only.",
         "components": [
           {
             "id": "densifier-guarantee",
@@ -2512,6 +2525,28 @@
           "source_relationship": "related-materially-different",
           "covers_components": [],
           "notes": "Non-vacuity probe: all hypotheses of Theorem 6.12 hold at once for n = 1, C = {x ↦ x₁}, exact oracles, ε = δ = 1/2 and α̂ = α."
+        },
+        {
+          "declaration": "GenLimit.PACLearningToSample.Probes.gamma_vs_printed",
+          "module": "GenLimit.Paper46_PACLearningToSample.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-33464-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "For n, |C| ≥ 1 and δ ∈ (0,1): alg2Gamma n |C| δ ≤ δ/(128 n log(8n|C|/δ)) and (4/5)·δ/(128 n log(8n|C|/δ)) ≤ alg2Gamma n |C| δ. Compares Lean's γ with the printed one."
+        },
+        {
+          "declaration": "GenLimit.PACLearningToSample.Probes.theorem_6_12_every_class",
+          "module": "GenLimit.Paper46_PACLearningToSample.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-33464-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "For every n ≥ 1, class C, target f ∈ C, ε, δ, α̂ there is an oracle triple (an ERM oracle, exact generation, exact counting) meeting Definitions 9-11, and theorem_6_12 applies to it. Non-vacuity for every class (exists_erm gives the ERM oracle)."
         }
       ],
       "relations": [
@@ -2619,7 +2654,7 @@
       ],
       "source_assessment": {
         "status": "refuted",
-        "notes": "Refuted. Round 1 draws negatives from h⁰ without checking that h⁰ is much larger than L*, but Claim 3.3 needs α₀ ≥ α/(8γ); the proof's α̂₀ is never computed. On {−1,1}¹ with C = {x ↦ x₁, x ↦ −1}, L* = {1}, ε = 0.99, δ = 1/2 and α̂ = 1/2: N⁺ = 6, N⁻ = 7, round 1 draws seven copies of the target point as negatives, ERM returns the all-negative concept (6 errors against 7), the count of the empty intersection is 0 and the output has breadth 0. With exact oracles this happens with probability 1; for every valid oracle triple it happens with probability above 0.96 > δ. The printed loop also counts ⋂_{j≤n} h^j, an intersection of n + 1 concepts, against item 3's k ≤ n."
+        "notes": "Refuted. Round 1 draws negatives from h⁰ without checking that h⁰ is much larger than L*, but Claim 3.3 needs α₀ ≥ α/(8γ); the proof's α̂₀ is never computed. On {−1,1}¹ with C = {x ↦ x₁, x ↦ −1}, L* = {1}, ε = 0.99, δ = 1/2 and α̂ = 1/2: N⁺ = 6, N⁻ = 7, round 1 draws seven copies of the target point as negatives, ERM returns the all-negative concept (6 errors against 7), the count of the empty intersection is 0 and the output has breadth 0. With exact oracles this happens with probability 1; for every valid oracle triple it happens with probability above 0.96 > δ (checked by hand; the Lean proves the exact-oracle case). The printed loop also counts ⋂_{j≤n} h^j, an intersection of n + 1 concepts, against item 3's k ≤ n."
       },
       "result_kinds": [
         "algorithm",
@@ -2679,6 +2714,28 @@
           "source_relationship": "corrected",
           "covers_components": [],
           "notes": "The count-first order: the count of ⋂_{j<i} h^j moves to the start of round i."
+        },
+        {
+          "declaration": "GenLimit.PACLearningToSample.Probes.printed_on_counterexample_zero",
+          "module": "GenLimit.Paper46_PACLearningToSample.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-33464-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "On the counterexample's instance (n = 1, ε = 99/100, δ = 1/2) the printed order has breadth ≥ 1 − ε with probability 0, with exact oracles."
+        },
+        {
+          "declaration": "GenLimit.PACLearningToSample.Probes.repaired_on_printed_counterexample",
+          "module": "GenLimit.Paper46_PACLearningToSample.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-33464-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "On the same instance the count-first algorithm2 has breadth ≥ 1 − ε with probability at least 1/2 = 1 − δ."
         }
       ],
       "relations": [],
@@ -3202,7 +3259,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "Only the running time and query counts carry content. Algorithm 3's loop bound T = log(1/α̂)/log(1/(2p)) is undefined at p = 1/2 and at most 0 for p > 1/2, while the theorem allows every p; constants and 'large enough N₀' are unspecified. Not checked beyond Lemma 6.18."
+        "notes": "Only the running time and query counts carry content. Algorithm 3's loop bound T = log(1/α̂)/log(1/(2p)) is undefined at p = 1/2 and at most 0 for p > 1/2, while the theorem allows every p; constants and 'large enough N₀' are unspecified. Not checked beyond Lemma 6.18. 'T ≤ n' needs p ≤ 1/4, and 'α̂_i ≤ 2α_i' needs (1+ε)³/(1−ε) ≤ 2, i.e. small ε."
       },
       "result_kinds": [
         "densifier",
@@ -3987,6 +4044,17 @@
           "source_relationship": "faithful-specialization",
           "covers_components": [],
           "notes": "The SQ program of item 3 with the printed queries q₀, q_j, q₀′, q′_j and thresholds ε/2, ε/5."
+        },
+        {
+          "declaration": "GenLimit.PACLearningToSample.Probes.erm_over_candidates",
+          "module": "GenLimit.Paper46_PACLearningToSample.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-33464-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Item 2 in ERM form: a minimizer of the empirical error over the at most 2N + 1 candidates of theorem_6_20_erm_core minimizes it over all of sigClass S, so the existential candidate set is a real ERM statement."
         }
       ],
       "relations": [

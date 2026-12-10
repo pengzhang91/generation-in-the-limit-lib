@@ -34,7 +34,7 @@ Page numbers are the printed ones, which equal the PDF pages of arXiv v1 (SHA-25
   - An oracle is any function meeting the time-free specification of Definitions 3, 4, 9, 10 and 11 (`IsERMOracle`, `IsApproxCounter…`, `IsApproxGenerator…`).
   - The counter outputs a `PMF ℝ`. The generator outputs `PMF (Option α)`, with `none` for failure, and a failure is replaced by a fixed point `x₀`, as in the remark after Definition 11.
   - Intersections are of at most `K` concepts; Theorem 6.12 uses `K = n`.
-- **Statistical queries.** An SQ algorithm is a tree of queries with tolerances whose leaves are hypotheses (`SQProgram`), run against any oracle strategy meeting Definition 5 (`IsSTATOracle`). Errors are P02's `predictionRisk`.
+- **Statistical queries.** An SQ algorithm is a tree of queries with tolerances whose leaves are hypotheses (`SQProgram`), run against any oracle strategy meeting Definition 5 (`IsSTATOracle`). Oracle strategies are memoryless (the answer depends on `(q, τ)` only); this is harmless for Theorem 6.20 item 3, whose proof uses only per-answer accuracy, and for learnability, since an algorithm can cache repeated queries. Errors are P02's `predictionRisk`.
 - **Filtered data.** Training sets in Definition 12, Definition 13 and Lemma 6.18 are multisets.
 
 ## Scope
@@ -57,7 +57,7 @@ The 56 numbered items, as formalized (F), core only (C) or not formalizable (N):
 | Definition 2 | 15 | C | `HasMistakeBound` (Definitions) | time-free; efficiency dropped |
 | Definition 3 | 16 | C | `IsApproxCounter`, `CountSpec` | time-free |
 | Definition 4 | 16 | C | `IsApproxGenerator`, `GenSpec` | time-free; nonempty languages only |
-| Definition 5 | 17 | F | `IsSTATOracle` | faithful |
+| Definition 5 | 17 | F | `IsSTATOracle` | faithful (memoryless oracle) |
 | Definition 6 | 17 | C | `IsSQLearner`, `SQProgram`, `SQProgram.Uses` | time-free; explicit query and tolerance bounds in place of efficiency |
 | Theorem 6.1 | 17 | N | none | implicit in [DDS15]; time-free it follows from Theorem 5.1 |
 | Theorem 6.2 | 18 | N | none (`theorem_6_8_core` provides the core) | needs one-way functions and polynomial time; item 1 is false without time (halving makes at most `k` mistakes) |
@@ -69,7 +69,7 @@ The 56 numbered items, as formalized (F), core only (C) or not formalizable (N):
 | Theorem 6.5 | 20 | N | none | [Blu94, Theorem 3.1], cited; polynomial time; time-free PAC learnability of a finite class is not stated |
 | Observation 6.6 | 20 | N | `blumLearner` (construction only) | the positive-only learner is defined and used in Theorem 6.8; the PAC claim rests on Theorem 6.5 |
 | Lemma 6.7 | 21 | N | none | pseudorandomness of the GGM family |
-| Theorem 6.8 | 22 | C | `theorem_6_8_core` | every `G` and every seed, one fixed learner, conditional TV; efficient sampling (`S_good`) and time dropped |
+| Theorem 6.8 | 22 | C | `theorem_6_8_core` | every `G` and every seed, conditional TV; `blumLearner G s` takes `s` but is seed-free on samples from `c_s`, and `theorem_6_8_seed_free` states one learner for all seeds (`∃ A ∀ s`); efficient sampling (`S_good`) and time dropped |
 | Theorem 6.9 | 23 | N | none | false without time; needs polynomial-time learners and pseudorandomness |
 | Corollary 6.10 | 23 | N | none | needs one-way functions |
 | Lemma 6.11 | 23 | N | none | [Blu94, Corollary 3.4], cited; polynomial-time distinguishers |
@@ -134,7 +134,7 @@ The claim cards, with source assessments, are in [`registry/papers/P46.json`](..
 
    The printed order is kept as `algorithm2Printed`, and `algorithm2_printed_counterexample` refutes it. That refutation records a printed error; it is not coverage of any claim.
 
-2. **`γ = δ/(64 n ⌈2 ln(8n|C|/δ)⌉)`** (`alg2Gamma`, with `N⁻ = alg2NMinus`), the `γ` of Algorithm 2's threshold, with `N⁻` rounded up. The bound `α/γ` is at most 1.24 times the printed theorem's, so it is weaker, never stronger. The algorithm's threshold and the conclusion use the same `γ`, as the proof requires.
+2. **`γ = δ/(64 n ⌈2 ln(8n|C|/δ)⌉)`** (`alg2Gamma`, with `N⁻ = alg2NMinus`), the `γ` of Algorithm 2's threshold, with `N⁻` rounded up. The bound `α/γ` is at most 1.24 times the printed theorem's, so it is weaker, never stronger. `gamma_vs_printed` checks that Lean's `γ` is between 4/5 and 1 times the printed one. `theorem_6_12_every_class` shows the oracle hypotheses can be met for every nonempty class (`theorem_6_12_hypotheses_satisfiable` covers one class only). The algorithm's threshold and the conclusion use the same `γ`, as the proof requires.
 
 3. **The ε-net theorem is the explicit hypothesis `EpsNetTheorem`**, a cited external result (the convention of the P37 Galvin–Prikry card):
    - only `theorem_5_1` and `theorem_5_1_general` take it;
@@ -214,7 +214,7 @@ One printed algorithm is false (item 1). The other items are slips in statements
      - `n = 1`, `C = {x ↦ x₁, x ↦ −1}`, `L* = {1}`, `ε = 0.99`, `δ = 1/2`, `α̂ = 1/2`;
      - then `N⁺ = 6`, `N⁻ = 7`, and round 1 draws seven copies of the target point as negatives;
      - ERM returns the all-negative concept (6 errors against 7), the count of the empty intersection is 0, and the output has breadth 0.
-   - **How badly it fails.** With exact oracles the output has breadth 0 with probability 1. For every valid oracle triple it does so with probability above `0.96 > δ`. It still fails with `log₂` or with floors in the sample sizes.
+   - **How badly it fails.** With exact oracles the output has breadth 0 with probability 1. For every valid oracle triple it does so with probability above `0.96 > δ` (checked by hand; the Lean proves the exact-oracle case, `printed_on_counterexample_zero`). On the same instance the count-first order has breadth `≥ 1 − ε` with probability `≥ 1/2` (`repaired_on_printed_counterexample`). It still fails with `log₂` or with floors in the sample sizes.
    - **Correction:** the count-first order (Level 1 decision 1).
 2. **The printed loop counts `n + 1` concepts.** At round `n` it counts `⋂_{j≤n} hʲ`, but item 3 of Theorem 6.12 and the use of Definition 10 promise `k ≤ n`. The count-first order counts at most `n`.
 3. **`γ` (p. 25 against p. 26).** Theorem 6.12 prints `γ = δ/(128 n log(8n|C|/δ))`, and Algorithm 2 uses `δ/(64nN⁻)`. Lean uses the algorithm's form with `N⁻` rounded up (Level 1 decision 2).
@@ -226,20 +226,26 @@ One printed algorithm is false (item 1). The other items are slips in statements
    - Definition 8 (p. 18) writes `f_k` for `f_s`.
    - Appendix B (p. 49) cites Proposition A.1 as "Theorem A.1".
    - Lemma 6.13's title misspells "Consistent".
+   - Figure 1's legend reads "Negative examples (+)".
+   - Appendix B writes `VC(C)/ε` for the hallucination step, which follows from breadth plus minimality.
 8. **Definitions 4 and 11 (pp. 16, 24)** presume a nonempty set: no distribution is supported on `∅`. Lean constrains only nonempty targets.
 9. **Algorithm 3 (p. 33)** starts from `h⁰ = 1`, which need not lie in `C′`, so the oracles for intersections of `C′` do not literally apply to it.
 10. **Theorem 6.17, Remark 3 and Algorithm 3 (pp. 31–33).**
     - The loop bound `T = log(1/α̂)/log(1/(2p))` is undefined at `p = 1/2` and at most 0 for `p > 1/2`, although the theorem allows every `p`.
     - Remark 3's `p = 1` end of the interpolation is not literally Algorithm 3.
+    - "`T ≤ n`" needs `p ≤ 1/4`, and "`α̂_i ≤ 2α_i`" needs `(1+ε)³/(1−ε) ≤ 2`, i.e. small `ε`.
     - Constants and "large enough `N₀`" are unspecified.
 11. **Lemma 6.18 (p. 33).**
     - The display writes `α_G` for `α_g`.
     - The data sets must be multisets: with ordered lists the simulated data list all positives first, and the bound fails.
 12. **Blum's hypothesis `h_{s,x,b}` (p. 20)** leaves the case `j = i`, `y ≠ x` unspecified. `blumHyp` sets it to 0, which does not affect Theorem 6.8.
 13. **Theorem 6.8 (p. 22).**
-    - The literal order "for any `s* ∈ S_good`, there exists an algorithm" is trivial. Lean uses one fixed learner for all seeds.
+    - The literal order "for any `s* ∈ S_good`, there exists an algorithm" is trivial. `blumLearner G s` takes the seed `s`, but on samples from `c_s` its output does not depend on `s`, and `theorem_6_8_seed_free` gives one learner for all seeds (`∃ A ∀ s`).
+    - The rejection range `{i*, …, 2^k}` should end at `2^k − 1`, and "`Pr[M′ ≥ εM] = (1 − ε)^m`" is an equality only when `εM` is an integer (`≤` holds in general).
     - The conclusion "outputs `x` with `d_TV(Law(x), U⁺) ≤ ε`" mixes one output with its law. Lean reads it as the conditional distance `TV(U⁺_h, U⁺_{c_s}) ≤ ε`, which the proof computes.
 14. **The remark on p. 14 that finite classes have uniform generators** presumes infinite languages; for a finite target a generator cannot output new strings forever. This is prose and not a claim card.
+15. **The ERM step in the proof of Theorem 6.12.** "Since `L*` achieves this minimum" needs the event that the round's negatives miss `L*` (Claim 3.3's event). The Lean proof conditions on it.
+16. **Theorem 6.20 item 2.** The existential candidate set is a real ERM statement: `erm_over_candidates` shows a minimizer over the at most `2N + 1` candidates minimizes the empirical error over all of `sigClass S`.
 
 Not paper errors:
 
