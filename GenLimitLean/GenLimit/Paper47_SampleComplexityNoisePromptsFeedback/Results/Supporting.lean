@@ -423,7 +423,15 @@ theorem theorem_9_paper_profiles (n : ℕ) (hn : 4 ≤ n) :
         {w | w.Perm (List.finRange n)} ∧
       ((parityProfile n true).language ∩ (parityProfile n false).language).ncard =
         n.factorial := by
-  sorry
+  have heq : (parityProfile n true).language ∩ (parityProfile n false).language =
+      {w | w.Perm (List.finRange n)} := by
+    ext w
+    exact Proofs.mem_parityProfile_inter w
+  refine ⟨(Proofs.parityProfile_size true).le, (Proofs.parityProfile_size false).le,
+    Proofs.parityProfile_infinite (by omega) true, Proofs.parityProfile_infinite (by omega) false,
+    heq, ?_⟩
+  rw [heq]
+  exact Proofs.perm_set_ncard
 
 /-! ## Appendix E.1: left quotients -/
 

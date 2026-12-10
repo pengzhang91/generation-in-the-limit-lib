@@ -194,4 +194,96 @@ theorem not_feedbackMGeneratable_exactlyOnce (hn : 4 ≤ n) (f : ℕ) (hf : f + 
     push_neg at h1
     exact perm_of_mem_two hne h1.1 hy2
 
+/-! ## Theorem 9's printed profiles -/
+
+/-- PP1: membership in a parity profile. -/
+theorem mem_parityProfile (b : Bool) (w : List (Fin n)) :
+    w ∈ (parityProfile n b).language ↔ ∀ i : Fin n,
+      (((i.val + 1) % 2 = 1) = (b = true) → w.count i ≤ 1) ∧
+        (¬ (((i.val + 1) % 2 = 1) = (b = true)) → 1 ≤ w.count i) := by
+  simp only [LTT.Profile.language, parityProfile, Set.mem_setOf_eq, List.nil_prefix,
+    List.nil_suffix, true_and, List.mem_map, List.mem_finRange, forall_exists_index]
+  constructor
+  · intro h i
+    have := h _ i rfl
+    by_cases hc : ((i.val + 1) % 2 = 1) = (b = true)
+    · simp only [hc, if_true, LTT.Comparison.test, LTT.occurrences_singleton] at this
+      exact ⟨fun _ => this, fun h' => absurd hc h'⟩
+    · simp only [hc, if_false, LTT.Comparison.test, LTT.occurrences_singleton] at this
+      exact ⟨fun h' => absurd h' hc, fun _ => this⟩
+  · rintro h c i rfl
+    by_cases hc : ((i.val + 1) % 2 = 1) = (b = true)
+    · simp only [hc, if_true, LTT.Comparison.test, LTT.occurrences_singleton]
+      exact (h i).1 hc
+    · simp only [hc, if_false, LTT.Comparison.test, LTT.occurrences_singleton]
+      exact (h i).2 hc
+
+/-- PP2: the two parity profiles meet exactly in the permutations. -/
+theorem mem_parityProfile_inter (w : List (Fin n)) :
+    w ∈ (parityProfile n true).language ∩ (parityProfile n false).language ↔
+      w.Perm (List.finRange n) := by
+  rw [Set.mem_inter_iff, mem_parityProfile, mem_parityProfile, perm_finRange_iff]
+  constructor
+  · rintro ⟨h1, h2⟩ i
+    by_cases hc : (i.val + 1) % 2 = 1
+    · have a := (h1 i).1 (by simp [hc])
+      have b := (h2 i).2 (by simp [hc])
+      omega
+    · have a := (h1 i).2 (by simp [hc])
+      have b := (h2 i).1 (by simp [hc])
+      omega
+  · intro h
+    exact ⟨fun i => ⟨fun _ => (h i).le, fun _ => (h i).ge⟩,
+      fun i => ⟨fun _ => (h i).le, fun _ => (h i).ge⟩⟩
+
+/-- PP3: each parity profile has size `7(n+1)`. -/
+theorem parityProfile_size (b : Bool) : (parityProfile n b).size = 7 * (n + 1) := by
+  have hrule : ∀ i : Fin n, (fun c : LTT.Constraint (Fin n) => 5 + c.word.length + c.bound)
+      (if ((i.val + 1) % 2 = 1) = (b = true) then ⟨[i], .le, 1⟩ else ⟨[i], .ge, 1⟩) = 7 := by
+    intro i
+    split_ifs <;> rfl
+  simp only [LTT.Profile.size, parityProfile, List.length_nil, List.map_map,
+    Function.comp_def]
+  rw [List.map_congr_left (fun i _ => hrule i)]
+  simp
+  ring
+
+/-- PP4: each parity profile defines an infinite language. -/
+theorem parityProfile_infinite (hn : 2 ≤ n) (b : Bool) :
+    (parityProfile n b).language.Infinite := by
+  let j : Fin n := if b then ⟨1, by omega⟩ else ⟨0, by omega⟩
+  have hj : ¬ (((j.val + 1) % 2 = 1) = (b = true)) := by
+    cases b <;> simp [j]
+  let g : ℕ → List (Fin n) := fun k => List.finRange n ++ List.replicate k j
+  have hg : Function.Injective g := by
+    intro a c h
+    simpa [g] using congrArg List.length h
+  apply (Set.infinite_range_of_injective hg).mono
+  rintro _ ⟨k, rfl⟩
+  rw [mem_parityProfile]
+  intro i
+  have hcount : (g k).count i = 1 + if i = j then k else 0 := by
+    simp only [g, List.count_append, List.count_replicate,
+      List.count_eq_one_of_mem (List.nodup_finRange n) (List.mem_finRange i)]
+    by_cases hij : i = j
+    · subst hij
+      simp
+    · simp [hij, Ne.symm hij]
+  rw [hcount]
+  by_cases hij : i = j
+  · subst hij
+    exact ⟨fun h => absurd h hj, fun _ => by omega⟩
+  · simp only [hij, if_false]
+    exact ⟨fun _ => le_rfl, fun _ => le_rfl⟩
+
+/-- PP5: there are `n!` permutations of the alphabet. -/
+theorem perm_set_ncard : {w : List (Fin n) | w.Perm (List.finRange n)}.ncard = n.factorial := by
+  have : {w : List (Fin n) | w.Perm (List.finRange n)} =
+      ↑((List.finRange n).permutations.toFinset) := by
+    ext w
+    simp [List.mem_permutations]
+  rw [this, Set.ncard_coe_finset,
+    List.toFinset_card_of_nodup (List.nodup_permutations _ (List.nodup_finRange n)),
+    List.length_permutations, List.length_finRange]
+
 end GenLimit.SampleComplexityNPF.Proofs
