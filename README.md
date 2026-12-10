@@ -76,6 +76,7 @@ We follow the order in the
 | **#38&nbsp;—&nbsp;Hallucination&nbsp;Rates** [\[PWZ 26\]](https://arxiv.org/abs/2607.23361v1) | [Theorems 1.1–1.7](GenLimitLean/GenLimit/Paper38_HallucinationRates/Results/Overview.lean) cover hallucination rates and breadth, including joint hierarchies with and without repeated outputs. [Paper map](GenLimitLean/PaperMaps/Paper38_HallucinationRates.md). |
 | **#39&nbsp;—&nbsp;Dense&nbsp;Generation** [\[CLSWZ 26\]](https://arxiv.org/abs/2608.01320v2) | [Optimal lower densities](GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean) are `1/2` for deterministic generators and `1−1/e` in expectation for randomized generators against oblivious presentations, even for finitely many orders at once. [Paper map](GenLimitLean/PaperMaps/Paper39_DenseGeneration.md). |
 | **#43&nbsp;—&nbsp;No-Regret&nbsp;Language&nbsp;Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1) | [Finite-horizon and anytime no-regret generation](GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Results/Overview.lean) in the realizable and agnostic settings. [Paper map](GenLimitLean/PaperMaps/Paper43_NoRegretLanguageGeneration.md). |
+| **#47&nbsp;—&nbsp;Sample&nbsp;Complexity&nbsp;with&nbsp;Noise,&nbsp;Prompts,&nbsp;and&nbsp;Feedback** [\[BC 26\]](https://arxiv.org/abs/2611.39753v1) | [Sample complexity bounds for uniform generation with noise, prompts and feedback](GenLimitLean/GenLimit/Paper47_SampleComplexityNoisePromptsFeedback/Results/Overview.lean): threshold characterizations, noise costs at most `k|C|` examples and `f` queries remove `f` languages, upper and lower bounds for regular, LTT and partially-ordered languages, and uncomputability for context-free languages, already with one feedback query. [Paper map](GenLimitLean/PaperMaps/Paper47_SampleComplexityNoisePromptsFeedback.md). |
 
 The Lean formalization for this research topic is surprisingly short. Building
 on the shared definitions in [`Core`](GenLimitLean/GenLimit/Core/), the
@@ -320,6 +321,12 @@ points and module-level reading order.
 
 - **#43 — No-Regret Language Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1).
   Jiaxun Li, Vinod Raman, and Ambuj Tewari. arXiv:2610.23641v1, 2026.
+
+- **#47 — On the Sample Complexity of Language Generation in the Limit with Noise, Prompts, and Feedback** [\[BC 26\]](https://arxiv.org/abs/2611.39753v1).
+  Alexandra Butoi and Ryan Cotterell.
+  arXiv:2611.39753v1, 29 November 2026.
+  [arXiv v1](https://arxiv.org/abs/2611.39753v1) ·
+  [DOI](https://doi.org/10.48550/arXiv.2611.39753).
 
 Bibliographic entries for the source papers are collected in
 [`GenLimitLean/CITATION.bib`](GenLimitLean/CITATION.bib).

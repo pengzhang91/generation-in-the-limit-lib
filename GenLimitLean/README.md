@@ -14,8 +14,9 @@ Generation with Replay, #23 Banach
 Density, #26 Identification with Computational Trace, #27 Feedback Queries and Mistakes, #28
 Contrastive Generation, #29 Mistake-Bounded Language Generation, #30
 Time-Sensitive Language Generation, #31 Bounded Memory, #32 Infinitely Many
-Hallucinations, #38 Hallucination Rates, #39 Dense Generation, and
-#43 No-Regret Language Generation, while
+Hallucinations, #38 Hallucination Rates, #39 Dense Generation,
+#43 No-Regret Language Generation, and #47 Sample Complexity with Noise,
+Prompts, and Feedback, while
 keeping shared mathematics,
 paper-specific developments, and cross-paper comparisons separate.
 
@@ -489,7 +490,8 @@ GenLimit.Core
 ├── GenLimit.Paper32_InfinitelyManyHallucinations
 ├── GenLimit.Paper38_HallucinationRates
 ├── GenLimit.Paper39_DenseGeneration
-└── GenLimit.Paper43_NoRegretLanguageGeneration
+├── GenLimit.Paper43_NoRegretLanguageGeneration
+└── GenLimit.Paper47_SampleComplexityNoisePromptsFeedback
 
 GenLimit.Bridges  (explicit cross-paper results)
 ```
@@ -740,6 +742,7 @@ lake build GenLimit.Paper32_InfinitelyManyHallucinations
 lake build GenLimit.Paper39_DenseGeneration
 lake build GenLimit.Paper39_DenseGeneration.Partial
 lake build GenLimit.Paper43_NoRegretLanguageGeneration
+lake build GenLimit.Paper47_SampleComplexityNoisePromptsFeedback
 lake build GenLimit.Bridges
 ```
 
@@ -823,6 +826,7 @@ interactive theorem goals and diagnostics.
 | #39 Dense Generation — randomized upper bound | [Theorem 2.4](GenLimit/Paper39_DenseGeneration/Matching/UpperBound.lean), [Lemma 4.12](GenLimit/Paper39_DenseGeneration/Randomized/HardBlock.lean), and [Theorem 4.4](GenLimit/Paper39_DenseGeneration/Randomized/UpperBound.lean) |
 | #39 Dense Generation — partial enumeration | [`Partial/Counterexample.lean`](GenLimit/Paper39_DenseGeneration/Partial/Counterexample.lean), then [`Core/PartialPresentation.lean`](GenLimit/Core/PartialPresentation.lean), [`Partial/Closure.lean`](GenLimit/Paper39_DenseGeneration/Partial/Closure.lean), [`Partial/Validity.lean`](GenLimit/Paper39_DenseGeneration/Partial/Validity.lean), and [`Partial/Main.lean`](GenLimit/Paper39_DenseGeneration/Partial/Main.lean) |
 | #43 No-Regret Language Generation | [Numbered entry point](GenLimit/Paper43_NoRegretLanguageGeneration.lean) · [Results and source correspondence](PaperMaps/Paper43_NoRegretLanguageGeneration.md) |
+| #47 Sample Complexity with Noise, Prompts, and Feedback | [`Noise.lean`](GenLimit/Paper47_SampleComplexityNoisePromptsFeedback/Noise.lean), [`Prompts.lean`](GenLimit/Paper47_SampleComplexityNoisePromptsFeedback/Prompts.lean) and [`Feedback.lean`](GenLimit/Paper47_SampleComplexityNoisePromptsFeedback/Feedback.lean) for the three models, [`Results/Overview.lean`](GenLimit/Paper47_SampleComplexityNoisePromptsFeedback/Results/Overview.lean) for the main results, then [the paper map](PaperMaps/Paper47_SampleComplexityNoisePromptsFeedback.md) for the Level 1 decisions and the conventions |
 | #0/#01/#39 comparison | [`GenLimit/Bridges/Paper00ToPaper01.lean`](GenLimit/Bridges/Paper00ToPaper01.lean), [`GenLimit/Bridges/Paper00ToPaper39.lean`](GenLimit/Bridges/Paper00ToPaper39.lean), and [`GenLimit/Bridges/Paper01ToPaper39.lean`](GenLimit/Bridges/Paper01ToPaper39.lean) |
 
 ## Paper maps and audit records

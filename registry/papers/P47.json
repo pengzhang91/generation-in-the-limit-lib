@@ -1,0 +1,4734 @@
+{
+  "schema_version": "0.2.0",
+  "paper": {
+    "id": "paper:butoi-cotterell-sample-complexity-noise-prompts-feedback",
+    "inventory_label": "#47",
+    "aliases": [
+      "BC26Sample",
+      "Paper47_SampleComplexityNoisePromptsFeedback",
+      "GENLIMIT-P47"
+    ],
+    "title": "On the Sample Complexity of Language Generation in the Limit with Noise, Prompts, and Feedback",
+    "authors": [
+      "Alexandra Butoi",
+      "Ryan Cotterell"
+    ],
+    "year": 2026,
+    "citation_key": "BC26Sample",
+    "summary": "Counts the distinct examples a uniform generator needs in three extensions of language generation in the limit: noise (at most k examples outside the target), prompts (outputs continue a given prefix) and feedback (at most f membership queries). Building on the threshold characterization of Arenas et al., it characterizes each threshold by finite intersections (Propositions 2–4), shows that noise costs at most k|C| examples and f queries remove f languages, gives upper and lower bounds for regular, locally threshold testable and partially-ordered languages, and proves that the thresholds for context-free languages are uncomputable, already with one feedback query. Closure dimensions characterize prompted and feedback uniform generation (Theorems 11 and 12).",
+    "topics": [
+      "language-generation",
+      "uniform-generation",
+      "sample-complexity",
+      "noise",
+      "prompts",
+      "feedback",
+      "automata",
+      "context-free-languages"
+    ],
+    "paper_map": "GenLimitLean/PaperMaps/Paper47_SampleComplexityNoisePromptsFeedback.md",
+    "umbrella_module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback",
+    "declaration_namespaces": [
+      "GenLimit.SampleComplexityNPF",
+      "GenLimit.SampleComplexityNPF.Results",
+      "GenLimit.SampleComplexityNPF.Probes",
+      "GenLimit.SampleComplexityNPF.Proofs",
+      "GenLimit.SampleComplexityNPF.Proofs.Pumping"
+    ],
+    "formalization_scope": {
+      "coverage": "partial",
+      "summary": "Every numbered theorem, corollary and proposition is proved, with the numbered definitions except Definition 12, Assumption 1, Examples 1–3, the left quotients of Appendix E.1 (regular, PO, and LTT over a finite alphabet), and the proof claims of Proposition 5 and Theorem 13. theorem_13_budget_one, the fixed budget f = 1 of Theorem 13's proof, is a second main result. The cited Theorem 1 (P02) and Proposition 1 (P16) are proved by reuse. Not formalized: the cited Lemma 1 (Arenas et al. Lemma 3.2), Definition 12 (Turing machines), the context-free quotient prose, the PO footnote and the Θ(√s) remark.",
+      "specializations": [
+        "Thresholds are P16's set-driven MGeneratable; Lean time t is the paper's time t, and Lean generators also answer at time 0, which only changes the meaning of the threshold m = 0 (read as correct from the start).",
+        "Noise is occurrence-counted (Core's OccurrenceContaminatedPresentationAtMost); prompts are prefixes and L^p is Mathlib's left quotient; feedback is budget-enforced, with any number of adaptive queries per step and queries allowed at time 0.",
+        "Language classes are P16's encodings: NFAAtMost, DFAAtMost, LTTAtMost (total profile size), CFG.Description with terminals ℕ, and Partrec for algorithms; the PO class POAtMost/POWith is new. Class-specific results use σ : Type with [Fintype σ] and 2 ≤ Fintype.card σ.",
+        "Theorems 3, 4 and 5 take any valid bound in place of B(·); Theorems 9 and 10 put ∀ k after the witness (stronger than printed); Theorems 7 and 10 add L₁ ≠ L₂.",
+        "feedbackClosureDimension_zero assumes [Nonempty α] (FC(∅, 0) = ⊤ over the empty type); lttProfile_quotient assumes [Fintype σ] as the paper does, approved by the user on 2026-12-10 after Proofs.lttProfile_quotient_false showed that the version over every alphabet fails at σ = ℕ (a formalization slip, not a paper error).",
+        "Corollaries 3 and 9 and Theorem 13 reduce to P16's theorem_3_1 instead of Lemma 1; Theorem 8 uses P16's Blocks.family with c = 13; theorem_13_budget_one uses three grammars instead of four languages; Corollary 8 is proved with one shifted profile per long continuation."
+      ],
+      "gaps": [
+        "Lemma 1 (Arenas et al. Lemma 3.2) is cited and not stated; no Lean proof needs it.",
+        "Definition 12 (Turing machines), the context-free quotient of Appendix E.1, the PO footnote (Straubing–Thérien level 3/2, R-trivial monoids) and the Θ(√s) remark are not stated.",
+        "Proofs.Pumping is a verbatim copy of P16's private profile pumping lemmas.",
+        "No human correspondence audit has been recorded."
+      ]
+    },
+    "audit_refs": [
+      {
+        "kind": "kernel-audit",
+        "path": "GenLimitLean/GenLimit/Paper47_SampleComplexityNoisePromptsFeedback/Audit.lean",
+        "scope": "Checks every Paper 47 theorem (results, proofs, bridges and probes) and the four support files it introduced (NFARuns, PrependedStreams, WordCounting, ListSeparators) against the standard logical allowlist."
+      }
+    ]
+  },
+  "source_editions": [
+    {
+      "id": "arxiv-2611-39753-v1",
+      "kind": "arxiv",
+      "label": "arXiv:2611.39753v1",
+      "identifier": "arXiv:2611.39753v1",
+      "url": "https://arxiv.org/abs/2611.39753v1",
+      "version_date": "2026-11-29",
+      "pdf_sha256": "cb158985ee53736b97ed72b4e5c15d9fe21c17e072346b7f99d27f893f234d25",
+      "relations": []
+    }
+  ],
+  "claim_inventory": [
+    {
+      "source_edition": "arxiv-2611-39753-v1",
+      "scope": "all-numbered-results-and-definitions",
+      "scope_description": "All 53 numbered items of arXiv v1: Definitions 1–17, Theorems 1–16, Corollaries 1–10, Propositions 1–5, Lemma 1, Assumption 1 and Examples 1–3. Unnumbered claims with cards: the finite-collection remark of Section 3, the recipe of Section 4, the four left-quotient constructions of Appendix E.1, the PO footnote, the Θ(√s) remark, the claims C(C) = FC(C, 0) and monotonicity of FC in the proof of Proposition 5, and the fixed-budget statement and the four languages of Theorem 13's proof.",
+      "completeness": "complete",
+      "exclusions": [
+        "Table 1 (summary of the bounds) and Figure 1 (two PONFAs and their product) are not claim cards; their content is in the result cards and in Examples.countNFA.",
+        "The introduction, the related work, the conclusion and the proof sketches in the body are not claim cards; results stated in the body and again in an appendix have one card.",
+        "The discussion of better strategies after Theorem 2 is informal and has no card."
+      ],
+      "notes": "No printed statement is false. Qualifications (redundant clauses, B(·) not a defined function, the nonempty domain of C(C) = FC(C, 0), total LTT size, Example 3's n ∈ ℕ, queries at time 0) are recorded on the cards and in the PaperMap. Lemma 1 is a cited result with a none card; Definition 12, the context-free quotient prose, the PO footnote and the Θ(√s) remark have none cards."
+    }
+  ],
+  "lean_declaration_inventory": {
+    "scope": "claim-linked",
+    "scope_description": "Overview and Supporting results, the definitions of Definitions 7, 9, 10 and 13–17 and Assumption 1, the witness definitions they use, the bridges and probes linked from the cards, the reused P16, P06 and Core definitions of Definitions 1–6, 8 and 11, and the proof declarations linked for Appendix E.1 and Theorem 13.",
+    "completeness": "partial",
+    "exclusions": [
+      "Proof lemmas in the Proofs directory other than those linked, the remaining bridges (noisyMGeneratable_toMGeneratable, noisyMGeneratable_zero_iff, mGeneratable_toFeedback, feedbackMGeneratable_zero_iff, promptedMGeneratable_nil_iff, roundResponse, ofOneQueryPerRound), the remaining probes and definitions (positiveQueries, negativeQueries, quotientClass, countAtMost, countNFA, exactlyOnceExcept, parityProfile, blocks4 and the single four-language definitions), the threshold monotonicity lemmas and noisy obstructions other than those linked, and the general Support files NFARuns, PrependedStreams, WordCounting and ListSeparators are not inventoried."
+    ],
+    "notes": "General results moved to GenLimit.Support: NFARuns (mem_evalFrom_iff_run, mem_evalFrom_append), PrependedStreams (prependStream_apply_getElem, prependStream_prefix, sample_prependStream_of_prefix, occurrenceContaminated_prependStream), WordCounting (boundedWords, mem_boundedWords, boundedWords_card, perm_finRange_iff, ncard_perm_finRange, two_pow_le_factorial) and ListSeparators (map_some_append_none_inj, append_cons_inj_of_forall_lt). The library is reused for Support.prependStream, P12's first-occurrence adapter (NoiseLossFeedback.firstOccurrenceStream, repetitionAdapter), the noisy and feedback closures of P06 and P04, and the regular, LTT and context-free results of P16."
+  },
+  "claims": [
+    {
+      "id": "claim:bc26sample:definition-1-finite-automaton",
+      "kind": "definition",
+      "title": "Definition 1: finite automaton",
+      "statement_summary": "A finite automaton is a tuple (Σ, Q, I, F, δ) with a finite alphabet, a finite state set, initial and final states and a transition relation; it recognizes the strings that label accepting paths.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 1",
+          "item_kind": "definition",
+          "pages": "3",
+          "section": "Section 2.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "finite-automata",
+        "regular-languages",
+        "definition",
+        "reused-definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Reused: Mathlib's NFA σ Q (step relation, start set, accept set) over a finite state type, through P16's Automata.NFAAtMost s L (some NFA with at most s states recognizes L), which is how every result of the paper uses Definition 1.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.ComplexityBarriers.Automata.NFAAtMost",
+          "module": "GenLimit.Paper16_ComplexityBarriers.FiniteAutomata",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Some NFA (Mathlib NFA over Fin q, q ≤ s) recognizes L."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 1."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-2-dfa",
+      "kind": "definition",
+      "title": "Definition 2: deterministic finite automaton",
+      "statement_summary": "An FA is deterministic if it has at most one initial state and at most one transition per state and letter; otherwise it is nondeterministic.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 2",
+          "item_kind": "definition",
+          "pages": "3",
+          "section": "Section 2.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "finite-automata",
+        "regular-languages",
+        "definition",
+        "reused-definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Reused: P16's Blocks.DFAAtMost s L, a Mathlib DFA over Fin q with q ≤ s. Mathlib DFAs are total; a partial DFA with q states becomes total with q + 1 states, which only changes the constant c of Theorem 8.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.ComplexityBarriers.Blocks.DFAAtMost",
+          "module": "GenLimit.Paper16_ComplexityBarriers.BlockDFA",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "A total DFA with at most s states recognizes L."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 2."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-3-ltt-profile",
+      "kind": "definition",
+      "title": "Definition 3: profiles and LTT languages",
+      "statement_summary": "A profile (Pr, Su, In) has a prefix, a suffix and finitely many threshold constraints (x, θt) on factor occurrences; its language is the set of strings with that prefix and suffix satisfying the constraints. A language is LTT if it is a finite union of profile languages. The size of a profile is the length of its written representation.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 3",
+          "item_kind": "definition",
+          "pages": "3",
+          "section": "Section 2.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The size of a profile is the length of its representation; the paper only uses the lower bound |P| ≥ 1 + |Pr| + |Su| + Σ(|xᵢ| + tᵢ + 1)."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "ltt-languages",
+        "profiles",
+        "definition",
+        "reused-definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Reused from P16: LTT.Profile, Profile.language, Profile.size and LTTAtMost s (a list of profiles of total size at most s). P16's size 7 + |Pr| + |Su| + Σ(5 + |x| + t) satisfies the paper's lower bound. Corollaries 5 and 8 and Theorem 15 use the total size.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.ComplexityBarriers.LTT.Profile",
+          "module": "GenLimit.Paper16_ComplexityBarriers.Profiles",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Front, back and threshold rules."
+        },
+        {
+          "declaration": "GenLimit.ComplexityBarriers.LTT.Profile.language",
+          "module": "GenLimit.Paper16_ComplexityBarriers.Profiles",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The language of a profile."
+        },
+        {
+          "declaration": "GenLimit.ComplexityBarriers.LTT.Profile.size",
+          "module": "GenLimit.Paper16_ComplexityBarriers.Profiles",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "P16's size measure."
+        },
+        {
+          "declaration": "GenLimit.ComplexityBarriers.LTT.LTTAtMost",
+          "module": "GenLimit.Paper16_ComplexityBarriers.Profiles",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "A finite union of profile languages of total size at most s."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 3."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-4-uniform-generation",
+      "kind": "definition",
+      "title": "Definition 4: uniform generation in the limit; m-generatable",
+      "statement_summary": "C is uniformly generatable if some algorithm G and threshold m make every output after |S_t*| = m distinct examples of any K ∈ C a new string of K. C is m-generatable if this holds with threshold m (p. 5).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 4",
+          "item_kind": "definition",
+          "pages": "4–5",
+          "section": "Section 3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cited from Li et al. (2025); the phrase \"m-generatable\" is defined in prose on p. 5."
+      },
+      "result_kinds": [
+        "definition",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "countable-domain",
+        "infinite-languages"
+      ],
+      "tags": [
+        "uniform-generation",
+        "definition",
+        "reused-definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Reused: Core's Generic.IsUniformGeneratorAt and Generic.UniformlyGeneratable (P02's notion), and P16's set-driven MGeneratable C m for \"m-generatable\"; for collections of infinite languages the two agree (ComplexityBarriers.mGeneratable_iff_uniform_at). Lean generators also answer at time 0 (empty history); this only changes the meaning of the threshold m = 0, read as correct from the start.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.Generic.UniformlyGeneratable",
+          "module": "GenLimit.Core.ClassGeneration",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ G T, IsUniformGeneratorAt G C T."
+        },
+        {
+          "declaration": "GenLimit.Generic.IsUniformGeneratorAt",
+          "module": "GenLimit.Core.ClassGeneration",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The threshold form."
+        },
+        {
+          "declaration": "GenLimit.ComplexityBarriers.MGeneratable",
+          "module": "GenLimit.Paper16_ComplexityBarriers.Threshold",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "\"C is m-generatable\", set-driven (P16)."
+        },
+        {
+          "declaration": "GenLimit.ComplexityBarriers.mGeneratable_iff_uniform_at",
+          "module": "GenLimit.Paper16_ComplexityBarriers.CoreBridge",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Under UUS, MGeneratable C m is uniform generation with threshold m."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 4."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-5-closure",
+      "kind": "definition",
+      "title": "Definition 5: the closure of a sample",
+      "statement_summary": "For an enumeration S_n, C(S_n) is the set of consistent languages, and the closure ⟨S_n⟩_C is their intersection, or ⊥ when none is consistent.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 5",
+          "item_kind": "definition",
+          "pages": "4",
+          "section": "Section 3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cited from Li et al. (2025)."
+      },
+      "result_kinds": [
+        "definition",
+        "closure"
+      ],
+      "assumptions": [],
+      "tags": [
+        "closure",
+        "definition",
+        "reused-definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Reused: Core's Generic.versionSpace (the consistent languages) and Generic.closure.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.Generic.closure",
+          "module": "GenLimit.Core.VersionSpace",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The intersection of the consistent languages."
+        },
+        {
+          "declaration": "GenLimit.Generic.versionSpace",
+          "module": "GenLimit.Core.VersionSpace",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The consistent languages C(S_n)."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 5."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-6-closure-dimension",
+      "kind": "definition",
+      "title": "Definition 6: closure dimension",
+      "statement_summary": "C(C) is the supremum of the d for which some d distinct strings have a nonempty finite closure; 0 if there is none and ∞ if unbounded.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 6",
+          "item_kind": "definition",
+          "pages": "4",
+          "section": "Section 3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cited from Li et al. (2025)."
+      },
+      "result_kinds": [
+        "definition",
+        "closure-dimension"
+      ],
+      "assumptions": [],
+      "tags": [
+        "closure-dimension",
+        "definition",
+        "reused-definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Reused: Core's Generic.HasClosureDimension C d and Generic.HasFiniteClosureDimension C.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.Generic.HasClosureDimension",
+          "module": "GenLimit.Core.ClosureDimension",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "C(C) = d."
+        },
+        {
+          "declaration": "GenLimit.Generic.HasFiniteClosureDimension",
+          "module": "GenLimit.Core.ClosureDimension",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "C(C) < ∞."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 6."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-1-li-raman-tewari",
+      "kind": "theorem",
+      "title": "Theorem 1: finite closure dimension implies uniform generation (Li et al.)",
+      "statement_summary": "If C(C) < ∞, then C is uniformly generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 1",
+          "item_kind": "theorem",
+          "pages": "5",
+          "section": "Section 3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cited from Li, Raman and Tewari (2025), P02 in this library."
+      },
+      "result_kinds": [
+        "sufficient-condition",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "countable-domain",
+        "infinite-languages"
+      ],
+      "tags": [
+        "cited-external-result",
+        "proved-by-reuse",
+        "closure-dimension"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved by reuse of P02 (LiRamanTewari.finite_closure_dimension_implies_uniform), with the standing assumptions UUS C, [Countable α] and [Nonempty α].",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_1",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "UUS C → HasFiniteClosureDimension C → UniformlyGeneratable C."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 1."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:finite-collection-closure-dimension",
+      "kind": "claim",
+      "title": "Section 3: finite collections have finite closure dimension",
+      "statement_summary": "For finite collections the closure dimension is always finite, since there are only finitely many intersections.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Section 3, after Theorem 1",
+          "item_kind": "prose",
+          "pages": "5",
+          "section": "Section 3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "finiteness"
+      ],
+      "assumptions": [
+        "finite-language-collection"
+      ],
+      "tags": [
+        "closure-dimension",
+        "proved-by-reuse"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved by reuse of Core (Generic.finite_language_class_has_finite_closure_dimension).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.finite_collection_closure_dimension",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "C.Finite → HasFiniteClosureDimension C."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the finite-collection remark of Section 3."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:proposition-1-threshold-characterization",
+      "kind": "proposition",
+      "title": "Proposition 1: the threshold characterization (Arenas et al.)",
+      "statement_summary": "A collection C of infinite languages is not m-generatable iff some nonempty S ⊆ C has a finite intersection of size at least m.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Proposition 1",
+          "item_kind": "proposition",
+          "pages": "5",
+          "section": "Section 4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cited from Arenas et al. (2026), Proposition 2.3; P16 in this library."
+      },
+      "result_kinds": [
+        "characterization",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "cited-external-result",
+        "proved-by-reuse",
+        "threshold-characterization"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved by reuse of P16 (ComplexityBarriers.not_mGeneratable_iff), with [Nonempty α]; the set-driven threshold needs no infiniteness hypothesis.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.proposition_1",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "¬ MGeneratable C m ↔ ∃ S ⊆ C, S.Nonempty ∧ (⋂ S).Finite ∧ m ≤ (⋂ S).ncard."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 1."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:section-4-recipe",
+      "kind": "claim",
+      "title": "Section 4: the recipe for sample complexity bounds",
+      "statement_summary": "If every finite intersection of a nonempty subcollection contains only strings of length at most ℓ, it has fewer than |Σ|^{ℓ+1} strings, so C is |Σ|^{ℓ+1}-generatable; this number is B(C).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Section 4, steps (iii)–(iv)",
+          "item_kind": "prose",
+          "pages": "5–6",
+          "section": "Section 4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-alphabet-at-least-two"
+      ],
+      "tags": [
+        "recipe",
+        "counting"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "recipe: the count of steps (iii)–(iv) and the conclusion through Proposition 1 (P16's mGeneratable_of_small_intersections and ncard_lt_of_length_lt).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.recipe",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Length bound ℓ on finite intersections ⇒ MGeneratable C (|Σ|^{ℓ+1})."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the Section 4 recipe."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-7-partially-ordered-nfa",
+      "kind": "definition",
+      "title": "Definition 7: partially-ordered NFA",
+      "statement_summary": "An NFA is partially ordered (a PONFA) if the reachability relation q ≤ q' (some word leads from q to q') is a partial order. PO languages are those recognized by PONFAs.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 7",
+          "item_kind": "definition",
+          "pages": "6",
+          "section": "Section 5"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "partially-ordered-automata",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Reaches M q q' := q' ∈ M.evalFrom {q} w for some w; it is always reflexive and transitive, so IsPartiallyOrdered M is its antisymmetry. POWith s L: some PONFA with exactly s states recognizes L; POAtMost s L: at most s states. Probes: a one-state NFA is partially ordered, two states swapped by every letter are not, and Theorem 7's counting automata are.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.IsPartiallyOrdered",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Definitions",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Antisymmetry of reachability."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Reaches",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "q ≤ q'."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.POWith",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Recognized by a PONFA with exactly s states."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.POAtMost",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Recognized by a PONFA with at most s states."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Probes.swapNFA_not_isPartiallyOrdered",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Non-vacuity: partial order is a real restriction."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 7."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-2-po-upper-bound",
+      "kind": "theorem",
+      "title": "Theorem 2: PO upper bound |Σ|^{|C|(s−1)+1}",
+      "statement_summary": "A finite collection C of infinite PO languages over an alphabet with |Σ| ≥ 2, each recognized by a PONFA with at most s states, is |Σ|^{|C|(s−1)+1}-generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 2",
+          "item_kind": "theorem",
+          "pages": "6, 14",
+          "section": "Section 5; Appendix C"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "finite-alphabet-at-least-two"
+      ],
+      "tags": [
+        "partially-ordered-automata",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "As printed. A run of a product of PONFAs climbs strictly at each step (Proofs.po_finite_intersection_short), so words of a finite intersection have length at most |C|(s − 1); the bound follows by the recipe. σ : Type, as in P16's Theorem 4.1.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_2",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:bc26sample:proposition-1-threshold-characterization",
+          "provenance": "paper-explicit",
+          "notes": "Through the recipe."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 2."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-7-po-lower-bound",
+      "kind": "theorem",
+      "title": "Theorem 7: PO lower bound C(2s, s) − 1",
+      "statement_summary": "For every s ≥ 2 there are two infinite PO languages over a binary alphabet, each recognized by a PONFA with s states, that are not (C(2s, s) − 1)-generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 7",
+          "item_kind": "theorem",
+          "pages": "14",
+          "section": "Appendix C"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "lower-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "infinite-languages",
+        "binary-alphabet"
+      ],
+      "tags": [
+        "partially-ordered-automata",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "∃ L₁ L₂, both infinite, L₁ ≠ L₂ (added: the collection has two languages), POWith s, ¬ MGeneratable {L₁, L₂} (C(2s, s) − 1). Witness: the counting languages #_a(w) ≤ s − 1 and #_b(w) ≤ s − 1 (theorem_7_witness, Examples.countAtMost/countNFA), whose intersection has C(2s, s) − 1 words.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_7",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "With L₁ ≠ L₂ made explicit."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_7_witness",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The printed counting automata."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Probes.countNFA_isPartiallyOrdered",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Non-vacuity: the witness automata are partially ordered."
+        }
+      ],
+      "relations": [
+        {
+          "type": "limits",
+          "target": "claim:bc26sample:theorem-2-po-upper-bound",
+          "provenance": "paper-explicit",
+          "notes": "Matches Theorem 2 up to a factor Θ(√s) for two binary languages."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 7."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:po-footnote-straubing-therien",
+      "kind": "claim",
+      "title": "Footnote 3: PO languages, Straubing–Thérien level 3/2 and R-trivial monoids",
+      "statement_summary": "PO languages are the languages at level 3/2 of the Straubing–Thérien hierarchy; the same bounds hold for partially-ordered DFAs (R-trivial monoids), and determinizing a PONFA may not preserve the partial order.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Footnote 3",
+          "item_kind": "prose",
+          "pages": "6",
+          "section": "Section 5"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Background cited from Schwentick et al. (2001) and Brzozowski and Fich (1980)."
+      },
+      "result_kinds": [
+        "background"
+      ],
+      "assumptions": [],
+      "tags": [
+        "partially-ordered-automata",
+        "cited-background"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "cited-background-not-formalized"
+        ],
+        "notes": "Not stated: algebraic background with no library support, used by no result.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:bc26sample:remark-theta-sqrt-s-gap",
+      "kind": "claim",
+      "title": "Remark after Theorem 2: the PO bounds match up to Θ(√s)",
+      "statement_summary": "For the binary two-language collections of Theorem 7 the upper bound of Theorem 2 is 2^{2s−1}, so the bounds match up to a factor Θ(√s).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Remark after Theorem 2",
+          "item_kind": "prose",
+          "pages": "6–7",
+          "section": "Section 5"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "asymptotics"
+      ],
+      "assumptions": [],
+      "tags": [
+        "partially-ordered-automata",
+        "informal-remark"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "informal-asymptotic-remark"
+        ],
+        "notes": "Not stated: an informal asymptotic comparison (C(2s, s) − 1 = Θ(4^s/√s) against 2^{2s−1}). Both bounds are formalized (theorem_2, theorem_7).",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:bc26sample:definition-8-noisy-closure",
+      "kind": "definition",
+      "title": "Definition 8: noisy consistent languages and noisy closure (Raman and Raman)",
+      "statement_summary": "For a noisy enumeration S_n and noise level k, C(S_n, k) is the set of languages L with |S_n ∖ L| ≤ k, and the noisy closure ⟨S_n, k⟩_C is their intersection, or ⊥.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 8",
+          "item_kind": "definition",
+          "pages": "7",
+          "section": "Section 6"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cited from Raman and Raman (2025); P06 in this library."
+      },
+      "result_kinds": [
+        "definition",
+        "noise"
+      ],
+      "assumptions": [],
+      "tags": [
+        "noise",
+        "closure",
+        "definition",
+        "reused-definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Reused: P06's NoisyExamples.noisyVersionSpace C S k (|S| ≤ |S ∩ L| + k on the set of distinct strings) and noisyCommonCore.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoisyExamples.noisyVersionSpace",
+          "module": "GenLimit.Paper06_NoisyExamples.Definitions",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "C(S, k)."
+        },
+        {
+          "declaration": "GenLimit.NoisyExamples.noisyCommonCore",
+          "module": "GenLimit.Paper06_NoisyExamples.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "⟨S, k⟩_C."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 8."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-13-noisy-uniform-generation",
+      "kind": "definition",
+      "title": "Definition 13: uniform m-generation at noise level k",
+      "statement_summary": "C is uniformly m-generatable at noise level k if some G, for every K ∈ C and every enumeration of K with at most k noisy examples, outputs a new string of K whenever m distinct examples have been seen.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 13",
+          "item_kind": "definition",
+          "pages": "14",
+          "section": "Appendix D"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The paper says that at most k observed examples are noisy and that the enumeration covers K; Lean counts noisy positions with repetition (occurrence-counted noise), the reading under which a noisy string repeated twice costs two units. Lean also allows an output at time 0."
+      },
+      "result_kinds": [
+        "definition",
+        "noise",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "countable-domain",
+        "infinite-languages"
+      ],
+      "tags": [
+        "noise",
+        "uniform-generation",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "IsNoisyUniformGeneratorAt G C k m: for L ∈ C and a stream with OccurrenceContaminatedPresentationAtMost stream L k (at most k positions outside L, the stream covers L), every time with at least m distinct observations is correct. NoisyMGeneratable C k m := ∃ G, …; NoisyUniformlyGeneratable C k := ∃ m, …. Lean generators also answer at time 0 (empty history); this only changes the meaning of the threshold m = 0, read as correct from the start. Bridges: P06's HasNoiseAtMost gives the same generators under UUS; P19's distinct-value noise on injective streams gives the same classes.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.NoisyMGeneratable",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Noise",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ G, IsNoisyUniformGeneratorAt G C k m."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.IsNoisyUniformGeneratorAt",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Noise",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Occurrence-counted noise; the stream covers L."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.NoisyUniformlyGeneratable",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Noise",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ m, NoisyMGeneratable C k m."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.isNoisyUniformGeneratorAt_iff_hasNoiseAtMost",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Bridge to P06."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.noisyUniformlyGeneratable_iff_uniformGeneratableAtNoiseLevel",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Bridge to P19."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Probes.not_noisy_evens_odds",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Non-vacuity: {evens, odds} is 1-generatable without noise but not at noise level 1."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 13."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:proposition-2-noisy-characterization",
+      "kind": "proposition",
+      "title": "Proposition 2: characterization of noisy m-generation",
+      "statement_summary": "A finite collection C of infinite languages is not uniformly m-generatable at noise level k iff some enumeration with m distinct strings has a nonempty noisy consistent set C(S_t, k) and a finite noisy closure of size at least m − k|C|.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Proposition 2",
+          "item_kind": "proposition",
+          "pages": "7, 15",
+          "section": "Section 6; Appendix D"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The size clause ≥ m − k|C| follows from the other clauses. The (⇒) direction must pass to an m-element subset, because the paper's generator G* fails at a time with at least m distinct strings rather than exactly m; this works since the noisy consistent set is antitone in the sample."
+      },
+      "result_kinds": [
+        "characterization",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "countable-domain"
+      ],
+      "tags": [
+        "noise",
+        "threshold-characterization"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The enumeration is replaced by its finite set S with S.card = m; m − k|C| is written m ≤ ncard + k·|C|. [Countable α] (adversary streams) and [Nonempty α] (total generators) are the standing assumptions. The redundant size clause is kept as printed.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.proposition_2",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:bc26sample:definition-8-noisy-closure",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 2."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-3-noise-overhead",
+      "kind": "theorem",
+      "title": "Theorem 3: noise costs at most k|C| examples",
+      "statement_summary": "If a finite collection C of infinite languages is B(C)-generatable, then it is (B(C) + k|C|)-generatable at noise level k.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 3",
+          "item_kind": "theorem",
+          "pages": "7, 15",
+          "section": "Section 6; Appendix D"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "B(C) is described through the recipe but not defined as a function; the statement holds for every noiseless threshold."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages"
+      ],
+      "tags": [
+        "noise",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Generalized: any b with MGeneratable C b gives NoisyMGeneratable C k (b + k|C|). No countability is needed. With b = k = 0 the Lean reading of m = 0 (correct from the start) is the stronger one.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_3",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Any noiseless threshold b in place of B(C)."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:bc26sample:proposition-2-noisy-characterization",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:corollary-2-finite-collections-noisy",
+      "kind": "corollary",
+      "title": "Corollary 2: finite collections are noisy uniformly generatable",
+      "statement_summary": "Every finite collection is uniformly m-generatable at noise level k for some m, for every k.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Corollary 2",
+          "item_kind": "corollary",
+          "pages": "15",
+          "section": "Appendix D"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "existence",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages"
+      ],
+      "tags": [
+        "noise"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "∀ k, ∃ m, NoisyMGeneratable F k m, with the standing infiniteness hypothesis. The paper derives it from Raman and Raman's noise-dependent generator; that route is the bridge noisyUniformlyGeneratable_of_uniformNoiseDependent.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.corollary_2",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.noisyUniformlyGeneratable_of_uniformNoiseDependent",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "The paper's route through P06."
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:bc26sample:theorem-3-noise-overhead",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 2."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:example-2-noisy-closure",
+      "kind": "example",
+      "title": "Example 2: a noisy closure",
+      "statement_summary": "For C = {L₁, L₂, L₃}, k = 1 and S₃ = {x, y, z} with x ∈ L₁ ∩ L₂ ∩ L₃, y ∈ L₁ ∩ L₂ ∖ L₃ and z in no language, the noisy consistent set is {L₁, L₂}.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Example 2",
+          "item_kind": "other",
+          "pages": "15",
+          "section": "Appendix D"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "example"
+      ],
+      "assumptions": [],
+      "tags": [
+        "noise",
+        "example"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "example_2 computes the noisy consistent set of the example.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.example_2",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Example 2."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:lemma-1-arenas-halting-reduction",
+      "kind": "lemma",
+      "title": "Lemma 1: a halting reduction to grammar intersections (Arenas et al. Lemma 3.2)",
+      "statement_summary": "There is an algorithm that, given a Turing machine M, outputs two grammars G₁, G₂ with infinite languages such that M halts in exactly t steps iff |L(G₁) ∩ L(G₂)| = 2^t, and the intersection is infinite if M does not halt.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Lemma 1",
+          "item_kind": "lemma",
+          "pages": "16",
+          "section": "Appendix D.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cited from Arenas et al. (2026), Lemma 3.2; not checked here."
+      },
+      "result_kinds": [
+        "reduction",
+        "uncomputability"
+      ],
+      "assumptions": [],
+      "tags": [
+        "cited-external-result",
+        "context-free-languages",
+        "turing-machines"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "cited-external-result"
+        ],
+        "notes": "Not stated: it needs a Turing machine step semantics tied to a grammar construction and an exact count. No Lean proof needs it: Corollaries 3 and 9 and Theorem 13 are proved through P16's theorem_3_1, which P16 proves by a different reduction.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:bc26sample:definition-12-turing-machine",
+      "kind": "definition",
+      "title": "Definition 12: Turing machine",
+      "statement_summary": "A Turing machine is a tuple (Q, Γ, δ, q₀, q_F) with the usual step semantics, used for the halting problem.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 12",
+          "item_kind": "definition",
+          "pages": "13",
+          "section": "Appendix B.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "turing-machines",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "turing-machine-model-not-needed"
+        ],
+        "notes": "Not stated: used only in the printed proofs of Corollaries 3 and 9 and Theorem 13 through Lemma 1. In Lean \"algorithm\" is Partrec, as in P16, and the uncomputability results reduce to P16's theorem_3_1.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:bc26sample:definition-11-context-free-grammar",
+      "kind": "definition",
+      "title": "Definition 11: context-free grammar",
+      "statement_summary": "A CFG is a tuple (V, Σ, R, S); its language is the set of terminal strings derivable from S.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 11",
+          "item_kind": "definition",
+          "pages": "13",
+          "section": "Appendix B.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "context-free-languages",
+        "definition",
+        "reused-definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Reused: P16's CFG.Description (a coded grammar with terminals ℕ, interpreted as a Mathlib ContextFreeGrammar) and CFG.language.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.ComplexityBarriers.CFG.Description",
+          "module": "GenLimit.Paper16_ComplexityBarriers.Grammar",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Grammars coded as data, terminals ℕ."
+        },
+        {
+          "declaration": "GenLimit.ComplexityBarriers.CFG.language",
+          "module": "GenLimit.Paper16_ComplexityBarriers.Grammar",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The generated language."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 11."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:example-1-anbn-grammar",
+      "kind": "example",
+      "title": "Example 1: a grammar for aⁿbⁿ",
+      "statement_summary": "The grammar S → ε | aSb over {a, b} generates {aⁿbⁿ : n ≥ 0}.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Example 1",
+          "item_kind": "other",
+          "pages": "13",
+          "section": "Appendix B.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "example"
+      ],
+      "assumptions": [],
+      "tags": [
+        "context-free-languages",
+        "example"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "anbnGrammar is the P16 description with start 0 and rules 0 → ε and 0 → a0b, with a = 0 and b = 1; example_1 computes its language.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.example_1",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.anbnGrammar",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The grammar."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Example 1."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:corollary-3-noisy-cfg-uncomputable",
+      "kind": "corollary",
+      "title": "Corollary 3: noisy thresholds for context-free pairs are uncomputable",
+      "statement_summary": "For any noise level k, no algorithm given two grammars of infinite languages outputs m such that {L(G₁), L(G₂)} is uniformly m-generatable at noise level k (the algorithm may diverge on finite languages).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Corollary 3",
+          "item_kind": "corollary",
+          "pages": "16",
+          "section": "Appendix D.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "uncomputability"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "noise",
+        "context-free-languages",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Exactly P16's theorem_3_1 template: no Partrec A on CFG.Description × CFG.Description returns, on every pair of infinite languages, some m ∈ A (g, h) with NoisyMGeneratable … k m. Proved from P16's theorem_3_1 and noisy ⇒ noiseless (noisyMGeneratable_toMGeneratable), not from Lemma 1.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.corollary_3",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:abck26:theorem-3-1",
+          "provenance": "lean-derived",
+          "notes": "The noiseless result it reduces to."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 3."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:corollary-4-regular-noisy",
+      "kind": "corollary",
+      "title": "Corollary 4: regular bound under noise",
+      "statement_summary": "A finite collection of infinite regular languages over |Σ| ≥ 2, each accepted by an NFA with at most s states, is (|Σ|^{s^{|C|}} + k|C|)-generatable at noise level k.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Corollary 4",
+          "item_kind": "corollary",
+          "pages": "16",
+          "section": "Appendix D.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "finite-alphabet-at-least-two"
+      ],
+      "tags": [
+        "noise",
+        "regular-languages"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "P16's regular bound (regular_upper) with Theorem 3.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.corollary_4",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:bc26sample:theorem-3-noise-overhead",
+          "provenance": "paper-explicit"
+        },
+        {
+          "type": "related-to",
+          "target": "claim:abck26:theorem-4-1",
+          "provenance": "lean-derived",
+          "notes": "The noiseless bound."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 4."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-8-regular-noisy-lower-bound",
+      "kind": "theorem",
+      "title": "Theorem 8: regular lower bound under noise",
+      "statement_summary": "There is c such that for all k, ℓ, n with ℓ, n ≥ 1 some collection C of 2^ℓ infinite binary regular languages, each accepted by a DFA with at most c·ℓ·n states, is not (2^{n^{|C|}} + k|C|)-generatable at noise level k.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 8",
+          "item_kind": "theorem",
+          "pages": "16–17",
+          "section": "Appendix D.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "lower-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "binary-alphabet",
+        "infinite-languages"
+      ],
+      "tags": [
+        "noise",
+        "regular-languages",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "As printed, with c uniform in k (∃ c ∀ k ℓ n). The witness is P16's Blocks.family ℓ n with c = 13, not the construction printed by Arenas et al.: its whole intersection is finite with at least 2^{n^{|F|}} words, and each language misses infinitely many words of all the others (Proofs.family_private_infinite); the generic noisy_obstruction concludes.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_8",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.noisy_obstruction",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The proof pattern of Theorems 8–10."
+        }
+      ],
+      "relations": [
+        {
+          "type": "limits",
+          "target": "claim:bc26sample:corollary-4-regular-noisy",
+          "provenance": "paper-explicit",
+          "notes": "The k|C| overhead is unavoidable."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 8."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:corollary-5-ltt-noisy",
+      "kind": "corollary",
+      "title": "Corollary 5: LTT bound under noise",
+      "statement_summary": "A finite collection of infinite languages over |Σ| ≥ 2, each defined by an LTT of size at most s, is (|Σ|^{3s|C|((s|C|)²+1)²} + k|C|)-generatable at noise level k.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Corollary 5",
+          "item_kind": "corollary",
+          "pages": "17",
+          "section": "Appendix D.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "\"An LTT of size at most s\" is read as a list of profiles of total size at most s (P16's LTTAtMost), as in Arenas et al.'s Theorem 5.1; Corollary 8 instead says \"profiles of size at most s\"."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "finite-alphabet-at-least-two"
+      ],
+      "tags": [
+        "noise",
+        "ltt-languages"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "P16's LTT bound (profile_upper) with Theorem 3; LTTAtMost s is total size.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.corollary_5",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:bc26sample:theorem-3-noise-overhead",
+          "provenance": "paper-explicit"
+        },
+        {
+          "type": "related-to",
+          "target": "claim:abck26:theorem-5-1",
+          "provenance": "lean-derived",
+          "notes": "The noiseless bound."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 5."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-9-ltt-noisy-lower-bound",
+      "kind": "theorem",
+      "title": "Theorem 9: LTT lower bound 2^n + 2k under noise",
+      "statement_summary": "For every n ≥ 4 there are two infinite languages over an alphabet of size n, each defined by a profile of size at most 7(n + 1), that are not (2^n + 2k)-generatable at noise level k.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 9",
+          "item_kind": "theorem",
+          "pages": "17",
+          "section": "Appendix D.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "lower-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "noise",
+        "ltt-languages",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Stronger than printed (Level 1 decision 4): ∃ P Q, … , ∀ k, ¬ NoisyMGeneratable {P.language, Q.language} k (2^n + 2k); one pair works for every k, as the printed pair does. P.language ≠ Q.language is added. The printed profiles are parityProfile n true/false (theorem_9_paper_profiles), of size exactly 7(n + 1) in P16's measure (Probes.parityProfile_size); their intersection is the n! permutations of the alphabet.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_9",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "∀ k after the witness."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_9_paper_profiles",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The printed profiles P₁, P₂."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Probes.parityProfile_size",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "The printed profiles have size 7(n + 1)."
+        }
+      ],
+      "relations": [
+        {
+          "type": "limits",
+          "target": "claim:bc26sample:corollary-5-ltt-noisy",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 9."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:corollary-6-po-noisy",
+      "kind": "corollary",
+      "title": "Corollary 6: PO bound under noise",
+      "statement_summary": "A finite collection of infinite PO languages over |Σ| ≥ 2, each recognized by a PONFA with at most s states, is (|Σ|^{|C|(s−1)+1} + k|C|)-generatable at noise level k.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Corollary 6",
+          "item_kind": "corollary",
+          "pages": "18",
+          "section": "Appendix D.4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "finite-alphabet-at-least-two"
+      ],
+      "tags": [
+        "noise",
+        "partially-ordered-automata"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Theorem 2 with Theorem 3.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.corollary_6",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:bc26sample:theorem-2-po-upper-bound",
+          "provenance": "paper-explicit"
+        },
+        {
+          "type": "corollary-of",
+          "target": "claim:bc26sample:theorem-3-noise-overhead",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 6."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-10-po-noisy-lower-bound",
+      "kind": "theorem",
+      "title": "Theorem 10: PO lower bound C(2s, s) − 1 + 2k under noise",
+      "statement_summary": "For every s ≥ 2 and every k there are two infinite PO languages over a binary alphabet, each recognized by a PONFA with s states, that are not (C(2s, s) − 1 + 2k)-generatable at noise level k.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 10",
+          "item_kind": "theorem",
+          "pages": "18",
+          "section": "Appendix D.4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "lower-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "binary-alphabet",
+        "infinite-languages"
+      ],
+      "tags": [
+        "noise",
+        "partially-ordered-automata",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Stronger than printed (Level 1 decision 4): one pair for all k (∃ L₁ L₂, … , ∀ k, ¬ …), where the paper has ∀ k ∃ C; the pair is Theorem 7's and does not depend on k. L₁ ≠ L₂ is added.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_10",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "∀ k after the witness."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.pair_noisy_obstruction",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The two-language obstruction."
+        }
+      ],
+      "relations": [
+        {
+          "type": "shares-witness-with",
+          "target": "claim:bc26sample:theorem-7-po-lower-bound",
+          "provenance": "paper-explicit"
+        },
+        {
+          "type": "limits",
+          "target": "claim:bc26sample:corollary-6-po-noisy",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 10."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-9-prompted-closure",
+      "kind": "definition",
+      "title": "Definition 9: prompted consistent languages and prompted closure",
+      "statement_summary": "For a sample S_n and a prompt p, the prompted consistent languages are those L with S_n^p ⊆ L^p and L^p ≠ ∅, where L^p is the left quotient; the prompted closure is the intersection of their quotients.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 9",
+          "item_kind": "definition",
+          "pages": "8",
+          "section": "Section 7"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition",
+        "prompts"
+      ],
+      "assumptions": [],
+      "tags": [
+        "prompts",
+        "closure",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "quotient L p is Mathlib's Language.leftQuotient L p = {y | p ++ y ∈ L}; observedContinuations S p are the continuations of p among the observed strings; promptedVersionSpace, promptedCore and promptedClosure follow the definition, including L^p ≠ ∅.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.promptedClosure",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.promptedVersionSpace",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.promptedCore",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.quotient",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "L^p as Mathlib's left quotient."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.observedContinuations",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "S^p."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 9."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:assumption-1-prompt-robustness",
+      "kind": "definition",
+      "title": "Assumption 1: every quotient by a prompt is infinite",
+      "statement_summary": "For every L ∈ C and every prompt p ∈ P, the language L^p is infinite.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Assumption 1",
+          "item_kind": "other",
+          "pages": "8",
+          "section": "Section 7"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition",
+        "assumption"
+      ],
+      "assumptions": [],
+      "tags": [
+        "prompts",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "PromptRobust C P := ∀ L ∈ C, ∀ p ∈ P, (quotient L p).Infinite. Over a finite alphabet it is P01's KM.Prompted.RobustPrompt (bridge robustPrompt_iff_promptRobust).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.PromptRobust",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.robustPrompt_iff_promptRobust",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Bridge to P01."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Assumption 1."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-14-prompted-uniform-generation",
+      "kind": "definition",
+      "title": "Definition 14: prompted uniform generation",
+      "statement_summary": "C is prompted uniformly generatable if some G and m make, for every K ∈ C, every enumeration of K and every prompt p ∈ P, the output p·a a new string of K once m distinct continuations of p have been seen.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 14",
+          "item_kind": "definition",
+          "pages": "18",
+          "section": "Appendix E"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition",
+        "prompts",
+        "uniform-generation"
+      ],
+      "assumptions": [],
+      "tags": [
+        "prompts",
+        "uniform-generation",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "A PromptedGenerator maps a history and a prompt to a continuation; success is p ++ a ∈ K and p ++ a unobserved; the threshold counts observedContinuations. PromptedMGeneratable C P m, PromptedUniformlyGeneratable C P := ∃ m, …. Lean generators also answer at time 0 (empty history); this only changes the meaning of the threshold m = 0, read as correct from the start.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.PromptedUniformlyGeneratable",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.PromptedMGeneratable",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.IsPromptedUniformGeneratorAt",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.PromptedGenerator",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.promptedOutput",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Probes.not_prompted_singleton",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Non-vacuity: a collection with a finite language is not prompted generatable."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 14."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-15-prompted-closure-dimension",
+      "kind": "definition",
+      "title": "Definition 15: prompted closure dimension",
+      "statement_summary": "PC(C, p) is the supremum of the d for which some enumeration with d distinct continuations of p has a nonempty prompted consistent set and no unseen continuation in the prompted closure; PC(C) = sup over p ∈ P.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 15",
+          "item_kind": "definition",
+          "pages": "18",
+          "section": "Appendix E"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition",
+        "prompts",
+        "closure-dimension"
+      ],
+      "assumptions": [],
+      "tags": [
+        "prompts",
+        "closure-dimension",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "IsPromptedClosureWitness C p d; promptedClosureDimensionAt and promptedClosureDimension are suprema in ℕ∞ (0 when no d is admissible, ⊤ when unbounded). promptedCore ⊆ S^p matches ⟨S_t, p⟩ ∖ S_t^p = ∅.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.promptedClosureDimension",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.promptedClosureDimensionAt",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.IsPromptedClosureWitness",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Prompts",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 15."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-11-prompted-characterization",
+      "kind": "theorem",
+      "title": "Theorem 11: prompted uniform generation iff PC(C) < ∞",
+      "statement_summary": "A collection C is prompted uniformly generatable iff PC(C) < ∞.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 11",
+          "item_kind": "theorem",
+          "pages": "18–19",
+          "section": "Appendix E"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The proof needs neither Assumption 1 nor that C be finite."
+      },
+      "result_kinds": [
+        "characterization",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "countable-domain",
+        "infinite-languages"
+      ],
+      "tags": [
+        "prompts",
+        "closure-dimension",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "For any collection C with UUS C over a countable alphabet type: PromptedUniformlyGeneratable C P ↔ promptedClosureDimension C P < ⊤.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_11",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 11."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:corollary-1-finite-prompts",
+      "kind": "corollary",
+      "title": "Corollary 1: finitely many prompts",
+      "statement_summary": "If P is finite, every finite collection of infinite languages satisfying Assumption 1 is prompted uniformly generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Corollary 1",
+          "item_kind": "corollary",
+          "pages": "8, 19",
+          "section": "Section 7; Appendix E"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Assumption 1 is not needed: the corollary holds for every finite P and finite collection of infinite languages."
+      },
+      "result_kinds": [
+        "existence",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "prompt-robustness"
+      ],
+      "tags": [
+        "prompts"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "As printed; the unused hypothesis PromptRobust is kept.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.corollary_1",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:bc26sample:theorem-11-prompted-characterization",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 1."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:example-3-infinite-prompt-domain",
+      "kind": "example",
+      "title": "Example 3: an infinite prompt domain defeats prompted generation",
+      "statement_summary": "With Σ = {1, #, a} and P = {1ⁿ# : n ≥ 1}, two infinite languages L₁, L₂ satisfy Assumption 1, have L₁^{pₙ} ∩ L₂^{pₙ} = Aₙ of size n, and are not prompted uniformly generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Example 3",
+          "item_kind": "other",
+          "pages": "19",
+          "section": "Appendix E"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The languages (14)–(15) are written with n ∈ ℕ; if ℕ contains 0, L₁ also contains #aᵏ. This changes no quotient by a prompt pₙ with n ≥ 1 and no claim; Lean uses n ≥ 1."
+      },
+      "result_kinds": [
+        "example",
+        "impossibility"
+      ],
+      "assumptions": [],
+      "tags": [
+        "prompts",
+        "example"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "exampleThreeLanguage, exampleThreePrompts and exampleThreeBlock over ExampleThreeSymbol; example_3 proves Assumption 1, the intersections and non-generatability.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.example_3",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.exampleThreeLanguage",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "With n ≥ 1."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.exampleThreePrompts",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "limits",
+          "target": "claim:bc26sample:corollary-1-finite-prompts",
+          "provenance": "paper-explicit",
+          "notes": "Finiteness of P is needed."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Example 3."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:proposition-3-prompted-characterization",
+      "kind": "proposition",
+      "title": "Proposition 3: characterization of prompted m-generation",
+      "statement_summary": "A finite collection C satisfying Assumption 1 is not m-prompted uniformly generatable iff some prompt p and nonempty S ⊆ C have a finite ⋂_{L∈S} L^p of size at least m.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Proposition 3",
+          "item_kind": "proposition",
+          "pages": "8, 19–20",
+          "section": "Section 7; Appendix E"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The proof needs neither Assumption 1 nor infinite languages."
+      },
+      "result_kinds": [
+        "characterization",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "prompt-robustness",
+        "countable-domain"
+      ],
+      "tags": [
+        "prompts",
+        "threshold-characterization",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "\"A prompt p\" is read as p ∈ P; [Countable σ] is the standing assumption.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.proposition_3",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 3."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-4-prompted-upper-bound",
+      "kind": "theorem",
+      "title": "Theorem 4: prompted threshold from the quotient families",
+      "statement_summary": "For a finite collection C of infinite languages satisfying Assumption 1, with m = sup_{p∈P} B({L^p : L ∈ C}) < ∞, C is m-prompted uniformly generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 4",
+          "item_kind": "theorem",
+          "pages": "8, 20",
+          "section": "Section 7; Appendix E"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "B(·) is not a defined function; the statement holds for every m that is a threshold of every quotient family."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "prompt-robustness"
+      ],
+      "tags": [
+        "prompts",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Generalized: (∀ p ∈ P, MGeneratable (quotientClass F p) m) → PromptedMGeneratable F P m, which is what m ≥ B({L^p}) gives for each p.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_4",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Any m valid for every quotient family."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:bc26sample:proposition-3-prompted-characterization",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 4."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:appendix-e1-regular-quotient",
+      "kind": "claim",
+      "title": "Appendix E.1: the left quotient of a regular language",
+      "statement_summary": "Given an NFA recognizing L, shifting the initial states to those reachable on p recognizes L^p with the same number of states.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Appendix E.1, regular languages",
+          "item_kind": "appendix",
+          "pages": "20",
+          "section": "Appendix E.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "closure-property"
+      ],
+      "assumptions": [],
+      "tags": [
+        "prompts",
+        "regular-languages",
+        "left-quotient"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "nfaAtMost_quotient: NFAAtMost s L → NFAAtMost s (quotient L p).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.nfaAtMost_quotient",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Appendix E.1 (regular languages)."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:appendix-e1-po-quotient",
+      "kind": "claim",
+      "title": "Appendix E.1: the left quotient of a PO language",
+      "statement_summary": "Shifting the initial states of a PONFA keeps it partially ordered, so L^p is recognized by a PONFA with the same number of states.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Appendix E.1, PO languages",
+          "item_kind": "appendix",
+          "pages": "20",
+          "section": "Appendix E.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "closure-property"
+      ],
+      "assumptions": [],
+      "tags": [
+        "prompts",
+        "partially-ordered-automata",
+        "left-quotient"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "poAtMost_quotient: POAtMost s L → POAtMost s (quotient L p).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.poAtMost_quotient",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Appendix E.1 (PO languages)."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:appendix-e1-ltt-quotient",
+      "kind": "claim",
+      "title": "Appendix E.1: the left quotient of a profile language",
+      "statement_summary": "Over a finite alphabet, the quotient of a profile language of size s by p is a finite union of profile languages of size less than 2s together with a finite set of strings shorter than s.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Appendix E.1, LTT languages",
+          "item_kind": "appendix",
+          "pages": "20",
+          "section": "Appendix E.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "A paragraph-long argument. It checks in P16's size measure: size(P_y) ≤ size(P) + λ − 1 < 2·size(P), and the exceptional strings are shorter than max(λ − 1, |Su|) < size(P). The finite alphabet the paper assumes is needed."
+      },
+      "result_kinds": [
+        "closure-property"
+      ],
+      "assumptions": [
+        "finite-alphabet"
+      ],
+      "tags": [
+        "prompts",
+        "ltt-languages",
+        "left-quotient"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lttProfile_quotient assumes [Fintype σ], as the paper does (Level 1 decision 3, approved by the user on 2026-12-10), and is proved by Proofs.lttProfile_quotient_of_fintype following the paper. The statement was first frozen for every alphabet type; Proofs.lttProfile_quotient_false shows that this version fails at σ = ℕ. That was a formalization slip fixed at step 3, not an error of the paper. Corollary 8 does not use this claim.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.lttProfile_quotient",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Over a finite alphabet."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Proofs.lttProfile_quotient_of_fintype",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.LTTQuotientFinite",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The proof, following the paper."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Proofs.lttProfile_quotient_false",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.QuotientCounterexample",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "The finite alphabet is needed: the statement without it fails at σ = ℕ (a formalization slip fixed at step 3, not a paper error)."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Appendix E.1 (LTT languages)."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:appendix-e1-cfl-quotient",
+      "kind": "claim",
+      "title": "Appendix E.1: the left quotient of a context-free language",
+      "statement_summary": "Given a CFG generating L, the left quotient L^p is also context-free, but the uncomputability barrier transfers.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Appendix E.1, context-free languages",
+          "item_kind": "appendix",
+          "pages": "20",
+          "section": "Appendix E.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "closure-property"
+      ],
+      "assumptions": [],
+      "tags": [
+        "prompts",
+        "context-free-languages",
+        "left-quotient"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "informal-prose-claim-not-stated"
+        ],
+        "notes": "Not stated: prose used by no proof. Corollary 9 is proved with the prefixing grammar S' → p S (promptedMGeneratable_prefix_iff, Proofs.prefixDescription), which the printed proof of Corollary 9 also uses.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": []
+    },
+    {
+      "id": "claim:bc26sample:corollary-7-regular-prompted",
+      "kind": "corollary",
+      "title": "Corollary 7: regular bound with prompts",
+      "statement_summary": "A finite collection of infinite regular languages over |Σ| ≥ 2 satisfying Assumption 1, each accepted by an NFA with at most s states, is |Σ|^{s^{|C|}}-prompted uniformly generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Corollary 7",
+          "item_kind": "corollary",
+          "pages": "21",
+          "section": "Appendix E.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "finite-alphabet-at-least-two",
+        "prompt-robustness"
+      ],
+      "tags": [
+        "prompts",
+        "regular-languages"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "For every prompt domain P, finite or infinite, as the paper says.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.corollary_7",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:bc26sample:theorem-4-prompted-upper-bound",
+          "provenance": "paper-explicit"
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:bc26sample:appendix-e1-regular-quotient",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 7."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:corollary-8-ltt-prompted",
+      "kind": "corollary",
+      "title": "Corollary 8: LTT bound with prompts",
+      "statement_summary": "A finite collection of infinite LTT languages over |Σ| ≥ 2 satisfying Assumption 1, each defined by profiles of size at most s, is |Σ|^{3r(r²+1)²}-prompted uniformly generatable with r = 2s|C|.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Corollary 8",
+          "item_kind": "corollary",
+          "pages": "21",
+          "section": "Appendix E.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "\"Profiles of size at most s\" is read as total size (P16's LTTAtMost), as for Corollary 5 and Theorem 15; the bound holds in both readings. The printed proof goes through Appendix E.1's finite union."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "finite-alphabet-at-least-two",
+        "prompt-robustness"
+      ],
+      "tags": [
+        "prompts",
+        "ltt-languages"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved without lttProfile_quotient: each long continuation w of p lies in one shifted profile of content size < 2|P| contained in the quotient (Proofs.exists_quotient_profile), and P16's pumping bound (copied in Proofs.Pumping, since P16's lemma is private) bounds the finite intersections.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.corollary_8",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:bc26sample:theorem-4-prompted-upper-bound",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 8."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:corollary-9-cfg-prompted-uncomputable",
+      "kind": "corollary",
+      "title": "Corollary 9: prompted thresholds for context-free pairs are uncomputable",
+      "statement_summary": "For any prompt p, no algorithm given grammars of two infinite languages satisfying Assumption 1 for P = {p} always outputs m such that {L₁, L₂} is m-prompted uniformly generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Corollary 9",
+          "item_kind": "corollary",
+          "pages": "21",
+          "section": "Appendix E.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "uncomputability"
+      ],
+      "assumptions": [
+        "infinite-languages",
+        "prompt-robustness"
+      ],
+      "tags": [
+        "prompts",
+        "context-free-languages",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "p : List ℕ (P16 terminals), algorithm = Partrec. Proof: compose a procedure with the computable prefixing map g ↦ (S' → p S) (Proofs.prefixDescription, primitive recursive) and use promptedMGeneratable_prefix_iff and P16's theorem_3_1, not Lemma 1.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.corollary_9",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.promptedMGeneratable_prefix_iff",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The prefix reduction."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:abck26:theorem-3-1",
+          "provenance": "lean-derived",
+          "notes": "The noiseless result it reduces to."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 9."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:corollary-10-po-prompted",
+      "kind": "corollary",
+      "title": "Corollary 10: PO bound with prompts",
+      "statement_summary": "A finite collection of infinite PO languages over |Σ| ≥ 2 satisfying Assumption 1, each recognized by a PONFA with at most s states, is |Σ|^{|C|(s−1)+1}-prompted uniformly generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Corollary 10",
+          "item_kind": "corollary",
+          "pages": "21",
+          "section": "Appendix E.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "finite-alphabet-at-least-two",
+        "prompt-robustness"
+      ],
+      "tags": [
+        "prompts",
+        "partially-ordered-automata"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "For every prompt domain P.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.corollary_10",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:bc26sample:theorem-4-prompted-upper-bound",
+          "provenance": "paper-explicit"
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:bc26sample:appendix-e1-po-quotient",
+          "provenance": "paper-explicit"
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:bc26sample:theorem-2-po-upper-bound",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 10."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-10-feedback-closure",
+      "kind": "definition",
+      "title": "Definition 10: feedback-consistent languages and feedback closure",
+      "statement_summary": "For an enumeration S_n and the answered queries Q, the consistent languages contain S_n and the positive answers and avoid the negative ones; the feedback closure is their intersection, or ⊥.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 10",
+          "item_kind": "definition",
+          "pages": "9",
+          "section": "Section 8"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition",
+        "feedback"
+      ],
+      "assumptions": [],
+      "tags": [
+        "feedback",
+        "closure",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "feedbackConsistent C S tr and feedbackClosureCore use P04's feedbackVersionSpace and feedbackCommonCore with positiveQueries tr and negativeQueries tr; feedbackClosure adds ⊥. With no queries it is Core's versionSpace (bridge feedbackConsistent_nil).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.feedbackClosure",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.feedbackConsistent",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.feedbackClosureCore",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.feedbackConsistent_nil",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "No queries: Core's version space."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 10."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-16-feedback-generation",
+      "kind": "definition",
+      "title": "Definition 16: uniform generation with f feedback queries",
+      "statement_summary": "C is uniformly m-generatable with f feedback queries if some G, which may ask any number of membership queries per step and at most f in total, outputs a new string of K at every time with at least m distinct examples, for every K ∈ C and enumeration of K.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 16",
+          "item_kind": "definition",
+          "pages": "21",
+          "section": "Appendix F"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The definition does not say whether queries may be asked before x₁. Lean allows queries, and an output, at time 0; they can be postponed to time 1, and only the threshold m = 0 is affected."
+      },
+      "result_kinds": [
+        "definition",
+        "feedback",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "countable-domain",
+        "infinite-languages"
+      ],
+      "tags": [
+        "feedback",
+        "uniform-generation",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "A FeedbackGenerator proposes the next query (or none) from the history and the transcript, then outputs. queryPhase and transcript run it under budget f, stopping once f queries are answered (Probes.transcript_length_le); answers are truthful (P12's membershipAnswer) and records carry their round. IsFeedbackUniformGeneratorAt, FeedbackMGeneratable C f m, FeedbackUniformlyGeneratable C f. P12's one-query-per-round generators embed with the same outputs (ofOneQueryPerRound_output).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.FeedbackMGeneratable",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.FeedbackUniformlyGeneratable",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.IsFeedbackUniformGeneratorAt",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.FeedbackGenerator",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.QueryRecord",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.transcript",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Budget-enforced."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.queryPhase",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.feedbackOutput",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.ofOneQueryPerRound_output",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Bridge to P12."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Probes.transcript_ask_five",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Non-vacuity: the budget is enforced and answers are truthful."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 16."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:definition-17-feedback-closure-dimension",
+      "kind": "definition",
+      "title": "Definition 17: feedback-augmented closure dimension",
+      "statement_summary": "FC(C, f) is the supremum of the d such that for every generator G asking at most f queries some K ∈ C and enumeration with d distinct examples leave a nonempty, finite feedback closure contained in the examples seen.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Definition 17",
+          "item_kind": "definition",
+          "pages": "22",
+          "section": "Appendix F"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition",
+        "feedback",
+        "closure-dimension"
+      ],
+      "assumptions": [],
+      "tags": [
+        "feedback",
+        "closure-dimension",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "IsFeedbackClosureWitness C f d quantifies over every FeedbackGenerator run under budget f; feedbackClosureDimension is the supremum in ℕ∞. Over an empty type no generator exists, so FC = ⊤ there (see the Proposition 5 card).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.feedbackClosureDimension",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.IsFeedbackClosureWitness",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Feedback",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 17."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-12-feedback-characterization",
+      "kind": "theorem",
+      "title": "Theorem 12: feedback uniform generation iff FC(C, f) < ∞",
+      "statement_summary": "With feedback budget f, a collection C is uniformly generatable with f feedback queries iff FC(C, f) < ∞.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 12",
+          "item_kind": "theorem",
+          "pages": "22",
+          "section": "Appendix F"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "characterization",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "countable-domain",
+        "infinite-languages"
+      ],
+      "tags": [
+        "feedback",
+        "closure-dimension",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Budget-enforced model; UUS C, [Countable α], [Nonempty α].",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_12",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 12."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:proposition-5-finite-collections-feedback",
+      "kind": "proposition",
+      "title": "Proposition 5: finite collections are generatable with feedback",
+      "statement_summary": "Any finite collection C is uniformly generatable with feedback.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Proposition 5",
+          "item_kind": "proposition",
+          "pages": "22",
+          "section": "Appendix F"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Read as \"for every budget f\", as the proof says."
+      },
+      "result_kinds": [
+        "existence",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages"
+      ],
+      "tags": [
+        "feedback"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "∀ f, FeedbackUniformlyGeneratable F f, with the standing infiniteness hypothesis; proved through feedback-free generation (mGeneratable_toFeedback).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.proposition_5",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 5."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:proposition-5-proof-fc-facts",
+      "kind": "claim",
+      "title": "Proof of Proposition 5: C(C) = FC(C, 0) and FC(C, f) decreases in f",
+      "statement_summary": "The feedback-augmented closure dimension at budget 0 is the closure dimension, and more queries can only lower it, so FC(C, f) ≤ C(C) < ∞ for finite C.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Proof of Proposition 5",
+          "item_kind": "prose",
+          "pages": "22",
+          "section": "Appendix F"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "C(C) = FC(C, 0) needs a nonempty domain: over the empty type no feedback generator exists, so FC(∅, 0) = ⊤ while C(∅) = 0. The paper justifies monotonicity by \"the consistent set shrinks\"; the Lean proof uses that a budget-f run is the budget-f′ run of the generator truncated at f."
+      },
+      "result_kinds": [
+        "equality",
+        "monotonicity"
+      ],
+      "assumptions": [
+        "countable-domain",
+        "infinite-languages"
+      ],
+      "tags": [
+        "feedback",
+        "closure-dimension"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "feedbackClosureDimension_antitone; feedbackClosureDimension_zero with [Nonempty α] (Level 1 decision 2); feedbackClosureDimension_zero_eq_top for infinite closure dimension.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.feedbackClosureDimension_zero",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "With [Nonempty α]."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.feedbackClosureDimension_antitone",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "More queries lower FC."
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.feedbackClosureDimension_zero_eq_top",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The case C(C) = ∞."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:bc26sample:proposition-5-finite-collections-feedback",
+          "provenance": "paper-explicit",
+          "notes": "Used in its printed proof."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for the proof of Proposition 5."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:proposition-4-feedback-characterization",
+      "kind": "proposition",
+      "title": "Proposition 4: characterization of m-generation with f queries",
+      "statement_summary": "A finite collection C of infinite languages is not m-generatable with f feedback queries iff for every generator G asking at most f queries some K ∈ C, enumeration of K with at least m distinct examples and truthful answers leave a feedback closure that is finite, has size at least m and contains only strings of S_t.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Proposition 4",
+          "item_kind": "proposition",
+          "pages": "9, 22–23",
+          "section": "Section 8; Appendix F"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "\"Finite\" and \"size at least m\" follow from \"contains only strings of S_t\" and |S_t| ≥ m, since K is consistent."
+      },
+      "result_kinds": [
+        "characterization",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "countable-domain"
+      ],
+      "tags": [
+        "feedback",
+        "threshold-characterization",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "As printed, with the redundant clauses kept. \"Every generator asking at most f queries\" is every FeedbackGenerator run under budget f; the transcript at t includes the queries of round t.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.proposition_4",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:bc26sample:definition-10-feedback-closure",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Proposition 4."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-5-feedback-upper-bound",
+      "kind": "theorem",
+      "title": "Theorem 5: f queries remove f languages",
+      "statement_summary": "A finite collection C of infinite languages is max{B(C') : C' ⊆ C, |C'| = |C| − f}-generatable with f feedback queries.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 5",
+          "item_kind": "theorem",
+          "pages": "9, 23",
+          "section": "Section 8; Appendix F"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "B(·) is not a defined function; the statement holds for every bound function valid on the subfamilies of size |C| − f. With f ≥ |C| the bound is B(∅), still true."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages"
+      ],
+      "tags": [
+        "feedback",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Generalized: for any B : Finset (Set α) → ℕ with MGeneratable C' (B C') for every C' ⊆ F of size |F| − f, F is generatable with f queries at the supremum of B over those subfamilies.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_5",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Any valid bound function B."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 5."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-6-ltt-feedback-lower-bound",
+      "kind": "theorem",
+      "title": "Theorem 6: LTT lower bound 2^n with fewer than |C| − 1 queries",
+      "statement_summary": "There is a collection of n infinite LTT languages over an alphabet of size n ≥ 4 that is not 2^n-generatable with f feedback queries for any f < |C| − 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 6",
+          "item_kind": "theorem",
+          "pages": "10, 25",
+          "section": "Section 8; Appendix F.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "lower-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "feedback",
+        "ltt-languages",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Each language is one profile, (ε, ε, {(j, = 1) : j ≠ i}) (exactlyOnceExceptClass); f < |C| − 1 is written f + 1 < F.card. Two or more of the languages meet in the n! ≥ 2^n permutations of the alphabet, and a query outside the permutations rules out at most one language.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_6",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_6_witness",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The printed profiles."
+        }
+      ],
+      "relations": [
+        {
+          "type": "limits",
+          "target": "claim:bc26sample:theorem-15-ltt-feedback",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 6."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-13-feedback-cfg-uncomputable",
+      "kind": "theorem",
+      "title": "Theorem 13: feedback thresholds for context-free collections are uncomputable",
+      "statement_summary": "No algorithm, given grammars of a finite collection of infinite context-free languages and a budget f, always outputs m such that the collection is m-generatable with at most f feedback queries.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 13",
+          "item_kind": "theorem",
+          "pages": "23–24",
+          "section": "Appendix F.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "As printed, with f part of the input, the statement follows from the case f = 0, which is Arenas et al.'s uncomputability theorem. The printed proof fixes f = 1 and establishes the stronger fixed-budget statement (separate card)."
+      },
+      "result_kinds": [
+        "uncomputability"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "feedback",
+        "context-free-languages",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "As printed: no Partrec A on List CFG.Description × ℕ. Proved from P16's theorem_3_1 at f = 0 (feedbackMGeneratable_zero_iff), as noted in the docstring (Level 1 decision 1).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_13",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:abck26:theorem-3-1",
+          "provenance": "lean-derived",
+          "notes": "The f = 0 case."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 13."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-13-budget-one",
+      "kind": "claim",
+      "title": "Theorem 13, proof: uncomputability already for one feedback query",
+      "statement_summary": "No algorithm, given grammars of a finite collection of infinite context-free languages, always outputs m such that the collection is m-generatable with one feedback query.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 13, proof (fixed budget f = 1)",
+          "item_kind": "other",
+          "pages": "23–24",
+          "section": "Appendix F.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The content of the printed proof of Theorem 13, which fixes f = 1. The paper's sentence before Theorem 13 says that feedback does not restore computability."
+      },
+      "result_kinds": [
+        "uncomputability"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "feedback",
+        "context-free-languages",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_13_budget_one, a main result since Level 1 (decision 1): no Partrec A on List CFG.Description returns a valid budget-one threshold on every list of grammars of infinite languages. Proved with three primitive recursive grammars A c Bᴿ, B c Aᴿ and the marked palindromes {u c uᴿ} (Proofs.threeDesc) instead of the paper's four languages: three distinct languages always have the two-in/two-out property, so the one-query adversary applies, and the reduction ends in P16's theorem_3_1 rather than Lemma 1.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_13_budget_one",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Proofs.not_feedbackMGeneratable_threeDesc",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.BudgetOne",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The three-language adversary."
+        }
+      ],
+      "relations": [
+        {
+          "type": "implies",
+          "target": "claim:bc26sample:theorem-13-feedback-cfg-uncomputable",
+          "provenance": "paper-inferred",
+          "notes": "A procedure for every budget would give one for f = 1."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 13 at budget one."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-13-four-languages",
+      "kind": "claim",
+      "title": "Theorem 13, proof: the four languages and the one-query adversary",
+      "statement_summary": "For infinite A, B with finite H = A ∩ B, the four languages built from x$y$z$w blocks are infinite, pairwise intersect finitely, all meet in D = {x$xᴿ$x$xᴿ : x ∈ H} with |D| = |H|, and every string lies in at least two of them or outside at least two; hence the collection is not (|H| + 1)-generatable with one query.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 13, proof (four languages)",
+          "item_kind": "other",
+          "pages": "23–24",
+          "section": "Appendix F.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "construction",
+        "lower-bound"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "feedback",
+        "context-free-languages"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "fourLanguages_facts and theorem_13_adversary, over Option τ with none as the separator $ (Examples.fourLanguages). The Lean proof of theorem_13_budget_one uses three languages instead; the adversary is proved for any finite collection with the two-in/two-out property (Proofs.not_feedbackMGeneratable_of_split).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.fourLanguages_facts",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_13_adversary",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        },
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.fourLanguages",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:bc26sample:theorem-13-budget-one",
+          "provenance": "paper-explicit",
+          "notes": "The paper's construction for the same statement."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 13's four languages."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-14-regular-feedback",
+      "kind": "theorem",
+      "title": "Theorem 14: regular bound with f queries",
+      "statement_summary": "A finite collection of infinite regular languages over |Σ| ≥ 2, each accepted by an NFA with at most s states, with f < |C| − 1, is |Σ|^{s^{|C|−f}}-generatable with f feedback queries.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 14",
+          "item_kind": "theorem",
+          "pages": "24",
+          "section": "Appendix F.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "finite-alphabet-at-least-two"
+      ],
+      "tags": [
+        "feedback",
+        "regular-languages",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Theorem 5 with P16's regular bound; f < |C| − 1 is f + 1 < F.card.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_14",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:bc26sample:theorem-5-feedback-upper-bound",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 14."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-15-ltt-feedback",
+      "kind": "theorem",
+      "title": "Theorem 15: LTT bound with f queries",
+      "statement_summary": "A finite collection of infinite LTT languages over |Σ| ≥ 2, each of size at most s, with f < |C| − 1, is |Σ|^{3s(|C|−f)((s(|C|−f))²+1)²}-generatable with f feedback queries.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 15",
+          "item_kind": "theorem",
+          "pages": "25",
+          "section": "Appendix F.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "\"LTT of size at most s\" is read as total size (P16's LTTAtMost), as for Corollary 5."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "finite-alphabet-at-least-two"
+      ],
+      "tags": [
+        "feedback",
+        "ltt-languages",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Theorem 5 with P16's LTT bound for |C| − f languages.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_15",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:bc26sample:theorem-5-feedback-upper-bound",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 15."
+        }
+      ]
+    },
+    {
+      "id": "claim:bc26sample:theorem-16-po-feedback",
+      "kind": "theorem",
+      "title": "Theorem 16: PO bound with f queries",
+      "statement_summary": "A finite collection of infinite PO languages over |Σ| ≥ 2, each recognized by a PONFA with at most s states, with f < |C| − 1, is |Σ|^{(|C|−f)(s−1)+1}-generatable with f feedback queries.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2611-39753-v1",
+          "locator": "Theorem 16",
+          "item_kind": "theorem",
+          "pages": "25",
+          "section": "Appendix F.4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "upper-bound",
+        "sample-complexity"
+      ],
+      "assumptions": [
+        "finite-language-collection",
+        "infinite-languages",
+        "finite-alphabet-at-least-two"
+      ],
+      "tags": [
+        "feedback",
+        "partially-ordered-automata",
+        "main-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Theorem 5 with Theorem 2 for |C| − f languages.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.SampleComplexityNPF.Results.theorem_16",
+          "module": "GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2611-39753-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": ""
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:bc26sample:theorem-5-feedback-upper-bound",
+          "provenance": "paper-explicit"
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:bc26sample:theorem-2-po-upper-bound",
+          "provenance": "paper-explicit"
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 16."
+        }
+      ]
+    }
+  ]
+}

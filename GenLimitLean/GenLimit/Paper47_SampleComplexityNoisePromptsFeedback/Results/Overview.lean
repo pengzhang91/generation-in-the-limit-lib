@@ -8,9 +8,9 @@ the Limit with Noise, Prompts, and Feedback*, arXiv:2611.39753v1.
 Page numbers are PDF pages of v1. Results stated twice in the paper (in the
 body and again in an appendix) are stated once.
 
-Proofs are pending for most statements; the build log lists them.
-Conventions are in `Definitions`; the paper-to-Lean table is
-`p47/01_statement_table.md` in the queue folder.
+Every statement is proved; the proofs are in `Proofs/`. Conventions are
+in `Definitions`; the paper-to-Lean map is
+`PaperMaps/Paper47_SampleComplexityNoisePromptsFeedback.md`.
 -/
 
 namespace GenLimit.SampleComplexityNPF.Results

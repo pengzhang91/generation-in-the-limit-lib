@@ -282,30 +282,6 @@ theorem language_palDesc (n c : ℕ) :
 
 /-! ## The three languages -/
 
-/-- BO10: `u c v` determines `u` and `v` when `u` avoids `c`. -/
-theorem sep_inj {c : ℕ} {u u' v v' : List ℕ} (hu : ∀ a ∈ u, a < c) (hu' : ∀ a ∈ u', a < c)
-    (h : u ++ c :: v = u' ++ c :: v') : u = u' ∧ v = v' := by
-  induction u generalizing u' with
-  | nil =>
-    cases u' with
-    | nil => simpa using h
-    | cons b u' =>
-      simp only [List.nil_append, List.cons_append, List.cons.injEq] at h
-      have := hu' b List.mem_cons_self
-      omega
-  | cons a u ih =>
-    cases u' with
-    | nil =>
-      simp only [List.nil_append, List.cons_append, List.cons.injEq] at h
-      have := hu a List.mem_cons_self
-      omega
-    | cons b u' =>
-      simp only [List.cons_append, List.cons.injEq] at h
-      obtain ⟨rfl, h⟩ := h
-      obtain ⟨rfl, rfl⟩ := ih (fun x hx => hu x (List.mem_cons_of_mem _ hx))
-        (fun x hx => hu' x (List.mem_cons_of_mem _ hx)) h
-      exact ⟨rfl, rfl⟩
-
 /-- BO10: `A c Bᴿ`. -/
 def catRev (A B : Set (List ℕ)) (c : ℕ) : Set (List ℕ) :=
   {w | ∃ u ∈ A, ∃ v ∈ {x : List ℕ | x.reverse ∈ B}, w = u ++ c :: v}
@@ -317,12 +293,6 @@ def markedPal (c : ℕ) : Set (List ℕ) :=
 /-- BO10: the common part `{u c uᴿ : u ∈ A ∩ B}`. -/
 def palDiag (A B : Set (List ℕ)) (c : ℕ) : Set (List ℕ) :=
   (fun u => u ++ c :: u.reverse) '' (A ∩ B)
-
-theorem ne_of_inter_finite' {β : Type*} {L L' : Set β} (hL : L.Infinite) (h : (L ∩ L').Finite) :
-    L ≠ L' := by
-  rintro rfl
-  rw [Set.inter_self] at h
-  exact hL h
 
 section Facts
 
@@ -344,7 +314,7 @@ theorem markedPal_infinite (hA : A.Infinite) (hAc : ∀ w ∈ A, ∀ a ∈ w, a 
   refine Set.infinite_of_injective_forall_mem
     (f := fun u : A => (u : List ℕ) ++ c :: (u : List ℕ).reverse) ?_ ?_
   · intro x y hxy
-    exact Subtype.ext (sep_inj (hAc _ x.2) (hAc _ y.2) hxy).1
+    exact Subtype.ext (Support.append_cons_inj_of_forall_lt (hAc _ x.2) (hAc _ y.2) hxy).1
   · intro x
     exact ⟨x, hAc _ x.2, rfl⟩
 
@@ -357,13 +327,13 @@ theorem inter_catRev (hAc : ∀ w ∈ A, ∀ a ∈ w, a < c) (hBc : ∀ w ∈ B,
     catRev A B c ∩ catRev B A c ⊆
       (fun p : List ℕ × List ℕ => p.1 ++ c :: p.2.reverse) '' ((A ∩ B) ×ˢ (A ∩ B)) := by
   rintro _ ⟨⟨u, hu, v, hv, rfl⟩, ⟨u', hu', v', hv', he⟩⟩
-  obtain ⟨rfl, rfl⟩ := sep_inj (hAc _ hu) (hBc _ hu') he
+  obtain ⟨rfl, rfl⟩ := Support.append_cons_inj_of_forall_lt (hAc _ hu) (hBc _ hu') he
   refine ⟨(u, v.reverse), ⟨⟨hu, hu'⟩, ⟨hv', hv⟩⟩, by simp⟩
 
 theorem inter_catRev_pal (hAc : ∀ w ∈ A, ∀ a ∈ w, a < c) :
     catRev A B c ∩ markedPal c ⊆ palDiag A B c := by
   rintro _ ⟨⟨u, hu, v, hv, rfl⟩, ⟨x, hx, he⟩⟩
-  obtain ⟨rfl, rfl⟩ := sep_inj (hAc _ hu) hx he
+  obtain ⟨rfl, rfl⟩ := Support.append_cons_inj_of_forall_lt (hAc _ hu) hx he
   refine ⟨u, ⟨hu, ?_⟩, rfl⟩
   simpa using hv
 
@@ -375,7 +345,7 @@ theorem mem_all_of_palDiag {w : List ℕ} (hAc : ∀ w ∈ A, ∀ a ∈ w, a < c
 
 theorem palDiag_ncard (hAc : ∀ w ∈ A, ∀ a ∈ w, a < c) : (palDiag A B c).ncard = (A ∩ B).ncard :=
   Set.ncard_image_of_injOn fun _ hx _ hy hxy =>
-    (sep_inj (hAc _ hx.1) (hAc _ hy.1) hxy).1
+    (Support.append_cons_inj_of_forall_lt (hAc _ hx.1) (hAc _ hy.1) hxy).1
 
 /-- BO11: the one-query lower bound for the three languages. -/
 theorem not_feedbackMGeneratable_three (hA : A.Infinite) (hB : B.Infinite)
@@ -396,9 +366,9 @@ theorem not_feedbackMGeneratable_three (hA : A.Infinite) (hB : B.Infinite)
   have i1 : M₁.Infinite := catRev_infinite hA hB.nonempty
   have i2 : M₂.Infinite := catRev_infinite hB hA.nonempty
   have i3 : M₃.Infinite := markedPal_infinite hA hAc
-  have n12 := ne_of_inter_finite' i1 h12
-  have n13 := ne_of_inter_finite' i1 h13
-  have n23 := ne_of_inter_finite' i2 h23
+  have n12 := ne_of_inter_finite i1 h12
+  have n13 := ne_of_inter_finite i1 h13
+  have n23 := ne_of_inter_finite i2 h23
   set F : Set (Set (List ℕ)) := {M₁, M₂, M₃} with hFdef
   have hF : F.Finite := Set.toFinite _
   have hcard : F.ncard = 3 := by

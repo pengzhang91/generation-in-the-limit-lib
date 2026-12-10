@@ -41,6 +41,7 @@ GenLimit.Paper32_InfinitelyManyHallucinations
 GenLimit.Paper38_HallucinationRates
 GenLimit.Paper39_DenseGeneration
 GenLimit.Paper43_NoRegretLanguageGeneration
+GenLimit.Paper47_SampleComplexityNoisePromptsFeedback
 
 GenLimit.Bridges  (explicit cross-paper results)
 ```
@@ -93,6 +94,7 @@ GenLimit/Paper30_TimeSensitiveLanguageGeneration/  #30 randomized timely-density
 GenLimit/Paper31_BoundedMemory/             #31 memoryless, density, buffer, and incremental results
 GenLimit/Paper32_InfinitelyManyHallucinations/  #32 precision, recall, novelty, and sparse exploration
 GenLimit/Paper39_DenseGeneration/           #39 exact- and partial-enumeration patient-scope results
+GenLimit/Paper47_SampleComplexityNoisePromptsFeedback/  #47 sample complexity of uniform generation with noise, prompts and feedback
 GenLimit/Bridges/                           explicit cross-paper comparisons
 ```
 
@@ -133,6 +135,7 @@ GenLimit/Bridges/                           explicit cross-paper comparisons
 | **#32 Infinitely Many Hallucinations** | Precision, strict and fractional novelty, batched recall, and appendix sharpness | `GenLimit.Paper32_InfinitelyManyHallucinations` | [#32 map](PaperMaps/Paper32_InfinitelyManyHallucinations.md) | Algorithm 7 proves 4.9. Counterexamples to the recall of Algorithms 2 and 6 in 4.5 and 4.8, and to the raw-batch reading of 3.3. An independent generator attains the 4.8 guarantee. |
 | **#39 Dense Generation** | Earlier-manuscript patient-scope Lemma 3.11 and Theorem 3.14; partial-enumeration Example 3.15, Lemma 3.16, and Theorem 3.17 (arXiv v1 Example 3.17, Lemma 3.18, and Theorem 3.19) | `GenLimit.Paper39_DenseGeneration` | [#39 map](PaperMaps/Paper39_DenseGeneration.md) | Complete for the listed earlier-manuscript theorem paths; public arXiv v1 has a different criticality definition and is not yet formalized |
 | **#43 No-Regret Language Generation** | Realizable and agnostic minimax characterizations, anytime generation, and prediction comparisons | `GenLimit.Paper43_NoRegretLanguageGeneration` | [#43 map](PaperMaps/Paper43_NoRegretLanguageGeneration.md) | The map records the authors’ checked results and qualifications. |
+| **#47 Sample Complexity with Noise, Prompts, and Feedback** | Theorems 1–16 (and `theorem_13_budget_one`, the fixed budget of Theorem 13's proof), Corollaries 1–10, Propositions 1–5, Definitions 1–11 and 13–17, Assumption 1, Examples 1–3 and the left quotients of Appendix E.1 | `GenLimit.Paper47_SampleComplexityNoisePromptsFeedback` | [#47 map](PaperMaps/Paper47_SampleComplexityNoisePromptsFeedback.md) | Every numbered result is proved; Theorem 1 and Proposition 1 by reuse of P02 and P16. Corollaries 3 and 9 and Theorem 13 go through P16's uncomputability theorem instead of the cited Lemma 1, which is not stated. |
 
 Human correspondence status does not live in this paper registry. The
 authoritative completed-audit ledger and pending ChatGPT Pro checks are in
@@ -214,6 +217,7 @@ lake build GenLimit.Paper31_BoundedMemory
 lake build GenLimit.Paper32_InfinitelyManyHallucinations
 lake build GenLimit.Paper39_DenseGeneration
 lake build GenLimit.Paper39_DenseGeneration.Partial
+lake build GenLimit.Paper47_SampleComplexityNoisePromptsFeedback
 lake build GenLimit.Bridges.Paper04ToPaper05
 lake build GenLimit.Bridges
 ```

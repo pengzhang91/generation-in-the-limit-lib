@@ -1,4 +1,5 @@
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Feedback
+import GenLimit.Support.ListSeparators
 
 /-!
 # Paper 47 proofs: Theorem 13's four languages
@@ -22,30 +23,14 @@ theorem blocks4_eq (w₁ w₂ w₃ w₄ : List τ) :
       w₁.map some ++ none :: (w₂.map some ++ none :: (w₃.map some ++ none :: w₄.map some)) := by
   simp [blocks4]
 
-theorem map_some_append_none_inj {a b : List τ} {r r' : List (Option τ)}
-    (h : a.map some ++ none :: r = b.map some ++ none :: r') : a = b ∧ r = r' := by
-  induction a generalizing b with
-  | nil =>
-    cases b with
-    | nil => simpa using h
-    | cons y b => simp at h
-  | cons x a ih =>
-    cases b with
-    | nil => simp at h
-    | cons y b =>
-      simp only [List.map_cons, List.cons_append, List.cons.injEq, Option.some.injEq] at h
-      obtain ⟨rfl, h⟩ := h
-      obtain ⟨rfl, rfl⟩ := ih h
-      exact ⟨rfl, rfl⟩
-
 /-- FL2: a word `w₁$w₂$w₃$w₄` determines its blocks. -/
 theorem blocks4_inj {w₁ w₂ w₃ w₄ v₁ v₂ v₃ v₄ : List τ}
     (h : blocks4 w₁ w₂ w₃ w₄ = blocks4 v₁ v₂ v₃ v₄) :
     w₁ = v₁ ∧ w₂ = v₂ ∧ w₃ = v₃ ∧ w₄ = v₄ := by
   rw [blocks4_eq, blocks4_eq] at h
-  obtain ⟨h1, h⟩ := map_some_append_none_inj h
-  obtain ⟨h2, h⟩ := map_some_append_none_inj h
-  obtain ⟨h3, h⟩ := map_some_append_none_inj h
+  obtain ⟨h1, h⟩ := Support.map_some_append_none_inj h
+  obtain ⟨h2, h⟩ := Support.map_some_append_none_inj h
+  obtain ⟨h3, h⟩ := Support.map_some_append_none_inj h
   exact ⟨h1, h2, h3, List.map_injective_iff.mpr (Option.some_injective _) h⟩
 
 /-- FL3: words whose blocks `w₁, w₂ᴿ, w₃, w₄ᴿ` all lie in `A ∩ B`. -/
@@ -159,7 +144,9 @@ theorem fourLanguages_inter_finite {A B : Set (List τ)} (hfin : (A ∩ B).Finit
     | exact h (inter24 A B) | exact h' (inter24 A B)
     | exact h (inter34 A B) | exact h' (inter34 A B)
 
-theorem ne_of_inter_finite {L L' : Set (List (Option τ))} (hL : L.Infinite)
+/-- Two sets are distinct when the first is infinite and they have a finite
+intersection. -/
+theorem ne_of_inter_finite {β : Type*} {L L' : Set β} (hL : L.Infinite)
     (h : (L ∩ L').Finite) : L ≠ L' := by
   rintro rfl
   rw [Set.inter_self] at h

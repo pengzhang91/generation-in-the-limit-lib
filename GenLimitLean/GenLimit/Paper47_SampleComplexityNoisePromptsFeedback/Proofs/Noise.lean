@@ -1,4 +1,5 @@
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Common
+import GenLimit.Support.PrependedStreams
 
 /-!
 # Paper 47 proofs: noise (Section 6, Appendix D)
@@ -128,74 +129,6 @@ theorem noisyMGeneratable_of_core_infinite [Nonempty α] (C : Generic.LanguageCl
   rw [hout]
   exact ⟨hne.some_mem.1 L hLV, hne.some_mem.2⟩
 
-/-- A finite list followed by a stream. -/
-def listThen (l : List α) (e : Generic.Stream α) : Generic.Stream α :=
-  fun n => if h : n < l.length then l[n] else e (n - l.length)
-
-theorem listThen_lt {l : List α} {e : Generic.Stream α} {n : ℕ} (h : n < l.length) :
-    listThen l e n = l[n] := by
-  simp [listThen, h]
-
-theorem listThen_prefix (l : List α) (e : Generic.Stream α) :
-    (fun i : Fin l.length => listThen l e i) = l.get := by
-  funext i
-  simp only [List.get_eq_getElem]
-  exact listThen_lt i.isLt
-
-theorem sample_listThen_of_prefix {l l' : List α} (e : Generic.Stream α) (h : l <+: l') :
-    Generic.sample (listThen l' e) l.length = l.toFinset := by
-  obtain ⟨u, rfl⟩ := h
-  ext x
-  simp only [Generic.mem_sample_iff, List.mem_toFinset]
-  constructor
-  · rintro ⟨s, hs, rfl⟩
-    rw [listThen_lt (by simp; omega), List.getElem_append_left hs]
-    exact List.getElem_mem hs
-  · intro hx
-    obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hx
-    refine ⟨i, hi, ?_⟩
-    rw [listThen_lt (by simp; omega), List.getElem_append_left hi]
-
-theorem occ_listThen {l : List α} (hl : l.Nodup) {K : Set α} {e : Generic.Stream α}
-    (he : Generic.Presents e K) {k : ℕ} (hk : (l.toFinset.filter (· ∉ K)).card ≤ k) :
-    Generic.OccurrenceContaminatedPresentationAtMost (listThen l e) K k := by
-  have hsub : Generic.ViolationIndices (listThen l e) (fun x => x ∈ K) ⊆
-      ↑((Finset.range l.length).filter fun n => listThen l e n ∉ K) := by
-    intro n hn
-    simp only [Generic.ViolationIndices, Set.mem_setOf_eq] at hn
-    simp only [Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq]
-    refine ⟨?_, hn⟩
-    by_contra hlt
-    apply hn
-    have : listThen l e n = e (n - l.length) := by simp [listThen, hlt]
-    rw [this, ← he]
-    exact ⟨_, rfl⟩
-  have hfin := (Finset.finite_toSet _).subset hsub
-  refine ⟨hfin, ?_, ?_⟩
-  · calc (Generic.ViolationIndices (listThen l e) (fun x => x ∈ K)).ncard
-        ≤ (↑((Finset.range l.length).filter fun n => listThen l e n ∉ K) : Set ℕ).ncard :=
-          Set.ncard_le_ncard hsub (Finset.finite_toSet _)
-      _ = ((Finset.range l.length).filter fun n => listThen l e n ∉ K).card :=
-          Set.ncard_coe_finset _
-      _ ≤ (l.toFinset.filter (· ∉ K)).card := by
-          apply Finset.card_le_card_of_injOn (listThen l e)
-          · intro n hn
-            simp only [Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq] at hn
-            simp only [Finset.coe_filter, List.mem_toFinset, Set.mem_setOf_eq]
-            refine ⟨?_, hn.2⟩
-            rw [listThen_lt hn.1]
-            exact List.getElem_mem hn.1
-          · intro n hn n' hn' hnn
-            simp only [Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq] at hn hn'
-            rw [listThen_lt hn.1, listThen_lt hn'.1] at hnn
-            exact (hl.getElem_inj_iff).mp hnn
-      _ ≤ k := hk
-  · intro x hx
-    rw [← he] at hx
-    obtain ⟨n, rfl⟩ := hx
-    refine ⟨l.length + n, ?_⟩
-    simp [listThen]
-
 /-- N6: the noisy adversary. A sample with a nonempty noisy family and a
 finite noisy closure defeats every generator at its own size. -/
 theorem not_noisyMGeneratable_of_witness [Countable α] {C : Generic.LanguageClass α} (hC : Generic.UUS C)
@@ -230,14 +163,15 @@ theorem not_noisyMGeneratable_of_witness [Countable α] {C : Generic.LanguageCla
         have a1 := Finset.filter_card_add_filter_neg_card_eq_card (s := S) (fun x => x ∈ K)
         have a3 := Finset.card_le_card hsubS
         omega
-      have hocc := occ_listThen hnd he hk
-      have hsS : Generic.sample (listThen l e) S.toList.length = S := by
-        rw [sample_listThen_of_prefix e hpre, Finset.toList_toFinset]
+      have hocc := Support.occurrenceContaminated_prependStream hnd he hk
+      have hsS : Generic.sample (Support.prependStream l e) S.toList.length = S := by
+        rw [Support.sample_prependStream_of_prefix e hpre, Finset.toList_toFinset]
       have hlen : S.toList.length ≤ l.length := hpre.length_le
-      have hc := hG K hKV.1 (listThen l e) hocc S.toList.length
+      have hc := hG K hKV.1 (Support.prependStream l e) hocc S.toList.length
         (by rw [hsS]) l.length hlen
       unfold Generic.CorrectAt Generic.output at hc
-      rw [listThen_prefix, sample_listThen_of_prefix e (List.prefix_refl l)] at hc
+      rw [Support.prependStream_prefix,
+        Support.sample_prependStream_of_prefix e (List.prefix_refl l)] at hc
       exact ⟨hc.1, fun h => hc.2 (List.mem_toFinset.mpr h)⟩
     obtain ⟨K₀, hK₀⟩ := hV
     exact ⟨fun K hK' => (hK K hK').1, (hK K₀ hK₀).2⟩

@@ -432,7 +432,7 @@ theorem theorem_9_paper_profiles (n : ℕ) (hn : 4 ≤ n) :
     Proofs.parityProfile_infinite (by omega) true, Proofs.parityProfile_infinite (by omega) false,
     heq, ?_⟩
   rw [heq]
-  exact Proofs.perm_set_ncard
+  exact Support.ncard_perm_finRange n
 
 /-! ## Appendix E.1: left quotients -/
 

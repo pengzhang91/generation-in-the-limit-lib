@@ -1,4 +1,5 @@
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Feedback
+import GenLimit.Support.WordCounting
 
 /-!
 # Paper 47 proofs: Theorem 6 (one unconstrained symbol, feedback lower bound)
@@ -31,23 +32,16 @@ theorem mem_exactlyOnceExcept (i : Fin n) (w : List (Fin n)) :
   · rintro h c j hj rfl
     simpa [LTT.Comparison.test, LTT.occurrences_singleton] using h j hj
 
-/-- E2: the permutations of the alphabet are the words using every symbol once. -/
-theorem perm_finRange_iff (w : List (Fin n)) :
-    w.Perm (List.finRange n) ↔ ∀ j, w.count j = 1 := by
-  rw [List.perm_iff_count]
-  refine forall_congr' fun j => ?_
-  rw [List.count_eq_one_of_mem (List.nodup_finRange n) (List.mem_finRange j)]
-
 /-- E3: a permutation lies in every `Lᵢ`. -/
 theorem mem_exactlyOnceExcept_of_perm {w : List (Fin n)} (hw : w.Perm (List.finRange n))
     (i : Fin n) : w ∈ (exactlyOnceExcept n i).language :=
-  (mem_exactlyOnceExcept i w).mpr fun j _ => (perm_finRange_iff w).mp hw j
+  (mem_exactlyOnceExcept i w).mpr fun j _ => (Support.perm_finRange_iff w).mp hw j
 
 /-- E4: a word in two distinct `Lᵢ` is a permutation. -/
 theorem perm_of_mem_two {w : List (Fin n)} {i j : Fin n} (hij : i ≠ j)
     (hi : w ∈ (exactlyOnceExcept n i).language) (hj : w ∈ (exactlyOnceExcept n j).language) :
     w.Perm (List.finRange n) := by
-  rw [perm_finRange_iff]
+  rw [Support.perm_finRange_iff]
   intro k
   by_cases hk : k = i
   · subst hk
@@ -87,13 +81,6 @@ theorem exactlyOnceExcept_infinite (i : Fin n) : (exactlyOnceExcept n i).languag
   simp only [g, List.count_append, List.count_replicate,
     List.count_eq_one_of_mem (List.nodup_finRange n) (List.mem_finRange j)]
   simp [Ne.symm hj]
-
-theorem two_pow_le_factorial' {m : ℕ} (hm : 4 ≤ m) : 2 ^ m ≤ m.factorial := by
-  induction m, hm using Nat.le_induction with
-  | base => decide
-  | succ m hm ih =>
-    rw [pow_succ, Nat.factorial_succ, mul_comm (m + 1)]
-    exact Nat.mul_le_mul ih (by omega)
 
 /-- E7: Theorem 6's adversary. Against any feedback generator with fewer
 than `n - 1` queries, the permutations (at least `2ⁿ` of them) are observed
@@ -170,7 +157,7 @@ theorem not_feedbackMGeneratable_exactlyOnce (hn : 4 ≤ n) (f : ℕ) (hf : f + 
       rw [(hst i).2.2, List.mem_toFinset]
     rw [heq, List.toFinset_card_of_nodup (List.nodup_permutations _ (List.nodup_finRange n)),
       List.length_permutations, List.length_finRange]
-    exact two_pow_le_factorial' hn
+    exact Support.two_pow_le_factorial hn
   have key : ∀ i, i ∉ Bad → (y ∈ L i → y ∈ Pm) → False := by
     intro i hi hyP
     obtain ⟨t₀, ht₀, hc⟩ := Generic.exists_sample_card_eq_of_le (hsamcard i)
@@ -222,7 +209,7 @@ theorem mem_parityProfile (b : Bool) (w : List (Fin n)) :
 theorem mem_parityProfile_inter (w : List (Fin n)) :
     w ∈ (parityProfile n true).language ∩ (parityProfile n false).language ↔
       w.Perm (List.finRange n) := by
-  rw [Set.mem_inter_iff, mem_parityProfile, mem_parityProfile, perm_finRange_iff]
+  rw [Set.mem_inter_iff, mem_parityProfile, mem_parityProfile, Support.perm_finRange_iff]
   constructor
   · rintro ⟨h1, h2⟩ i
     by_cases hc : (i.val + 1) % 2 = 1
@@ -275,15 +262,5 @@ theorem parityProfile_infinite (hn : 2 ≤ n) (b : Bool) :
     exact ⟨fun h => absurd h hj, fun _ => by omega⟩
   · simp only [hij, if_false]
     exact ⟨fun _ => le_rfl, fun _ => le_rfl⟩
-
-/-- PP5: there are `n!` permutations of the alphabet. -/
-theorem perm_set_ncard : {w : List (Fin n) | w.Perm (List.finRange n)}.ncard = n.factorial := by
-  have : {w : List (Fin n) | w.Perm (List.finRange n)} =
-      ↑((List.finRange n).permutations.toFinset) := by
-    ext w
-    simp [List.mem_permutations]
-  rw [this, Set.ncard_coe_finset,
-    List.toFinset_card_of_nodup (List.nodup_permutations _ (List.nodup_finRange n)),
-    List.length_permutations, List.length_finRange]
 
 end GenLimit.SampleComplexityNPF.Proofs

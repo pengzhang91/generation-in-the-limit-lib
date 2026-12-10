@@ -7,8 +7,9 @@ P16 (`Paper16_ComplexityBarriers/ProfilePumping.lean`) proves that a word in
 a finite intersection of profile languages is shorter than
 `3B(B²+1)²`, `B` the total content size, but keeps the lemma private. The
 proof below is P16's, copied verbatim with `private` removed, so that
-Corollary 8 can apply it to one profile per quotient language. Step 4 may
-replace this file by making P16's lemma public.
+Corollary 8 can apply it to one profile per quotient language. It is kept
+here because P16's files are outside this paper's folder; making P16's
+lemma public would let this file go.
 -/
 
 namespace GenLimit.SampleComplexityNPF.Proofs.Pumping

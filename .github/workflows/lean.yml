@@ -40,6 +40,11 @@ jobs:
           lake build GenLimit.Paper43_NoRegretLanguageGeneration
           lake env lean GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean
 
+      - name: Build and audit Sample Complexity with Noise, Prompts and Feedback
+        run: |
+          lake build GenLimit.Paper47_SampleComplexityNoisePromptsFeedback
+          lake env lean GenLimit/Paper47_SampleComplexityNoisePromptsFeedback/Audit.lean
+
       - name: Build
         run: lake build
 

@@ -1,10 +1,12 @@
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Common
+import GenLimit.Support.NFARuns
 
 /-!
 # Paper 47 proofs: partially-ordered automata (Theorem 2)
 
-Blueprint ids PO0–PO2: runs of an NFA, the change count of a PONFA run, and
-the length bound for words in a finite intersection of PO languages.
+Blueprint ids PO1–PO2: the change count of a PONFA run, and the length bound
+for words in a finite intersection of PO languages. Runs of an NFA (PO0) are
+in `Support.NFARuns`.
 -/
 
 namespace GenLimit.SampleComplexityNPF.Proofs
@@ -13,49 +15,6 @@ open GenLimit.Generic GenLimit.ComplexityBarriers GenLimit.SampleComplexityNPF
 open scoped Classical
 
 variable {σ : Type*}
-
-/-- PO0: membership in `evalFrom` is the existence of a run. -/
-theorem mem_evalFrom_iff_run {Q : Type*} (M : NFA σ Q) (w : List σ) :
-    ∀ (S : Set Q) (q : Q), q ∈ M.evalFrom S w ↔
-      ∃ run : ℕ → Q, run 0 ∈ S ∧
-        (∀ i (h : i < w.length), run (i + 1) ∈ M.step (run i) w[i]) ∧ run w.length = q := by
-  induction w with
-  | nil =>
-    intro S q
-    simp only [NFA.evalFrom_nil, List.length_nil, Nat.not_lt_zero, IsEmpty.forall_iff,
-      implies_true, true_and]
-    constructor
-    · intro h
-      exact ⟨fun _ => q, h, rfl⟩
-    · rintro ⟨run, h0, rfl⟩
-      exact h0
-  | cons a w ih =>
-    intro S q
-    rw [NFA.evalFrom_cons, ih]
-    constructor
-    · rintro ⟨run, h0, hstep, hend⟩
-      obtain ⟨p, hp, hpa⟩ := NFA.mem_stepSet.mp h0
-      refine ⟨fun i => Nat.casesOn i p run, hp, ?_, ?_⟩
-      · intro i hi
-        cases i with
-        | zero => exact hpa
-        | succ i => exact hstep i (by simp at hi; omega)
-      · exact hend
-    · rintro ⟨run, h0, hstep, hend⟩
-      refine ⟨fun i => run (i + 1), NFA.mem_stepSet.mpr ⟨run 0, h0, hstep 0 (by simp)⟩, ?_,
-        hend⟩
-      intro i hi
-      exact hstep (i + 1) (by simp; omega)
-
-/-- PO0': composing runs. -/
-theorem mem_evalFrom_append {Q : Type*} (M : NFA σ Q) {S : Set Q} {q r : Q} {u v : List σ}
-    (hq : q ∈ M.evalFrom S u) (hr : r ∈ M.evalFrom {q} v) : r ∈ M.evalFrom S (u ++ v) := by
-  have e : M.evalFrom S (u ++ v) = M.evalFrom (M.evalFrom S u) v := by
-    simp only [NFA.evalFrom, List.foldl_append]
-  rw [e]
-  obtain ⟨run, h0, hstep, hend⟩ := (mem_evalFrom_iff_run M v {q} r).mp hr
-  rw [Set.mem_singleton_iff] at h0
-  exact (mem_evalFrom_iff_run M v _ r).mpr ⟨run, h0 ▸ hq, hstep, hend⟩
 
 /-- PO1: a run of a PONFA with `q` states changes state at most `q - 1`
 times (it never returns to a state it has left). -/
@@ -129,7 +88,7 @@ theorem po_finite_intersection_short (F : Finset (Set (List σ))) (s : ℕ)
     obtain ⟨q, hq, M, hPO, hM⟩ := hpo L (hS hL)
     have hwL : w ∈ M.accepts := hM ▸ hw L hL
     obtain ⟨S0, hS0, hS0e⟩ := NFA.mem_accepts.mp hwL
-    obtain ⟨run, h0, hstep, hend⟩ := (mem_evalFrom_iff_run M w M.start S0).mp hS0e
+    obtain ⟨run, h0, hstep, hend⟩ := (Support.mem_evalFrom_iff_run M w M.start S0).mp hS0e
     exact ⟨q, hq, M, hPO, hM, run, h0, hstep, hend ▸ hS0⟩
   choose q hq M hPO hM run h0 hstep hend using hrun
   set S' : Finset (Set (List σ)) := F.filter (· ∈ S)
@@ -175,24 +134,26 @@ theorem po_finite_intersection_short (F : Finset (Set (List σ))) (s : ℕ)
     apply NFA.mem_accepts.mpr
     refine ⟨run L hL w.length, hend L hL, ?_⟩
     have p1 : run L hL i ∈ (M L hL).evalFrom (M L hL).start (w.take i) := by
-      refine (mem_evalFrom_iff_run _ _ _ _).mpr ⟨run L hL, h0 L hL, fun k hk => ?_, ?_⟩
+      refine (Support.mem_evalFrom_iff_run _ _ _ _).mpr
+        ⟨run L hL, h0 L hL, fun k hk => ?_, ?_⟩
       · have hk' : k < i := by simp at hk; omega
         simpa [List.getElem_take] using hstep L hL k (by omega)
       · rw [List.length_take, Nat.min_eq_left hi.le]
     have p2 : run L hL i ∈ (M L hL).evalFrom {run L hL i} (List.replicate j w[i]) := by
-      refine (mem_evalFrom_iff_run _ _ _ _).mpr ⟨fun _ => run L hL i, rfl, fun k hk => ?_, rfl⟩
+      refine (Support.mem_evalFrom_iff_run _ _ _ _).mpr
+        ⟨fun _ => run L hL i, rfl, fun k hk => ?_, rfl⟩
       have := hstep L hL i hi
       rw [hstay L hL] at this
       simpa using this
     have p3 : run L hL w.length ∈ (M L hL).evalFrom {run L hL i} (w.drop i) := by
-      refine (mem_evalFrom_iff_run _ _ _ _).mpr
+      refine (Support.mem_evalFrom_iff_run _ _ _ _).mpr
         ⟨fun k => run L hL (i + k), by simp, fun k hk => ?_, ?_⟩
       · have hk' : i + k < w.length := by simp at hk; omega
         have := hstep L hL (i + k) hk'
         simpa [List.getElem_drop, Nat.add_assoc] using this
       · simp only [List.length_drop]
         rw [Nat.add_sub_cancel' hi.le]
-    exact mem_evalFrom_append _ p1 (mem_evalFrom_append _ p2 p3)
+    exact Support.mem_evalFrom_append _ p1 (Support.mem_evalFrom_append _ p2 p3)
   have hinj : Function.Injective pump := by
     intro j j' h
     have := congrArg List.length h
