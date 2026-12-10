@@ -176,7 +176,43 @@ theorem isNoisyUniformGeneratorAt_iff_hasNoiseAtMost [Countable α]
       ∀ L, L ∈ C → ∀ stream : Generic.Stream α, NoisyExamples.HasNoiseAtMost stream L k →
         ∀ t, (Generic.sample stream t).card = m →
           ∀ s, t ≤ s → Generic.CorrectAt G L stream s := by
-  sorry
+  constructor
+  · intro hG L hL stream hs t ht s hts
+    obtain ⟨hfin, hcard⟩ := hs
+    set e := Support.exactPresentation L (hC L hL).nonempty
+    have he : Generic.Presents e L := Support.exactPresentation_presents L (hC L hL).nonempty
+    let st : Generic.Stream α := fun n => if n ≤ s then stream n else e (n - (s + 1))
+    have hpre : ∀ n, n < s + 1 → st n = stream n := fun n hn => if_pos (by omega)
+    have hsub : Generic.ViolationIndices st (fun x => x ∈ L) ⊆
+        Generic.ViolationIndices stream (fun x => x ∈ L) := by
+      intro n hn
+      simp only [Generic.ViolationIndices, Set.mem_setOf_eq] at hn ⊢
+      by_cases h : n ≤ s
+      · rwa [hpre n (by omega)] at hn
+      · exfalso
+        apply hn
+        simp only [st, if_neg h]
+        rw [← he]
+        exact ⟨_, rfl⟩
+    have hocc : Generic.OccurrenceContaminatedPresentationAtMost st L k := by
+      refine ⟨hfin.subset hsub, (Set.ncard_le_ncard hsub hfin).trans hcard, ?_⟩
+      intro x hx
+      rw [← he] at hx
+      obtain ⟨j, rfl⟩ := hx
+      refine ⟨s + 1 + j, ?_⟩
+      simp only [st, if_neg (by omega : ¬ s + 1 + j ≤ s)]
+      congr 1
+      omega
+    have hsam : ∀ r, r ≤ s + 1 → Generic.sample st r = Generic.sample stream r := fun r hr =>
+      Generic.sample_eq_of_eq_on_prefix fun n hn => hpre n (by omega)
+    have := hG L hL st hocc t (by rw [hsam t (by omega)]; exact ht) s hts
+    unfold Generic.CorrectAt Generic.output at this ⊢
+    have hout : (fun i : Fin s => st i) = (fun i : Fin s => stream i) :=
+      funext fun i => hpre i (by omega)
+    rw [hout, hsam s (by omega)] at this
+    exact this
+  · intro h L hL stream hs t ht s hts
+    exact h L hL stream ⟨hs.1, hs.2.1⟩ t ht s hts
 
 /-- P06's uniform noise-dependent generation (one generator, a threshold
 for each noise level) gives uniform generation at every fixed level. -/
@@ -252,6 +288,22 @@ robustness (arbitrarily long continuations in every language). -/
 theorem robustPrompt_iff_promptRobust {σ : Type*} [Finite σ]
     (O : KM.Transport.IndexedOracleFamily (List σ)) (p : List σ) :
     KM.Prompted.RobustPrompt O p ↔ PromptRobust (Set.range O.language) {p} := by
-  sorry
+  constructor
+  · rintro h _ ⟨i, rfl⟩ p' hp'
+    rw [Set.mem_singleton_iff.mp hp']
+    intro hfin
+    obtain ⟨M, hM⟩ := (hfin.image List.length).bddAbove
+    obtain ⟨c, hc, hmem⟩ := h i (M + 1)
+    have := hM ⟨c, hmem, rfl⟩
+    omega
+  · intro h i n
+    have hinf := h _ ⟨i, rfl⟩ p (Set.mem_singleton p)
+    by_contra hno
+    push_neg at hno
+    apply hinf
+    apply (List.finite_length_lt σ n).subset
+    intro c hc
+    by_contra hlt
+    exact hno c (not_lt.mp hlt) hc
 
 end GenLimit.SampleComplexityNPF

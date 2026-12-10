@@ -227,7 +227,57 @@ end NoisyObstruction
 (`a = 0`, `b = 1`). -/
 theorem example_1 :
     CFG.language anbnGrammar = {w | ∃ n, w = List.replicate n 0 ++ List.replicate n 1} := by
-  sorry
+  have hback : ∀ n, CFG.Reads (CFG.grammar anbnGrammar) [.nonterminal (0 : ℕ)]
+      (List.replicate n 0 ++ List.replicate n 1) := by
+    intro n
+    induction n with
+    | zero =>
+      apply (CFG.expand_iff anbnGrammar 0 [] _).mpr
+      exact ⟨[], by simp [anbnGrammar], .empty⟩
+    | succ n ih =>
+      apply (CFG.expand_iff anbnGrammar 0 [] _).mpr
+      refine ⟨[.inl 0, .inr 0, .inl 1], by simp [anbnGrammar], ?_⟩
+      simp only [List.map_cons, List.map_nil, CFG.symbol, List.append_nil]
+      have : List.replicate (n + 1) 0 ++ List.replicate (n + 1) 1 =
+          0 :: ((List.replicate n 0 ++ List.replicate n 1) ++ [1]) := by
+        rw [show List.replicate (n + 1) 1 = List.replicate n 1 ++ [1] from
+          List.replicate_succ' .., List.replicate_succ]
+        simp
+      rw [this]
+      exact .letter 0 (CFG.Reads.append ih (.letter 1 .empty))
+  have hfwd : ∀ N w, w.length ≤ N →
+      CFG.Reads (CFG.grammar anbnGrammar) [.nonterminal (0 : ℕ)] w →
+        ∃ n, w = List.replicate n 0 ++ List.replicate n 1 := by
+    intro N
+    induction N with
+    | zero =>
+      intro w hw _
+      have : w = [] := List.eq_nil_of_length_eq_zero (by omega)
+      exact ⟨0, by simp [this]⟩
+    | succ N ih =>
+      intro w hw h
+      obtain ⟨rhs, hrhs, hr⟩ := (CFG.expand_iff anbnGrammar 0 [] w).mp h
+      simp only [anbnGrammar, List.mem_cons, Prod.mk.injEq, true_and, List.not_mem_nil,
+        or_false] at hrhs
+      rcases hrhs with rfl | rfl
+      · rw [List.map_nil, List.nil_append, CFG.empty_iff] at hr
+        exact ⟨0, by simp [hr]⟩
+      · simp only [List.map_cons, List.map_nil, CFG.symbol, List.append_nil] at hr
+        obtain ⟨v, rfl, hv⟩ := (CFG.letter_iff _ _ _).mp hr
+        have hv2 : CFG.Reads (CFG.grammar anbnGrammar)
+            ([.nonterminal (0 : ℕ)] ++ [.terminal 1]) v := hv
+        obtain ⟨u, v', rfl, hu, hv'⟩ := CFG.Reads.split hv2
+        obtain ⟨x, rfl, hx⟩ := (CFG.letter_iff _ _ _).mp hv'
+        rw [CFG.empty_iff] at hx
+        subst hx
+        obtain ⟨n, rfl⟩ := ih u (by simp only [List.length_cons, List.length_append] at hw; omega) hu
+        refine ⟨n + 1, ?_⟩
+        rw [show List.replicate (n + 1) 1 = List.replicate n 1 ++ [1] from
+          List.replicate_succ' .., List.replicate_succ]
+        simp
+  ext w
+  rw [CFG.mem_language]
+  exact ⟨fun h => hfwd _ w le_rfl h, fun ⟨n, hn⟩ => hn ▸ hback n⟩
 
 /-- Example 2 (p. 15): with `x ∈ L₁ ∩ L₂ ∩ L₃`, `y ∈ L₁ ∩ L₂ ∖ L₃` and
 `z ∈ L₂ ∩ L₃ ∖ L₁`, all three languages are consistent with `{x, y, z}` at
