@@ -1,4 +1,5 @@
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Bridges
+import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.LTTQuotientFinite
 
 /-!
 # Paper 47: cited results, examples, witnesses and proof ingredients
