@@ -15,6 +15,7 @@ import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.ExampleThree
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.FourLanguages
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.OneQueryPerRound
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Dedup
+import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.BudgetOne
 
 /-!
 # Bridges to the library's noiseless, noisy, prompted and feedback notions

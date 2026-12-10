@@ -609,7 +609,46 @@ theorem theorem_13_budget_one :
     ¬ ∃ A : List CFG.Description →. ℕ, Partrec A ∧
       ∀ gs : List CFG.Description, (∀ g ∈ gs, (CFG.language g).Infinite) →
         ∃ m ∈ A gs, FeedbackMGeneratable {L | ∃ g ∈ gs, L = CFG.language g} 1 m := by
-  sorry
+  rintro ⟨A, hA, hgood⟩
+  apply ComplexityBarriers.Results.theorem_3_1
+  refine ⟨fun x => A (Proofs.threeDesc x.1 x.2), hA.comp Proofs.threeDesc_primrec.to_comp,
+    fun g h hg hh => ?_⟩
+  obtain ⟨m, hm, hgen⟩ := hgood _ (Proofs.threeDesc_infinite hg hh)
+  refine ⟨m, hm, ComplexityBarriers.mGeneratable_of_small_intersections ?_⟩
+  intro S hS hSne hSfin
+  have hAS : ∀ L ∈ S, L = CFG.language g ∨ L = CFG.language h := fun L hL => by
+    simpa using hS hL
+  by_cases hgS : CFG.language g ∈ S
+  · by_cases hhS : CFG.language h ∈ S
+    · have hci : Support.classIntersection S = CFG.language g ∩ CFG.language h := by
+        ext x
+        constructor
+        · intro hx
+          exact ⟨hx _ hgS, hx _ hhS⟩
+        · rintro ⟨h1, h2⟩ L hL
+          rcases hAS L hL with rfl | rfl
+          · exact h1
+          · exact h2
+      rw [hci] at hSfin ⊢
+      by_contra hle
+      push_neg at hle
+      exact Proofs.not_feedbackMGeneratable_threeDesc hg hh hSfin
+        (feedbackMGeneratable_mono hle hgen)
+    · exfalso
+      apply hg
+      refine hSfin.subset fun x hx L hL => ?_
+      rcases hAS L hL with rfl | rfl
+      · exact hx
+      · exact absurd hL hhS
+  · exfalso
+    obtain ⟨L, hL⟩ := hSne
+    rcases hAS L hL with rfl | rfl
+    · exact hgS hL
+    · apply hh
+      refine hSfin.subset fun x hx L' hL' => ?_
+      rcases hAS L' hL' with rfl | rfl
+      · exact absurd hL' hgS
+      · exact hx
 
 /-- Theorem 14 (p. 24): NFAs with at most `s` states and `f < |C| - 1` give the
 feedback bound `|Σ|^{s^{|C|-f}}`. -/
