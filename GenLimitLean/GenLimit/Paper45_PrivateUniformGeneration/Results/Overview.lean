@@ -190,6 +190,15 @@ theorem lemma_C_3 {C : LanguageClass X} {ℓ : ℕ}
     (hℓ : LiRamanTewari.HasShatteredLittlestoneTree (infClosure C) ℓ)
     (hℓ1 : ¬ LiRamanTewari.HasShatteredLittlestoneTree (infClosure C) (ℓ + 1)) :
     NBDim C ≤ ((2 ^ (ℓ + 1) - 1 : ℕ) : ℕ∞) := by
-  sorry
+  rw [NBDim, NBDimK_le_iff]
+  intro d T hT
+  by_contra hlt
+  have hd : 2 ^ (ℓ + 1) ≤ d := by
+    have : ¬ d ≤ 2 ^ (ℓ + 1) - 1 := fun h => hlt (by exact_mod_cast h)
+    have : 1 ≤ 2 ^ (ℓ + 1) := Nat.one_le_two_pow
+    omega
+  obtain ⟨c, -, hcm, hcs⟩ := exists_strictChain_of_isNBTree d T hT
+  exact hℓ1 (littlestone_of_strictChain hcs (ℓ + 1) 0 _ (by omega)
+    fun j _ hj => hcm j (by omega))
 
 end GenLimit.PrivateUniformGeneration.Results
