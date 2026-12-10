@@ -31,7 +31,7 @@ Page numbers are the printed ones, which equal the PDF pages of arXiv v1 (SHA-25
 - **Datasets.** A dataset is `S : Fin n → X`, repetitions allowed. `Ŝ` is Core's `sequenceSample S`. "`n` distinct examples from `L`" is an injective `S` with range in `L`.
 - **Randomized algorithms.** A `SetMechanism X n` gives a probability measure on `Set X` for every dataset. `Set X` carries Mathlib's product (cylinder) σ-algebra. For countable `X` every output event used is measurable (`GenLimit.Support.RandomSetEvents`).
 - **Privacy (Definition 3.4).** `IsPrivate ε δ A` is the library's `Privacy.DifferentiallyPrivate ε (ENNReal.ofReal δ)`, also used by P25:
-  - neighbours differ in one coordinate, over all of `Xⁿ`;
+  - neighbours differ in at most one coordinate, over all of `Xⁿ` (equal datasets count as neighbours: harmless for `ε ≥ 0`, and the only statement with `ε` unrestricted, Theorem 5.17, is proved for every `ε`);
   - the inequality is required for measurable events, as in the paper.
   - `ENNReal.ofReal` sends a negative `δ` to 0, so a sign hypothesis on `δ` is explicit where it matters (Theorem 5.17).
 - **Private uniform generatability (Section 3.2).** `ε = 1` and `δₙ = o(1/n)`, read as `n·δₙ → 0` with `δₙ ≥ 0`, for all `n ≥ n₀ ≥ 1`.
@@ -45,7 +45,7 @@ Page numbers are the printed ones, which equal the PDF pages of arXiv v1 (SHA-25
   - `c` in Theorems 1.3 and 6.1 and in Lemma 6.10;
   - `K = 48` in the threshold form of Theorem 5.16;
   - `K = 96` in the proof of Theorem 1.1 (⇐).
-- **Logarithms.** Theorem 1.2 uses `log₂`, Theorem 5.16 natural `ln`. `log*` counts applications of `⌈log₂⌉` (`Nat.clog 2`) until the value is at most 1.
+- **Logarithms.** Theorem 1.2 uses `log₂`, Theorem 5.16 natural `ln`. `log*` counts applications of `⌈log₂⌉` (`Nat.clog 2`) until the value is at most 1. This equals the printed `log*` (iterated real `log₂`) for every `n ≥ 1`, so the ceiling is not a deviation.
 - **Parameters.** `h_fin` is a natural-number parameter `h` in Section 5 (finite by Lemmas 4.7 and 4.8). Theorem 1.2 holds for every `n` at or above its bound. The kernel of Theorem 5.17 works for every infinite `K`.
 - **Lower bounds.** Theorems 1.3 and 6.1 use the generator's guarantee only on injective datasets, as in Definition 3.1; privacy is over all of `Xⁿ`.
 
@@ -126,7 +126,7 @@ The claim cards, with source assessments, are in [`registry/papers/P45.json`](..
 
 1. **The two cited interior-point lower bounds are explicit hypotheses** (`InteriorPoint.lean`), following the library's convention for cited external theorems (the P37 Galvin–Prikry and P46 ε-net cards):
    - `Lemma64InteriorPoint`: Lemma 6.4 as printed, for `n ≥ 2`. Lemma 6.4 is attributed to [BNSV15] but is not stated there; it is the paper's own derivation from Lemma B.4 (p. 43 of arXiv:1504.07553v2).
-   - `BNSV15Lemma69`: Lemma 6.9 as printed (`∃ c > 0, …, c · log* N ≤ m`), which is Lemma B.3 combined with Lemma B.4 (pp. 42–43).
+   - `BNSV15Lemma69`: Lemma 6.9 as printed (`∃ c > 0, …, c · log* N ≤ m`), which is Lemma B.3 combined with Lemma B.4 (p. 43).
    - **Lemma 6.4 for `n = 1` is proved** (`lemma_6_4_one`, `N = 2`, `η = (1 − δ)/(2(1 + e^ε))`, any real `ε`). `lemma_6_4` keeps the printed statement for every `n ≥ 1` and is assembled from the two cases.
 2. **Theorem 1.1 is split.** `theorem_1_1_mp` is (⇒) and takes both hypotheses; `theorem_1_1_mpr` is (⇐) and takes neither; `theorem_1_1` is the equivalence, with both hypotheses.
 3. **Which results carry which hypothesis.**
@@ -178,7 +178,7 @@ All proofs are in [`Proofs/`](../GenLimit/Paper45_PrivateUniformGeneration/Proof
 | `Exclusion` | `exclusionKernel` (Algorithm 1, lines 4–5) and Theorem 5.17 |
 | `LogStar` | arithmetic of `log*` |
 | `InteriorPointOne` | Lemma 6.4 for `n = 1` |
-| `HellyObstruction` | Lemma 6.5 by a single union bound for every `n ≥ 1` |
+| `HellyObstruction` | Lemma 6.5: a union bound for a finite subfamily with finite intersection (`n ≥ 1`); the other case applies `lemma_6_4` with `h64` |
 | `BinaryBranching` | Lemmas 6.6, 6.7 and 6.10 and the pruning step of Corollary 6.8 |
 | `LowerBound` | Corollary 6.8, Theorems 6.1, 1.3 and 1.1 (⇒) |
 | `StrictChains` | strict chains of labels in nested branching trees, Littlestone trees from strict chains (Lemma C.3), and the `NBDim` bounds by a strictly monotone measure |
@@ -188,7 +188,7 @@ Where the proofs differ from the paper:
 
 - **Lemma 5.11** (`robustClosure_succ_subset`) holds for any two supports with `|Ŝ ∖ Ŝ′| ≤ 1` and `h ≥ 1`, without Lemma 5.10.
 - **Lemma 5.15** is a direct count of the interior of the σ-block instead of prefix sums.
-- **Lemma 6.5** is a single union-bound argument covering `n = 1` and `n ≥ 2`.
+- **Lemma 6.5**: the union bound covers only the first case (a finite subfamily with finite intersection, `n = 1` and `n ≥ 2`); the second case uses `lemma_6_4` with the hypothesis `h64`.
 - **Lemma 6.7** needs no minimal family: when a partial intersection is finite, the next child label takes its role.
 - **Lemma 6.10** regroups the binary tree into 16-ary symbols along 4-bit words, takes distinct points from Hall's theorem, and gets privacy from a public-seed mixture (`dp_mixture`).
 
@@ -210,7 +210,8 @@ The step-4 refactor moved these lemmas out of `Proofs/PrivacyTools`, `Closure`, 
 - a binary nested branching tree of depth 2, so ranks can exceed 1;
 - private constant mechanisms, a uniform generator at `n = 0`, and a non-generator;
 - both signs of the signed closure dimension;
-- `1 ≤ h_fin`, the first case of Definition 5.9, and the interior-point predicate.
+- `1 ≤ h_fin`, the first case of Definition 5.9, and the interior-point predicate;
+- the audit probes (step 5): the cited hypotheses unfolded; the random-entry mechanism, which is `(0, 1/n)`-private and always interior, so `Lemma64InteriorPoint` with `δ ≤ 1/n` (`lemma64_with_le_false`) and `BNSV15Lemma69` with `δ ≤ 1/m` (`lemma69_with_large_delta_false`) are false; the `ε = 0` slices of both hypotheses are proved (`lemma64_eps_zero`, `bnsv69_eps_zero_slice`); the premise of `BNSV15Lemma69` is satisfiable, so its constant is at most 1 (`bnsv69_premise_satisfiable`, `bnsv69_constant_le_one`); and `theorem_5_17` is false without `0 ≤ δ` (`theorem_5_17_needs_nonneg_delta`).
 
 ## Printed errors and corrections
 
@@ -218,6 +219,7 @@ No printed error was found, and nothing in the paper is refuted. The step-2 pre-
 
 1. **Theorem 5.17 (p. 20): the Lean statement, not the paper.** The draft Lean statement had no sign hypothesis on `δ`. Because `IsPrivate` uses `ENNReal.ofReal δ`, a `δ` with `δ + η ≤ 0` turns both privacy levels into pure privacy.
    - **The counterexample** (by hand, pre-audit): `X = ℕ`, `n = 1`, `ε = 0`, `δ = −1`, `η = 1/2`, `A = Dirac(ℕ)`. The hypotheses hold, but no `(0, 0)`-private `B` can output an infinite subset of `ℕ ∖ {S 0}` almost surely.
+   - **Checked in Lean:** `Probes.theorem_5_17_needs_nonneg_delta` proves the statement false without `0 ≤ δ`.
    - **The correction:** `theorem_5_17` assumes `0 ≤ δ`, which is implicit in the paper. Every use has `δ ≥ 0`.
 2. **Lemma 5.2 (p. 11): standing hypothesis.** The lemma's statement omits Section 5's standing assumption `NBDim(C) < ∞` (p. 11), and it fails without it. In the rational-interval class of Lemma A.1 every subinterval of `(0, 1)` has infinite rank, so `core((0, 1)) = ∅`. `lemma_5_2` (and the other Section 5 lemmas) state the hypothesis.
 3. **Theorems 1.3 and 6.1 (pp. 3, 21): presupposed finiteness.** `Ω(log* NBDim(C))` presupposes `NBDim(C) < ∞`. The Lean statements conclude `NBDim C ≠ ⊤` as well.
@@ -227,7 +229,8 @@ No printed error was found, and nothing in the paper is refuted. The step-2 pre-
 7. **Theorem 1.1 (p. 3) and Section 3.2: `ε = 1` versus `ε < 1`.** Section 3.2 fixes `ε = 1`, while Theorem 1.2 requires `ε < 1`. The (⇐) direction applies Theorem 1.2 at `ε = 1/2` with `δₙ = 1/n²`, and privacy at `ε = 1/2` implies privacy at `ε = 1`. This is harmless.
 8. **Lemma 5.11 (p. 15).** The printed hypothesis `t + 1 < N(C, m)` is kept in `lemma_5_11` but is not needed: the inclusion holds for every `t` (`robustClosure_succ_subset`).
 9. **Corollary 6.8 (p. 24).** It needs the standing hypotheses that `C` is nonempty with infinite languages (for `h_fin(C) = h_fin(C∞∩)`); they are explicit.
-10. **The AI-use disclosure (pp. 26–27)** mentions a countable-choice remark. It is irrelevant in Lean, which is classical.
+10. **Lemmas 6.2 and 6.3 (p. 21): sample size `n = 0`.** Definition 3.1 does not exclude `n = 0`, and the proofs do not treat it (for `CDim = 0` no nonempty `T` with finite closure exists, and `⟨∅⟩_C` is undefined in Section 3.1). The statements still hold, since the output lies almost surely in `⋂C`. The Lean covers it: `CDimLT` includes `T = ∅`, and `lemma_6_3` holds for all `n`.
+11. **The AI-use disclosure (pp. 26–27)** mentions a countable-choice remark. It is irrelevant in Lean, which is classical.
 
 Not paper errors:
 
@@ -249,7 +252,7 @@ Not paper errors:
 | Cited result | Where | Lean |
 | --- | --- | --- |
 | Interior-point lower bound with margin (paper's derivation from Lemma B.4 of Mark Bun, Kobbi Nissim, Uri Stemmer and Salil Vadhan, *Differentially private release and learning of threshold functions*, FOCS 2015, arXiv:1504.07553v2, p. 43) | Lemma 6.4, `n ≥ 2` | **cited result assumed, not proved**: the explicit hypothesis `h64 : Lemma64InteriorPoint` of `lemma_6_4`, `lemma_6_5`, `theorem_6_1`, `theorem_1_3`, `theorem_1_1_mp` and `theorem_1_1`; the case `n = 1` is proved (`lemma_6_4_one`) |
-| Interior-point lower bound `m = Ω(log* N)` (Lemmas B.3 and B.4 of the same paper, pp. 42–43) | Lemma 6.9 | **cited result assumed, not proved**: the explicit hypothesis `h69 : BNSV15Lemma69` of `lemma_6_10`, `theorem_6_1`, `theorem_1_3`, `theorem_1_1_mp` and `theorem_1_1` |
+| Interior-point lower bound `m = Ω(log* N)` (Lemmas B.3 and B.4 of the same paper, p. 43) | Lemma 6.9 | **cited result assumed, not proved**: the explicit hypothesis `h69 : BNSV15Lemma69` of `lemma_6_10`, `theorem_6_1`, `theorem_1_3`, `theorem_1_1_mp` and `theorem_1_1` |
 | Raman, Li and Tewari [RLT25]: Theorem 3.3 and Lemma 6.3 | Sections 3.1 and 6 | proved here, in the randomized model (`theorem_3_3`, `lemma_6_3`) |
 | Exponential mechanism, post-processing, group privacy | Sections 5.4, 5.5 and the claim on p. 3 | proved (the exponential selection in `Proofs/UpperBound`; `Support.ApproximatePrivacy`; group privacy from `Support.DifferentialPrivacy`) |
 | Hall's theorem | Lemma 6.10 | Mathlib |

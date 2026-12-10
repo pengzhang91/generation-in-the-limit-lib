@@ -3035,7 +3035,7 @@
           ],
           "source_relationship": "faithful-equivalent",
           "covers_components": [],
-          "notes": "0 ≤ δ, IsPrivate ε δ A and A infinite a.s.: there are Markov kernels κ S and B with B.law S = (A.law S).bind (κ S), κ S K a.s. an infinite subset of K ∖ range S for every infinite K, and B (ε, δ + η)-private."
+          "notes": "0 ≤ δ, IsPrivate ε δ A and A infinite a.s.: there are Markov kernels κ S and B with B.law S = (A.law S).bind (κ S), κ S K a.s. an infinite subset of K ∖ range S for every infinite K, and B (ε, δ + η)-private. The hypothesis 0 ≤ δ is necessary: Probes.theorem_5_17_needs_nonneg_delta shows the statement is false without it."
         },
         {
           "declaration": "GenLimit.PrivateUniformGeneration.exclusionKernel",
@@ -3356,7 +3356,7 @@
         "coverage": "full",
         "disposition": "maintained",
         "reason_codes": [],
-        "notes": "",
+        "notes": "Printed gap: the paper's proof does not treat sample size n = 0 (Definition 3.1 does not exclude it, and the closure of the empty set is undefined in Section 3.1); the Lean covers it (CDimLT includes T = ∅, and the statement holds for all n).",
         "components": []
       },
       "lean_links": [
@@ -3414,7 +3414,7 @@
         "coverage": "full",
         "disposition": "maintained",
         "reason_codes": [],
-        "notes": "Cited by the paper and proved here, for randomized algorithms.",
+        "notes": "Cited by the paper and proved here, for randomized algorithms. Printed gap: the paper's proof does not treat sample size n = 0 (Definition 3.1 does not exclude it, and the closure of the empty set is undefined in Section 3.1); the Lean covers it (CDimLT includes T = ∅, and the statement holds for all n).",
         "components": []
       },
       "lean_links": [
@@ -3489,7 +3489,7 @@
         "reason_codes": [
           "cited-external-result"
         ],
-        "notes": "The published case n ≥ 2 is not formalized: it is the proposition Lemma64InteriorPoint (InteriorPoint.lean), an explicit hypothesis of exactly lemma_6_4, lemma_6_5, theorem_6_1, theorem_1_3, theorem_1_1_mp and theorem_1_1 (cited result assumed, not proved). The case n = 1 is proved (lemma_6_4_one).",
+        "notes": "The case n ≥ 2 (the paper's own derivation from BNSV15 Lemma B.4; BNSV15 does not state it) is not formalized: it is the proposition Lemma64InteriorPoint (InteriorPoint.lean), an explicit hypothesis of exactly lemma_6_4, lemma_6_5, theorem_6_1, theorem_1_3, theorem_1_1_mp and theorem_1_1 (cited result assumed, not proved). The case n = 1 is proved (lemma_6_4_one). Non-vacuity probes (Probes.lean): lemma64_with_le_false (the strict δ < 1/n cannot be relaxed to δ ≤ 1/n), lemma64_eps_zero (the ε = 0 slice is proved), coordMech_private and coordMech_interior (the random-entry mechanism).",
         "components": [
           {
             "id": "case-n-at-least-2",
@@ -3556,7 +3556,7 @@
           ],
           "source_relationship": "faithful-equivalent",
           "covers_components": [],
-          "notes": "A randomized M : [N]^m → [N] (a PMF on Fin N for every input), with FinMechanism.IsPrivate."
+          "notes": "A randomized M : [N]^m → [N] (a probability measure on Fin N for every input), with FinMechanism.IsPrivate."
         },
         {
           "declaration": "GenLimit.PrivateUniformGeneration.interiorProb",
@@ -3620,7 +3620,7 @@
         "reason_codes": [
           "cited-external-result"
         ],
-        "notes": "Proved, with Lemma 6.4 for n ≥ 2 (the paper's derivation from Lemma B.4 of Bun, Nissim, Stemmer and Vadhan, arXiv:1504.07553v2), cited by the paper and not formalized, as the explicit hypothesis h64 : Lemma64InteriorPoint (library practice for cited external theorems). The result is conditional on this cited result: it is not proved unconditionally. No sign condition on ε is needed ((ε, δ)-privacy implies (max(ε, 0), δ)-privacy). The proof is a single union bound covering n = 1 and n ≥ 2.",
+        "notes": "Proved, with Lemma 6.4 for n ≥ 2 (the paper's derivation from Lemma B.4 of Bun, Nissim, Stemmer and Vadhan, arXiv:1504.07553v2), cited by the paper and not formalized, as the explicit hypothesis h64 : Lemma64InteriorPoint (library practice for cited external theorems). The result is conditional on this cited result: it is not proved unconditionally. No sign condition on ε is needed ((ε, δ)-privacy implies (max(ε, 0), δ)-privacy). The union bound covers only the case of a finite subfamily with finite intersection (helly_case_finite, for n = 1 and n ≥ 2); the other case (helly_case_infinite) applies lemma_6_4 with the hypothesis h64.",
         "components": []
       },
       "lean_links": [
@@ -3879,7 +3879,7 @@
       ],
       "source_assessment": {
         "status": "no-known-issue",
-        "notes": "Lemma B.3 (the fingerprinting lower bound: n users, ε ≤ 1, δ ≤ 1/(12n), success 2/3, databases of size n − 1) combined with Lemma B.4 (the tower-size domain) of Bun, Nissim, Stemmer and Vadhan, arXiv:1504.07553v2, pp. 42–43. The pre-audit checked the match."
+        "notes": "Lemma B.3 (the fingerprinting lower bound: n users, ε ≤ 1, δ ≤ 1/(12n), success 2/3, databases of size n − 1) combined with Lemma B.4 (the tower-size domain) of Bun, Nissim, Stemmer and Vadhan, arXiv:1504.07553v2, p. 43. The pre-audit checked the match. Non-vacuity probes (Probes.lean): bnsv69_premise_satisfiable and bnsv69_constant_le_one (the premise is met, so the constant is at most 1), lemma69_with_large_delta_false (false with δ ≤ 1/m in place of δ ≤ 1/(12(m+1))), bnsv69_eps_zero_slice (the ε = 0 slice is proved)."
       },
       "result_kinds": [
         "lower-bound",
