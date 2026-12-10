@@ -370,7 +370,41 @@ theorem corollary_9 (p : List ℕ) :
       ∀ g h : CFG.Description, (CFG.language g).Infinite → (CFG.language h).Infinite →
         PromptRobust {CFG.language g, CFG.language h} {p} →
           ∃ m ∈ A (g, h), PromptedMGeneratable {CFG.language g, CFG.language h} {p} m := by
-  sorry
+  rintro ⟨A, hA, hgood⟩
+  apply ComplexityBarriers.Results.theorem_3_1
+  refine ⟨fun x => A (Proofs.prefixDescription p x.1, Proofs.prefixDescription p x.2), ?_,
+    fun g h hg hh => ?_⟩
+  · have hpre : Computable (Proofs.prefixDescription p) :=
+      (Proofs.prefixDescription_primrec p).to_comp
+    exact hA.comp ((hpre.comp Computable.fst).pair (hpre.comp Computable.snd))
+  · have hg' := Proofs.language_prefixDescription p g
+    have hh' := Proofs.language_prefixDescription p h
+    have hinj : Function.Injective (p ++ · : List ℕ → List ℕ) :=
+      fun a b hab => List.append_cancel_left hab
+    have hrob : PromptRobust {CFG.language (Proofs.prefixDescription p g),
+        CFG.language (Proofs.prefixDescription p h)} {p} := by
+      intro L hL p' hp'
+      rw [Set.mem_singleton_iff.mp hp']
+      rcases hL with rfl | rfl
+      · rw [hg', Proofs.quotient_prefix_image]
+        exact hg
+      · rw [hh', Proofs.quotient_prefix_image]
+        exact hh
+    obtain ⟨m, hm, hgen⟩ := hgood _ _
+      (by rw [hg']; exact (Set.infinite_image_iff hinj.injOn).mpr hg)
+      (by rw [hh']; exact (Set.infinite_image_iff hinj.injOn).mpr hh) hrob
+    refine ⟨m, hm, ?_⟩
+    have hUUS : Generic.UUS ({CFG.language g, CFG.language h} : Set (Set (List ℕ))) := by
+      intro L hL
+      rcases hL with rfl | rfl
+      · exact hg
+      · exact hh
+    have heq : ({(p ++ ·) '' CFG.language g, (p ++ ·) '' CFG.language h} :
+        Set (Set (List ℕ))) =
+        (fun L => (p ++ ·) '' L) '' {CFG.language g, CFG.language h} :=
+      (Set.image_pair _ _ _).symm
+    rw [hg', hh', heq] at hgen
+    exact (promptedMGeneratable_prefix_iff hUUS p m).mp hgen
 
 /-- Corollary 10 (p. 21): PONFAs with at most `s` states give the prompted
 bound `|Σ|^{|C|(s-1)+1}`, for any prompt domain. -/
