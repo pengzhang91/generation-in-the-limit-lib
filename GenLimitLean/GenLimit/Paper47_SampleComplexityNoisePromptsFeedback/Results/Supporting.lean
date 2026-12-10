@@ -563,15 +563,15 @@ theorem fourLanguages_facts {A B : Set (List τ)} (hA : A.Infinite) (hB : B.Infi
       Support.classIntersection (fourLanguages A B) = fourLanguageDiagonal A B ∧
       (fourLanguageDiagonal A B).ncard = (A ∩ B).ncard ∧
       ∀ x, 2 ≤ {L | L ∈ fourLanguages A B ∧ x ∈ L}.ncard ∨
-        2 ≤ {L | L ∈ fourLanguages A B ∧ x ∉ L}.ncard := by
-  sorry
+        2 ≤ {L | L ∈ fourLanguages A B ∧ x ∉ L}.ncard :=
+  Proofs.fourLanguages_facts' hA hB hfin
 
 /-- Theorem 13 (p. 24), the adversary: the four languages are not
 `|A ∩ B|`-generatable with one feedback query. -/
 theorem theorem_13_adversary [Countable τ] {A B : Set (List τ)} (hA : A.Infinite)
     (hB : B.Infinite) (hfin : (A ∩ B).Finite) :
-    ¬ FeedbackMGeneratable (fourLanguages A B) 1 (A ∩ B).ncard := by
-  sorry
+    ¬ FeedbackMGeneratable (fourLanguages A B) 1 (A ∩ B).ncard :=
+  Proofs.not_feedbackMGeneratable_four hA hB hfin
 
 end FourLanguages
 

@@ -12,6 +12,7 @@ import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.Prefix
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.LTTQuotient
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.QuotientCounterexample
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.ExampleThree
+import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.FourLanguages
 
 /-!
 # Bridges to the library's noiseless, noisy, prompted and feedback notions
