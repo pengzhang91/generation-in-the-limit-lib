@@ -1323,6 +1323,35 @@ theorem littlestone_of_strictChain {c : ℕ → Set X} {d : ℕ}
         exact strictChain_anti hcs (by omega) (by omega) hx1⟩
     exact ⟨.node x Tl Tr, hTl, hTr⟩
 
+/-- A strictly decreasing natural measure along a chain of length `d`. -/
+theorem chain_measure_le {c : ℕ → Set X} {d : ℕ} (f : Set X → ℕ)
+    (hf : ∀ i, i + 1 < d → f (c (i + 1)) < f (c i)) :
+    ∀ j, j < d → f (c j) + j ≤ f (c 0) := by
+  intro j
+  induction j with
+  | zero => intro _; simp
+  | succ j ih =>
+    intro hj
+    have := hf j hj
+    have := ih (by omega)
+    omega
+
+/-- An upper bound on `NBDim` from a strictly monotone measure on `C∞∩` with
+values in `[lo, hi]`. -/
+theorem nbdim_le_of_measure {C : Set (Set X)} (f : Set X → ℕ) {lo hi : ℕ}
+    (hlo : ∀ K ∈ infClosure C, lo ≤ f K) (hhi : ∀ K ∈ infClosure C, f K ≤ hi)
+    (hmono : ∀ K ∈ infClosure C, ∀ K' ∈ infClosure C, K ⊂ K' → f K < f K') :
+    NBDim C ≤ ((hi - lo + 1 : ℕ) : ℕ∞) := by
+  rw [NBDim, NBDimK_le_iff]
+  intro d T hT
+  obtain ⟨c, -, hcm, hcs⟩ := exists_strictChain_of_isNBTree d T hT
+  have h1 := hT.one_le
+  have h2 := chain_measure_le f (fun i hi => hmono _ (hcm _ hi) _ (hcm _ (by omega)) (hcs i hi))
+    (d - 1) (by omega)
+  have h3 := hlo _ (hcm (d - 1) (by omega))
+  have h4 := hhi _ (hcm 0 (by omega))
+  exact_mod_cast (show d ≤ hi - lo + 1 by omega)
+
 /-! ## Appendix A: the two separating classes of Lemma 4.5 -/
 
 /-- Lemma A.1: open rational intervals form a countable class with
@@ -1364,18 +1393,312 @@ theorem lemma_C_2 [Countable X] {A B D : Set X} (hA : A.Infinite) (hB : B.Infini
 
 /-! ## Appendix D: Helly number versus nested branching dimension -/
 
+/-- Pad a word of length at most `q` with `false` to a point of `{0,1}^q`. -/
+def padWord (q : ℕ) (s : List Bool) : Fin q → Bool := fun i => s.getD i false
+
+/-- A word is a prefix of its padding. -/
+theorem prefix_padWord {q : ℕ} {s : List Bool} (hs : s.length ≤ q) :
+    s <+: List.ofFn (padWord q s) := by
+  rw [List.prefix_iff_eq_take]
+  apply List.ext_getElem (by simp; omega)
+  intro i h1 h2
+  simp [padWord, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h1]
+
+/-- Every `L_s` is infinite. -/
+theorem prefixLanguage_infinite {q : ℕ} {s : List Bool} (hs : s.length ≤ q) :
+    (Examples.prefixLanguage q s).Infinite :=
+  Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (padWord q s, n))
+    (fun a b h => by simpa using h) fun _ => prefix_padWord hs
+
+/-- Two prefix languages meeting in a point have comparable words. -/
+theorem prefix_comparable {q : ℕ} {s t : List Bool} {p : (Fin q → Bool) × ℕ}
+    (hs : p ∈ Examples.prefixLanguage q s) (ht : p ∈ Examples.prefixLanguage q t)
+    (hst : t.length ≤ s.length) : t <+: s :=
+  List.prefix_of_prefix_length_le ht hs hst
+
+/-- Longer words give smaller languages. -/
+theorem prefixLanguage_mono {q : ℕ} {s t : List Bool} (hts : t <+: s) :
+    Examples.prefixLanguage q s ⊆ Examples.prefixLanguage q t :=
+  fun _ hp => hts.trans hp
+
+/-- A subfamily of `C_bin,q` with pairwise infinite intersections contains its
+longest word's language in its intersection. -/
+theorem prefixClass_sInter_of_pairwise {q : ℕ} {F : Set (Set ((Fin q → Bool) × ℕ))}
+    (hF : F ⊆ Examples.prefixClass q) (hne : F.Nonempty)
+    (hpair : ∀ L ∈ F, ∀ L' ∈ F, (L ∩ L').Nonempty) :
+    ∃ s : List Bool, s.length ≤ q ∧ Examples.prefixLanguage q s ⊆ ⋂₀ F := by
+  have hfin : {s : List Bool | s.length ≤ q ∧ Examples.prefixLanguage q s ∈ F}.Finite :=
+    (List.finite_length_le Bool q).subset fun s hs => hs.1
+  obtain ⟨L, hL⟩ := hne
+  obtain ⟨s0, hs0, rfl⟩ := hF hL
+  obtain ⟨s, ⟨hsq, hsF⟩, hmax⟩ := Set.exists_max_image _ List.length hfin ⟨s0, hs0, hL⟩
+  refine ⟨s, hsq, fun p hp M hM => ?_⟩
+  obtain ⟨t, htq, rfl⟩ := hF hM
+  obtain ⟨p', hp1, hp2⟩ := hpair _ hsF _ hM
+  exact prefixLanguage_mono (prefix_comparable hp1 hp2 (hmax t ⟨htq, hM⟩)) hp
+
+/-- The complete binary prefix tree below `L_s`. -/
+def prefixTree (q : ℕ) : ℕ → List Bool → LTree ((Fin q → Bool) × ℕ)
+  | 0, s => LTree.leaf (Examples.prefixLanguage q s)
+  | r + 1, s => LTree.mk (Examples.prefixLanguage q s) Bool fun b => prefixTree q r (s ++ [b])
+
+/-- The root label of `prefixTree`. -/
+theorem prefixTree_label (q r : ℕ) (s : List Bool) :
+    (prefixTree q r s).label = Examples.prefixLanguage q s := by
+  cases r <;> rfl
+
+/-- The prefix tree below a word of length `|s| ≤ q - r` has depth `r + 1`. -/
+theorem isNBTree_prefixTree {q : ℕ} :
+    ∀ (r : ℕ) (s : List Bool), s.length + r ≤ q →
+      IsNBTree (Examples.prefixClass q) ⊤ (r + 1) (prefixTree q r s) := by
+  have hmem : ∀ s : List Bool, s.length ≤ q →
+      Examples.prefixLanguage q s ∈ infClosure (Examples.prefixClass q) := fun s hs =>
+    ⟨{Examples.prefixLanguage q s}, by simpa using ⟨s, hs, rfl⟩, by simp, by simp,
+      prefixLanguage_infinite hs⟩
+  intro r
+  induction r with
+  | zero =>
+    intro s hs
+    exact ⟨hmem s (by omega), show IsEmpty PEmpty from inferInstance⟩
+  | succ r ih =>
+    intro s hs
+    refine ⟨hmem s (by omega), ⟨true⟩, le_top, fun (b : Bool) => ?_, ?_,
+      fun (b : Bool) => ih (s ++ [b]) (by simp; omega)⟩
+    · change (prefixTree q r (s ++ [b])).label ⊆ _
+      rw [prefixTree_label]
+      exact prefixLanguage_mono (List.prefix_append _ _)
+    · refine Set.finite_empty.subset fun p hp => ?_
+      rw [Set.mem_iInter] at hp
+      have h1 := hp true
+      have h0 := hp false
+      change p ∈ (prefixTree q r (s ++ [true])).label at h1
+      change p ∈ (prefixTree q r (s ++ [false])).label at h0
+      rw [prefixTree_label] at h1 h0
+      have := prefix_comparable h1 h0 (by simp)
+      simp at this
+
 /-- Lemma D.1: for `q ≥ 1`, `CDim(C_bin,q) = 0`, `h_fin(C_bin,q) = 2` and
 `NBDim(C_bin,q) = q + 1`. -/
 theorem lemma_D_1 {q : ℕ} (hq : 1 ≤ q) :
     HasClosureDimension (Examples.prefixClass q) 0 ∧ (⋂₀ Examples.prefixClass q).Finite ∧
       hfin (Examples.prefixClass q) = 2 ∧ NBDim (Examples.prefixClass q) = q + 1 := by
-  sorry
+  classical
+  set C := Examples.prefixClass q with hC
+  have hinter : ⋂₀ C = ∅ := by
+    refine Set.eq_empty_of_forall_notMem fun p hp => ?_
+    rw [Set.mem_sInter] at hp
+    have h1 := hp _ ⟨[true], by simp; omega, rfl⟩
+    have h0 := hp _ ⟨[false], by simp; omega, rfl⟩
+    have := prefix_comparable h1 h0 (by simp)
+    simp at this
+  have hH2 : HellyAtMost C 2 := by
+    intro F hF hne hfin
+    by_contra hno
+    have hpair : ∀ L ∈ F, ∀ L' ∈ F, (L ∩ L').Nonempty := by
+      intro L hL L' hL'
+      by_contra hempty
+      rw [Set.not_nonempty_iff_eq_empty] at hempty
+      refine hno ⟨{L, L'}, Set.insert_subset hL (Set.singleton_subset_iff.2 hL'), by simp, ?_, ?_⟩
+      · exact (Set.encard_insert_le _ _).trans (by simp; norm_num)
+      · rw [Set.sInter_pair, hempty]; exact Set.finite_empty
+    obtain ⟨s, hs, hsub⟩ := prefixClass_sInter_of_pairwise hF hne hpair
+    exact prefixLanguage_infinite hs (hfin.subset hsub)
+  have hhfin : hfin C = 2 := by
+    refine le_antisymm (hfin_le_of_hellyAtMost (by norm_num) hH2) (le_iInf₂ fun h hP => ?_)
+    obtain ⟨h1, hH⟩ := hP
+    by_contra hlt
+    have hh : h = 1 := by
+      have : h < 2 := by exact_mod_cast not_le.1 hlt
+      omega
+    subst hh
+    obtain ⟨G, hGC, ⟨L, hL⟩, hGc, hGfin⟩ := hH C subset_rfl ⟨_, ⟨[], by simp, rfl⟩⟩
+      (by rw [hinter]; exact Set.finite_empty)
+    have hG : G = {L} := by
+      ext M
+      exact ⟨fun hM => Set.encard_le_one_iff.1 (by exact_mod_cast hGc) _ _ hM hL,
+        fun hM => hM ▸ hL⟩
+    rw [hG, Set.sInter_singleton] at hGfin
+    obtain ⟨s, hs, rfl⟩ := hGC hL
+    exact prefixLanguage_infinite hs hGfin
+  refine ⟨⟨fun S hS ⟨L, hL, hSL⟩ => ?_, Or.inl rfl⟩, by rw [hinter]; exact Set.finite_empty,
+    hhfin, ?_⟩
+  · obtain ⟨x, hx⟩ := Finset.card_pos.1 hS
+    refine Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (x.1, n))
+      (fun a b h => by simpa using h) fun n => ?_
+    intro M ⟨hM, hSM⟩
+    obtain ⟨t, -, rfl⟩ := hM
+    have hxM : x ∈ Examples.prefixLanguage q t := hSM (Finset.mem_coe.2 hx)
+    exact hxM
+  apply le_antisymm
+  · -- upper bound: count the words of languages containing `K`
+    let f : Set ((Fin q → Bool) × ℕ) → ℕ := fun K =>
+      q + 1 - {t : List Bool | t.length ≤ q ∧ K ⊆ Examples.prefixLanguage q t}.ncard
+    have hfinW : ∀ K, {t : List Bool | t.length ≤ q ∧ K ⊆ Examples.prefixLanguage q t}.Finite :=
+      fun K => (List.finite_length_le Bool q).subset fun t ht => ht.1
+    have hcard : ∀ K ∈ infClosure C,
+        {t : List Bool | t.length ≤ q ∧ K ⊆ Examples.prefixLanguage q t}.ncard ≤ q + 1 := by
+      intro K hK
+      obtain ⟨p, hp⟩ := (infinite_of_mem_infClosure hK).nonempty
+      calc _ ≤ (↑(Finset.range (q + 1)) : Set ℕ).ncard := by
+            refine Set.ncard_le_ncard_of_injOn List.length (fun t ht => ?_) (fun t ht t' ht' h => ?_)
+              (Finset.finite_toSet _)
+            · simp only [Finset.coe_range, Set.mem_Iio]; exact Nat.lt_succ_of_le ht.1
+            · rcases le_total t.length t'.length with h' | h'
+              · exact (prefix_comparable (ht'.2 hp) (ht.2 hp) h').eq_of_length h
+              · exact ((prefix_comparable (ht.2 hp) (ht'.2 hp) h').eq_of_length h.symm).symm
+        _ = q + 1 := by rw [Set.ncard_coe_finset, Finset.card_range]
+    have h := nbdim_le_of_measure (C := C) f (lo := 0) (hi := q) (fun _ _ => Nat.zero_le _)
+      (fun K hK => by
+        have : 1 ≤ {t : List Bool | t.length ≤ q ∧ K ⊆ Examples.prefixLanguage q t}.ncard :=
+          Nat.one_le_iff_ne_zero.2 (Set.ncard_ne_zero_of_mem (a := [])
+            ⟨Nat.zero_le _, fun p _ => List.nil_prefix⟩ (hfinW K))
+        simp only [f]
+        omega)
+      (fun K hK K' hK' hss => by
+        have hlt : {t : List Bool | t.length ≤ q ∧ K' ⊆ Examples.prefixLanguage q t}.ncard <
+            {t : List Bool | t.length ≤ q ∧ K ⊆ Examples.prefixLanguage q t}.ncard := by
+          refine Set.ncard_lt_ncard ⟨fun t ht => ⟨ht.1, hss.subset.trans ht.2⟩, fun hle => ?_⟩
+            (hfinW K)
+          obtain ⟨F, hF, -, rfl, -⟩ := hK
+          obtain ⟨p, hp', hp⟩ := Set.exists_of_ssubset hss
+          rw [Set.mem_sInter] at hp
+          push_neg at hp
+          obtain ⟨M, hM, hpM⟩ := hp
+          obtain ⟨t, htq, rfl⟩ := hF hM
+          exact hpM ((hle ⟨htq, Set.sInter_subset_of_mem hM⟩).2 hp')
+        have := hcard K hK
+        simp only [f]
+        omega)
+    simpa using h
+  · have hT := isNBTree_prefixTree (q := q) q [] (by simp)
+    have h := le_krank_of_isNBTree hT
+    have hm := hT.label_mem
+    rw [prefixTree_label] at h hm
+    have h2 := h.trans (krank_le_NBDimK hm)
+    show _ ≤ NBDimK C ⊤
+    exact_mod_cast h2
+
+/-- Distinct indices omit distinct rows. -/
+theorem omitLanguage_injective (k : ℕ) : Function.Injective (Examples.omitLanguage k) := by
+  intro i j h
+  have : ((i, 0) : Fin k × ℕ) ∈ Examples.omitLanguage k j ↔ (i, 0) ∈ Examples.omitLanguage k i := by
+    rw [h]
+  simp only [Examples.omitLanguage, Set.mem_setOf_eq, ne_eq, not_true_eq_false, iff_false,
+    not_not] at this
+  exact this
+
+/-- Members of `(C_omit,k)∞∩` are unions of rows, omit some row and contain some
+row. -/
+theorem omitClass_rows {k : ℕ} {K : Set (Fin k × ℕ)} (hK : K ∈ infClosure (Examples.omitClass k)) :
+    (∀ p, p ∈ K ↔ (p.1, 0) ∈ K) ∧ (∃ i, (i, 0) ∉ K) ∧ ∃ i, (i, 0) ∈ K := by
+  obtain ⟨F, hF, ⟨L, hL⟩, rfl, hinf⟩ := hK
+  refine ⟨fun p => ?_, ?_, ?_⟩
+  · simp only [Set.mem_sInter]
+    refine forall₂_congr fun M hM => ?_
+    obtain ⟨i, rfl⟩ := hF hM
+    simp [Examples.omitLanguage]
+  · obtain ⟨i, rfl⟩ := hF hL
+    exact ⟨i, fun h => by simpa [Examples.omitLanguage] using h _ hL⟩
+  · obtain ⟨p, hp⟩ := hinf.nonempty
+    refine ⟨p.1, ?_⟩
+    simp only [Set.mem_sInter] at hp ⊢
+    intro M hM
+    obtain ⟨i, rfl⟩ := hF hM
+    simpa [Examples.omitLanguage] using hp _ hM
 
 /-- Lemma D.2: for `k ≥ 2`, `CDim(C_omit,k) = 0`, `h_fin(C_omit,k) = k` and
 `NBDim(C_omit,k) = k - 1`. -/
 theorem lemma_D_2 {k : ℕ} (hk : 2 ≤ k) :
     HasClosureDimension (Examples.omitClass k) 0 ∧ (⋂₀ Examples.omitClass k).Finite ∧
       hfin (Examples.omitClass k) = k ∧ NBDim (Examples.omitClass k) = ((k - 1 : ℕ) : ℕ∞) := by
-  sorry
+  classical
+  set C := Examples.omitClass k with hC
+  have hinter : ⋂₀ C = ∅ := by
+    ext p
+    simp only [Set.mem_sInter, Set.mem_empty_iff_false, iff_false, not_forall]
+    exact ⟨_, ⟨p.1, rfl⟩, by simp [Examples.omitLanguage]⟩
+  have hU : UUS C := by
+    rintro _ ⟨i, rfl⟩
+    obtain ⟨j, hj⟩ : ∃ j : Fin k, j ≠ i := by
+      by_cases h0 : i.val = 0
+      · exact ⟨⟨1, by omega⟩, fun h => by simp [Fin.ext_iff] at h; omega⟩
+      · exact ⟨⟨0, by omega⟩, fun h => by simp [Fin.ext_iff] at h; omega⟩
+    exact Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (j, n))
+      (fun a b h => by simpa using h) fun n => by simpa [Examples.omitLanguage] using hj
+  have hHk : HellyAtMost C k := by
+    intro F hF hne hfin
+    refine ⟨F, subset_rfl, hne, ?_, hfin⟩
+    calc F.encard ≤ (Set.range (Examples.omitLanguage k)).encard := Set.encard_le_encard hF
+      _ ≤ (Set.univ : Set (Fin k)).encard := by
+          rw [← Set.image_univ]; exact Set.encard_image_le _ _
+      _ = k := by simp [Set.encard_univ]
+  have hhfin : hfin C = k := by
+    refine le_antisymm (hfin_le_of_hellyAtMost (by omega) hHk) (le_iInf₂ fun h hP => ?_)
+    obtain ⟨h1, hH⟩ := hP
+    by_contra hlt
+    rw [not_le] at hlt
+    obtain ⟨G, hGF, hGne, hGc, hGfin⟩ := hH C subset_rfl ⟨_, ⟨⟨0, by omega⟩, rfl⟩⟩
+      (by rw [hinter]; exact Set.finite_empty)
+    have hJ := Set.encard_preimage_of_injective_subset_range (omitLanguage_injective k) hGF
+    obtain ⟨i, hi⟩ : ∃ i, i ∉ Examples.omitLanguage k ⁻¹' G := by
+      by_contra hall
+      push_neg at hall
+      have : Examples.omitLanguage k ⁻¹' G = Set.univ := Set.eq_univ_of_forall hall
+      rw [this, Set.encard_univ] at hJ
+      simp only [ENat.card_eq_coe_fintype_card, Fintype.card_fin] at hJ
+      exact absurd (hJ ▸ hGc) (not_le.2 hlt)
+    refine (Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (i, n))
+      (fun a b h => by simpa using h) fun n => ?_) hGfin
+    rw [Set.mem_sInter]
+    intro M hM
+    obtain ⟨j, rfl⟩ := hGF hM
+    have hji : j ≠ i := fun h => hi (by rw [Set.mem_preimage, ← h]; exact hM)
+    simpa [Examples.omitLanguage] using hji.symm
+  refine ⟨⟨fun S hS ⟨L, hL, hSL⟩ => ?_, Or.inl rfl⟩, by rw [hinter]; exact Set.finite_empty,
+    hhfin, ?_⟩
+  · obtain ⟨s, hs⟩ := Finset.card_pos.1 hS
+    refine Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (s.1, n))
+      (fun a b h => by simpa using h) fun n => ?_
+    intro M ⟨hM, hSM⟩
+    obtain ⟨i, rfl⟩ := hM
+    simpa [Examples.omitLanguage] using hSM hs
+  -- NBDim
+  have hup : NBDim C ≤ ((k - 1 : ℕ) : ℕ∞) := by
+    have := nbdim_le_of_measure (C := C)
+      (fun K => (Finset.univ.filter fun i : Fin k => ((i, 0) : Fin k × ℕ) ∈ K).card)
+      (lo := 1) (hi := k - 1)
+      (fun K hK => by
+        obtain ⟨-, -, i, hi⟩ := omitClass_rows hK
+        exact Finset.card_pos.2 ⟨i, by simpa using hi⟩)
+      (fun K hK => by
+        dsimp only
+        obtain ⟨-, ⟨i, hi⟩, -⟩ := omitClass_rows hK
+        have : (Finset.univ.filter fun i : Fin k => ((i, 0) : Fin k × ℕ) ∈ K) ⊂ Finset.univ :=
+          Finset.ssubset_univ_iff.2 fun h => hi (by
+            have := Finset.mem_univ i; rw [← h] at this; simpa using this)
+        have := Finset.card_lt_card this
+        simp only [Finset.card_univ, Fintype.card_fin] at this
+        omega)
+      (fun K hK K' hK' hss => by
+        apply Finset.card_lt_card
+        obtain ⟨hrow, -, -⟩ := omitClass_rows hK
+        obtain ⟨p, hp', hp⟩ := Set.exists_of_ssubset hss
+        refine ⟨fun i hi => by simp only [Finset.mem_filter] at hi ⊢; exact ⟨hi.1, hss.subset hi.2⟩,
+          fun hsub => hp ((hrow p).2 ?_)⟩
+        have : p.1 ∈ Finset.univ.filter fun i : Fin k => ((i, 0) : Fin k × ℕ) ∈ K' := by
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+          obtain ⟨hrow', -, -⟩ := omitClass_rows hK'
+          exact (hrow' p).1 hp'
+        have := hsub this
+        simpa using this)
+    rwa [show k - 1 - 1 + 1 = k - 1 by omega] at this
+  have hlow := hfin_infClosure_le C
+  rw [← hfin_eq_hfin_infClosure hU, hhfin] at hlow
+  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.1 (ne_top_of_le_ne_top (ENat.coe_ne_top _) hup)
+  rw [← hn] at hup hlow ⊢
+  have h1 : n ≤ k - 1 := by exact_mod_cast hup
+  have h2 : k ≤ n + 1 := by exact_mod_cast hlow
+  congr 1
+  omega
 
 end GenLimit.PrivateUniformGeneration.Results

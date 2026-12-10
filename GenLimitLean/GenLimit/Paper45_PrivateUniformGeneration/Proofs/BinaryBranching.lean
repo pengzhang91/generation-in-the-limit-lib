@@ -4,6 +4,7 @@ import GenLimit.Paper45_PrivateUniformGeneration.Proofs.LogStar
 import GenLimit.Paper45_PrivateUniformGeneration.Proofs.HellyObstruction
 import Mathlib.Combinatorics.Hall.Finite
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Data.Set.Finite.List
 
 /-!
 # Binary branching (Lemmas 6.6, 6.7, 6.10 and the pruning step of Corollary 6.8)
