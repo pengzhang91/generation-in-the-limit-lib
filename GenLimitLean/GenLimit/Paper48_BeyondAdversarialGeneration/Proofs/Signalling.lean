@@ -2,6 +2,10 @@ import GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.Transport
 import GenLimit.Support.EnumerationProgress
 import GenLimit.Core.NaturalDensity
 import GenLimit.Support.Asymptotics.SparseSquares
+import GenLimit.Support.Asymptotics.SquarePositionDensity
+import GenLimit.Support.FiniteBlocks
+import GenLimit.Support.InjectiveChoice
+import GenLimit.Support.PrefixCompletion
 
 /-!
 # Beyond adversarial generation: signalling by descents (Theorems 3.1, D.2, D.3, Lemma B.4) and Appendix C
@@ -17,8 +21,14 @@ sent.
 The adversary of the active model sends a target string `s` by a stage of
 `s + 1` increasing padding strings followed by the previous signal, which is
 smaller than all of them. Taking the padding from a sparse part of the target
-(positions `2^j` of its increasing enumeration) makes the signals a set of
-lower density `1` (Appendix D).
+(positions `j * j` of its increasing enumeration; the paper uses positions
+`2^j`) makes the signals a set of lower density `1` (Appendix D,
+`Support.upperDensity_squarePositions_eq_zero`).
+
+Stages are decoded with the library's block encoding
+(`Support.FiniteBlocks.encode`), an enumeration extending a prefix is the
+library's `Support.prefixThenTarget`, and the signal strings of Appendix C are
+`Support.exists_injective_mem_of_infinite`.
 
 Appendix C: an injective choice of one signal string per language identifies
 the language from the first example (Theorem C.2), and then the generator can
@@ -154,61 +164,17 @@ theorem descentGenerator_output_staged {k : ℕ} (hk : 1 ≤ k) (g : (Fin k → 
 
 theorem exists_stage (a : ℕ → ℕ) (ha : ∀ i, 1 ≤ a i) (n : ℕ) :
     ∃ i r, r < a i ∧ n = ∑ l ∈ Finset.range i, a l + r := by
-  induction n with
-  | zero => exact ⟨0, 0, ha 0, by simp⟩
-  | succ n ih =>
-    obtain ⟨i, r, hr, rfl⟩ := ih
-    by_cases h : r + 1 < a i
-    · exact ⟨i, r + 1, h, by ring⟩
-    · refine ⟨i + 1, 0, ha (i + 1), ?_⟩
-      rw [Finset.sum_range_succ]
-      omega
-
-theorem sum_range_lt_of_lt (a : ℕ → ℕ) {i i' r : ℕ} (hr : r < a i) (h : i < i') :
-    ∑ l ∈ Finset.range i, a l + r < ∑ l ∈ Finset.range i', a l := by
-  have h1 : ∑ l ∈ Finset.range (i + 1), a l ≤ ∑ l ∈ Finset.range i', a l :=
-    Finset.sum_le_sum_of_subset (Finset.range_mono (show i + 1 ≤ i' by omega))
-  rw [Finset.sum_range_succ] at h1
-  omega
+  obtain ⟨⟨i, r⟩, h⟩ :=
+    Support.FiniteBlocks.encode_surjective a (fun i => by have := ha i; omega) n
+  exact ⟨i, r.1, r.2, h.symm⟩
 
 theorem stage_unique (a : ℕ → ℕ) {i r i' r' : ℕ} (hr : r < a i) (hr' : r' < a i')
     (h : ∑ l ∈ Finset.range i, a l + r = ∑ l ∈ Finset.range i', a l + r') : i = i' ∧ r = r' := by
-  rcases lt_trichotomy i i' with hi | rfl | hi
-  · have := sum_range_lt_of_lt a hr hi
-    omega
-  · exact ⟨rfl, by omega⟩
-  · have := sum_range_lt_of_lt a hr' hi
-    omega
-
-/-! ### A sparse set of padding strings -/
-
-theorem upperDensity_squarePositions_zero {K : Set ℕ} (hK : K.Infinite) (F : Set ℕ)
-    (hF : ∀ v ∈ F, ∃ j, Nat.nth (· ∈ K) (j * j) = v) :
-    (KleinbergWei.OrderedLanguage.increasing K hK).upperDensity F = 0 := by
-  classical
-  let Kord := KleinbergWei.OrderedLanguage.increasing K hK
-  have hbound : ∀ n, Kord.prefixRatio F n ≤ ((Nat.sqrt n : ℝ) + 1) / n := by
-    intro n
-    by_cases hn : n = 0
-    · simp [hn]
-    rw [KleinbergWei.OrderedLanguage.prefixRatio, if_neg hn]
-    apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg n)
-    have hc : Kord.prefixCount F n ≤ Nat.count SparseSquares.IsSquare n := by
-      rw [Nat.count_eq_card_filter_range]
-      unfold KleinbergWei.OrderedLanguage.prefixCount
-      apply Finset.card_le_card
-      intro i hi
-      simp only [Finset.mem_filter, Finset.mem_range] at hi ⊢
-      refine ⟨hi.1, ?_⟩
-      obtain ⟨j, hj⟩ := hF _ hi.2
-      exact ⟨j, Nat.nth_injective hK hj⟩
-    have hc' := hc.trans (SparseSquares.count_isSquare_le_sqrt_add_one n)
-    exact_mod_cast hc'
-  have ht : Filter.Tendsto (fun n : ℕ => ((Nat.sqrt n : ℝ) + 1) / n) Filter.atTop (nhds 0) := by
-    have h₂ : Filter.Tendsto (fun n : ℕ => (1 : ℝ) / n) Filter.atTop (nhds 0) :=
-      tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
-    simpa [add_div] using SparseSquares.natSqrt_div_self_tendsto_zero.add h₂
-  exact (squeeze_zero (Kord.prefixRatio_nonneg F) hbound ht).limsup_eq
+  have he : Support.FiniteBlocks.encode a ⟨i, ⟨r, hr⟩⟩ =
+      Support.FiniteBlocks.encode a ⟨i', ⟨r', hr'⟩⟩ := h
+  have hi : i = i' := congrArg Sigma.fst (Support.FiniteBlocks.encode_injective a he)
+  subst hi
+  exact ⟨rfl, by omega⟩
 
 /-- SG2: every infinite `K ⊆ ℕ` has a staged enumeration extending a given
 injective prefix `p` from `K`, with first signal any `s₀ ∈ K` outside the
@@ -261,7 +227,7 @@ theorem exists_staged_enumeration (k : ℕ) (hk : 1 ≤ k) {K : Set ℕ} (hK : K
     rw [hSeq, KleinbergWei.OrderedLanguage.lowerDensity_diff_finite _ _
       ((Set.finite_range p).union (Set.finite_singleton s₀)),
       KleinbergWei.OrderedLanguage.lowerDensity_diff,
-      upperDensity_squarePositions_zero hK F (fun v hv => hv.2)]
+      Support.upperDensity_squarePositions_eq_zero hK F (fun v hv => hv.2)]
     ring
   have hSinf : S.Infinite := by
     intro hfin
@@ -602,63 +568,16 @@ given injective prefix from it. -/
 theorem exists_enumeration_extending [Countable α] {L : Set α} (hL : L.Infinite) (k : ℕ)
     (p : Fin k → α) (hp : Function.Injective p) (hpL : ∀ i, p i ∈ L) :
     ∃ x : Generic.Stream α, HallucinationRates.Enumeration x L ∧ ∀ i : Fin k, x i = p i := by
-  classical
-  have hR : (L \ Set.range p).Infinite := hL.diff (Set.finite_range p)
-  let e := infiniteEnumeration (L \ Set.range p) hR
-  have he := infiniteEnumeration_injective (L \ Set.range p) hR
-  have hem := infiniteEnumeration_mem (L \ Set.range p) hR
-  let x : Generic.Stream α := fun n => if h : n < k then p ⟨n, h⟩ else e (n - k)
-  refine ⟨x, ⟨?_, ?_⟩, fun i => by simp [x, i.2]⟩
-  · intro a b hab
-    simp only [x] at hab
-    split_ifs at hab with ha hb hb
-    · exact congrArg Fin.val (hp hab)
-    · exact absurd ⟨_, hab⟩ (hem (b - k)).2
-    · exact absurd ⟨_, hab.symm⟩ (hem (a - k)).2
-    · have := he hab
-      omega
-  · apply Set.Subset.antisymm
-    · rintro _ ⟨n, rfl⟩
-      simp only [x]
-      split_ifs
-      · exact hpL _
-      · exact (hem _).1
-    · intro y hy
-      by_cases hyp : y ∈ Set.range p
-      · obtain ⟨i, rfl⟩ := hyp
-        exact ⟨i, by simp [x, i.2]⟩
-      · obtain ⟨m, hm⟩ := infiniteEnumeration_surjective (L \ Set.range p) hR ⟨hy, hyp⟩
-        exact ⟨m + k, by simpa [x] using hm⟩
-
-/-- SG9: signal strings of Theorem C.2: one string of each language, all distinct. -/
-theorem exists_injective_signals (F : Generic.LanguageFamily α) (hF : ∀ i, (F i).Infinite) :
-    ∃ s : ℕ → α, Function.Injective s ∧ ∀ i, s i ∈ F i := by
-  classical
-  let pick : ℕ → Finset α → α := fun n S => ((hF n).diff S.finite_toSet).nonempty.some
-  have hpick : ∀ n S, pick n S ∈ F n ∧ pick n S ∉ S := fun n S =>
-    ((hF n).diff S.finite_toSet).nonempty.some_mem
-  let S : ℕ → Finset α := fun n =>
-    Nat.rec (motive := fun _ => Finset α) ∅ (fun n S => insert (pick n S) S) n
-  have hS : ∀ m n, m < n → pick m (S m) ∈ S n := by
-    intro m n hmn
-    induction n with
-    | zero => omega
-    | succ n ih =>
-      show pick m (S m) ∈ insert (pick n (S n)) (S n)
-      rcases Nat.lt_succ_iff_lt_or_eq.mp hmn with h | rfl
-      · exact Finset.mem_insert_of_mem (ih h)
-      · exact Finset.mem_insert_self _ _
-  refine ⟨fun n => pick n (S n), fun a b hab => ?_, fun n => (hpick n (S n)).1⟩
-  have hab' : pick a (S a) = pick b (S b) := hab
-  by_contra hne
-  rcases lt_or_gt_of_ne hne with h | h
-  · exact (hpick b (S b)).2 (hab' ▸ hS a b h)
-  · exact (hpick a (S a)).2 (hab'.symm ▸ hS b a h)
+  have hrest : (L \ (Generic.sequenceSample p : Set α)).Infinite :=
+    hL.diff (Generic.sequenceSample p).finite_toSet
+  exact ⟨Support.prefixThenTarget p L hrest,
+    ⟨Support.prefixThenTarget_injective hp L hrest, Support.prefixThenTarget_range L hpL hrest⟩,
+    Support.prefixThenTarget_prefix p L hrest⟩
 
 /-- SG10: Theorem C.2. -/
 theorem theorem_C_2_proof [Countable α] (F : Generic.LanguageFamily α)
     (hF : ∀ i, (F i).Infinite) : ActivelyKIdentifiable F 1 := by
-  obtain ⟨s, hs, hsF⟩ := exists_injective_signals F hF
+  obtain ⟨s, hs, hsF⟩ := Support.exists_injective_mem_of_infinite F hF
   refine ⟨fun t xs => if h : 0 < t then Function.invFun s (xs ⟨0, h⟩) else 0, fun i => ?_⟩
   obtain ⟨x, hx, hx0⟩ := exists_enumeration_extending (hF i) 1 (fun _ => s i)
     (fun a b _ => Subsingleton.elim a b) (fun _ => hsF i)
@@ -672,7 +591,7 @@ without repetition (the remark after Theorem C.2). -/
 theorem activelyOneGeneratable_NR_of_family [Countable α] (F : Generic.LanguageFamily α)
     (hF : ∀ i, (F i).Infinite) : ActivelyKGeneratable .NR 1 (Set.range F) := by
   classical
-  obtain ⟨s, hs, hsF⟩ := exists_injective_signals F hF
+  obtain ⟨s, hs, hsF⟩ := Support.exists_injective_mem_of_infinite F hF
   have hex : ∀ i, ∃ x : Generic.Stream α, HallucinationRates.Enumeration x (F i) ∧
       ∀ j : Fin 1, x j = s i := fun i =>
     exists_enumeration_extending (hF i) 1 (fun _ => s i)

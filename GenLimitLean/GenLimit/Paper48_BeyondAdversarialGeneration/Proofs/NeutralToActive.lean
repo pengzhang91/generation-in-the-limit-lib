@@ -1,5 +1,5 @@
 import GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting
-import GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.Dedup
+import GenLimit.Support.ListHistories
 
 /-!
 # Beyond adversarial generation: Theorem 3.4 (neutral ⇒ active `1`-generation without repetition)
@@ -106,7 +106,7 @@ theorem eq5 (ord : GlobalOrder α) {G : Generic.Generator α} (d : α) {L : Gene
     rw [rankInput, rankList_eq hmono hlt, List.map_map]
     exact List.map_congr_left fun s _ => decodeRank_ord ord d (x s)
   have hle := le_rankBound ord G d hA
-  rw [apply_map_range G x m _ hinput] at hle
+  rw [Support.apply_list_eq_output G x m _ hinput] at hle
   obtain ⟨hL, hns⟩ := hT m hTm
   refine ⟨_, hL, ?_, hle⟩
   rw [← hx.1.2] at hL

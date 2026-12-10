@@ -20,6 +20,9 @@ gives an increasing sequence `a 0 < a 1 < ⋯` in which the colour of an
 picks infinitely many `a i` with the same such colour.
 
 Mathlib has no Ramsey theorem; these are the first in the library.
+
+Paper-independent; first used for P48 (Debmalya Panigrahi, Fan Wei and Ian
+Zhang), where it is Theorem B.3 and a step of Lemma B.6.
 -/
 
 namespace GenLimit.Support
@@ -96,7 +99,7 @@ theorem infiniteRamsey_nat {κ : Type v} [Finite κ] (n : ℕ) (χ : Finset ℕ 
         have hij : a i < a j := lt_of_le_of_ne hle (fun h => hbne (by rw [h]; rfl))
         exact a_later i j (a_mono.lt_iff_lt.mp hij)
 
-/-- Infinite Ramsey theorem for hypergraphs ([Ram30, Theorem A]), inside an
+/-- Infinite Ramsey theorem for hypergraphs (Ramsey 1930, Theorem A), inside an
 infinite subset `X` of an arbitrary type: for finitely many colours on the
 `n`-element finite sets, some infinite `T ⊆ X` has all of its `n`-element
 subsets of one colour. -/

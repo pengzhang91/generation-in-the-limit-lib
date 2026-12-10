@@ -41,6 +41,7 @@ GenLimit.Paper32_InfinitelyManyHallucinations
 GenLimit.Paper38_HallucinationRates
 GenLimit.Paper39_DenseGeneration
 GenLimit.Paper43_NoRegretLanguageGeneration
+GenLimit.Paper48_BeyondAdversarialGeneration
 
 GenLimit.Bridges  (explicit cross-paper results)
 ```
@@ -93,6 +94,7 @@ GenLimit/Paper30_TimeSensitiveLanguageGeneration/  #30 randomized timely-density
 GenLimit/Paper31_BoundedMemory/             #31 memoryless, density, buffer, and incremental results
 GenLimit/Paper32_InfinitelyManyHallucinations/  #32 precision, recall, novelty, and sparse exploration
 GenLimit/Paper39_DenseGeneration/           #39 exact- and partial-enumeration patient-scope results
+GenLimit/Paper48_BeyondAdversarialGeneration/  #48 active, neutral and adversarial generation: hierarchies and k-generation
 GenLimit/Bridges/                           explicit cross-paper comparisons
 ```
 
@@ -133,6 +135,7 @@ GenLimit/Bridges/                           explicit cross-paper comparisons
 | **#32 Infinitely Many Hallucinations** | Precision, strict and fractional novelty, batched recall, and appendix sharpness | `GenLimit.Paper32_InfinitelyManyHallucinations` | [#32 map](PaperMaps/Paper32_InfinitelyManyHallucinations.md) | Algorithm 7 proves 4.9. Counterexamples to the recall of Algorithms 2 and 6 in 4.5 and 4.8, and to the raw-batch reading of 3.3. An independent generator attains the 4.8 guarantee. |
 | **#39 Dense Generation** | Earlier-manuscript patient-scope Lemma 3.11 and Theorem 3.14; partial-enumeration Example 3.15, Lemma 3.16, and Theorem 3.17 (arXiv v1 Example 3.17, Lemma 3.18, and Theorem 3.19) | `GenLimit.Paper39_DenseGeneration` | [#39 map](PaperMaps/Paper39_DenseGeneration.md) | Complete for the listed earlier-manuscript theorem paths; public arXiv v1 has a different criticality definition and is not yet formalized |
 | **#43 No-Regret Language Generation** | Realizable and agnostic minimax characterizations, anytime generation, and prediction comparisons | `GenLimit.Paper43_NoRegretLanguageGeneration` | [#43 map](PaperMaps/Paper43_NoRegretLanguageGeneration.md) | The map records the authors’ checked results and qualifications. |
+| **#48 Beyond Adversarial Generation** | Theorems 1.1–1.3, 3.1, 3.2, 3.4–3.6, 3.8, 3.9, 4.1, 4.2, 5.1, 5.2, B.1–B.3, C.2, D.2 and D.3, Corollary 3.7, Lemmas 3.3, 3.10 and B.4–B.6, and Definitions 2.1–2.7, C.1 and D.1 | `GenLimit.Paper48_BeyondAdversarialGeneration` | [#48 map](PaperMaps/Paper48_BeyondAdversarialGeneration.md) | Every numbered result is proved. The infinite Ramsey and Erdős–Hajnal theorems are proved in Support. Lemma B.6 is proved without the cited Erdős–Rado theorem; the frozen statements of Lemma B.6 and Theorem B.1 still take it as an unused hypothesis. Claim B.7 and Lemmas B.9–B.11 (proof steps) are not stated. |
 
 Human correspondence status does not live in this paper registry. The
 authoritative completed-audit ledger and pending ChatGPT Pro checks are in
@@ -214,6 +217,7 @@ lake build GenLimit.Paper31_BoundedMemory
 lake build GenLimit.Paper32_InfinitelyManyHallucinations
 lake build GenLimit.Paper39_DenseGeneration
 lake build GenLimit.Paper39_DenseGeneration.Partial
+lake build GenLimit.Paper48_BeyondAdversarialGeneration
 lake build GenLimit.Bridges.Paper04ToPaper05
 lake build GenLimit.Bridges
 ```

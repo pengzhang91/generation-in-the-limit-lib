@@ -40,6 +40,11 @@ jobs:
           lake build GenLimit.Paper43_NoRegretLanguageGeneration
           lake env lean GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean
 
+      - name: Build and audit Beyond Adversarial Generation
+        run: |
+          lake build GenLimit.Paper48_BeyondAdversarialGeneration
+          lake env lean GenLimit/Paper48_BeyondAdversarialGeneration/Audit.lean
+
       - name: Build
         run: lake build
 

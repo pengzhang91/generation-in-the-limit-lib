@@ -76,6 +76,7 @@ We follow the order in the
 | **#38&nbsp;—&nbsp;Hallucination&nbsp;Rates** [\[PWZ 26\]](https://arxiv.org/abs/2607.23361v1) | [Theorems 1.1–1.7](GenLimitLean/GenLimit/Paper38_HallucinationRates/Results/Overview.lean) cover hallucination rates and breadth, including joint hierarchies with and without repeated outputs. [Paper map](GenLimitLean/PaperMaps/Paper38_HallucinationRates.md). |
 | **#39&nbsp;—&nbsp;Dense&nbsp;Generation** [\[CLSWZ 26\]](https://arxiv.org/abs/2608.01320v2) | [Optimal lower densities](GenLimitLean/GenLimit/Paper39_DenseGeneration/Results/Overview.lean) are `1/2` for deterministic generators and `1−1/e` in expectation for randomized generators against oblivious presentations, even for finitely many orders at once. [Paper map](GenLimitLean/PaperMaps/Paper39_DenseGeneration.md). |
 | **#43&nbsp;—&nbsp;No-Regret&nbsp;Language&nbsp;Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1) | [Finite-horizon and anytime no-regret generation](GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Results/Overview.lean) in the realizable and agnostic settings. [Paper map](GenLimitLean/PaperMaps/Paper43_NoRegretLanguageGeneration.md). |
+| **#48&nbsp;—&nbsp;Beyond&nbsp;Adversarial&nbsp;Generation** [\[PWZ 26b\]](https://arxiv.org/abs/2612.00881v1) | [The inclusion hierarchy of active, neutral and adversarial generation, with and without repetition](GenLimitLean/GenLimit/Paper48_BeyondAdversarialGeneration/Results/Overview.lean): every class is actively generatable with repetition, adversarial generation does not depend on repetition, and active and neutral `k`-generation have strict hierarchies. The infinite Ramsey and Erdős–Hajnal free-set theorems are proved, and Lemma B.6 is proved without the cited Erdős–Rado theorem. [Paper map](GenLimitLean/PaperMaps/Paper48_BeyondAdversarialGeneration.md). |
 
 The Lean formalization for this research topic is surprisingly short. Building
 on the shared definitions in [`Core`](GenLimitLean/GenLimit/Core/), the
@@ -320,6 +321,12 @@ points and module-level reading order.
 
 - **#43 — No-Regret Language Generation** [\[LRT 26b\]](https://arxiv.org/abs/2610.23641v1).
   Jiaxun Li, Vinod Raman, and Ambuj Tewari. arXiv:2610.23641v1, 2026.
+
+- **#48 — Language Generation Beyond Adversarial Examples** [\[PWZ 26b\]](https://arxiv.org/abs/2612.00881v1).
+  Debmalya Panigrahi, Fan Wei, and Ian Zhang.
+  arXiv:2612.00881v1, 1 December 2026.
+  [arXiv v1](https://arxiv.org/abs/2612.00881v1) ·
+  [DOI](https://doi.org/10.48550/arXiv.2612.00881).
 
 Bibliographic entries for the source papers are collected in
 [`GenLimitLean/CITATION.bib`](GenLimitLean/CITATION.bib).

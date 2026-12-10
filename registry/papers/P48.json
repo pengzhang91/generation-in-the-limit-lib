@@ -1,0 +1,3841 @@
+{
+  "schema_version": "0.2.0",
+  "paper": {
+    "id": "paper:panigrahi-wei-zhang-beyond-adversarial-generation",
+    "inventory_label": "#48",
+    "aliases": [
+      "PWZ26Beyond",
+      "Paper48_BeyondAdversarialGeneration",
+      "GENLIMIT-P48"
+    ],
+    "title": "Language Generation Beyond Adversarial Examples",
+    "authors": [
+      "Debmalya Panigrahi",
+      "Fan Wei",
+      "Ian Zhang"
+    ],
+    "year": 2026,
+    "citation_key": "PWZ26Beyond",
+    "summary": "Introduces two non-adversarial models of language generation in the limit: active generation, where the example enumeration is chosen in favour of the generator, and neutral generation, where it is induced by a fixed global ordering of the universe. Proves the inclusion hierarchy Adv_NR = Adv_R ⊊ Neu_NR ⊊ Neu_R ⊊ Act_NR ⊊ Act_R = All (with and without repeated outputs): every collection is actively generatable with repetition, repetition does not matter adversarially, and neutral generation with repetition gives active 1-generation without repetition. Measures the number of examples needed (k-generation) and proves strict active and neutral k-hierarchies, using Lemma 3.3, a consequence of the Erdős–Hajnal free-set theorem. Appendices give the authors' earlier weaker hierarchy (with the Erdős–Rado canonical Ramsey theorem), active identification, and lower density of the outputs.",
+    "topics": [
+      "language-generation",
+      "generation-in-the-limit",
+      "active-generation",
+      "neutral-generation",
+      "uniform-generation",
+      "repetition",
+      "ramsey-theory"
+    ],
+    "paper_map": "GenLimitLean/PaperMaps/Paper48_BeyondAdversarialGeneration.md",
+    "umbrella_module": "GenLimit.Paper48_BeyondAdversarialGeneration",
+    "declaration_namespaces": [
+      "GenLimit.BeyondAdversarialGeneration",
+      "GenLimit.BeyondAdversarialGeneration.Results",
+      "GenLimit.BeyondAdversarialGeneration.Bridges",
+      "GenLimit.BeyondAdversarialGeneration.Probes",
+      "GenLimit.BeyondAdversarialGeneration.Proofs"
+    ],
+    "formalization_scope": {
+      "coverage": "partial",
+      "summary": "Every numbered theorem, corollary and definition, and Lemmas 3.3, 3.10 and B.4–B.6, is proved, together with four unnumbered claims (the Erdős–Hajnal free-set theorem, finite unions, the converse of Lemma B.4 and the remark after Theorem C.2). The infinite hypergraph Ramsey theorem (B.3) and the Erdős–Hajnal theorem are proved in GenLimit.Support. Lemma B.6 and Theorem B.1 are proved without the cited Erdős–Rado theorem (Proofs.lemma_B_6_core); the frozen Results.lemma_B_6 and Results.theorem_B_1 still take it as the unused hypothesis ErdosRado1950. Not formalized: the Erdős–Rado theorem itself (B.8, cited) and the proof-internal Claim B.7 and Lemmas B.9–B.11.",
+      "specializations": [
+        "The universe is a type α; [Countable α] is added where the proofs use countability (Theorems 3.1, 3.9, C.2, Lemma B.4, Adv ⊆ Act) and [Infinite α] where the paper's countably infinite universe is needed for a generator to exist (Theorem 3.1, Act_R = All in Theorem 1.1, Lemma B.4, the remark after C.2; Level 1 decision 1). Separations are stated over Lean's ℕ, which contains 0; witnesses avoid 0 where the arithmetic needs positive integers.",
+        "Enumerations are injective (P38's HallucinationRates.Enumeration). Lean time t is the paper's time t; Lean generators also have an output on the empty history, which no statement uses. k = 0 appears only inside ∀ k, ¬ …, where it follows from k = 1.",
+        "A global ordering is GlobalOrder α := α ↪ ℕ (order type ω). Neutral inclusions hold for every ordering; Theorem 3.8 and the Adv_R ⊊ Neu_NR and Neu_R ⊊ Act_NR witnesses of Theorem 1.1 hold for every ordering (stronger than printed for 3.8); Theorems 3.5, 5.1, 5.2 and Neu_NR ⊊ Neu_R use the natural order of ℕ.",
+        "Witnesses on other universes are transported to ℕ: Theorem 3.5 codes the paper's strings by their rank (hashCode), Theorem 3.8 uses P10's witness on ℤ, Theorem 4.1 lives on Finset ℕ (equation (9) with a card = k premise) and Theorem 4.2 on ℕ × Finset ℕ.",
+        "Theorem C.2 takes an ℕ-indexed family with semantic success. Appendix D (Definition D.1, Theorems D.2 and D.3) is stated on ℕ with the natural order; Theorem D.3 adds 1 ≤ k.",
+        "Unused hypotheses kept in frozen statements: 1 ≤ a and 1 ≤ b in erdos_hajnal_free_set, 1 ≤ r i in lemma_3_3, C.Nonempty in Theorem 4.1, hER : ErdosRado1950 in lemma_B_6 and theorem_B_1."
+      ],
+      "gaps": [
+        "The Erdős–Rado canonical Ramsey theorem (Theorem B.8, [ER50, Theorem I]) is not proved: it is the proposition ErdosRado1950, taken by the frozen Results.lemma_B_6 and Results.theorem_B_1 and unused by their proofs. Whether to drop the hypothesis is the user's decision.",
+        "Claim B.7 and Lemmas B.9–B.11 are steps inside the paper's proof of Lemma B.6 and are not stated; the Lean proof uses different steps (exists_homogeneous, seed_exists, exists_free_tail, exists_antiClosed).",
+        "The remark that Theorem 3.4 is the strongest possible statement (p. 10) is informal and not stated.",
+        "No human correspondence audit has been recorded."
+      ]
+    },
+    "audit_refs": [
+      {
+        "kind": "kernel-audit",
+        "path": "GenLimitLean/GenLimit/Paper48_BeyondAdversarialGeneration/Audit.lean",
+        "scope": "Checks every Paper 48 theorem (results, proofs, bridges and probes) and the five support files it introduced (InfiniteRamsey, FreeSets, InjectiveChoice, Asymptotics.SquarePositionDensity, ListHistories) against the standard logical allowlist."
+      }
+    ]
+  },
+  "source_editions": [
+    {
+      "id": "arxiv-2612-00881-v1",
+      "kind": "arxiv",
+      "label": "arXiv:2612.00881v1",
+      "identifier": "arXiv:2612.00881v1",
+      "url": "https://arxiv.org/abs/2612.00881v1",
+      "version_date": "2026-12-01",
+      "pdf_sha256": "7dc710eff1c236ccb932fd64ecd9130813631b584b45b4353fe8067f3eb27210",
+      "relations": []
+    }
+  ],
+  "claim_inventory": [
+    {
+      "source_edition": "arxiv-2612-00881-v1",
+      "scope": "all-numbered-results-and-definitions",
+      "scope_description": "All 40 numbered items of arXiv v1: Definitions 2.1–2.7, C.1 and D.1; Theorems 1.1–1.3, 3.1, 3.2, 3.4–3.6, 3.8, 3.9, 4.1, 4.2, 5.1, 5.2, B.1–B.3, B.8, C.2, D.2 and D.3; Corollary 3.7; Lemmas 3.3, 3.10 and B.4–B.6, B.9–B.11; Claim B.7. Four unnumbered claims have cards: the Erdős–Hajnal free-set theorem quoted in the proof of Lemma 3.3, the finite-union claim after Corollary 3.7, the converse noted before Lemma B.4 and the remark after Theorem C.2.",
+      "completeness": "complete",
+      "exclusions": [
+        "The introduction, the related work, Section 6 (closing remarks), the AI usage statement and Figures 1–2 (templates) are not claim cards.",
+        "The remark before Theorem 3.4 that 1-generation is the strongest possible statement (p. 10) is informal (0-generation is not a paper notion) and has no card.",
+        "Proof-internal equations (1), (8) and (9) and the fresh-normalization step of Theorems 3.9 and B.6 are not cards; their Lean statements are linked from the cards of Theorems 3.2, 4.1 and 3.9.",
+        "The universality of Theorem 3.1's generator (p. 7) is recorded on the Theorem 3.1 card."
+      ],
+      "notes": "No printed statement is false. Claim B.7 and Lemmas B.9–B.11 are proof-internal and have none cards; Theorem B.8 is a cited result with a none card. Conventions and construction changes are recorded on the cards and in the PaperMap."
+    }
+  ],
+  "lean_declaration_inventory": {
+    "scope": "claim-linked",
+    "scope_description": "Overview and Supporting results, the model definitions, the witness collections, Proofs.lemma_B_6_core and the four proof steps that replace Claim B.7 and Lemmas B.9–B.11, the bridges, the Support theorems of the Ramsey-type tools, and the probes used as non-vacuity checks.",
+    "completeness": "partial",
+    "exclusions": [
+      "Proof lemmas in the Proofs directory other than those linked, the remaining definitions (HashString, bitDigit, bitPrefix, hashLanguage, kth, blockColumn, column, tailEven, tailOdd, coSingleton), the remaining probes, and the general Support files InjectiveChoice, Asymptotics.SquarePositionDensity and ListHistories are not inventoried."
+    ],
+    "notes": "General results moved to GenLimit.Support: InfiniteRamsey (infiniteRamsey_nat, infiniteRamsey), FreeSets (exists_infinite_freeSet_nat, exists_infinite_freeSet, exists_infinite_closedOff_one, exists_infinite_closedOff), InjectiveChoice (exists_injective_mem_of_infinite), Asymptotics.SquarePositionDensity (upperDensity_squarePositions_eq_zero) and ListHistories (apply_list_eq_output). The library is reused for stage decoding (Support.FiniteBlocks), prefix completion (Support.PrefixCompletion) and the first-occurrence adapter of P12 (NoiseLossFeedback.repetitionAdapter)."
+  },
+  "claims": [
+    {
+      "id": "claim:pwz26beyond:definition-2-1-active-generation",
+      "kind": "definition",
+      "title": "Definition 2.1: active generation in the limit",
+      "statement_summary": "A generator G actively generates a collection C in the limit if for every target K ∈ C there is some enumeration of K (chosen in favour of the generator) along which G is eventually correct: from some time on, every output lies in K and has not been presented yet. With or without repetition per Definition 2.7.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Definition 2.1",
+          "item_kind": "definition",
+          "pages": "4",
+          "section": "Section 2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Enumerations list every string of K exactly once (p. 4)."
+      },
+      "result_kinds": [
+        "definition",
+        "active-generation"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "active-generation",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "ActivelyGenerates r G C := ∀ L ∈ C, ∃ x, Enumeration x L ∧ EventuallyCorrect r G L x, with P38's Enumeration (injective with range L) and EventuallyCorrect r := ∃ T, ∀ t ≥ T, CorrectIn r G L x t. Lean time t is the paper's time t (G sees the first t examples); Lean generators also have an output on the empty history, which the paper never uses.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.ActivelyGenerates",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∀ L ∈ C, ∃ x, HallucinationRates.Enumeration x L ∧ EventuallyCorrect r G L x."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.ActivelyGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ G, ActivelyGenerates r G C."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.EventuallyCorrect",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ T, ∀ t, T ≤ t → CorrectIn r G L x t."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Probes.active_univ",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Non-vacuity: {ℕ} is actively 0-generatable without repetition by t ↦ t."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 2.1."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:definition-2-2-active-k-generation",
+      "kind": "definition",
+      "title": "Definition 2.2: active k-generation",
+      "statement_summary": "For k ∈ ℕ, G actively k-generates C if every target K ∈ C has an enumeration along which G is correct at every time t ≥ k. C is actively uniformly generatable if it is actively k-generatable for some k.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Definition 2.2",
+          "item_kind": "definition",
+          "pages": "4",
+          "section": "Section 2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition",
+        "active-generation",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "active-generation",
+        "k-generation",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "ActivelyKGenerates r k G C := ∀ L ∈ C, ∃ x, Enumeration x L ∧ CorrectFrom r k G L x, with CorrectFrom r k := ∀ t ≥ k, CorrectIn r G L x t; ActivelyUniformlyGeneratable r C := ∃ k, ActivelyKGeneratable r k C. Lean also has k = 0 (correct on the empty history), which is not a paper notion; it occurs only inside statements of the form ∀ k, ¬ …, where it follows from k = 1 by activelyKGeneratable_mono.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.ActivelyKGenerates",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∀ L ∈ C, ∃ x, Enumeration x L ∧ CorrectFrom r k G L x."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.ActivelyKGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ G, ActivelyKGenerates r k G C."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.ActivelyUniformlyGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ k, ActivelyKGeneratable r k C."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.CorrectFrom",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∀ t, k ≤ t → CorrectIn r G L x t."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.activelyKGeneratable_mono",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "k ≤ k′ and actively k-generatable imply actively k′-generatable."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.activelyGeneratable_of_K",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Active k-generation implies active generation in the limit."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 2.2."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:definition-2-3-global-ordering",
+      "kind": "definition",
+      "title": "Definition 2.3: global ordering and the induced enumeration",
+      "statement_summary": "The universe carries a fixed global ordering u₁ ≺ u₂ ≺ ⋯; the enumeration of a language K induced by it lists K in increasing order.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Definition 2.3",
+          "item_kind": "definition",
+          "pages": "5",
+          "section": "Section 2"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The paper does not say that the ordering has order type ω, but it needs it (the induced enumeration lists K as u₁ ≺ u₂ ≺ ⋯, and Theorem 3.6 writes the universe that way). The ordering is part of the data of a collection (p. 5)."
+      },
+      "result_kinds": [
+        "definition",
+        "neutral-generation"
+      ],
+      "assumptions": [
+        "countable-universe"
+      ],
+      "tags": [
+        "neutral-generation",
+        "global-ordering",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "GlobalOrder α := α ↪ ℕ, read as u ≺ v ↔ ord u < ord v; these are exactly the orderings of type ω of a countably infinite universe (every ω-ordering comes from a bijection onto ℕ). natOrder is the identity on ℕ. IsOrderedEnumeration ord x L := Enumeration x L ∧ StrictMono (ord ∘ x). orderedEnumeration_existsUnique proves that an infinite L has exactly one such enumeration, so 'the induced enumeration' and 'every ordered enumeration' agree.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.GlobalOrder",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "α ↪ ℕ; the ordering is u ≺ v ↔ ord u < ord v (order type ω)."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.IsOrderedEnumeration",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Enumeration x L ∧ StrictMono (ord ∘ x)."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.natOrder",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The natural order of ℕ, the paper's ordering when the universe is ℕ (p. 5)."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.orderedEnumeration_existsUnique",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Every infinite L has exactly one enumeration increasing in ord."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.isOrderedEnumeration_natOrder_iff",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Under natOrder the induced enumeration is Core's increasing enumeration Nat.nth (· ∈ K)."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Probes.isOrderedEnumeration_univ_eq_id",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Probe: under natOrder the only induced enumeration of ℕ is the identity."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 2.3."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:definition-2-4-neutral-generation",
+      "kind": "definition",
+      "title": "Definition 2.4: neutral generation in the limit",
+      "statement_summary": "A generator G neutrally generates C in the limit if for every target K ∈ C it is eventually correct along the enumeration of K induced by the global ordering.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Definition 2.4",
+          "item_kind": "definition",
+          "pages": "5",
+          "section": "Section 2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition",
+        "neutral-generation"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "neutral-generation",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "NeutrallyGenerates r ord G C := ∀ L ∈ C, ∀ x, IsOrderedEnumeration ord x L → EventuallyCorrect r G L x. Every neutral statement fixes ord; inclusions are stated for every ord.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.NeutrallyGenerates",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Eventually correct along every (equivalently, the) enumeration increasing in ord."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.NeutrallyGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ G, NeutrallyGenerates r ord G C."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.neutrallyGeneratable_of_nonuniformlyGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "The remark of p. 5: P02 non-uniform generatability gives neutral generation in the limit for every ordering."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Probes.neutral_univ",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Non-vacuity: {ℕ} is neutrally 0-generatable without repetition under natOrder."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 2.4."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:definition-2-5-neutral-k-generation",
+      "kind": "definition",
+      "title": "Definition 2.5: neutral k-generation",
+      "statement_summary": "For k ∈ ℕ, G neutrally k-generates C if it is correct at every time t ≥ k along the induced enumeration of every target; neutrally uniformly generatable means neutrally k-generatable for some k.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Definition 2.5",
+          "item_kind": "definition",
+          "pages": "5",
+          "section": "Section 2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition",
+        "neutral-generation",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "neutral-generation",
+        "k-generation",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "NeutrallyKGenerates r ord k G C := ∀ L ∈ C, ∀ x, IsOrderedEnumeration ord x L → CorrectFrom r k G L x; NeutrallyUniformlyGeneratable := ∃ k. The case k = 0 is as in Definition 2.2.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.NeutrallyKGenerates",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "CorrectFrom r k along every enumeration increasing in ord."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.NeutrallyKGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ G, NeutrallyKGenerates r ord k G C."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.NeutrallyUniformlyGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ k, NeutrallyKGeneratable r ord k C."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.neutrallyKGeneratable_mono",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Monotonicity in k."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.neutrallyGeneratable_of_K",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Neutral k-generation implies neutral generation in the limit."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.neutrallyKGenerates_of_isUniformGeneratorAt",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "A P02 uniform generator with threshold d neutrally d-generates for every ordering."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 2.5."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:definition-2-6-adversarial-generation",
+      "kind": "definition",
+      "title": "Definition 2.6: adversarial generation in the limit",
+      "statement_summary": "A generator G adversarially generates C in the limit if it is eventually correct along every enumeration of every target K ∈ C (the model of Kleinberg and Mullainathan).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Definition 2.6",
+          "item_kind": "definition",
+          "pages": "5",
+          "section": "Section 2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition",
+        "adversarial-generation"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "adversarial-generation",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "AdversariallyGenerates r G C := ∀ L ∈ C, ∀ x, Enumeration x L → EventuallyCorrect r G L x. Enumerations are injective, as on p. 4. With repetition this is literally P10's generation on injective presentations; for infinite languages over a countable universe it is also Core's generation in the limit, where inputs may repeat (both bridges proved).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.AdversariallyGenerates",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Eventually correct along every injective enumeration of every target."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.AdversariallyGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ G, AdversariallyGenerates r G C."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.adversariallyGeneratable_R_iff_P10",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "With repetition, the model is P10's UnionClosedness.GeneratableInLimitOnInjectivePresentations."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.adversariallyGeneratable_R_of_generatableInLimit",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Core's Generic.GeneratableInLimit (repeated inputs allowed) implies the model with repetition."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.generatableInLimit_of_adversariallyGeneratable_R",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Conversely for infinite languages: run the generator on the first occurrences of the history (P12's repetitionAdapter); the [Countable α] hypothesis is not needed by the proof."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.oracleFamily_adversariallyGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "KM's theorem (P01) in this model."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.adversariallyGeneratable_R_iff_finiteErrorGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "P38's finite-error generation is this model with repetition, over an infinite universe."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Probes.adversarial_univ",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Non-vacuity: {ℕ} is adversarially generatable with repetition by 'one more than the largest example'."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 2.6."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:definition-2-7-generation-without-repetition",
+      "kind": "definition",
+      "title": "Definition 2.7: generation without repetition",
+      "statement_summary": "In each model, generation without repetition additionally requires every correct output G(x₁…x_t) to differ from all earlier outputs G(x₁…x_j), 1 ≤ j < t.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Definition 2.7",
+          "item_kind": "definition",
+          "pages": "6",
+          "section": "Section 2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The prose says each successful output differs from previous outputs; the printed formula compares with all earlier outputs, wrong ones included. The two readings agree: a wrong earlier output is outside K or already presented, so a correct output differs from it anyway (step-2 pre-audit)."
+      },
+      "result_kinds": [
+        "definition",
+        "repetition"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "repetition",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Rep has the two values R and NR. CorrectIn .R G L x t := Generic.CorrectAt G L x t (output in L and not among the first t inputs); CorrectIn .NR adds ∀ s, 0 < s → s < t → output G x s ≠ output G x t, the printed formula. The empty-history output (t = 0) is not compared (probe shiftGenerator_NR).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.CorrectIn",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The printed formula: correct, and different from the outputs at times 1 ≤ s < t."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Rep",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "R (with repetition) or NR (without)."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.correctIn_R_of_NR",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Without repetition implies with repetition, pointwise."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.eventuallyCorrect_R_iff_freshGeneratesInLimit",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Along one stream, eventual correctness with repetition is Core's FreshGeneratesInLimit."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.eventuallyCorrect_NR_iff_novelGeneratesInLimit",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Along one stream, eventual correctness without repetition is Core's NovelGeneratesInLimit, shifted by one round."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.adversariallyGenerates_NR_of_noOutputRepetitions",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "A P38 generator with finite error and no output repetitions generates in this model without repetition."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Probes.evenGenerator_R_not_NR",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Probe: t ↦ t + t mod 2 neutrally 0-generates {ℕ} with repetition but not without."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Probes.shiftGenerator_NR",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Probe: the empty-history output is ignored by the no-repetition condition."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition 2.7."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-1-1-hierarchy",
+      "kind": "theorem",
+      "title": "Theorem 1.1: Adv_NR = Adv_R ⊊ Neu_NR ⊊ Neu_R ⊊ Act_NR ⊊ Act_R = All",
+      "statement_summary": "The classes of collections generatable in the limit adversarially, neutrally and actively, without (NR) and with (R) repetition, satisfy Adv_NR = Adv_R ⊊ Neu_NR ⊊ Neu_R ⊊ Act_NR ⊊ Act_R = All.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 1.1",
+          "item_kind": "theorem",
+          "pages": "2",
+          "section": "Section 1"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The neutral classes depend on the global ordering, which the paper makes part of the collection (p. 5). Lean reads the inclusions for every ordering; the witnesses of Adv_R ⊊ Neu_NR and Neu_R ⊊ Act_NR work for every ordering; the witness of Neu_NR ⊊ Neu_R is for the natural order of ℕ, as in the paper's proof. 'All' is every collection of infinite languages over a countably infinite universe."
+      },
+      "result_kinds": [
+        "hierarchy",
+        "separation",
+        "inclusion"
+      ],
+      "assumptions": [
+        "infinite-languages",
+        "countable-universe"
+      ],
+      "tags": [
+        "hierarchy",
+        "active-generation",
+        "neutral-generation",
+        "adversarial-generation",
+        "repetition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Ten conjuncts: Adv_NR ↔ Adv_R ([Countable α]); four inclusions for every universe and every ordering; four strictness witnesses over ℕ; Act_R = All ([Countable α] [Infinite α], Level 1 decision 1). Each strictness conjunct carries both sides; the Act_NR ⊊ Act_R conjunct reads ∃ C, UUS C ∧ ActivelyGeneratable .R C ∧ ¬ ActivelyGeneratable .NR C (Level 1 decision 4). The proof assembles Theorems 3.1, 3.2, 3.4, 3.5, 3.8, 3.9 and 4.1 at k = 2.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_1_1",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The ten conjuncts described in the formalization notes."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.adversariallyGeneratable_R_of_NR",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Adv_NR ⊆ Adv_R."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.neutrallyGeneratable_R_of_NR",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Neu_NR ⊆ Neu_R, for every ordering."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.activelyGeneratable_R_of_NR",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Act_NR ⊆ Act_R."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.neutrallyGeneratable_of_adversarially",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Adv ⊆ Neu, for every ordering, with or without repetition."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.activelyGeneratable_of_neutrally",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Neu ⊆ Act."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.activelyGeneratable_of_adversarially",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Adv ⊆ Act over a countable universe."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-3-1-active-with-repetition",
+          "provenance": "paper-explicit",
+          "notes": "Act_R = All."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-3-2-active-without-repetition-fails",
+          "provenance": "paper-explicit",
+          "notes": "Act_NR ⊊ Act_R."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-3-4-neutral-to-active",
+          "provenance": "paper-explicit",
+          "notes": "Neu_R ⊆ Act_NR."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-3-5-neutral-repetition-separation",
+          "provenance": "paper-explicit",
+          "notes": "Neu_NR ⊊ Neu_R."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-3-8-neutral-beyond-adversarial",
+          "provenance": "paper-explicit",
+          "notes": "Adv_R ⊊ Neu_NR."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-3-9-adversarial-repetition",
+          "provenance": "paper-explicit",
+          "notes": "Adv_NR = Adv_R."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-4-1-active-k-hierarchy",
+          "provenance": "paper-explicit",
+          "notes": "Neu_R ⊊ Act_NR, from Theorem 4.1 at k = 2."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 1.1."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-1-2-active-hierarchy",
+      "kind": "theorem",
+      "title": "Theorem 1.2: the active generation hierarchy",
+      "statement_summary": "For every k ≥ 2 some collection is actively k-generatable without repetition but not actively (k − 1)-generatable with repetition; and some collection is actively generatable in the limit without repetition but not actively uniformly generatable, even with repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 1.2",
+          "item_kind": "theorem",
+          "pages": "2",
+          "section": "Section 1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Theorems 4.1 and 4.2 together."
+      },
+      "result_kinds": [
+        "hierarchy",
+        "separation",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "hierarchy",
+        "active-generation",
+        "k-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_1_2 is ⟨theorem_4_1, theorem_4_2⟩, with witnesses over ℕ. 'Not uniformly generatable' is ∀ k, ¬ ActivelyKGeneratable .R k C.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_1_2",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "(∀ k ≥ 2, ∃ C, UUS C ∧ C.Nonempty ∧ Act_NR k ∧ ¬ Act_R (k − 1)) ∧ (∃ C, UUS C ∧ Act_NR ∧ ∀ k, ¬ Act_R k)."
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:pwz26beyond:theorem-4-1-active-k-hierarchy",
+          "provenance": "paper-explicit",
+          "notes": "First part."
+        },
+        {
+          "type": "corollary-of",
+          "target": "claim:pwz26beyond:theorem-4-2-active-not-uniform",
+          "provenance": "paper-explicit",
+          "notes": "Second part."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 1.2."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-1-3-neutral-hierarchy",
+      "kind": "theorem",
+      "title": "Theorem 1.3: the neutral generation hierarchy",
+      "statement_summary": "For every k ≥ 2 some collection is neutrally k-generatable without repetition but not neutrally (k − 1)-generatable with repetition; and some countable collection is adversarially, hence neutrally, generatable in the limit without repetition but not neutrally uniformly generatable, even with repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 1.3",
+          "item_kind": "theorem",
+          "pages": "2-3",
+          "section": "Section 1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Theorems 5.1 and 5.2 together; the ordering is the natural order of ℕ (p. 5)."
+      },
+      "result_kinds": [
+        "hierarchy",
+        "separation",
+        "uniform-generation"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "hierarchy",
+        "neutral-generation",
+        "k-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_1_3 is ⟨theorem_5_1, theorem_5_2⟩, under natOrder.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_1_3",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Theorems 5.1 and 5.2 under natOrder."
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:pwz26beyond:theorem-5-1-neutral-k-hierarchy",
+          "provenance": "paper-explicit",
+          "notes": "First part."
+        },
+        {
+          "type": "corollary-of",
+          "target": "claim:pwz26beyond:theorem-5-2-neutral-not-uniform",
+          "provenance": "paper-explicit",
+          "notes": "Second part."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 1.3."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-3-1-active-with-repetition",
+      "kind": "theorem",
+      "title": "Theorem 3.1: every collection is actively generatable with repetition",
+      "statement_summary": "Any (possibly uncountable) collection of infinite languages over a countable universe can be actively generated in the limit with repetition, by one generator that reads only the descent times of the example sequence.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 3.1",
+          "item_kind": "theorem",
+          "pages": "6",
+          "section": "Section 3.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The universe is countably infinite (p. 4). The generator does not depend on C (p. 7); for a per-collection statement this is the case C = all infinite languages."
+      },
+      "result_kinds": [
+        "generatability",
+        "active-generation"
+      ],
+      "assumptions": [
+        "infinite-languages",
+        "countable-universe"
+      ],
+      "tags": [
+        "active-generation",
+        "repetition",
+        "signalling"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_3_1 [Countable α] [Infinite α] (C) (hU : UUS C) : ActivelyGeneratable .R C. [Infinite α] is the paper's countably infinite universe (Level 1 decision 1): without it the statement fails for the empty type, which has no generator. The construction outputs d − d′ − 2 where the paper outputs d − d′ − 1, so that a signal 0 can be sent over Lean's ℕ ∋ 0; strings of a general countable α are decoded through an injection into ℕ.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_3_1",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "[Countable α] [Infinite α]; every C with UUS C."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3.1."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-3-2-active-without-repetition-fails",
+      "kind": "theorem",
+      "title": "Theorem 3.2: some collection is not actively generatable without repetition",
+      "statement_summary": "There exists a collection that is not actively generatable in the limit without repetition (all infinite subsets of ℕ).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 3.2",
+          "item_kind": "theorem",
+          "pages": "7",
+          "section": "Section 3.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "separation",
+        "impossibility"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "active-generation",
+        "repetition",
+        "ramsey-theory"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_3_2 : ∃ C over ℕ, UUS C ∧ ¬ ActivelyGeneratable .NR C. The literal witness is theorem_3_2_witness (all infinite subsets of ℕ). The diagonal property (1) is theorem_3_2_diagonal, zero-based; it uses Lemma 3.3.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_3_2",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "∃ C, UUS C ∧ ¬ ActivelyGeneratable .NR C over ℕ."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_3_2_witness",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The paper's witness: ¬ ActivelyGeneratable .NR allInfinite."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_3_2_diagonal",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Equation (1), zero-based: distinct h₀, h₁, … with G(σ) ≠ h_j on injective σ from K ∖ {h_j} of length 1 ≤ |σ| ≤ 2(j + 1)."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.allInfinite",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "All infinite subsets of ℕ."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:lemma-3-3-closed-off-set",
+          "provenance": "paper-explicit",
+          "notes": "The diagonal construction applies Lemma 3.3."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3.2."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:lemma-3-3-closed-off-set",
+      "kind": "lemma",
+      "title": "Lemma 3.3: a common infinite set closed off for finitely many functions",
+      "statement_summary": "Let X ⊆ ℕ be infinite and G a finite collection of functions of positive arities. There is an infinite Y ⊆ X such that on every tuple of distinct elements of Y each function returns one of its inputs or an integer outside Y.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Lemma 3.3",
+          "item_kind": "lemma",
+          "pages": "7-8",
+          "section": "Section 3.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Proved in the paper from the Erdős–Hajnal free-set theorem; Lean proves that theorem from the infinite Ramsey theorem (Level 1 decision 2)."
+      },
+      "result_kinds": [
+        "combinatorial-lemma"
+      ],
+      "assumptions": [],
+      "tags": [
+        "ramsey-theory",
+        "free-sets"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_3_3 keeps the hypothesis 1 ≤ r i, which the proof does not use. The functions are total on ℕ^{r i}; the paper's domain, tuples of distinct elements of X, is a restriction. The general form Support.exists_infinite_closedOff holds for any type, any infinite X and any finite index type.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.lemma_3_3",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Finite index type ι, arities r i ≥ 1, total functions on ℕ^{r i}."
+        },
+        {
+          "declaration": "GenLimit.Support.exists_infinite_closedOff",
+          "module": "GenLimit.Support.FreeSets",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Any type V and infinite X ⊆ V, any arities (0 allowed); no positivity hypothesis."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:erdos-hajnal-free-set-theorem",
+          "provenance": "paper-explicit",
+          "notes": "Each step applies the free-set theorem."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 3.3."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:erdos-hajnal-free-set-theorem",
+      "kind": "theorem",
+      "title": "Erdős–Hajnal free-set theorem [EH58, Theorem 10]",
+      "statement_summary": "Let V be infinite and a, b positive integers. If Φ sends each a-subset A of V to a set of at most b points disjoint from A, then there is an infinite B ⊆ V with Φ(A) ∩ B = ∅ for every a-subset A of B.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 10 of [EH58], quoted in the proof of Lemma 3.3",
+          "item_kind": "prose",
+          "pages": "7-8",
+          "section": "Section 3.1",
+          "notes": "Paul Erdős and András Hajnal, On the structure of set-mappings, Acta Math. Acad. Sci. Hungar. 9 (1958)."
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cited result, quoted word for word in Lean. The theorem number in EH58 itself was not checked."
+      },
+      "result_kinds": [
+        "combinatorial-lemma",
+        "cited-theorem"
+      ],
+      "assumptions": [],
+      "tags": [
+        "free-sets",
+        "ramsey-theory",
+        "cited-external-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved, not assumed (Level 1 decision 2): Support.exists_infinite_freeSet colours each (a + 1)-set by the ranks of its points that Φ sends back into it and applies Support.infiniteRamsey. erdos_hajnal_free_set is the quoted form and keeps 1 ≤ a and 1 ≤ b, which the proof does not use.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.erdos_hajnal_free_set",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "Infinite type V, 1 ≤ a, 1 ≤ b, Φ(A) ∩ A = ∅ and |Φ(A)| ≤ b on a-sets; an infinite free B."
+        },
+        {
+          "declaration": "GenLimit.Support.exists_infinite_freeSet",
+          "module": "GenLimit.Support.FreeSets",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Any a and b (0 allowed), free set inside any infinite X ⊆ V."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-b-3-infinite-ramsey",
+          "provenance": "lean-derived",
+          "notes": "The Lean proof applies the infinite Ramsey theorem."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Erdős–Hajnal free-set theorem [EH58, Theorem 10]."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-3-4-neutral-to-active",
+      "kind": "theorem",
+      "title": "Theorem 3.4: neutral with repetition implies active 1-generation without repetition",
+      "statement_summary": "Every collection that is neutrally generatable in the limit with repetition is actively 1-generatable without repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 3.4",
+          "item_kind": "theorem",
+          "pages": "10",
+          "section": "Section 3.2.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The sentence before the theorem calls 1-generation the strongest possible statement; that is an informal remark (0 examples is not a paper notion) and has no card."
+      },
+      "result_kinds": [
+        "inclusion"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "neutral-generation",
+        "active-generation",
+        "k-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "For every universe and every ordering ord: UUS C → NeutrallyGeneratable .R ord C → ActivelyKGeneratable .NR 1 C. The paper takes the ordered universe to be ℕ; Lean works in rank space ord : α ↪ ℕ. Correctness is required from time 1; the empty history is not.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_3_4",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Any α, any ord, UUS C."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3.4."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-3-5-neutral-repetition-separation",
+      "kind": "theorem",
+      "title": "Theorem 3.5: neutral 1-generation with repetition without neutral generation without repetition",
+      "statement_summary": "There exists a collection that is neutrally 1-generatable with repetition but not neutrally generatable in the limit without repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 3.5",
+          "item_kind": "theorem",
+          "pages": "11",
+          "section": "Section 3.2.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The paper's universe is {0,1}* ∪ {0,1}*# in shortlex order with 0 < 1 < #. Lean codes each string by its rank (hashCode: a leading digit 1, the bits, a trailing 2 for #, read in base 3), which is strictly increasing from the paper's order to < but not onto ℕ; numbers that are not codes lie in no language, so every induced enumeration is the paper's."
+      },
+      "result_kinds": [
+        "separation"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "neutral-generation",
+        "repetition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_3_5 over ℕ with natOrder. The literal witness is theorem_3_5_witness for hashClass = {L_α}. Probes check the ranks of \"\", \"0\", \"1\", \"#\" (1, 3, 4, 5), the order of the strings of length 2, and the order p₀ < p₁ < m₀ < p₂ < m₁ of p. 11.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_3_5",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ C over ℕ, UUS C ∧ NeutrallyKGeneratable .R natOrder 1 C ∧ ¬ NeutrallyGeneratable .NR natOrder C."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_3_5_witness",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The paper's collection {L_α}, as ranks."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.hashCode",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The rank coding of the paper's strings."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.hashClass",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "{L_α : α an infinite binary sequence}."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Probes.hashCode_short",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Ranks of the strings of length at most one."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Probes.hashCode_length_two",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "\"00\" < \"01\" < \"0#\" < \"10\"."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Probes.hashCode_enumeration_order",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "The enumeration p₀, p₁, m₀, p₂, m₁ of p. 11 is increasing."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3.5."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-3-6-neutral-countable-union",
+      "kind": "theorem",
+      "title": "Theorem 3.6: countable unions, neutral generation with repetition",
+      "statement_summary": "If C₁, C₂, … over the same universe with the same global ordering are each neutrally generatable in the limit with repetition, so is their union.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 3.6",
+          "item_kind": "theorem",
+          "pages": "12",
+          "section": "Section 3.2.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "closure-property"
+      ],
+      "assumptions": [],
+      "tags": [
+        "neutral-generation",
+        "union-closure"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "ℕ-indexed families with a fixed ord; a finite sequence is covered by repeating a collection. No UUS hypothesis is needed (finite languages have no enumeration).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_3_6",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "(∀ i, NeutrallyGeneratable .R ord (C i)) → NeutrallyGeneratable .R ord (⋃ i, C i)."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3.6."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:corollary-3-7-neutral-countable-union-nr",
+      "kind": "corollary",
+      "title": "Corollary 3.7: countable unions, neutral generation without repetition",
+      "statement_summary": "The same closure under countable unions holds without repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Corollary 3.7",
+          "item_kind": "corollary",
+          "pages": "13",
+          "section": "Section 3.2.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "closure-property"
+      ],
+      "assumptions": [],
+      "tags": [
+        "neutral-generation",
+        "union-closure",
+        "repetition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "corollary_3_7 for the NR model; the proofs of 3.6 and 3.7 are one theorem (neutral_union r) for both regimes.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.corollary_3_7",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The NR version of theorem_3_6."
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:pwz26beyond:theorem-3-6-neutral-countable-union",
+          "provenance": "paper-explicit",
+          "notes": "Same argument without repetition."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Corollary 3.7."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:claim-neutral-finite-union",
+      "kind": "claim",
+      "title": "Claim after Corollary 3.7: finite unions",
+      "statement_summary": "Neutral generatability in the limit, with or without repetition, is closed under finite unions.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Remark after Corollary 3.7",
+          "item_kind": "prose",
+          "pages": "14",
+          "section": "Section 3.2.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "closure-property"
+      ],
+      "assumptions": [],
+      "tags": [
+        "neutral-generation",
+        "union-closure"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "neutrallyGeneratable_union r ord: the union of two collections, derived from Theorem 3.6 and Corollary 3.7.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.neutrallyGeneratable_union",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "C₁ ∪ C₂ for either regime r."
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:pwz26beyond:theorem-3-6-neutral-countable-union",
+          "provenance": "paper-explicit",
+          "notes": "Two-term case."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Claim after Corollary 3.7."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-3-8-neutral-beyond-adversarial",
+      "kind": "theorem",
+      "title": "Theorem 3.8: neutral without repetition beyond adversarial",
+      "statement_summary": "There exists a collection that is neutrally generatable in the limit without repetition but not adversarially generatable in the limit, even with repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 3.8",
+          "item_kind": "theorem",
+          "pages": "14",
+          "section": "Section 3.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "separation"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "neutral-generation",
+        "adversarial-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Stronger than printed: the neutral part holds for every ordering of ℕ, which the paper's proof (Theorem 3.9 plus Corollary 3.7) gives. The witness is P10's union of a countable class and an uncountable uniformly generatable class (on ℤ), transported to ℕ along ℤ ≃ ℕ.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_3_8",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "∃ C over ℕ, UUS C ∧ (∀ ord, NeutrallyGeneratable .NR ord C) ∧ ¬ AdversariallyGeneratable .R C."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.p10_union_not_adversariallyGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The P10 witness on ℤ is not adversarially generatable."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.p10_union_neutrallyGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The P10 witness on ℤ is neutrally generatable without repetition for every ordering of ℤ."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-3-9-adversarial-repetition",
+          "provenance": "paper-explicit",
+          "notes": "Each part of the union is adversarially generatable without repetition."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:corollary-3-7-neutral-countable-union-nr",
+          "provenance": "paper-explicit",
+          "notes": "Finite union."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3.8."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-3-9-adversarial-repetition",
+      "kind": "theorem",
+      "title": "Theorem 3.9: adversarial generation does not depend on repetition",
+      "statement_summary": "A collection is adversarially generatable in the limit without repetition if and only if it is with repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 3.9",
+          "item_kind": "theorem",
+          "pages": "15",
+          "section": "Section 3.4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "equivalence"
+      ],
+      "assumptions": [
+        "countable-universe"
+      ],
+      "tags": [
+        "adversarial-generation",
+        "repetition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_3_9 [Countable α]: the proof enumerates all finite lists of distinct strings through a fixed surjection ℕ → List α (Mathlib's exists_surjective_nat). No UUS hypothesis is needed: a finite language has no injective enumeration. The step 'assume G never outputs an input' (pp. 15, 29) is adversarial_fresh_normalization ([Infinite α]).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_3_9",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "[Countable α]: AdversariallyGeneratable .NR C ↔ AdversariallyGeneratable .R C."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.adversarial_fresh_normalization",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Over an infinite universe a generator can be assumed never to output one of its inputs."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:lemma-3-10-locked-prefix",
+          "provenance": "paper-explicit",
+          "notes": "The proof of (⇐) uses Lemma 3.10."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 3.9."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:lemma-3-10-locked-prefix",
+      "kind": "lemma",
+      "title": "Lemma 3.10: a locked prefix for adversarial generation with repetition",
+      "statement_summary": "If G adversarially generates C with repetition, then for every target K and enumeration x of K there are a finite sequence a of distinct strings of K and m ≥ 1 such that G is valid on every sequence of distinct strings of K that properly extends a and contains x₁, …, x_m.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Lemma 3.10",
+          "item_kind": "lemma",
+          "pages": "15",
+          "section": "Section 3.4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "combinatorial-lemma"
+      ],
+      "assumptions": [],
+      "tags": [
+        "adversarial-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Sequences are List α; 'properly extends' is a <+: b with a shorter than b. No countability is needed.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.lemma_3_10",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "As described; zero-based x 0, …, x (m − 1)."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma 3.10."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-4-1-active-k-hierarchy",
+      "kind": "theorem",
+      "title": "Theorem 4.1: active k-generation without repetition beats active (k − 1)-generation",
+      "statement_summary": "For every k ≥ 2 there is a collection C_k that is actively k-generatable without repetition but not actively (k − 1)-generatable with repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 4.1",
+          "item_kind": "theorem",
+          "pages": "18",
+          "section": "Section 4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "separation",
+        "hierarchy"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "active-generation",
+        "k-generation",
+        "ramsey-theory"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_4_1 over ℕ; its extra conjunct C.Nonempty is redundant. The paper's strings are k-sets of positive integers: the literal witness theorem_4_1_witness lives on Finset ℕ, whose other points lie in no language and are never correct outputs, and is transported to ℕ along Finset ℕ ≃ ℕ. IsBlockEnumeration encodes the block construction (zero-based blocks). Equation (9) carries the premise that the output is a k-set, automatic on the paper's universe.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_4_1",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∀ k ≥ 2, ∃ C over ℕ, UUS C ∧ C.Nonempty ∧ ActivelyKGeneratable .NR k C ∧ ¬ ActivelyKGeneratable .R (k − 1) C."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_4_1_witness",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The paper's C_k on Finset ℕ."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_4_1_eq8",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Equation (8): distinct strings of a language of C_k share at most one integer."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_4_1_eq9",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Equation (9), with the card = k premise, from Lemma 3.3."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.blockClass",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "C_k: languages enumerated by an allowed block enumeration."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.IsBlockEnumeration",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The block construction of p. 18, zero-based."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:lemma-3-3-closed-off-set",
+          "provenance": "paper-explicit",
+          "notes": "Equation (9)."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 4.1."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-4-2-active-not-uniform",
+      "kind": "theorem",
+      "title": "Theorem 4.2: active generation without repetition without uniform active generation",
+      "statement_summary": "Some collection is actively generatable in the limit without repetition but not actively k-generatable for any finite k, even with repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 4.2",
+          "item_kind": "theorem",
+          "pages": "20",
+          "section": "Section 4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "separation"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "active-generation",
+        "uniform-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_4_2 over ℕ; ∀ k includes k = 0, which follows from k = 1. The literal witness taggedBlockClass lives on ℕ × Finset ℕ (tag m ≥ 2 with a language of C_m) and is transported to ℕ.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_4_2",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ C over ℕ, UUS C ∧ ActivelyGeneratable .NR C ∧ ∀ k, ¬ ActivelyKGeneratable .R k C."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_4_2_witness",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The tagged union of the C_m."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.taggedBlockClass",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "⋃_{m ≥ 2} {{m} × L : L ∈ C_m}."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-4-1-active-k-hierarchy",
+          "provenance": "paper-explicit",
+          "notes": "Uses C_m for every m."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 4.2."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-5-1-neutral-k-hierarchy",
+      "kind": "theorem",
+      "title": "Theorem 5.1: neutral k-generation without repetition beats neutral (k − 1)-generation",
+      "statement_summary": "For every k ≥ 2 there is a collection that is neutrally k-generatable without repetition but not neutrally (k − 1)-generatable with repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 5.1",
+          "item_kind": "theorem",
+          "pages": "21",
+          "section": "Section 5"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "separation",
+        "hierarchy"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "neutral-generation",
+        "k-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Natural order of ℕ (the witness depends on the order). The witness is twoTailClass k = {L₀, L₁} with L₀ = [1, k − 1] ∪ {k, k + 2, …} and L₁ = [1, k − 1] ∪ {k + 1, k + 3, …}; 0 is excluded.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_5_1",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Under natOrder."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_5_1_witness",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The paper's {L₀, L₁}."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.twoTailClass",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "{tailEven k, tailOdd k}."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Probes.twoTail_two_not_neutrallyOneGeneratable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "The lower bound at k = 2, checked directly."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 5.1."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-5-2-neutral-not-uniform",
+      "kind": "theorem",
+      "title": "Theorem 5.2: adversarial without repetition without uniform neutral generation",
+      "statement_summary": "There is a countable collection that is adversarially, and hence neutrally, generatable in the limit without repetition, but not neutrally k-generatable for any finite k, even with repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem 5.2",
+          "item_kind": "theorem",
+          "pages": "21",
+          "section": "Section 5"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The step-2 pre-audit notes that the lower bound holds for every ordering, not only the natural order; the paper does not claim this and Lean does not state it."
+      },
+      "result_kinds": [
+        "separation"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "neutral-generation",
+        "adversarial-generation",
+        "uniform-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Natural order of ℕ. The witness is coSingletonClass = {ℕ₊ ∖ {i} : i ≥ 1}; its adversarial part is P04's no-repetition theorem for countable collections (bridge countable_adversariallyGeneratable_NR).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_5_2",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ C over ℕ, C.Countable ∧ UUS C ∧ Adv_NR ∧ Neu_NR(natOrder) ∧ ∀ k, ¬ Neu_R(natOrder) k."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_5_2_witness",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The paper's {ℕ₊ ∖ {i}}."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.coSingletonClass",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "exact",
+          "covers_components": [],
+          "notes": "{L_i : i ≥ 1}, L_i = {n ≥ 1 : n ≠ i}."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.countable_adversariallyGeneratable_NR",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "P04: a countable collection of infinite languages over a countably infinite universe is adversarially generatable without repetition."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem 5.2."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-b-1-weaker-active-hierarchy",
+      "kind": "theorem",
+      "title": "Theorem B.1: the weaker active hierarchy of Appendix B",
+      "statement_summary": "For any k ≥ 2 there exists a collection C_k that is actively k-generatable with repetition, but not actively (k − 1)-generatable with repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem B.1",
+          "item_kind": "theorem",
+          "pages": "26",
+          "section": "Appendix B"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Superseded by Theorem 4.1, as the paper notes."
+      },
+      "result_kinds": [
+        "separation",
+        "hierarchy"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "active-generation",
+        "k-generation",
+        "ramsey-theory"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Unconditional through Lemma B.5 and Proofs.lemma_B_6_core, which does not use the Erdős–Rado theorem. The frozen Results.theorem_B_1 still takes hER : ErdosRado1950, which its proof does not use; whether to drop it is the user's decision.",
+        "components": [
+          {
+            "id": "upper-bound",
+            "summary": "C_k is actively k-generatable with repetition (Lemma B.5).",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "lower-bound",
+            "summary": "C_k is not actively (k − 1)-generatable with repetition (Lemma B.6).",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.lemma_B_5",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "upper-bound"
+          ],
+          "notes": "The upper bound: ActivelyKGeneratable .R k (sumClass k)."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Proofs.lemma_B_6_core",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.AppendixBProof",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "lower-bound"
+          ],
+          "notes": "The lower bound with no cited hypothesis: ∀ k ≥ 2, ¬ ActivelyKGeneratable .R (k − 1) (sumClass k)."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_B_1",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "The frozen statement: UUS (sumClass k) ∧ upper bound ∧ lower bound, under the hypothesis hER : ErdosRado1950, which the proof does not use."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.sumClass",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "C_k: infinite sets of positive integers containing distinct y₁, …, y_{k+1} with y₁ + ⋯ + y_k = y_{k+1}."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:lemma-b-5-sum-class-upper",
+          "provenance": "paper-explicit",
+          "notes": "Upper bound."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:lemma-b-6-sum-class-lower",
+          "provenance": "paper-explicit",
+          "notes": "Lower bound."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem B.1."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-b-2-all-infinite-not-uniform",
+      "kind": "theorem",
+      "title": "Theorem B.2: some collection is not actively uniformly generatable",
+      "statement_summary": "There exists a collection that is not actively uniformly generatable with repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem B.2",
+          "item_kind": "theorem",
+          "pages": "26",
+          "section": "Appendix B"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "impossibility"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "active-generation",
+        "uniform-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_B_2 names the witness, all infinite subsets of ℕ: ∀ k, ¬ ActivelyKGeneratable .R k allInfinite. It also follows from Theorem 4.2 by monotonicity in C; the paper's proof uses Theorem B.3.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_B_2",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "notes": "Names the witness allInfinite; ∀ k, ¬ … is ¬ ActivelyUniformlyGeneratable .R allInfinite."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-b-3-infinite-ramsey",
+          "provenance": "paper-explicit",
+          "notes": "The paper's proof."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem B.2."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-b-3-infinite-ramsey",
+      "kind": "theorem",
+      "title": "Theorem B.3: the infinite hypergraph Ramsey theorem [Ram30, Theorem A]",
+      "statement_summary": "Let U be an infinite universe and colour each n-subset of U with one of finitely many colours. Then there is an infinite T ⊆ U whose n-subsets all have the same colour.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem B.3",
+          "item_kind": "theorem",
+          "pages": "27",
+          "section": "Appendix B",
+          "notes": "Frank P. Ramsey, On a problem of formal logic, Proc. London Math. Soc. 30 (1930), Theorem A."
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cited result; Mathlib has no Ramsey theorem."
+      },
+      "result_kinds": [
+        "combinatorial-lemma",
+        "cited-theorem"
+      ],
+      "assumptions": [],
+      "tags": [
+        "ramsey-theory",
+        "cited-external-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved, not assumed (Level 1 decision 2), in GenLimit.Support.InfiniteRamsey by induction on n (least element, the induction hypothesis on the link colouring, an increasing sequence, pigeonhole). theorem_B_3 is the printed form for any infinite type and any finite colour type.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_B_3",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Any infinite type U, finite colour type κ, n ∈ ℕ."
+        },
+        {
+          "declaration": "GenLimit.Support.infiniteRamsey",
+          "module": "GenLimit.Support.InfiniteRamsey",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "The homogeneous set is found inside any infinite X ⊆ U."
+        },
+        {
+          "declaration": "GenLimit.Support.infiniteRamsey_nat",
+          "module": "GenLimit.Support.InfiniteRamsey",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The case U = ℕ, from which the general case is transported."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem B.3."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:lemma-b-4-one-map-suffices",
+      "kind": "lemma",
+      "title": "Lemma B.4: one map of k examples suffices for active k-generation",
+      "statement_summary": "If one function G : U^k → U is correct at time k on some ordered k-tuple of distinct strings of each target, then the collection is actively k-generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Lemma B.4",
+          "item_kind": "lemma",
+          "pages": "28",
+          "section": "Appendix B"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "sufficient-condition"
+      ],
+      "assumptions": [
+        "infinite-languages",
+        "countable-universe"
+      ],
+      "tags": [
+        "active-generation",
+        "k-generation",
+        "signalling"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_B_4 [Countable α] [Infinite α] with 1 ≤ k and UUS C. [Infinite α] is the paper's countably infinite universe (Level 1 decision 1); without it the statement fails for the empty type. The proof reuses the descent signalling of Theorem 3.1.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.lemma_B_4",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "[Countable α] [Infinite α], 1 ≤ k, UUS C."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-3-1-active-with-repetition",
+          "provenance": "paper-explicit",
+          "notes": "Same signalling generator after the first k examples."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma B.4."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:claim-b-4-converse",
+      "kind": "claim",
+      "title": "Remark before Lemma B.4: the converse",
+      "statement_summary": "Active k-generation gives such a function, namely the generator at time k.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Remark before Lemma B.4",
+          "item_kind": "prose",
+          "pages": "27",
+          "section": "Appendix B"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "necessary-condition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "active-generation",
+        "k-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_B_4_converse: no countability or positivity of k is needed.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.lemma_B_4_converse",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ g, ∀ L ∈ C, ∃ injective y in L with g y ∈ L ∖ range y."
+        }
+      ],
+      "relations": [
+        {
+          "type": "converse-of",
+          "target": "claim:pwz26beyond:lemma-b-4-one-map-suffices",
+          "provenance": "paper-explicit",
+          "notes": "The converse."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Remark before Lemma B.4."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:lemma-b-5-sum-class-upper",
+      "kind": "lemma",
+      "title": "Lemma B.5: C_k is actively k-generatable",
+      "statement_summary": "For any k ≥ 2 the collection C_k of Appendix B is actively k-generatable (with repetition).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Lemma B.5",
+          "item_kind": "lemma",
+          "pages": "28",
+          "section": "Appendix B"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "generatability"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "active-generation",
+        "k-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Lemma B.4 with g(y₁, …, y_k) = y₁ + ⋯ + y_k. sumClass excludes 0, so the k summands are distinct positive integers.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.lemma_B_5",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∀ k ≥ 2, ActivelyKGeneratable .R k (sumClass k)."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.sumClass",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The paper's C_k, 0 excluded."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:lemma-b-4-one-map-suffices",
+          "provenance": "paper-explicit",
+          "notes": "g = sum of the first k examples."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma B.5."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:lemma-b-6-sum-class-lower",
+      "kind": "lemma",
+      "title": "Lemma B.6: C_k is not actively (k − 1)-generatable",
+      "statement_summary": "For any k ≥ 2 the collection C_k is not actively (k − 1)-generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Lemma B.6",
+          "item_kind": "lemma",
+          "pages": "28-33",
+          "section": "Appendix B"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "The paper's proof uses the Erdős–Rado canonical Ramsey theorem (B.8) through Claim B.7 and Lemmas B.9–B.11. The Lean proof avoids it."
+      },
+      "result_kinds": [
+        "impossibility"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "active-generation",
+        "k-generation",
+        "ramsey-theory"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved unconditionally: Proofs.lemma_B_6_core uses one finite-colour infinite Ramsey theorem over all templates (in place of B.8 and B.9), Lemma 3.3 for the tail (in place of B.11) and the counting of Lemma B.10 (seed_exists). The frozen Results.lemma_B_6 still takes hER : ErdosRado1950 (Level 1 decision 3); its proof is lemma_B_6_core and does not use the hypothesis. Whether to drop the hypothesis from the frozen statements is the user's decision.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Proofs.lemma_B_6_core",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.AppendixBProof",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∀ k ≥ 2, ¬ ActivelyKGeneratable .R (k − 1) (sumClass k), with no cited hypothesis. It is stronger than the frozen Results.lemma_B_6 and states the printed lemma exactly."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.lemma_B_6",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes-weaker-result",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "The frozen statement: the same conclusion under hER : ErdosRado1950, which the proof does not use."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Proofs.exists_antiClosed",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.AppendixBProof",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "For every map g of r = k − 1 examples, a language of C_k on which g never returns a new string of the language."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:pwz26beyond:theorem-b-8-erdos-rado",
+          "provenance": "lean-derived",
+          "notes": "The paper's proof uses B.8; the Lean proof does not."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma B.6."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:claim-b-7-anti-closure",
+      "kind": "claim",
+      "title": "Claim B.7: a sufficient condition for anti-closure",
+      "statement_summary": "If for every template π whose fixed entries lie in L and every admissible set X the set X ∪ {χ_π(X)} is not contained in L, then G(x) ∉ L for every x ∈ L^r.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Claim B.7",
+          "item_kind": "other",
+          "pages": "29",
+          "section": "Appendix B"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "proof-step"
+      ],
+      "assumptions": [],
+      "tags": [
+        "ramsey-theory",
+        "proof-internal"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "proof-internal-step-not-stated"
+        ],
+        "notes": "Not stated: a step inside the proof of Lemma B.6 about objects built in that proof (G, N, the templates π and colourings χ_π). The Lean proof does not need it: exists_antiClosed checks anti-closure directly on template fillings.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Proofs.exists_antiClosed",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.AppendixBProof",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "The Lean replacement: the anti-closed language for the time-r map g, built directly."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Claim B.7."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-b-8-erdos-rado",
+      "kind": "theorem",
+      "title": "Theorem B.8: the Erdős–Rado canonical Ramsey theorem [ER50, Theorem I]",
+      "statement_summary": "Let m ≥ 1 and V be countably infinite and totally ordered. Every colouring of the m-subsets of V with possibly infinitely many colours is canonical on some infinite M ⊆ V: constant, or χ(X) = Γ({x_i : i ∈ D}) for a nonempty D ⊆ [m] and an injective Γ.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem B.8",
+          "item_kind": "theorem",
+          "pages": "30",
+          "section": "Appendix B",
+          "notes": "Paul Erdős and Richard Rado, A combinatorial theorem, J. London Math. Soc. 25 (1950), 249–255, Theorem I."
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The paper's restatement asks Γ to be injective on all |D|-subsets of M, slightly more than Theorem I of ER50 (where only colours of sets of the form X_D are compared). It is still true after thinning M (step-2 pre-audit)."
+      },
+      "result_kinds": [
+        "combinatorial-lemma",
+        "cited-theorem"
+      ],
+      "assumptions": [],
+      "tags": [
+        "ramsey-theory",
+        "canonical-ramsey",
+        "cited-external-result"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "cited-external-result"
+        ],
+        "notes": "Not proved: the cited general theorem is not formalized. It is the named proposition ErdosRado1950 (Examples.lean, for V ⊆ ℕ with the natural order, the only case used), which the frozen Results.lemma_B_6 and Results.theorem_B_1 take as a hypothesis (Level 1 decision 3). Their proofs do not use it: Lemma B.6 is proved without it (Proofs.lemma_B_6_core), so no Lean result depends on this cited theorem.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.ErdosRado1950",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The printed statement for V ⊆ ℕ as a Prop, not proved; taken by the frozen lemma_B_6 and theorem_B_1 and unused by their proofs."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.IsCanonicalOn",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Examples",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Canonical on M: constant on [M]^m, or χ X = Γ {x_i : i ∈ D} with D nonempty and Γ injective on [M]^{|D|}."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem B.8."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:lemma-b-9-canonical-set",
+      "kind": "lemma",
+      "title": "Lemma B.9: one infinite set on which every template colouring is canonical",
+      "statement_summary": "For any N there is an infinite M ⊆ ℕ ∖ [N] on which every colouring χ_π is canonical.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Lemma B.9",
+          "item_kind": "lemma",
+          "pages": "30",
+          "section": "Appendix B"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "proof-step"
+      ],
+      "assumptions": [],
+      "tags": [
+        "ramsey-theory",
+        "proof-internal"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "proof-internal-step-not-stated"
+        ],
+        "notes": "Not stated: a step inside the proof of Lemma B.6 (it iterates B.8 over the template colourings). The Lean proof replaces it by exists_homogeneous, one application of the finite-colour infinite Ramsey theorem.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Proofs.exists_homogeneous",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.AppendixBProof",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "One infinite M ⊆ (N, ∞) on which, for every template, a value of g in [0, N] is one of r^r fixed values."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma B.9."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:lemma-b-10-seed-set",
+      "kind": "lemma",
+      "title": "Lemma B.10: the seed set",
+      "statement_summary": "For N large enough there is Q = {q₁, …, q_{k+1}} ⊆ [N] with q₁ + ⋯ + q_k = q_{k+1}, no tuple of Q mapped into Q by G, and no constant colour of a template with fixed entries in Q lying in Q.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Lemma B.10",
+          "item_kind": "lemma",
+          "pages": "31-33",
+          "section": "Appendix B"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "proof-step"
+      ],
+      "assumptions": [],
+      "tags": [
+        "counting",
+        "proof-internal"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "proof-internal-step-not-stated"
+        ],
+        "notes": "Not stated as printed: it refers to G, the templates and the constant colours of the proof of Lemma B.6. Its counting is proved in an abstract form, seed_exists: for any family of |J| fixed values per template, some sum configuration in [1, N] contains none of them besides the template's constants.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Proofs.seed_exists",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.AppendixBProof",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Abstract form of the counting: #bad ≤ (r + 2)(r + 1)^(r + 1)|J|(N + 1)^r against m.descFactorial (r + 1) candidates."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma B.10."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:lemma-b-11-forbidden-sets",
+      "kind": "lemma",
+      "title": "Lemma B.11: the languages L_i stay anti-closed",
+      "statement_summary": "For every i, X ∪ {χ_π(X)} is not contained in L_i for every admissible X and every template π whose fixed entries lie in Q.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Lemma B.11",
+          "item_kind": "lemma",
+          "pages": "33",
+          "section": "Appendix B"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "proof-step"
+      ],
+      "assumptions": [],
+      "tags": [
+        "ramsey-theory",
+        "proof-internal"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "proof-internal-step-not-stated"
+        ],
+        "notes": "Not stated: a step inside the proof of Lemma B.6 (the forbidden-set recursion). The Lean proof replaces the recursion by Lemma 3.3 applied to all template maps (exists_free_tail).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Proofs.exists_free_tail",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.AppendixBProof",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Lemma 3.3 on all template maps: an infinite Y ⊆ M on which g never returns a new point of Y."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Lemma B.11."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:definition-c-1-active-identification",
+      "kind": "definition",
+      "title": "Definition C.1: active k-identification",
+      "statement_summary": "A generator actively k-identifies a countable collection {L_j} if for every target K some enumeration makes it output, at every time t ≥ k, an index j with K = L_j.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Definition C.1",
+          "item_kind": "definition",
+          "pages": "34",
+          "section": "Appendix C"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "definition",
+        "identification"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "identification",
+        "active-generation",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "ActivelyKIdentifies F k M for F : ℕ → Set α and M : FiniteHistoryOperator α ℕ: for each i some enumeration of F i with F (M(x₁…x_t)) = F i for all t ≥ k. Success is semantic (any index of the same language), as printed; a finite collection is covered by repeating indices.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.ActivelyKIdentifies",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Semantic success: F (output) = F i from time k on."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.ActivelyKIdentifiable",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "∃ M, ActivelyKIdentifies F k M."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Probes.identify_constant",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Probes",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "Non-vacuity: a constant family is actively 0-identifiable."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition C.1."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-c-2-active-identification",
+      "kind": "theorem",
+      "title": "Theorem C.2: every countable collection is actively 1-identifiable",
+      "statement_summary": "Every countable collection of infinite languages is actively 1-identifiable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem C.2",
+          "item_kind": "theorem",
+          "pages": "35",
+          "section": "Appendix C"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "identifiability"
+      ],
+      "assumptions": [
+        "infinite-languages",
+        "countable-universe"
+      ],
+      "tags": [
+        "identification",
+        "active-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_C_2 [Countable α] for an ℕ-indexed family of infinite languages. The first example is a signal string, distinct for distinct indices (Support.exists_injective_mem_of_infinite), followed by an enumeration of the rest (Support.prefixThenTarget).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_C_2",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "[Countable α], F : ℕ → Set α with every F i infinite."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem C.2."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:claim-c-2-active-one-generation",
+      "kind": "claim",
+      "title": "Remark after Theorem C.2: countable collections are actively 1-generatable without repetition",
+      "statement_summary": "Every countable collection is actively 1-generatable without repetition.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Remark after Theorem C.2",
+          "item_kind": "prose",
+          "pages": "35",
+          "section": "Appendix C"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": ""
+      },
+      "result_kinds": [
+        "generatability"
+      ],
+      "assumptions": [
+        "infinite-languages",
+        "countable-universe"
+      ],
+      "tags": [
+        "active-generation",
+        "k-generation",
+        "repetition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "countable_activelyOneGeneratable_NR [Countable α] [Infinite α]; [Infinite α] is Level 1 decision 1 (the empty type has no generator).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.countable_activelyOneGeneratable_NR",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Supporting",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "[Countable α] [Infinite α], C.Countable, UUS C."
+        }
+      ],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:pwz26beyond:theorem-c-2-active-identification",
+          "provenance": "paper-explicit",
+          "notes": "Identify, then list the rest of the language."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Remark after Theorem C.2."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:definition-d-1-lower-density",
+      "kind": "definition",
+      "title": "Definition D.1: active generation with lower density α",
+      "statement_summary": "An algorithm G actively generates C in the limit with lower density α if for every K ∈ C some enumeration E of K makes G eventually correct and the set O(E, G) of its outputs has lower density at least α in K.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Definition D.1",
+          "item_kind": "definition",
+          "pages": "36",
+          "section": "Appendix D"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Appendix D allows any ordering of the universe; the proofs use K = {y₁ < y₂ < ⋯}, the case of ℕ with its natural order. The k-version used in Theorem D.3 is not printed as a definition."
+      },
+      "result_kinds": [
+        "definition",
+        "density"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "density",
+        "active-generation",
+        "definition"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "On ℕ with the natural order, the only case Core's density supports: outputSet G x = {output G x (t + 1) : t} (all outputs at paper times t ≥ 1, wrong ones included) and outputLowerDensity is Core's lowerDensity relative to K's increasing enumeration. ActivelyKGeneratesWithLowerDensity is the evident k-version (CorrectFrom .R k plus the density, along one enumeration). Bridge: outputLowerDensity is P38's lowerBreadth (rfl).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.ActivelyGeneratesWithLowerDensity",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "∀ K ∈ C, ∃ hK x, Enumeration x K ∧ EventuallyCorrect .R G K x ∧ a ≤ outputLowerDensity G K hK x."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.outputSet",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "O(E, G): the outputs at times t ≥ 1."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.outputLowerDensity",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "µ_low(O(E, G), K) along the increasing enumeration of K."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.ActivelyKGeneratesWithLowerDensity",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Definitions",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "The k-version used in Theorem D.3."
+        },
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Bridges.outputLowerDensity_eq_lowerBreadth",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Bridges",
+          "role": "provides-core",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "related-materially-different",
+          "covers_components": [],
+          "notes": "P38's lowerBreadth, by rfl."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Definition D.1."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-d-2-lower-density-one",
+      "kind": "theorem",
+      "title": "Theorem D.2: active generation with lower density 1",
+      "statement_summary": "Any (possibly uncountable) collection can be actively generated in the limit with lower density 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem D.2",
+          "item_kind": "theorem",
+          "pages": "36-37",
+          "section": "Appendix D"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Stated for the universe ℕ with its natural order, the case the proof uses."
+      },
+      "result_kinds": [
+        "generatability",
+        "density"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "density",
+        "active-generation",
+        "signalling"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_D_2 for every C ⊆ infinite subsets of ℕ. The generator is that of Theorem 3.1. The padding strings are taken at positions j·j of K's increasing enumeration (the paper uses positions 2^j); their upper density is 0 by Support.upperDensity_squarePositions_eq_zero.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_D_2",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Universe ℕ, natural order, UUS C."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-3-1-active-with-repetition",
+          "provenance": "paper-explicit",
+          "notes": "Same generator."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem D.2."
+        }
+      ]
+    },
+    {
+      "id": "claim:pwz26beyond:theorem-d-3-lower-density-k",
+      "kind": "theorem",
+      "title": "Theorem D.3: active k-generation with lower density 1",
+      "statement_summary": "If a collection is actively k-generatable, then it is actively k-generatable with lower density 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2612-00881-v1",
+          "locator": "Theorem D.3",
+          "item_kind": "theorem",
+          "pages": "37",
+          "section": "Appendix D"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "Stated on ℕ with the natural order; 'k-generatable with lower density' is the evident reading (correct from time k and density along the same enumeration), since the paper prints no definition."
+      },
+      "result_kinds": [
+        "generatability",
+        "density"
+      ],
+      "assumptions": [
+        "infinite-languages"
+      ],
+      "tags": [
+        "density",
+        "active-generation",
+        "k-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_D_3 adds 1 ≤ k, since 0-generation is not a paper notion. The proof combines Lemma B.4 and Theorem D.2.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.BeyondAdversarialGeneration.Results.theorem_D_3",
+          "module": "GenLimit.Paper48_BeyondAdversarialGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2612-00881-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Universe ℕ, natural order, 1 ≤ k, UUS C."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:lemma-b-4-one-map-suffices",
+          "provenance": "paper-explicit",
+          "notes": "Same generator after the first k examples."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:pwz26beyond:theorem-d-2-lower-density-one",
+          "provenance": "paper-explicit",
+          "notes": "Same padding."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, defining-module, and axiom audit for Theorem D.3."
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,8 @@ import Mathlib.Data.Fintype.Powerset
 
 P. Erdős and A. Hajnal, *On the structure of set-mappings*, Acta Math. Acad.
 Sci. Hungar. 9 (1958), Theorem 10, in the countable form quoted by
-Panigrahi–Wei–Zhang (arXiv:2612.00881, proof of Lemma 3.3): if `Φ` sends each
+Debmalya Panigrahi, Fan Wei and Ian Zhang (arXiv:2612.00881, proof of
+Lemma 3.3): if `Φ` sends each
 `a`-element set `A` to a set of at most `b` points disjoint from `A`, then an
 infinite set has an infinite free subset `B`, i.e. `Φ A` misses `B` whenever
 `A ⊆ B` has `a` elements.
@@ -22,6 +23,9 @@ colour is empty, and the homogeneous set is free.
 The corollary `exists_infinite_closedOff` is the general form of Lemma 3.3 of
 the same paper: finitely many functions of finite arity have a common
 infinite set on which no function returns a new element of the set.
+
+Paper-independent; first used for P48 (Debmalya Panigrahi, Fan Wei and Ian
+Zhang), in Lemma 3.3, Theorem 3.2, Theorem 4.1 and Lemma B.6.
 -/
 
 namespace GenLimit.Support
@@ -155,7 +159,7 @@ theorem exists_infinite_freeSet_nat (a b : ℕ) (Φ : Finset ℕ → Finset ℕ)
   rw [Finset.erase_insert hxA]
   exact hxΦ
 
-/-- Erdős–Hajnal free-set theorem ([EH58, Theorem 10], countable case), inside
+/-- Erdős–Hajnal free-set theorem (Erdős and Hajnal 1958, Theorem 10, countable case), inside
 an infinite subset `X` of an arbitrary type. -/
 theorem exists_infinite_freeSet {V : Type u} (a b : ℕ) (Φ : Finset V → Finset V)
     (hdisj : ∀ A : Finset V, A.card = a → Disjoint (Φ A) A)
@@ -242,7 +246,7 @@ theorem exists_infinite_closedOff_one {V : Type u} (q : ℕ) (g : (Fin q → V) 
     exact hgyr ⟨j, hj⟩
   exact Set.disjoint_left.mp (hfree _ hA hAY) hgA hgyY
 
-/-- Lemma 3.3 of Panigrahi–Wei–Zhang, general form: finitely many functions
+/-- Lemma 3.3 of Panigrahi, Wei and Zhang, general form: finitely many functions
 `g i` of arities `r i` have a common infinite `Y ⊆ X` such that on every
 injective tuple from `Y`, each `g i` returns one of its inputs or a point
 outside `Y`. -/
