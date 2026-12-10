@@ -3,6 +3,7 @@ import GenLimit.Paper10_UnionClosednessOfLanguageGeneration.Results.Overview
 import GenLimit.Bridges.Paper01ToPaper02
 import GenLimit.Paper04_ExploringFacetsOfLanguageGeneration.NonuniformNoRepetition
 import GenLimit.Core.OnlineGeneration
+import GenLimit.Paper48_BeyondAdversarialGeneration.Proofs.Dedup
 
 /-!
 # Beyond adversarial generation: bridges
@@ -65,7 +66,8 @@ inputs do not matter: run the generator on the duplicate-free history. -/
 theorem generatableInLimit_of_adversariallyGeneratable_R [Countable α]
     {C : Generic.LanguageClass α} (hU : Generic.UUS C) (h : AdversariallyGeneratable .R C) :
     Generic.GeneratableInLimit C := by
-  sorry
+  obtain ⟨G, hG⟩ := h
+  exact ⟨Proofs.dedupGen G, Proofs.dedupGen_isLimitGenerator hU hG⟩
 
 /-! ## P02: uniform and non-uniform generation -/
 
@@ -131,7 +133,20 @@ for a fresh generator to exist). -/
 theorem adversariallyGeneratable_R_iff_finiteErrorGeneratable [Infinite α]
     {C : Generic.LanguageClass α} :
     AdversariallyGeneratable .R C ↔ HallucinationRates.FiniteErrorGeneratable C := by
-  sorry
+  constructor
+  · rintro ⟨G0, hG0⟩
+    obtain ⟨G, hG, hfresh⟩ := adversarial_fresh_normalization hG0
+    refine ⟨⟨G, fun t xs hmem => ?_⟩, fun K hK x hx => ?_⟩
+    · obtain ⟨i, hi⟩ := Generic.mem_sequenceSample_iff.mp hmem
+      exact hfresh t xs ⟨i, hi⟩
+    · obtain ⟨T, hT⟩ := hG K hK x hx
+      exact Filter.eventually_atTop.mpr ⟨T, fun n hn => (hT (n + 1) (by omega)).1⟩
+  · rintro ⟨G, hG⟩
+    refine ⟨G.run, fun K hK x hx => ?_⟩
+    obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp (hG K hK x hx)
+    refine ⟨N + 1, fun t ht => ?_⟩
+    obtain ⟨n, rfl⟩ : ∃ n, t = n + 1 := ⟨t - 1, by omega⟩
+    exact ⟨hN n (by omega), HallucinationRates.prediction_fresh G x n⟩
 
 /-- A P38 generator with finite error and no output repetitions generates in
 the paper's no-repetition adversarial model. -/
@@ -181,7 +196,22 @@ theorem eventuallyCorrect_NR_iff_novelGeneratesInLimit (G : Generic.Generator �
     (x : ℕ → ℕ) :
     EventuallyCorrect .NR G L x ↔
       NovelGeneratesInLimit x (fun t => Generic.output G x (t + 1)) L := by
-  sorry
+  have hs : ∀ (y : ℕ) (t : ℕ), y ∈ GenLimit.sample x t ↔ y ∈ Generic.sample x t := by
+    intro y t
+    rw [Generic.mem_sample_iff]
+    simp [GenLimit.sample]
+  constructor
+  · rintro ⟨T, hT⟩
+    refine ⟨T, fun t ht => ?_⟩
+    obtain ⟨⟨h1, h2⟩, h3⟩ := hT (t + 1) (by omega)
+    refine ⟨h1, fun hm => h2 ((hs _ _).mp hm), fun s hs' => h3 (s + 1) (by omega) (by omega)⟩
+  · rintro ⟨T, hT⟩
+    refine ⟨T + 1, fun t ht => ?_⟩
+    obtain ⟨u, rfl⟩ : ∃ u, t = u + 1 := ⟨t - 1, by omega⟩
+    obtain ⟨h1, h2, h3⟩ := hT u (by omega)
+    refine ⟨⟨h1, fun hm => h2 ((hs _ _).mpr hm)⟩, fun s hs0 hsu => ?_⟩
+    obtain ⟨s', rfl⟩ : ∃ s', s = s' + 1 := ⟨s - 1, by omega⟩
+    exact h3 s' (by omega)
 
 /-! ## Core natural density: the induced enumeration on `ℕ` -/
 
