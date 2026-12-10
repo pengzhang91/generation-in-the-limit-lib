@@ -308,6 +308,40 @@ theorem Xi_ncard (d : ℕ) : (Xi d).Finite ∧ (Xi d).ncard = 2 ^ d := by
     rw [Set.ncard_union_eq hdisj hf (hf.image _), Set.ncard_image_of_injOn hinj, hc, pow_succ]
     ring
 
+/-- Members of `Ξ_d` do not start with `d + 1`. -/
+theorem head_ne_of_mem_Xi {d : ℕ} {σ : List ℕ} (h : σ ∈ Xi d) : σ.head? ≠ some (d + 1) := by
+  intro hh
+  rcases σ with _ | ⟨a, σ⟩
+  · simp at hh
+  · simp only [List.head?_cons, Option.some.injEq] at hh
+    have := (h.2 a (by simp)).2
+    omega
+
+/-- `⪯_{d+1}` restricted to `Ξ_d` is `⪯_d` (one step). -/
+theorem profLEb_succ_of_mem {d : ℕ} {σ τ : List ℕ} (hσ : σ ∈ Xi d) (hτ : τ ∈ Xi d) :
+    profLEb (d + 1) σ τ = profLEb d σ τ := by
+  simp [profLEb, head_ne_of_mem_Xi hσ, head_ne_of_mem_Xi hτ]
+
+/-- A sequence starting with `d + 1` precedes every member of `Ξ_d`. -/
+theorem profLEb_succ_cons_left {d : ℕ} {a τ : List ℕ} (hτ : τ ∈ Xi d) :
+    profLEb (d + 1) ((d + 1) :: a) τ = true := by
+  simp [profLEb, head_ne_of_mem_Xi hτ]
+
+/-- No member of `Ξ_d` precedes a sequence starting with `d + 1`. -/
+theorem profLEb_succ_cons_right {d : ℕ} {σ b : List ℕ} (hσ : σ ∈ Xi d) :
+    profLEb (d + 1) σ ((d + 1) :: b) = false := by
+  simp [profLEb, head_ne_of_mem_Xi hσ]
+
+/-- Two sequences starting with `d + 1`: the third case of the order. -/
+theorem profLEb_succ_cons_cons {d : ℕ} {a b : List ℕ} :
+    profLEb (d + 1) ((d + 1) :: a) ((d + 1) :: b) =
+      (b.isEmpty || (!a.isEmpty && profLEb d b a)) := by
+  simp [profLEb]
+
+/-- `Ξ_d ⊆ Ξ_{d'}` for `d ≤ d'`. -/
+theorem Xi_mono {d d' : ℕ} (h : d ≤ d') : Xi d ⊆ Xi d' :=
+  fun _ hσ => ⟨hσ.1, fun a ha => ⟨(hσ.2 a ha).1, (hσ.2 a ha).2.trans h⟩⟩
+
 /-- Section 5.1 (p. 12): `⪯_d` is a total order on `Ξ_d`, with the empty
 sequence as greatest element. -/
 theorem profLE_total_order (d : ℕ) :
@@ -316,12 +350,111 @@ theorem profLE_total_order (d : ℕ) :
     (∀ σ ∈ Xi d, ∀ τ ∈ Xi d, ∀ ρ ∈ Xi d, ProfLE d σ τ → ProfLE d τ ρ → ProfLE d σ ρ) ∧
     (∀ σ ∈ Xi d, ∀ τ ∈ Xi d, ProfLE d σ τ ∨ ProfLE d τ σ) ∧
     (∀ σ ∈ Xi d, ProfLE d σ []) := by
-  sorry
+  induction d with
+  | zero =>
+    rw [Xi_zero]
+    simp only [Set.mem_singleton_iff, ProfLE, profLEb]
+    refine ⟨fun _ _ => trivial, ?_, fun _ _ _ _ _ _ _ _ => trivial, fun _ _ _ _ => Or.inl trivial,
+      fun _ _ => trivial⟩
+    rintro σ rfl τ rfl - -
+    rfl
+  | succ d ih =>
+    obtain ⟨hr, ha, ht, hto, htop⟩ := ih
+    have hmem : ∀ σ ∈ Xi (d + 1), σ ∈ Xi d ∨ ∃ a ∈ Xi d, σ = (d + 1) :: a := by
+      intro σ hσ
+      rw [Xi_succ] at hσ
+      rcases hσ with h | ⟨a, ha, rfl⟩
+      · exact Or.inl h
+      · exact Or.inr ⟨a, ha, rfl⟩
+    simp only [ProfLE] at *
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · intro σ hσ
+      rcases hmem σ hσ with h | ⟨a, ha', rfl⟩
+      · rw [profLEb_succ_of_mem h h]; exact hr σ h
+      · rw [profLEb_succ_cons_cons]
+        cases a with
+        | nil => rfl
+        | cons x a => simp [hr _ ha']
+    · intro σ hσ τ hτ h1 h2
+      rcases hmem σ hσ with hs | ⟨a, ha', rfl⟩ <;> rcases hmem τ hτ with hτ' | ⟨b, hb', rfl⟩
+      · rw [profLEb_succ_of_mem hs hτ'] at h1
+        rw [profLEb_succ_of_mem hτ' hs] at h2
+        exact ha σ hs τ hτ' h1 h2
+      · rw [profLEb_succ_cons_right hs] at h1; exact absurd h1 (by simp)
+      · rw [profLEb_succ_cons_right hτ'] at h2; exact absurd h2 (by simp)
+      · rw [profLEb_succ_cons_cons] at h1 h2
+        congr 1
+        cases a with
+        | nil =>
+          cases b with
+          | nil => rfl
+          | cons y b => simp at h1
+        | cons x a =>
+          cases b with
+          | nil => simp at h2
+          | cons y b =>
+            simp only [List.isEmpty_cons, Bool.false_or, Bool.not_false, Bool.true_and] at h1 h2
+            exact (ha _ ha' _ hb' h2 h1)
+    · intro σ hσ τ hτ ρ hρ h1 h2
+      rcases hmem σ hσ with hs | ⟨a, ha', rfl⟩ <;> rcases hmem τ hτ with hτ' | ⟨b, hb', rfl⟩ <;>
+        rcases hmem ρ hρ with hρ' | ⟨c, hc', rfl⟩
+      · rw [profLEb_succ_of_mem hs hτ'] at h1
+        rw [profLEb_succ_of_mem hτ' hρ'] at h2
+        rw [profLEb_succ_of_mem hs hρ']
+        exact ht _ hs _ hτ' _ hρ' h1 h2
+      · rw [profLEb_succ_cons_right hτ'] at h2; exact absurd h2 (by simp)
+      · rw [profLEb_succ_cons_right hs] at h1; exact absurd h1 (by simp)
+      · rw [profLEb_succ_cons_right hs] at h1; exact absurd h1 (by simp)
+      · exact profLEb_succ_cons_left hρ'
+      · rw [profLEb_succ_cons_right hτ'] at h2; exact absurd h2 (by simp)
+      · exact profLEb_succ_cons_left hρ'
+      · rw [profLEb_succ_cons_cons] at h1 h2 ⊢
+        cases c with
+        | nil => rfl
+        | cons z c =>
+          cases b with
+          | nil => simp at h2
+          | cons y b =>
+            cases a with
+            | nil => simp at h1
+            | cons x a =>
+              simp only [List.isEmpty_cons, Bool.false_or, Bool.not_false, Bool.true_and] at h1 h2 ⊢
+              exact ht _ hc' _ hb' _ ha' h2 h1
+    · intro σ hσ τ hτ
+      rcases hmem σ hσ with hs | ⟨a, ha', rfl⟩ <;> rcases hmem τ hτ with hτ' | ⟨b, hb', rfl⟩
+      · rw [profLEb_succ_of_mem hs hτ', profLEb_succ_of_mem hτ' hs]
+        exact hto σ hs τ hτ'
+      · exact Or.inr (profLEb_succ_cons_left hs)
+      · exact Or.inl (profLEb_succ_cons_left hτ')
+      · rw [profLEb_succ_cons_cons, profLEb_succ_cons_cons]
+        cases a with
+        | nil => right; rfl
+        | cons x a =>
+          cases b with
+          | nil => left; rfl
+          | cons y b =>
+            simp only [List.isEmpty_cons, Bool.false_or, Bool.not_false, Bool.true_and]
+            exact (hto _ hb' _ ha').imp id id
+    · intro σ hσ
+      rcases hmem σ hσ with hs | ⟨a, ha', rfl⟩
+      · rw [profLEb_succ_of_mem hs ⟨List.Pairwise.nil, by simp⟩]
+        exact htop σ hs
+      · exact profLEb_succ_cons_left ⟨List.Pairwise.nil, by simp⟩
+
+/-- Fact 5.6 without the hypothesis `1 ≤ d`. -/
+theorem profLE_restrict {d d' : ℕ} (hdd : d ≤ d') {σ τ : List ℕ}
+    (hσ : σ ∈ Xi d) (hτ : τ ∈ Xi d) : ProfLE d' σ τ ↔ ProfLE d σ τ := by
+  induction d', hdd using Nat.le_induction with
+  | base => rfl
+  | succ d' hd ih =>
+    simp only [ProfLE] at *
+    rw [profLEb_succ_of_mem (Xi_mono hd hσ) (Xi_mono hd hτ)]
+    exact ih
 
 /-- Fact 5.6: for `d' ≥ d ≥ 1`, the restriction of `⪯_{d'}` to `Ξ_d` is `⪯_d`. -/
 theorem fact_5_6 {d d' : ℕ} (hd : 1 ≤ d) (hdd : d ≤ d') {σ τ : List ℕ}
-    (hσ : σ ∈ Xi d) (hτ : τ ∈ Xi d) : ProfLE d' σ τ ↔ ProfLE d σ τ := by
-  sorry
+    (hσ : σ ∈ Xi d) (hτ : τ ∈ Xi d) : ProfLE d' σ τ ↔ ProfLE d σ τ :=
+  profLE_restrict hdd hσ hτ
 
 /-- Profiles are strictly decreasing, nonempty, with entries in `[1, ρ(K)]`. -/
 theorem profile_props {C : LanguageClass X} (hD : NBDim C ≠ ⊤) :
@@ -363,11 +496,82 @@ theorem profile_mem_Xi {C : LanguageClass X} {D : ℕ} (hD : NBDim C = D) {K : S
     exact_mod_cast h1
   exact ⟨⟨hp, fun a ha => ⟨(hb a ha).1, (hb a ha).2.trans hle⟩⟩, hne⟩
 
+/-- Profiles lie in `Ξ_{ρ(K)}`. -/
+theorem profile_mem_Xi_rank {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {K : Set X}
+    (hK : K ∈ infClosure C) : profile C K ∈ Xi (rank C K).toNat := by
+  obtain ⟨hp, hb, -⟩ := profile_props hD _ K hK rfl
+  exact ⟨hp, hb⟩
+
+/-- Ranks on `C∞∩` are monotone, as natural numbers. -/
+theorem toNat_rank_mono {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {H K : Set X}
+    (hK : K ∈ infClosure C) (hHK : H ⊆ K) :
+    (rank C H).toNat ≤ (rank C K).toNat :=
+  ENat.toNat_le_toNat (krank_mono_label hK hHK) (rank_ne_top hD hK)
+
+/-- The paper's induction for Lemma 5.7 at level `ρ(K)`. -/
+theorem profLE_rank_of_subset {C : LanguageClass X} (hD : NBDim C ≠ ⊤) :
+    ∀ (r : ℕ) (H K : Set X), H ∈ infClosure C → K ∈ infClosure C → H ⊆ K →
+      (rank C K).toNat = r → ProfLE r (profile C K) (profile C H) := by
+  intro r
+  induction r using Nat.strong_induction_on with
+  | _ r ih =>
+    intro H K hH hK hHK hr
+    have hK1 := one_le_toNat_rank hD hK
+    obtain ⟨r', rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
+    have hle := toNat_rank_mono hD hK hHK
+    have hsK := (profile_spec hD hK).1
+    have hsH := (profile_spec hD hH).1
+    have hpH := profile_mem_Xi_rank hD hH
+    rcases Nat.lt_or_ge (rank C H).toNat (r' + 1) with hlt | hge
+    · have hpH' : profile C H ∈ Xi r' := Xi_mono (by omega) hpH
+      rw [ProfLE, hsK, hr]
+      split_ifs <;> exact profLEb_succ_cons_left hpH'
+    · have hrk : rank C H = rank C K := by
+        rw [← ENat.coe_toNat (rank_ne_top hD hH), ← ENat.coe_toNat (rank_ne_top hD hK)]
+        congr 1
+        omega
+      have hrH : (rank C H).toNat = r' + 1 := by omega
+      obtain ⟨h53a, -⟩ := lemma_5_3 hD hH hK hHK hrk
+      have hcK := lemma_5_2 hD hK
+      have hcH := lemma_5_2 hD hH
+      by_cases hcHe : rank C (core C H) = rank C H
+      · rw [ProfLE, hsH, if_pos hcHe, hsK, hrH, hr]
+        split_ifs <;> simp [profLEb_succ_cons_cons]
+      · have hcKe : rank C (core C K) ≠ rank C K := by
+          intro h
+          apply hcHe
+          apply le_antisymm (krank_mono_label hH (core_subset hH))
+          show rank C H ≤ rank C (core C H)
+          rw [hrk, ← h]
+          exact krank_mono_label hcH h53a
+        rw [ProfLE, hsH, if_neg hcHe, hsK, if_neg hcKe, hrH, hr, profLEb_succ_cons_cons]
+        have hltc := toNat_rank_core_lt hD hH hcHe
+        have hih := ih _ (by omega) (core C K) (core C H) hcK hcH h53a rfl
+        have hpcK := profile_mem_Xi_rank hD hcK
+        have hpcH := profile_mem_Xi_rank hD hcH
+        have hle2 := toNat_rank_mono hD hcH h53a
+        have hih' := (profLE_restrict (d' := r') (by omega) hpcH (Xi_mono hle2 hpcK)).2 hih
+        obtain ⟨x, l, hxl⟩ := List.exists_cons_of_ne_nil
+          (profile_props hD _ (core C K) hcK rfl).2.2
+        rw [ProfLE, hxl] at hih'
+        rw [hxl]
+        simp [hih']
+
 /-- Lemma 5.7: profiles are monotone, `H ⊆ K ⇒ profile(K) ⪯ profile(H)`. -/
 theorem lemma_5_7 {C : LanguageClass X} {D : ℕ} (hD : NBDim C = D) {H K : Set X}
     (hH : H ∈ infClosure C) (hK : K ∈ infClosure C) (hHK : H ⊆ K) :
     ProfLE D (profile C K) (profile C H) := by
-  sorry
+  have hD' : NBDim C ≠ ⊤ := by
+    rw [hD]
+    exact ENat.coe_ne_top D
+  have h := profLE_rank_of_subset hD' _ H K hH hK hHK rfl
+  have hpK := profile_mem_Xi_rank hD' hK
+  have hpH := Xi_mono (toNat_rank_mono hD' hK hHK) (profile_mem_Xi_rank hD' hH)
+  have hle : (rank C K).toNat ≤ D := by
+    have h1 : rank C K ≤ NBDim C := krank_le_NBDimK hK
+    rw [hD, ← ENat.coe_toNat (rank_ne_top hD' hK)] at h1
+    exact_mod_cast h1
+  exact (profLE_restrict hle hpK hpH).2 h
 
 /-- Lemma 5.8: nested sets with equal profiles have equal iterated cores. -/
 theorem lemma_5_8 {C : LanguageClass X} (hD : NBDim C ≠ ⊤) {H K : Set X}
@@ -538,6 +742,102 @@ theorem lemma_5_10 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h : 
   rw [this]
   exact sInter_mem_infClosure' hF hFne hinf
 
+/-- `h = h_fin(C)` is at least one. -/
+theorem one_le_of_hfin_eq {C : LanguageClass X} {h : ℕ} (hh : hfin C = h) : 1 ≤ h := by
+  have : (1 : ℕ∞) ≤ hfin C := le_iInf₂ fun h' hP => by exact_mod_cast hP.1
+  rw [hh] at this
+  exact_mod_cast this
+
+/-- Every robust closure is in `C∞∩`, empty, or the whole space. -/
+theorem robustClosure_mem {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h : ℕ}
+    (hc : HasClosureDimension C c) (hfin0 : (⋂₀ C).Finite) (hh : hfin C = h)
+    (Sh : Finset X) (t : ℕ) :
+    robustClosure C c h Sh t ∈ infClosure C ∪ {∅, Set.univ} := by
+  classical
+  by_cases hA : Sh.card ≤ c + h * t
+  · refine Or.inr (Or.inl ?_)
+    unfold robustClosure
+    rw [if_pos hA]
+  · by_cases hR : (robustFamily C Sh t).Nonempty
+    · exact Or.inl (lemma_5_10 hne hU hc hfin0 hh (not_le.1 hA) hR)
+    · refine Or.inr (Or.inr ?_)
+      unfold robustClosure
+      rw [if_neg hA, if_neg hR]
+      rfl
+
+/-- The proof of Lemma 5.11 for supports `Ŝ, Ŝ'` with `|Ŝ ∖ Ŝ'| ≤ 1`. -/
+theorem robustClosure_succ_subset [DecidableEq X] {C : LanguageClass X} {c h : ℕ} (h1 : 1 ≤ h)
+    {Sh Sh' : Finset X} (hd : (Sh \ Sh').card ≤ 1) (t : ℕ) :
+    robustClosure C c h Sh (t + 1) ⊆ robustClosure C c h Sh' t := by
+  have hcard : Sh.card ≤ Sh'.card + 1 := by
+    have := Finset.card_le_card_sdiff_add_card (s := Sh) (t := Sh')
+    omega
+  unfold robustClosure
+  by_cases hA : Sh.card ≤ c + h * (t + 1)
+  · rw [if_pos hA]
+    exact Set.empty_subset _
+  rw [if_neg hA]
+  have hB : ¬ Sh'.card ≤ c + h * t := by
+    intro hB
+    apply hA
+    rw [Nat.mul_succ]
+    omega
+  rw [if_neg hB]
+  by_cases hR' : (robustFamily C Sh' t).Nonempty
+  swap
+  · rw [if_neg hR']
+    exact Set.subset_univ _
+  rw [if_pos hR']
+  have hht : t + 1 ≤ h * (t + 1) := Nat.le_mul_of_pos_left _ h1
+  have hpick : ∀ T' ∈ robustFamily C Sh' t, ∃ T ∈ robustFamily C Sh (t + 1), T ⊆ T' := by
+    rintro T' ⟨hT'S, hT'c, L, hL, hT'L⟩
+    have hsd : Sh \ T' ⊆ (Sh \ Sh') ∪ (Sh' \ T') := by
+      intro x hx
+      rw [Finset.mem_sdiff] at hx
+      rw [Finset.mem_union, Finset.mem_sdiff, Finset.mem_sdiff]
+      by_cases hxS' : x ∈ Sh'
+      · exact Or.inr ⟨hxS', hx.2⟩
+      · exact Or.inl ⟨hx.1, hxS'⟩
+    have h2 : (Sh' \ T').card = t := by
+      rw [Finset.card_sdiff_of_subset hT'S]
+      omega
+    have h3 : (Sh \ T').card ≤ t + 1 :=
+      (Finset.card_le_card hsd).trans ((Finset.card_union_le _ _).trans (by omega))
+    have h4 := Finset.card_sdiff_add_card_inter Sh T'
+    obtain ⟨T, hTI, hTc⟩ := Finset.exists_subset_card_eq
+      (show Sh.card - (t + 1) ≤ (Sh ∩ T').card by omega)
+    refine ⟨T, ⟨hTI.trans Finset.inter_subset_left, by omega, L, hL, ?_⟩,
+      hTI.trans Finset.inter_subset_right⟩
+    exact (Finset.coe_subset.2 (hTI.trans Finset.inter_subset_right)).trans hT'L
+  obtain ⟨T0', hT0'⟩ := hR'
+  obtain ⟨T0, hT0, -⟩ := hpick T0' hT0'
+  rw [if_pos ⟨T0, hT0⟩]
+  refine Set.subset_iInter₂ fun T' hT' => ?_
+  obtain ⟨T, hT, hTT'⟩ := hpick T' hT'
+  exact (Set.biInter_subset_of_mem hT).trans (commonCore_anti hTT')
+
+/-- Robust closures are nested in `t` (Lemma 5.11 with `S' = S`). -/
+theorem robustClosure_anti {C : LanguageClass X} {c h : ℕ} (h1 : 1 ≤ h) (Sh : Finset X)
+    {t t' : ℕ} (htt : t ≤ t') :
+    robustClosure C c h Sh t' ⊆ robustClosure C c h Sh t := by
+  classical
+  induction t', htt using Nat.le_induction with
+  | base => exact le_rfl
+  | succ t' _ ih => exact (robustClosure_succ_subset h1 (by simp) t').trans ih
+
+/-- Neighbouring datasets have `|Ŝ ∖ Ŝ'| ≤ 1`. -/
+theorem neighbors_sdiff_card [DecidableEq X] {n : ℕ} {S S' : Fin n → X}
+    (hSS : Privacy.Neighbors S S') : (sequenceSample S \ sequenceSample S').card ≤ 1 := by
+  obtain ⟨j, hj⟩ := hSS
+  refine (Finset.card_le_card (t := {S j}) ?_).trans (by simp)
+  intro x hx
+  rw [Finset.mem_sdiff, mem_sequenceSample_iff, mem_sequenceSample_iff] at hx
+  obtain ⟨⟨i, rfl⟩, hn⟩ := hx
+  by_cases hij : i = j
+  · subst hij
+    simp
+  · exact absurd ⟨i, (hj i hij).symm⟩ hn
+
 /-- Lemma 5.11: for datasets differing in at most one entry,
 `Q_{t+1}(S) ⊆ Q_t(S')` whenever `t + 1 < N(C, m)`. With `S' = S` this is
 nestedness; exchanging `S, S'` gives the second interlacing inclusion. -/
@@ -547,7 +847,8 @@ theorem lemma_5_11 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h : 
     (ht : t + 1 < robustLength c h m) :
     robustClosure C c h (sequenceSample S) (t + 1) ⊆
       robustClosure C c h (sequenceSample S') t := by
-  sorry
+  classical
+  exact robustClosure_succ_subset (one_le_of_hfin_eq hh) (neighbors_sdiff_card hSS) t
 
 /-- Section 5.3 (p. 16): `|Ξ| = 2^{NBDim(C)} + 1`. -/
 theorem XiAug_ncard (D : ℕ) : (XiAug D).Finite ∧ (XiAug D).ncard = 2 ^ D + 1 := by
@@ -558,6 +859,23 @@ theorem XiAug_ncard (D : ℕ) : (XiAug D).Finite ∧ (XiAug D).ncard = 2 ^ D + 1
   refine ⟨hf.union (Set.finite_singleton _), ?_⟩
   rw [XiAug, Set.union_singleton, Set.ncard_insert_of_notMem hnot hf, hc]
 
+/-- Barred profiles lie in `Ξ = Ξ_D ∪ {(D + 1)}`. -/
+theorem augProfile_mem {C : LanguageClass X} {D : ℕ} (hD : NBDim C = D) (K : Set X) :
+    augProfile C D K ∈ XiAug D := by
+  unfold augProfile
+  split_ifs with h1 h2
+  · exact Or.inl (profile_mem_Xi hD h1).1
+  · exact Or.inr rfl
+  · exact Or.inl ⟨List.Pairwise.nil, by simp⟩
+
+/-- `Ξ ⊆ Ξ_{D+1}`. -/
+theorem XiAug_subset (D : ℕ) : XiAug D ⊆ Xi (D + 1) := by
+  rintro σ (h | h)
+  · exact Xi_mono (Nat.le_succ D) h
+  · rw [Set.mem_singleton_iff] at h
+    subst h
+    exact ⟨List.pairwise_singleton _ _, by simp⟩
+
 /-- Lemma 5.12: the barred profile is monotone on `C∞∩ ∪ {∅, X}` for the order
 `⪯_{NBDim(C)+1}`, and equal barred profiles of nested sets give equal barred
 iterated cores. -/
@@ -567,7 +885,62 @@ theorem lemma_5_12 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {D : �
     (hHK : H ⊆ K) :
     ProfLE (D + 1) (augProfile C D K) (augProfile C D H) ∧
       (augProfile C D H = augProfile C D K → augCore C H = augCore C K) := by
-  sorry
+  classical
+  have hD' : NBDim C ≠ ⊤ := by
+    rw [hD]
+    exact ENat.coe_ne_top D
+  obtain ⟨L, hL⟩ := hne
+  have huniv : (Set.univ : Set X).Infinite := (hU L hL).mono (Set.subset_univ _)
+  have hne0 : (∅ : Set X) ≠ Set.univ := fun h => huniv (h ▸ Set.finite_empty)
+  have hnot0 : (∅ : Set X) ∉ infClosure C := fun h => infinite_of_mem_infClosure h Set.finite_empty
+  have hord := profLE_total_order (D + 1)
+  have hmemA : ∀ K, augProfile C D K ∈ Xi (D + 1) := fun K => XiAug_subset D (augProfile_mem hD K)
+  have haug0 : augProfile C D ∅ = [] := by
+    unfold augProfile
+    rw [if_neg hnot0, if_neg hne0]
+  have hcore : ∀ K, K ∉ infClosure C → augCore C K = Set.univ := fun K hK => by
+    unfold augCore
+    rw [if_neg hK]
+  by_cases hHi : H ∈ infClosure C <;> by_cases hKi : K ∈ infClosure C
+  · have e1 : augProfile C D H = profile C H := by unfold augProfile; rw [if_pos hHi]
+    have e2 : augProfile C D K = profile C K := by unfold augProfile; rw [if_pos hKi]
+    rw [e1, e2]
+    refine ⟨(profLE_restrict (Nat.le_succ D) (profile_mem_Xi hD hKi).1 (profile_mem_Xi hD hHi).1).2
+      (lemma_5_7 hD hHi hKi hHK), fun heq => ?_⟩
+    unfold augCore
+    rw [if_pos hHi, if_pos hKi]
+    exact lemma_5_8 hD' hHi hKi hHK heq
+  · have hKu : K = Set.univ := by
+      rcases hK with h | h | h
+      · exact absurd h hKi
+      · subst h
+        exact absurd (Set.subset_empty_iff.1 hHK ▸ hHi) hnot0
+      · exact h
+    have e1 : augProfile C D H = profile C H := by unfold augProfile; rw [if_pos hHi]
+    have e2 : augProfile C D K = [D + 1] := by unfold augProfile; rw [if_neg hKi, if_pos hKu]
+    rw [e1, e2]
+    refine ⟨profLEb_succ_cons_left (profile_mem_Xi hD hHi).1, fun heq => ?_⟩
+    exact absurd (heq ▸ (profile_mem_Xi hD hHi).1) (head_ne_of_mem_Xi · rfl)
+  · have hH0 : H = ∅ := by
+      rcases hH with h | h | h
+      · exact absurd h hHi
+      · exact h
+      · subst h
+        exact absurd (Set.univ_subset_iff.1 hHK ▸ hKi) hHi
+    subst hH0
+    rw [haug0]
+    refine ⟨hord.2.2.2.2 _ (hmemA K), fun heq => ?_⟩
+    have e2 : augProfile C D K = profile C K := by unfold augProfile; rw [if_pos hKi]
+    exact absurd (heq.trans e2).symm (profile_mem_Xi hD hKi).2
+  · refine ⟨?_, fun _ => by rw [hcore H hHi, hcore K hKi]⟩
+    rcases hH with h | h | h
+    · exact absurd h hHi
+    · rw [h, haug0]
+      exact hord.2.2.2.2 _ (hmemA K)
+    · rw [Set.mem_singleton_iff] at h
+      subst h
+      rw [Set.univ_subset_iff.1 hHK]
+      exact hord.1 _ (hmemA _)
 
 /-- Fact 5.14: `γ_S(σ)` is the barred iterated core of every robust closure in
 the `σ`-block. -/
@@ -577,7 +950,16 @@ theorem fact_5_14 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h D :
     (ht : t < robustLength c h m)
     (hσ : augProfile C D (robustClosure C c h (sequenceSample S) t) = σ) :
     blockCore C c h D m S σ = augCore C (robustClosure C c h (sequenceSample S) t) := by
-  sorry
+  have hex : ∃ t, t < robustLength c h m ∧
+      augProfile C D (robustClosure C c h (sequenceSample S) t) = σ := ⟨t, ht, hσ⟩
+  unfold blockCore
+  rw [dif_pos hex]
+  have hmin := Nat.find_min' hex ⟨ht, hσ⟩
+  have hspec := Nat.find_spec hex
+  have hsub := robustClosure_anti (C := C) (c := c) (one_le_of_hfin_eq hh)
+    (sequenceSample S) hmin
+  exact ((lemma_5_12 hne hU hD (robustClosure_mem hne hU hc hfin0 hh _ _)
+    (robustClosure_mem hne hU hc hfin0 hh _ _) hsub).2 (hσ.trans hspec.2.symm)).symm
 
 /-- Lemma 5.15: block lengths have sensitivity at most two, and a block of
 length more than two survives a replacement with the same core. -/
@@ -588,7 +970,103 @@ theorem lemma_5_15 {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h D 
     |(blockLength C c h D m S σ : ℤ) - blockLength C c h D m S' σ| ≤ 2 ∧
       (2 < blockLength C c h D m S σ →
         0 < blockLength C c h D m S' σ ∧ blockCore C c h D m S σ = blockCore C c h D m S' σ) := by
-  sorry
+  classical
+  have h1 := one_le_of_hfin_eq hh
+  have hmem := robustClosure_mem hne hU hc hfin0 hh
+  have hσ' : σ ∈ Xi (D + 1) := XiAug_subset D hσ
+  have hanti := (profLE_total_order (D + 1)).2.1
+  have hmemA : ∀ K, augProfile C D K ∈ Xi (D + 1) := fun K => XiAug_subset D (augProfile_mem hD K)
+  -- the key interlacing fact
+  have key : ∀ S S' : Fin n → X, Privacy.Neighbors S S' → ∀ a s b, a < s → s < b →
+      augProfile C D (robustClosure C c h (sequenceSample S) a) = σ →
+      augProfile C D (robustClosure C c h (sequenceSample S) b) = σ →
+      augProfile C D (robustClosure C c h (sequenceSample S') s) = σ ∧
+        augCore C (robustClosure C c h (sequenceSample S) b) =
+          augCore C (robustClosure C c h (sequenceSample S') s) := by
+    intro S S' hSS a s b has hsb ha hb
+    obtain ⟨s', rfl⟩ : ∃ s', s = s' + 1 := ⟨s - 1, by omega⟩
+    have hS'S : Privacy.Neighbors S' S := by
+      obtain ⟨j, hj⟩ := hSS
+      exact ⟨j, fun i hi => (hj i hi).symm⟩
+    have hK : robustClosure C c h (sequenceSample S') (s' + 1) ⊆
+        robustClosure C c h (sequenceSample S) a :=
+      (robustClosure_succ_subset h1 (neighbors_sdiff_card hS'S) s').trans
+        (robustClosure_anti h1 _ (by omega))
+    have hH : robustClosure C c h (sequenceSample S) b ⊆
+        robustClosure C c h (sequenceSample S') (s' + 1) :=
+      (robustClosure_anti h1 _ (show s' + 1 + 1 ≤ b by omega)).trans
+        (robustClosure_succ_subset h1 (neighbors_sdiff_card hSS) (s' + 1))
+    have e1 := (lemma_5_12 hne hU hD (hmem _ _) (hmem _ _) hK).1
+    have e2 := lemma_5_12 hne hU hD (hmem _ _) (hmem _ _) hH
+    rw [ha] at e1
+    have e21 := e2.1
+    rw [hb] at e21
+    have heq := hanti _ (hmemA _) σ hσ' e21 e1
+    exact ⟨heq, e2.2 (hb.trans heq.symm)⟩
+  -- counting
+  have hcount : ∀ S S' : Fin n → X, Privacy.Neighbors S S' →
+      blockLength C c h D m S σ ≤ blockLength C c h D m S' σ + 2 ∧
+      (2 < blockLength C c h D m S σ → ∃ a s b, a < s ∧ s < b ∧ b < robustLength c h m ∧
+        augProfile C D (robustClosure C c h (sequenceSample S) a) = σ ∧
+        augProfile C D (robustClosure C c h (sequenceSample S) b) = σ) := by
+    intro S S' hSS
+    unfold blockLength
+    set B := (Finset.range (robustLength c h m)).filter fun t =>
+      augProfile C D (robustClosure C c h (sequenceSample S) t) = σ with hB
+    set B' := (Finset.range (robustLength c h m)).filter fun t =>
+      augProfile C D (robustClosure C c h (sequenceSample S') t) = σ with hB'
+    set I := B.filter fun s => ∃ a ∈ B, a < s ∧ ∃ b ∈ B, s < b with hI
+    have hIB' : I ⊆ B' := by
+      intro s hs
+      rw [hI, Finset.mem_filter] at hs
+      obtain ⟨hsB, a, haB, has, b, hbB, hsb⟩ := hs
+      rw [hB, Finset.mem_filter, Finset.mem_range] at haB hbB hsB
+      rw [hB', Finset.mem_filter, Finset.mem_range]
+      exact ⟨hsB.1, (key S S' hSS a s b has hsb haB.2 hbB.2).1⟩
+    have hsplit : B ⊆ I ∪ (B.filter fun s => ∀ a ∈ B, s ≤ a) ∪
+        (B.filter fun s => ∀ b ∈ B, b ≤ s) := by
+      intro s hs
+      by_cases h1 : ∀ a ∈ B, s ≤ a
+      · exact Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_filter.2 ⟨hs, h1⟩))
+      by_cases h2 : ∀ b ∈ B, b ≤ s
+      · exact Finset.mem_union_right _ (Finset.mem_filter.2 ⟨hs, h2⟩)
+      push_neg at h1 h2
+      obtain ⟨a, haB, has⟩ := h1
+      obtain ⟨b, hbB, hsb⟩ := h2
+      exact Finset.mem_union_left _ (Finset.mem_union_left _
+        (Finset.mem_filter.2 ⟨hs, a, haB, has, b, hbB, hsb⟩))
+    have hc1 : (B.filter fun s => ∀ a ∈ B, s ≤ a).card ≤ 1 := by
+      rw [Finset.card_le_one]
+      intro x hx y hy
+      rw [Finset.mem_filter] at hx hy
+      exact le_antisymm (hx.2 y hy.1) (hy.2 x hx.1)
+    have hc2 : (B.filter fun s => ∀ b ∈ B, b ≤ s).card ≤ 1 := by
+      rw [Finset.card_le_one]
+      intro x hx y hy
+      rw [Finset.mem_filter] at hx hy
+      exact le_antisymm (hy.2 x hx.1) (hx.2 y hy.1)
+    have hcB : B.card ≤ I.card + 2 :=
+      (Finset.card_le_card hsplit).trans ((Finset.card_union_le _ _).trans
+        (by have := Finset.card_union_le I (B.filter fun s => ∀ a ∈ B, s ≤ a); omega))
+    refine ⟨hcB.trans (by have := Finset.card_le_card hIB'; omega), fun h2 => ?_⟩
+    obtain ⟨s, hs⟩ : I.Nonempty := Finset.card_pos.1 (by omega)
+    rw [hI, Finset.mem_filter] at hs
+    obtain ⟨-, a, haB, has, b, hbB, hsb⟩ := hs
+    rw [hB, Finset.mem_filter, Finset.mem_range] at haB hbB
+    exact ⟨a, s, b, has, hsb, hbB.1, haB.2, hbB.2⟩
+  have hS'S : Privacy.Neighbors S' S := by
+    obtain ⟨j, hj⟩ := hSS
+    exact ⟨j, fun i hi => (hj i hi).symm⟩
+  have c1 := hcount S S' hSS
+  have c2 := hcount S' S hS'S
+  refine ⟨abs_le.2 ⟨by omega, by omega⟩, fun h2 => ?_⟩
+  obtain ⟨a, s, b, has, hsb, hbN, ha, hb⟩ := c1.2 h2
+  obtain ⟨hs', hcore⟩ := key S S' hSS a s b has hsb ha hb
+  refine ⟨?_, ?_⟩
+  · unfold blockLength
+    exact Finset.card_pos.2 ⟨s, Finset.mem_filter.2 ⟨Finset.mem_range.2 (by omega), hs'⟩⟩
+  · rw [fact_5_14 hne hU hc hfin0 hh hD m S σ hbN hb,
+      fact_5_14 hne hU hc hfin0 hh hD m S' σ (by omega) hs', hcore]
 
 /-- Section 5 (p. 11), the case `CDim(C) = -1`: the constant algorithm
 followed by Theorem 5.17's input exclusion is a `(0, δ)`-private uniform
