@@ -461,14 +461,16 @@ theorem poAtMost_quotient {σ : Type*} {s : ℕ} {L : Set (List σ)}
       (∃ S ∈ M.accept, S ∈ List.foldl M.stepSet M.start (p ++ w))
     rw [List.foldl_append]
 
-/-- Appendix E.1 (p. 20), LTT languages: the quotient of a profile language
-by `p` is a finite union of profile languages of size less than twice the
-original, together with strings shorter than the original size. -/
-theorem lttProfile_quotient {σ : Type*} (P : LTT.Profile σ) (p : List σ) :
+/-- Appendix E.1 (p. 20), LTT languages, over a finite alphabet (as in the
+paper): the quotient of a profile language by `p` is a finite union of
+profile languages of size less than twice the original, together with
+strings shorter than the original size. Over an infinite alphabet the
+statement fails (`Proofs.lttProfile_quotient_false`, `σ = ℕ`). -/
+theorem lttProfile_quotient {σ : Type*} [Fintype σ] (P : LTT.Profile σ) (p : List σ) :
     ∃ Qs : List (LTT.Profile σ), (∀ Q ∈ Qs, Q.size < 2 * P.size) ∧
       ∃ E : Set (List σ), (∀ w ∈ E, w.length < P.size) ∧
-        quotient P.language p = {w | ∃ Q ∈ Qs, w ∈ Q.language} ∪ E := by
-  sorry
+        quotient P.language p = {w | ∃ Q ∈ Qs, w ∈ Q.language} ∪ E :=
+  Proofs.lttProfile_quotient_of_fintype P p
 
 /-- Corollary 9 (p. 21), the reduction: prefixing every language with `p`
 turns `m`-generatability into `m`-prompted uniform generatability for the

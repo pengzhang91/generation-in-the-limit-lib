@@ -1,17 +1,18 @@
 import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.LTTQuotient
 
 /-!
-# Paper 47 proofs: the frozen `lttProfile_quotient` fails over an infinite alphabet
+# Paper 47 proofs: Appendix E.1's LTT quotient fails over an infinite alphabet
 
-Blueprint id QC1 (added in step 3). The frozen supporting statement
-`Results.lttProfile_quotient` quantifies over every alphabet type `σ`. Over
-`σ = ℕ` it is false: for `P = (ε, ε, {(01, = 0)})` and `p = 0` the quotient
+Blueprint id QC1 (added in step 3). The supporting statement
+`Results.lttProfile_quotient` was first frozen for every alphabet type `σ`;
+it now assumes `[Fintype σ]`, as the paper does, because over `σ = ℕ` it is
+false: for `P = (ε, ε, {(01, = 0)})` and `p = 0` the quotient
 `P^p` is "no factor `01` and no leading `1`". Any finite list of profiles
 mentions finitely many letters; for a letter `a` outside them the words
 `a 1 a¹⁴` (in `P^p`, too long for the exceptional set) and `1 a a¹⁴` (not in
-`P^p`) satisfy the same profiles. Over a finite alphabet the statement is
-plausible (one profile per prefix of length `|P| - 1`); Corollary 8 uses the
-local version `exists_quotient_profile` instead.
+`P^p`) satisfy the same profiles. Over a finite alphabet it holds (one
+profile per prefix of length `|P| - 1`, `lttProfile_quotient_of_fintype`);
+Corollary 8 uses the local version `exists_quotient_profile`.
 -/
 
 namespace GenLimit.SampleComplexityNPF.Proofs
@@ -181,7 +182,8 @@ theorem lttProfile_quotient_counterexample :
     rw [no01_size] at this
     simp [w] at this
 
-/-- QC2: the literal statement of `Results.lttProfile_quotient` at `σ = ℕ` is false. -/
+/-- QC2: the statement of `Results.lttProfile_quotient` without `[Fintype σ]` is false at
+`σ = ℕ`. -/
 theorem lttProfile_quotient_false :
     ¬ ∀ (P : Profile ℕ) (p : List ℕ), ∃ Qs : List (Profile ℕ), (∀ Q ∈ Qs, Q.size < 2 * P.size) ∧
       ∃ E : Set (List ℕ), (∀ w ∈ E, w.length < P.size) ∧

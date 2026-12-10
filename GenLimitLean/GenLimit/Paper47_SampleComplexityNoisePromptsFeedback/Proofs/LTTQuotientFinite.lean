@@ -4,10 +4,10 @@ import GenLimit.Paper47_SampleComplexityNoisePromptsFeedback.Proofs.LTTQuotient
 # Paper 47 proofs: Appendix E.1's LTT quotient over a finite alphabet
 
 Blueprint id QF (added after step 3). The frozen supporting statement
-`Results.lttProfile_quotient` is stated for an arbitrary alphabet and is
-refuted at `σ = ℕ` by `lttProfile_quotient_false`. The paper (p. 20,
-"LTT languages") works over a finite alphabet `Σ`; this file proves that
-form, `lttProfile_quotient_of_fintype`, following the paper's proof.
+`Results.lttProfile_quotient` assumes a finite alphabet `Σ`, as the paper
+does (p. 20, "LTT languages"); over an infinite alphabet the statement is
+refuted at `σ = ℕ` by `lttProfile_quotient_false`. This file proves it,
+`lttProfile_quotient_of_fintype`, following the paper's proof.
 
 Write `λ` for the longest rule word (`1` if there is none), `Pr` for the
 front, `Su` for the back, and `Pr'` for the part of `Pr` beyond `p`.
@@ -298,10 +298,9 @@ theorem mem_e1Profile {P : Profile σ} {p x : List σ} (hx : p ++ x ∈ P.langua
 /-- Appendix E.1 (p. 20), LTT languages, over a finite alphabet (as in the
 paper): the quotient of a profile language by `p` is a finite union of
 profile languages of size less than twice the original, together with
-strings shorter than the original size. This is the frozen
-`Results.lttProfile_quotient` with `[Fintype σ]` added; over an arbitrary
-alphabet that statement is refuted by `lttProfile_quotient_false`
-(`σ = ℕ`). -/
+strings shorter than the original size. This is the statement of
+`Results.lttProfile_quotient`; without `[Fintype σ]` it is refuted by
+`lttProfile_quotient_false` (`σ = ℕ`). -/
 theorem lttProfile_quotient_of_fintype {σ : Type*} [Fintype σ] (P : LTT.Profile σ)
     (p : List σ) :
     ∃ Qs : List (LTT.Profile σ), (∀ Q ∈ Qs, Q.size < 2 * P.size) ∧
