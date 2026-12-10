@@ -206,7 +206,7 @@
       ],
       "source_assessment": {
         "status": "no-known-issue",
-        "notes": ""
+        "notes": "Audit probe: Probes.zero_level_strictly_stronger (Lean's k = 0 is strictly stronger than the paper's smallest level k = 1; harmless, since k = 0 occurs only inside ∀ k, ¬ …)."
       },
       "result_kinds": [
         "definition",
@@ -1237,8 +1237,8 @@
         }
       ],
       "source_assessment": {
-        "status": "no-known-issue",
-        "notes": "The universe is countably infinite (p. 4). The generator does not depend on C (p. 7); for a per-collection statement this is the case C = all infinite languages."
+        "status": "accepted-with-qualification",
+        "notes": "The universe is countably infinite (p. 4). The generator does not depend on C (p. 7); for a per-collection statement this is the case C = all infinite languages. Printed slip (audit, 10 December 2026): the descent generator of p. 6 outputs d_m − d_{m−1} − 1, which is 0 when two descents are consecutive, and 0 ∉ ℕ₊, so G is not literally a map U⋆ → U. Harmless: any fixed string will do, and such times do not occur on the adversary's enumeration. Lean outputs d − d′ − 2 over ℕ ∋ 0. Audit probe: Probes.empty_universe, Probes.uus_empty_of_finite (why [Infinite α] is needed)."
       },
       "result_kinds": [
         "generatability",
@@ -1550,7 +1550,7 @@
       ],
       "source_assessment": {
         "status": "no-known-issue",
-        "notes": "The sentence before the theorem calls 1-generation the strongest possible statement; that is an informal remark (0 examples is not a paper notion) and has no card."
+        "notes": "The sentence before the theorem calls 1-generation the strongest possible statement; that is an informal remark (0 examples is not a paper notion) and has no card. Audit probe: Probes.theorem_3_4_needs_uus (the statement is false without UUS C: {{0}} is neutrally generatable vacuously but not actively generatable)."
       },
       "result_kinds": [
         "inclusion"
@@ -2140,7 +2140,7 @@
       ],
       "source_assessment": {
         "status": "no-known-issue",
-        "notes": ""
+        "notes": "Audit probe: Probes.eq9_needs_card (the k-set premise of Equation (9) cannot be dropped on Finset ℕ)."
       },
       "result_kinds": [
         "separation",
@@ -2440,8 +2440,8 @@
         }
       ],
       "source_assessment": {
-        "status": "no-known-issue",
-        "notes": "The step-2 pre-audit notes that the lower bound holds for every ordering, not only the natural order; the paper does not claim this and Lean does not state it."
+        "status": "accepted-with-qualification",
+        "notes": "The step-2 pre-audit notes that the lower bound holds for every ordering, not only the natural order; the paper does not claim this and Lean does not state it. Printed slip (audit, 10 December 2026): the proof cites [KM24] for 'adversarially generatable in the limit', but the theorem claims generation without repetition, which needs Theorem 3.9 (or a no-repetition result such as [CP25a]). Lean uses P04's no-repetition theorem. No printed statement is false."
       },
       "result_kinds": [
         "separation"
@@ -2805,8 +2805,8 @@
         }
       ],
       "source_assessment": {
-        "status": "no-known-issue",
-        "notes": ""
+        "status": "accepted-with-qualification",
+        "notes": "Printed slip (audit, 10 December 2026): the same generator as Theorem 3.1 can output 0 ∉ ℕ₊ (p. 34); harmless, and Lean's construction avoids it."
       },
       "result_kinds": [
         "sufficient-condition"
@@ -3159,7 +3159,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "The paper's restatement asks Γ to be injective on all |D|-subsets of M, slightly more than Theorem I of ER50 (where only colours of sets of the form X_D are compared). It is still true after thinning M (step-2 pre-audit)."
+        "notes": "The paper's restatement asks Γ to be injective on all |D|-subsets of M, slightly more than Theorem I of ER50 (where only colours of sets of the form X_D are compared). It is still true after thinning M (step-2 pre-audit). Non-vacuity probes (audit): Probes.erdosRado_implies_twoColourRamsey (ErdosRado1950 implies the two-colour infinite Ramsey theorem), Probes.parity_not_canonical (IsCanonicalOn is a real restriction), Probes.isCanonicalOn_mono, and Probes.erdosRado_one (the m = 1 case is proved)."
       },
       "result_kinds": [
         "combinatorial-lemma",
@@ -3229,8 +3229,8 @@
         }
       ],
       "source_assessment": {
-        "status": "no-known-issue",
-        "notes": ""
+        "status": "accepted-with-qualification",
+        "notes": "Printed omission (audit, 10 December 2026): the proof applies Theorem B.8 (which needs m ≥ 1) to every template, including templates with no variable (s(π) = 0); their colourings are trivially constant. Not used by the Lean proof (Probes.isCanonicalOn_mono records the subset step)."
       },
       "result_kinds": [
         "proof-step"
@@ -3287,8 +3287,8 @@
         }
       ],
       "source_assessment": {
-        "status": "no-known-issue",
-        "notes": ""
+        "status": "accepted-with-qualification",
+        "notes": "Printed slip (audit, 10 December 2026): 's ≤ k' (p. 31) should read 's ≤ r = k − 1'; at s = k the exponent k − s − 1 is negative and the bound O(N^{k−s−1}) is meaningless. A tuple in [N]^r and a template have at most r distinct entries, so the bound is right. 'O(sN^{k−1}) = O(N^{k−1})' should read 'a sum of r terms O(N^{k−1})'."
       },
       "result_kinds": [
         "proof-step"
@@ -3716,7 +3716,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "Stated for the universe ℕ with its natural order, the case the proof uses."
+        "notes": "Stated for the universe ℕ with its natural order, the case the proof uses. Printed gap (audit, 10 December 2026): 'by induction, every element of P_i is larger than s_{i−1}' (pp. 36–37) is true but not argued: min P_i = y_{2^c} with c ≥ s_{i−1}, and the rank of s_{i−1} in K ⊆ ℕ₊ is at most s_{i−1} < 2^c. Audit probe: Probes.constant_output_density_zero (the density-1 condition is not automatic)."
       },
       "result_kinds": [
         "generatability",
@@ -3783,7 +3783,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "Stated on ℕ with the natural order; 'k-generatable with lower density' is the evident reading (correct from time k and density along the same enumeration), since the paper prints no definition."
+        "notes": "Stated on ℕ with the natural order; 'k-generatable with lower density' is the evident reading (correct from time k and density along the same enumeration), since the paper prints no definition. Printed gap (audit, 10 December 2026): the same induction step 'every element of P_i is larger than s_{i−1}' as in Theorem D.2 is not argued."
       },
       "result_kinds": [
         "generatability",

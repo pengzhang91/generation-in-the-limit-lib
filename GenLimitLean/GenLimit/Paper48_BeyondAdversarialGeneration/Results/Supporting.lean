@@ -24,8 +24,8 @@ arXiv:2612.00881v1.
   ([EH58, Theorem 10]) and Lemma 3.3 itself, all proved (from
   `Support.InfiniteRamsey` and `Support.FreeSets`); and the Erdős–Rado
   canonical Ramsey theorem (B.8), a cited result that is not proved here: it
-  is the named proposition `ErdosRado1950`, taken as a hypothesis by
-  Lemma B.6 and Theorem B.1 only.
+  is the named proposition `ErdosRado1950`, the statement of the cited
+  Theorem B.8. No theorem takes it as a hypothesis.
 * Proof-level claims with a self-contained statement: the diagonal
   property (1) of Theorem 3.2, Lemma 3.10, Equations (8) and (9) of
   Theorem 4.1.
@@ -249,8 +249,9 @@ theorem lemma_3_3 (X : Set ℕ) (hX : X.Infinite) {ι : Type u} [Finite ι] (r :
 
 -- Theorem B.8 (the Erdős–Rado canonical Ramsey theorem, [ER50, Theorem I]) is
 -- a cited result that is not proved here. It is the named proposition
--- `ErdosRado1950` (in `Examples`, next to `IsCanonicalOn`), and only Lemma B.6
--- and Theorem B.1 below take it as a hypothesis.
+-- `ErdosRado1950` (in `Examples`, next to `IsCanonicalOn`), the statement of
+-- the cited Theorem B.8. No theorem takes it as a hypothesis: Lemma B.6 and
+-- Theorem B.1 below are proved without it.
 
 /-! ## Proof-level claims of Sections 3 and 4 -/
 

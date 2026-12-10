@@ -2,7 +2,7 @@
 
 Debmalya Panigrahi, Fan Wei and Ian Zhang. [arXiv:2612.00881v1](https://arxiv.org/abs/2612.00881v1) (1 December 2026, cs.DS). The library registers this paper as P48 [PWZ 26b]. It introduces two models of language generation in the limit besides the adversarial one: in **active** generation the enumeration of the target is chosen in favour of the generator, and in **neutral** generation it is induced by a fixed global ordering of the universe. It proves the hierarchy `Adv_NR = Adv_R ⊊ Neu_NR ⊊ Neu_R ⊊ Act_NR ⊊ Act_R = All`, with and without repeated outputs, and strict active and neutral `k`-generation hierarchies.
 
-Every numbered theorem, corollary and definition is proved, and so are Lemmas 3.3, 3.10 and B.4–B.6. Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` ([`Audit.lean`](../GenLimit/Paper48_BeyondAdversarialGeneration/Audit.lean)). Two cited theorems are proved in the library rather than assumed: the infinite hypergraph Ramsey theorem (Theorem B.3) and the Erdős–Hajnal free-set theorem. The third, the Erdős–Rado canonical Ramsey theorem (Theorem B.8), is not proved; it is the proposition `ErdosRado1950`, and no Lean result uses it: Lemma B.6 and Theorem B.1 are proved without it (`Proofs.lemma_B_6_core`), and their statements take no hypothesis for it. No printed statement is false.
+Every numbered theorem, corollary and definition is formalized and proved, except the cited Theorem B.8 (stated as a proposition, not proved) and the proof-internal Claim B.7 and Lemmas B.9–B.11 (proof steps, not stated as theorems); Lemmas 3.3, 3.10 and B.4–B.6 are proved too. Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` ([`Audit.lean`](../GenLimit/Paper48_BeyondAdversarialGeneration/Audit.lean)). Two cited theorems are proved in the library rather than assumed: the infinite hypergraph Ramsey theorem (Theorem B.3) and the Erdős–Hajnal free-set theorem. The third, the Erdős–Rado canonical Ramsey theorem (Theorem B.8), is not proved; it is the proposition `ErdosRado1950`, and no Lean result uses it: Lemma B.6 and Theorem B.1 are proved without it (`Proofs.lemma_B_6_core`), and their statements take no hypothesis for it. No printed statement is false.
 
 From GenLimitLean, build this development with
 
@@ -102,7 +102,7 @@ The user accepted the four recommended answers of the step-2 review. The stateme
 3. **Erdős–Rado (Theorem B.8) is the named proposition `ErdosRado1950`** (in `Examples.lean`, next to `IsCanonicalOn`), with the source in its docstring. At Level 1, `lemma_B_6` and `theorem_B_1` took it as their first argument `hER`.
    - After the decision, step 3 proved Lemma B.6 **without** it: `Proofs.lemma_B_6_core : ∀ k ≥ 2, ¬ ActivelyKGeneratable .R (k - 1) (sumClass k)` uses one finite-colour infinite Ramsey theorem, Lemma 3.3 and the counting of Lemma B.10 (see Proof files). `lemma_B_6` and `theorem_B_1` are proved through it.
    - **The user approved dropping the unused hypothesis `hER : ErdosRado1950` (10 December 2026)**, so `lemma_B_6` and `theorem_B_1` now state the printed results with no cited hypothesis. The card of Theorem B.8 itself has none coverage: the cited general theorem is not proved.
-   - `lemma_B_6_core` is linked with the role `formalizes`: it states the printed lemma exactly. It is stronger than the frozen `lemma_B_6`, which is linked as `formalizes-weaker-result`, but not stronger than the paper.
+   - `lemma_B_6_core` and `lemma_B_6` are both linked with the role `formalizes`; they have the same statement, which is the printed lemma.
 4. **The strictness conjunct `Act_NR ≠ Act_R` of `theorem_1_1`** reads `∃ C, UUS C ∧ ActivelyGeneratable .R C ∧ ¬ ActivelyGeneratable .NR C`, so that each strictness conjunct carries both sides.
 
 No other statement in `Results/`, `Definitions.lean`, `Examples.lean` or `Bridges.lean` changed in steps 2–4.
@@ -171,9 +171,18 @@ The surjection `ℕ → List α` of Theorem 3.9 was already Mathlib's `exists_su
 - `{ℕ}` is neutrally and actively 0-generatable without repetition and adversarially generatable with repetition; a constant family is actively 0-identifiable;
 - the lower bound of Theorem 5.1 at `k = 2`.
 
+Adopted from the independent audit (10 December 2026):
+
+- `zero_level_strictly_stronger` (with `parityClass`, `parityClass_uus`, `parityClass_one_NR`, `parityClass_not_zero_R`): Lean's `k = 0` is strictly stronger than the paper's smallest level `k = 1`; this is harmless, since `k = 0` occurs only inside `∀ k, ¬ …`;
+- `theorem_3_4_needs_uus` (with `finiteClass_neutral`, `finiteClass_not_active`, `no_enumeration_of_finite`): Theorem 3.4 is false without `UUS C`;
+- `empty_universe` and `uus_empty_of_finite`: why `[Infinite α]` is needed;
+- `eq9_needs_card`: the `k`-set premise of equation (9) cannot be dropped on `Finset ℕ`;
+- `parity_not_canonical`, `isCanonicalOn_mono`, `erdosRado_implies_twoColourRamsey`, `erdosRado_one`: `ErdosRado1950` is not vacuous, `IsCanonicalOn` is a real restriction, and the `m = 1` case holds;
+- `constant_output_density_zero`: the density-1 condition of Definition D.1 is not automatic.
+
 ## Printed errors and qualifications
 
-No printed statement is false; the step-1 table and the step-2 pre-audit found no printed error. The following are qualifications of the printed text, recorded on the cards:
+No printed statement is false. The following are qualifications and slips of the printed text (items 1–7 from the step-1 table and the step-2 pre-audit, items 8–12 from the independent audit), recorded on the cards:
 
 1. **The neutral classes depend on the ordering.** Theorem 1.1 writes `Neu_NR` and `Neu_R` as plain classes, but the ordering is part of a collection (p. 5). Lean reads the inclusions for every ordering and states each separation for the ordering the paper's proof uses (see Conventions).
 2. **Definition 2.3 does not say that the ordering has type ω**, which the induced enumeration and Theorem 3.6 need; `GlobalOrder α := α ↪ ℕ` makes it explicit.
@@ -182,6 +191,12 @@ No printed statement is false; the step-1 table and the step-2 pre-audit found n
 5. **Theorem D.3** uses "actively `k`-generatable with lower density 1", which is not printed as a definition; Lean uses correctness from time `k` and density along the same enumeration.
 6. **The empty universe.** Statements that conclude `∃ G` fail for an empty universe; the paper's universe is countably infinite, so Lean adds `[Infinite α]` (Level 1 decision 1).
 7. **Theorem 5.2 holds for every ordering.** The step-2 pre-audit observed that `coSingletonClass` is not neutrally `k`-generatable under any ordering. The paper claims the natural order only, and so does Lean.
+
+8. **Theorem 3.1 and Lemma B.4 (pp. 6, 34): the descent generator can output `0`.** It outputs `d_m − d_{m−1} − 1`, which is `0` for consecutive descents, and `0 ∉ ℕ₊`, so `G` is not literally a map `U⋆ → U`. Harmless: any fixed string will do. Lean outputs `d − d′ − 2` (see below).
+9. **Lemma B.10 (p. 31): "`s ≤ k`" should be "`s ≤ r = k − 1`".** At `s = k` the exponent `k − s − 1` is negative. A tuple in `[N]^r` and a template have at most `r` distinct entries, so the bound is right; "`O(sN^{k−1}) = O(N^{k−1})`" should read "a sum of `r` terms `O(N^{k−1})`".
+10. **Theorem 5.2 (p. 21): the no-repetition claim is not covered by the cited [KM24].** The proof says the class is countable, "so it is adversarially generatable in the limit"; the theorem claims generation without repetition, which needs Theorem 3.9 (or [CP25a]). Lean uses P04's no-repetition theorem (`countable_adversariallyGeneratable_NR`).
+11. **Lemma B.9 (p. 30)** applies Theorem B.8 (which needs `m ≥ 1`) to every template, including templates with no variable (`s(π) = 0`); their colourings are trivially constant. A minor omission.
+12. **Theorems D.2 and D.3 (pp. 36–37): "by induction, every element of `P_i` is larger than `s_{i−1}`"** is true but not argued: `min P_i = y_{2^c}` with `c ≥ s_{i−1}`, and the rank of `s_{i−1}` in `K ⊆ ℕ₊` is at most `s_{i−1} < 2^c`.
 
 ### Construction changes recorded for review
 
@@ -201,7 +216,7 @@ The statements are unchanged; these are differences between the Lean constructio
 | Erdős–Hajnal free-set theorem (Paul Erdős and András Hajnal 1958, Theorem 10) | proof of Lemma 3.3 | **proved**: `Support.exists_infinite_freeSet`, `erdos_hajnal_free_set` |
 | Erdős–Rado canonical Ramsey theorem (Paul Erdős and Richard Rado 1950, Theorem I) | Theorem B.8, proof of Lemma B.6 | **cited, not proved**: the proposition `ErdosRado1950`, a hypothesis of no Lean result; Lemma B.6 is proved without it |
 | Steve Hanneke, Amin Karbasi, Anay Mehrotra and Grigoris Velegkas [HKMV25] (P10): a union that is not generatable in the limit | Theorem 3.8 | reused from the library (`p10_union_not_adversariallyGeneratable`) |
-| Moses Charikar and Chirag Pabbaraju [CP24] (P04): countable collections without repetition | Theorem 5.2 | reused from the library (`countable_adversariallyGeneratable_NR`) |
+| Moses Charikar and Chirag Pabbaraju [CP24] (P04): countable collections without repetition | used by the Lean proof of Theorem 5.2 (the paper cites [KM24] there; its no-repetition part needs Theorem 3.9 or [CP25a]) | reused from the library (`countable_adversariallyGeneratable_NR`) |
 
 ## Not formalized
 
