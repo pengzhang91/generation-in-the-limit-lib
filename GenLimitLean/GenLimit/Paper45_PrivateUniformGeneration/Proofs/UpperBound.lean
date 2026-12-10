@@ -79,6 +79,47 @@ theorem sum_blockLength (C : LanguageClass X) (c h D m : ℕ) {n : ℕ} (S : Fin
   unfold occurring blockLength
   rw [← Finset.card_eq_sum_card_image, Finset.card_range]
 
+/-- Under the threshold on `m` there is at least one robust closure. -/
+theorem robustLength_pos_of_threshold {c h D : ℕ} (h1 : 1 ≤ h) {ε δ : ℝ} (hε : 0 < ε)
+    (hε1 : ε < 1) {m : ℕ}
+    (hm : (c : ℝ) + 8 * h * (2 ^ D + 1) / ε *
+        max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) ≤ m) :
+    0 < robustLength c h m := by
+  have hh0 : (0 : ℝ) < h := by exact_mod_cast h1
+  have hpos : 0 < 8 * (h : ℝ) * (2 ^ D + 1) / ε *
+      max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) := by
+    refine mul_pos (by positivity) (lt_max_of_lt_left (Real.log_pos ?_))
+    rw [lt_div_iff₀ hε]
+    have : (1 : ℝ) ≤ 2 ^ D := one_le_pow₀ (by norm_num)
+    nlinarith
+  unfold robustLength
+  apply Nat.ceil_pos.2
+  apply div_pos _ hh0
+  linarith
+
+/-- At most `|Ξ| = 2^D + 1` profiles occur. -/
+theorem occurring_card_le {C : LanguageClass X} {c h D : ℕ} (hD : NBDim C = D) (m : ℕ) {n : ℕ}
+    (S : Fin n → X) : ((occurring C c h D m S).card : ℝ) ≤ 2 ^ D + 1 := by
+  have hsub : (↑(occurring C c h D m S) : Set (List ℕ)) ⊆ XiAug D :=
+    fun σ hσ => occurring_subset_XiAug hD m S σ hσ
+  have := Set.ncard_le_ncard hsub (Results.XiAug_ncard D).1
+  rw [Set.ncard_coe_finset, (Results.XiAug_ncard D).2] at this
+  exact_mod_cast this
+
+/-- Profiles that do not occur have block length zero. -/
+theorem blockLength_eq_zero_of_notMem {C : LanguageClass X} {c h D m n : ℕ} {S : Fin n → X}
+    {σ : List ℕ} (hσ : σ ∉ occurring C c h D m S) : blockLength C c h D m S σ = 0 := by
+  unfold blockLength
+  rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  intro t ht heq
+  exact hσ (Finset.mem_image.2 ⟨t, ht, heq⟩)
+
+/-- The normalizer is positive when there is a robust closure. -/
+theorem normalizer_pos {C : LanguageClass X} {c h D m : ℕ} (hN : 0 < robustLength c h m)
+    (ε : ℝ) {n : ℕ} (S : Fin n → X) : 0 < normalizer C c h D m ε S :=
+  Finset.sum_pos (fun _ _ => Real.exp_pos _)
+    ((Finset.nonempty_range_iff.2 hN.ne').image _)
+
 /-- UB4. The normalizer bounds `Z_S ≥ 2M/ε` and `Z_S ≥ M e^{ε/4}/δ` with
 `M = 2^D + 1`, from the threshold on `m`. -/
 theorem normalizer_ge {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h D : ℕ}
@@ -90,7 +131,55 @@ theorem normalizer_ge {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C) {c h
     {n : ℕ} (S : Fin n → X) :
     2 * (2 ^ D + 1) / ε ≤ normalizer C c h D m ε S ∧
       (2 ^ D + 1) * Real.exp (ε / 4) / δ ≤ normalizer C c h D m ε S := by
-  sorry
+  classical
+  have h1 := Results.one_le_of_hfin_eq hh
+  have hh0 : (0 : ℝ) < h := by exact_mod_cast h1
+  have hM0 : (0 : ℝ) < 2 ^ D + 1 := by positivity
+  have hN := robustLength_pos_of_threshold h1 hε hε1 hm
+  have hne' : (occurring C c h D m S).Nonempty :=
+    (Finset.nonempty_range_iff.2 hN.ne').image _
+  obtain ⟨σ, hσP, hσmax⟩ := Finset.exists_max_image (occurring C c h D m S)
+    (blockLength C c h D m S) hne'
+  have hsum := sum_blockLength C c h D m S
+  have hNle : robustLength c h m ≤ (occurring C c h D m S).card * blockLength C c h D m S σ := by
+    rw [← hsum, ← smul_eq_mul]
+    exact Finset.sum_le_card_nsmul _ _ _ hσmax
+  have hNle' : (robustLength c h m : ℝ) ≤ (2 ^ D + 1) * blockLength C c h D m S σ := by
+    have e : (robustLength c h m : ℝ) ≤
+        ((occurring C c h D m S).card : ℝ) * blockLength C c h D m S σ := by exact_mod_cast hNle
+    exact e.trans (mul_le_mul_of_nonneg_right (occurring_card_le hD m S) (Nat.cast_nonneg _))
+  have hceil : ((m : ℝ) - c) / h ≤ robustLength c h m := Nat.le_ceil _
+  rw [div_le_iff₀ hh0] at hceil
+  set Mx := max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) with hMx
+  set lam : ℝ := (blockLength C c h D m S σ : ℝ) with hlam
+  have hA : 8 * h * (2 ^ D + 1) / ε * Mx ≤ (h : ℝ) * ((2 ^ D + 1) * lam) := by
+    have := mul_le_mul_of_nonneg_left hNle' hh0.le
+    nlinarith
+  have hB : 8 * (h : ℝ) * (2 ^ D + 1) * Mx ≤ ε * ((h : ℝ) * ((2 ^ D + 1) * lam)) := by
+    have := mul_le_mul_of_nonneg_left hA hε.le
+    rwa [show ε * (8 * h * (2 ^ D + 1) / ε * Mx) = 8 * (h : ℝ) * (2 ^ D + 1) * Mx by
+      field_simp] at this
+  have hC : Mx ≤ ε * lam / 8 := by
+    have hhM : 0 < (h : ℝ) * (2 ^ D + 1) := by positivity
+    have : (h : ℝ) * (2 ^ D + 1) * (8 * Mx) ≤ (h : ℝ) * (2 ^ D + 1) * (ε * lam) := by
+      nlinarith
+    have := le_of_mul_le_mul_left this hhM
+    linarith
+  have hZ : Real.exp Mx ≤ normalizer C c h D m ε S := by
+    refine (Real.exp_le_exp.2 hC).trans ?_
+    exact Finset.single_le_sum (f := fun τ => Real.exp (ε * blockLength C c h D m S τ / 8))
+      (fun τ _ => (Real.exp_pos _).le) hσP
+  constructor
+  · refine le_trans ?_ hZ
+    rw [← Real.exp_log (show 0 < 2 * (2 ^ D + 1) / ε by positivity)]
+    exact Real.exp_le_exp.2 (le_max_left _ _)
+  · refine le_trans ?_ hZ
+    have e : (2 ^ D + 1) * Real.exp (ε / 4) / δ =
+        Real.exp (Real.log ((2 ^ D + 1) / δ) + ε / 4) := by
+      rw [Real.exp_add, Real.exp_log (by positivity)]
+      ring
+    rw [e]
+    exact Real.exp_le_exp.2 (le_max_right _ _)
 
 /-- UB5. `Z_{S'} ≤ e^{3ε/4} Z_S` for neighbouring datasets. -/
 theorem normalizer_neighbor_le {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
@@ -101,7 +190,78 @@ theorem normalizer_neighbor_le {C : LanguageClass X} (hne : C.Nonempty) (hU : UU
         max (Real.log (2 * (2 ^ D + 1) / ε)) (Real.log ((2 ^ D + 1) / δ) + ε / 4) ≤ m)
     {n : ℕ} {S S' : Fin n → X} (hSS : Privacy.Neighbors S S') :
     normalizer C c h D m ε S' ≤ Real.exp (3 * ε / 4) * normalizer C c h D m ε S := by
-  sorry
+  classical
+  obtain ⟨hZ1, -⟩ := normalizer_ge hne hU hc hfin0 hh hD hε hε1 hδ hδ1 hm S
+  have hZ0 : 0 ≤ normalizer C c h D m ε S := le_trans (by positivity) hZ1
+  have hterm : ∀ σ ∈ occurring C c h D m S',
+      Real.exp (ε * blockLength C c h D m S' σ / 8) ≤
+        Real.exp (ε / 4) * Real.exp (ε * blockLength C c h D m S σ / 8) := by
+    intro σ hσ
+    have hσX := occurring_subset_XiAug hD m S' σ hσ
+    have hb := (Results.lemma_5_15 hne hU hc hfin0 hh hD m hSS hσX).1
+    have hle : blockLength C c h D m S' σ ≤ blockLength C c h D m S σ + 2 := by
+      have := abs_le.1 hb
+      omega
+    have hle' : (blockLength C c h D m S' σ : ℝ) ≤ blockLength C c h D m S σ + 2 := by
+      exact_mod_cast hle
+    rw [← Real.exp_add]
+    apply Real.exp_le_exp.2
+    have := mul_le_mul_of_nonneg_left hle' hε.le
+    linarith
+  have hsum : ∑ σ ∈ occurring C c h D m S', Real.exp (ε * blockLength C c h D m S σ / 8) ≤
+      normalizer C c h D m ε S + (2 ^ D + 1) := by
+    rw [← Finset.sum_inter_add_sum_diff (occurring C c h D m S') (occurring C c h D m S)]
+    have e1 : ∑ σ ∈ occurring C c h D m S' ∩ occurring C c h D m S,
+        Real.exp (ε * blockLength C c h D m S σ / 8) ≤ normalizer C c h D m ε S :=
+      Finset.sum_le_sum_of_subset_of_nonneg Finset.inter_subset_right
+        (fun _ _ _ => (Real.exp_pos _).le)
+    have e2 : ∑ σ ∈ occurring C c h D m S' \ occurring C c h D m S,
+        Real.exp (ε * blockLength C c h D m S σ / 8) ≤ 2 ^ D + 1 := by
+      have : ∀ σ ∈ occurring C c h D m S' \ occurring C c h D m S,
+          Real.exp (ε * blockLength C c h D m S σ / 8) = 1 := by
+        intro σ hσ
+        rw [blockLength_eq_zero_of_notMem (Finset.mem_sdiff.1 hσ).2]
+        simp
+      rw [Finset.sum_congr rfl this, Finset.sum_const, nsmul_eq_mul, mul_one]
+      exact (Nat.cast_le.2 (Finset.card_le_card Finset.sdiff_subset)).trans
+        (occurring_card_le hD m S')
+    linarith
+  have hM : (2 : ℝ) ^ D + 1 ≤ ε / 2 * normalizer C c h D m ε S := by
+    rw [div_le_iff₀ hε] at hZ1
+    linarith
+  have hexp := Real.add_one_le_exp (ε / 2)
+  calc normalizer C c h D m ε S'
+      ≤ ∑ σ ∈ occurring C c h D m S',
+          Real.exp (ε / 4) * Real.exp (ε * blockLength C c h D m S σ / 8) :=
+        Finset.sum_le_sum hterm
+    _ = Real.exp (ε / 4) *
+          ∑ σ ∈ occurring C c h D m S', Real.exp (ε * blockLength C c h D m S σ / 8) :=
+        (Finset.mul_sum _ _ _).symm
+    _ ≤ Real.exp (ε / 4) * (normalizer C c h D m ε S + (2 ^ D + 1)) :=
+        mul_le_mul_of_nonneg_left hsum (Real.exp_pos _).le
+    _ ≤ Real.exp (ε / 4) * (Real.exp (ε / 2) * normalizer C c h D m ε S) := by
+        apply mul_le_mul_of_nonneg_left _ (Real.exp_pos _).le
+        nlinarith
+    _ = Real.exp (3 * ε / 4) * normalizer C c h D m ε S := by
+        rw [← mul_assoc, ← Real.exp_add]
+        ring_nf
+
+open Classical in
+/-- The selection law of a measurable event, as a real sum. -/
+theorem selectionLaw_apply (C : LanguageClass X) (c h D m : ℕ) (ε : ℝ) {n : ℕ}
+    (S : Fin n → X) {E : Set (Set X)} (hE : MeasurableSet E) :
+    selectionLaw C c h D m ε S E = ENNReal.ofReal (∑ σ ∈ occurring C c h D m S,
+      Real.exp (ε * blockLength C c h D m S σ / 8) / normalizer C c h D m ε S *
+        (if blockCore C c h D m S σ ∈ E then 1 else 0)) := by
+  classical
+  simp only [selectionLaw, Measure.coe_finset_sum, Finset.sum_apply, Measure.smul_apply,
+    smul_eq_mul, Measure.dirac_apply' _ hE, Set.indicator_apply, Pi.one_apply]
+  have hZ0 : 0 ≤ normalizer C c h D m ε S :=
+    Finset.sum_nonneg fun _ _ => (Real.exp_pos _).le
+  rw [ENNReal.ofReal_sum_of_nonneg (fun σ _ => mul_nonneg (div_nonneg (Real.exp_pos _).le hZ0)
+    (by split_ifs <;> norm_num))]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  split_ifs <;> simp
 
 /-- UB6. The selection is `(ε, δ)`-private. -/
 theorem selection_private {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
@@ -113,7 +273,107 @@ theorem selection_private {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
     (n : ℕ) :
     Privacy.DifferentiallyPrivate ε (ENNReal.ofReal δ)
       (fun S : Fin n → X => selectionLaw C c h D m ε S) := by
-  sorry
+  classical
+  intro S S' hSS E hE
+  simp only
+  rw [selectionLaw_apply C c h D m ε S hE, selectionLaw_apply C c h D m ε S' hE]
+  have h1 := Results.one_le_of_hfin_eq hh
+  have hN := robustLength_pos_of_threshold h1 hε hε1 hm
+  have hZ := normalizer_pos (C := C) (D := D) hN ε S
+  have hZ' := normalizer_pos (C := C) (D := D) hN ε S'
+  have hZZ := normalizer_neighbor_le hne hU hc hfin0 hh hD hε hε1 hδ hδ1 hm hSS
+  obtain ⟨-, hZ2⟩ := normalizer_ge hne hU hc hfin0 hh hD hε hε1 hδ hδ1 hm S
+  set P := occurring C c h D m S with hP
+  set P' := occurring C c h D m S' with hP'
+  set Z := normalizer C c h D m ε S with hZdef
+  set Z' := normalizer C c h D m ε S' with hZ'def
+  set lam := blockLength C c h D m S with hlam
+  set lam' := blockLength C c h D m S' with hlam'
+  set w : List ℕ → ℝ := fun σ => if blockCore C c h D m S σ ∈ E then 1 else 0 with hw
+  set w' : List ℕ → ℝ := fun σ => if blockCore C c h D m S' σ ∈ E then 1 else 0 with hw'
+  have hw0 : ∀ σ, 0 ≤ w σ ∧ w σ ≤ 1 := fun σ => by
+    simp only [hw]; split_ifs <;> norm_num
+  have hw0' : ∀ σ, 0 ≤ w' σ := fun σ => by
+    simp only [hw']; split_ifs <;> norm_num
+  have hB0 : 0 ≤ ∑ σ ∈ P', Real.exp (ε * lam' σ / 8) / Z' * w' σ :=
+    Finset.sum_nonneg fun σ _ => mul_nonneg (div_nonneg (Real.exp_pos _).le hZ'.le) (hw0' σ)
+  have hgood : ∑ σ ∈ P.filter (fun σ => 2 < lam σ), Real.exp (ε * lam σ / 8) / Z * w σ ≤
+      Real.exp ε * ∑ σ ∈ P', Real.exp (ε * lam' σ / 8) / Z' * w' σ := by
+    rw [Finset.mul_sum]
+    calc ∑ σ ∈ P.filter (fun σ => 2 < lam σ), Real.exp (ε * lam σ / 8) / Z * w σ
+        ≤ ∑ σ ∈ P.filter (fun σ => 2 < lam σ),
+            Real.exp ε * (Real.exp (ε * lam' σ / 8) / Z' * w' σ) := by
+          refine Finset.sum_le_sum fun σ hσ => ?_
+          obtain ⟨hσP, hσ2⟩ := Finset.mem_filter.1 hσ
+          have hσX := occurring_subset_XiAug hD m S σ hσP
+          obtain ⟨hb, hb2⟩ := Results.lemma_5_15 hne hU hc hfin0 hh hD m hSS hσX
+          obtain ⟨-, hcore⟩ := hb2 hσ2
+          have hww : w σ = w' σ := by simp only [hw, hw', hcore]
+          rw [hww, ← mul_assoc]
+          refine mul_le_mul_of_nonneg_right ?_ (hw0' σ)
+          have hle : lam σ ≤ lam' σ + 2 := by
+            have := abs_le.1 hb
+            rw [hlam, hlam']
+            omega
+          have hle' : (lam σ : ℝ) ≤ lam' σ + 2 := by exact_mod_cast hle
+          have ha : Real.exp (ε * lam σ / 8) ≤
+              Real.exp (ε / 4) * Real.exp (ε * lam' σ / 8) := by
+            rw [← Real.exp_add]
+            apply Real.exp_le_exp.2
+            have := mul_le_mul_of_nonneg_left hle' hε.le
+            linarith
+          rw [mul_div_assoc', div_le_div_iff₀ hZ hZ']
+          calc Real.exp (ε * lam σ / 8) * Z'
+              ≤ (Real.exp (ε / 4) * Real.exp (ε * lam' σ / 8)) * (Real.exp (3 * ε / 4) * Z) :=
+                mul_le_mul ha hZZ hZ'.le
+                  (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
+            _ = Real.exp ε * Real.exp (ε * lam' σ / 8) * Z := by
+                rw [show Real.exp ε = Real.exp (ε / 4) * Real.exp (3 * ε / 4) by
+                  rw [← Real.exp_add]; ring_nf]
+                ring
+      _ ≤ ∑ σ ∈ P', Real.exp ε * (Real.exp (ε * lam' σ / 8) / Z' * w' σ) := by
+          refine Finset.sum_le_sum_of_subset_of_nonneg ?_
+            (fun σ _ _ => mul_nonneg (Real.exp_pos _).le
+              (mul_nonneg (div_nonneg (Real.exp_pos _).le hZ'.le) (hw0' σ)))
+          intro σ hσ
+          obtain ⟨hσP, hσ2⟩ := Finset.mem_filter.1 hσ
+          have hσX := occurring_subset_XiAug hD m S σ hσP
+          obtain ⟨-, hb2⟩ := Results.lemma_5_15 hne hU hc hfin0 hh hD m hSS hσX
+          by_contra hn
+          have := blockLength_eq_zero_of_notMem hn
+          have := (hb2 hσ2).1
+          omega
+  have hbad : ∑ σ ∈ P.filter (fun σ => ¬ 2 < lam σ), Real.exp (ε * lam σ / 8) / Z * w σ ≤ δ := by
+    calc ∑ σ ∈ P.filter (fun σ => ¬ 2 < lam σ), Real.exp (ε * lam σ / 8) / Z * w σ
+        ≤ ∑ σ ∈ P.filter (fun σ => ¬ 2 < lam σ), Real.exp (ε / 4) / Z := by
+          refine Finset.sum_le_sum fun σ hσ => ?_
+          have hσ2 := (Finset.mem_filter.1 hσ).2
+          have hle : (lam σ : ℝ) ≤ 2 := by exact_mod_cast (not_lt.1 hσ2)
+          have ha : Real.exp (ε * lam σ / 8) ≤ Real.exp (ε / 4) := by
+            apply Real.exp_le_exp.2
+            have := mul_le_mul_of_nonneg_left hle hε.le
+            linarith
+          calc Real.exp (ε * lam σ / 8) / Z * w σ ≤ Real.exp (ε * lam σ / 8) / Z * 1 :=
+                mul_le_mul_of_nonneg_left (hw0 σ).2 (div_nonneg (Real.exp_pos _).le hZ.le)
+            _ ≤ Real.exp (ε / 4) / Z := by
+                rw [mul_one]
+                exact div_le_div_of_nonneg_right ha hZ.le
+      _ = (P.filter (fun σ => ¬ 2 < lam σ)).card * (Real.exp (ε / 4) / Z) := by
+          rw [Finset.sum_const, nsmul_eq_mul]
+      _ ≤ (2 ^ D + 1) * (Real.exp (ε / 4) / Z) := by
+          refine mul_le_mul_of_nonneg_right ?_ (div_nonneg (Real.exp_pos _).le hZ.le)
+          exact (Nat.cast_le.2 (Finset.card_le_card (Finset.filter_subset _ _))).trans
+            (occurring_card_le hD m S)
+      _ ≤ δ := by
+          rw [← mul_div_assoc, div_le_iff₀ hZ]
+          rw [div_le_iff₀ hδ] at hZ2
+          linarith
+  have hsplit := Finset.sum_filter_add_sum_filter_not P (fun σ => 2 < lam σ)
+    (fun σ => Real.exp (ε * lam σ / 8) / Z * w σ)
+  rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← ENNReal.ofReal_add
+    (mul_nonneg (Real.exp_pos _).le hB0) hδ.le]
+  apply ENNReal.ofReal_le_ofReal
+  linarith
 
 /-- Barred iterated cores are infinite. -/
 theorem augCore_infinite {C : LanguageClass X} (hne : C.Nonempty) (hU : UUS C)
