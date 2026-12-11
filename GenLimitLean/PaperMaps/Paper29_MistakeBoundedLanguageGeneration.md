@@ -43,6 +43,17 @@ development under `GenLimit.Paper29_MistakeBoundedLanguageGeneration`.
 | Lemma B.2 | `generation_of_demonstrations` in [Demonstrations.lean](../GenLimit/Paper29_MistakeBoundedLanguageGeneration/Demonstrations.lean) | Language-specific reduction | Prefix contexts reward precisely the fresh members. Demonstrator loss equals its membership errors, and freshening a learner output preserves the bound even if it originally repeats an observed item. |
 | Theorems B.4--B.5; Lemma B.6 | — | Open | The binary and general-reward infinite-stream LfD results require a new real-valued online-reward API and potential argument.  The displayed ratios/logarithms also inherit the positive-target-weight guard needed by Theorem 4.1. |
 
+## Added results (2026-12-11)
+
+These declarations are in [`Results/Additional.lean`](../GenLimit/Paper29_MistakeBoundedLanguageGeneration/Results/Additional.lean). They add to the Overview statements above and change none of them.
+
+| Paper item | Lean declaration | Role | What it says |
+|---|---|---|---|
+| Theorem 4.1, printed form | `Results.theorem_4_1_extended` | Formalizes (both components) | The printed bound `f⁻¹(i) + ⌊log₂(W/w₀(i))⌋` holds in `ℕ ∪ {∞}` for Definition 3's worst case over injective streams in the target, for every nonnegative prior with prefix sums at most `W`. The source already sets `f⁻¹(i) = ∞` for a never-active target; the reading fixed here also sets `⌊log₂(W/0)⌋ = ∞`, so the zero-weight case is vacuous. |
+| Theorem 4.1, finite reading at zero weight | `Results.theorem_4_1_zero_weight_unbounded` | Corrects (no coverage) | The finite reading is false. Target: the even numbers, with weight 0 and active from round 0. Index `i ≥ 1`: the odd numbers together with everything below `2i`, with weight `2^-(i+1)`. With one new index per round and the evens listed in order, the only positive weight at round `t` is on index `t`, so Algorithm 1 outputs a point of that language and errs at every round `t ≥ 1`. |
+| Theorem 5.1, printed `d` clauses | `Results.theorem_5_1_printed_false` | Corrects (no coverage) | For the even and odd numbers (closure dimension zero), no generator-first generator meets the printed total-mistake bound `min(⌊log₂ N⌋, d)` or the printed last-mistake bound `d` on every target and injective stream. |
+| Theorem 5.1, standard order | `Results.theorem_5_1_adversary_first` | Corrects (no coverage) | If the generator answers after the adversary's example at each round (the standard order, as in Theorem 5.2), then Algorithm 1 outputs fresh points, makes at most `min(⌊log₂ N⌋, d)` mistakes and none from zero-based round `d` on. This is the printed statement in an order the paper does not use. |
+
 ## Shared infrastructure and code reuse
 
 - [`Core/GenericGeneration.lean`](../GenLimit/Core/GenericGeneration.lean)

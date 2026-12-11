@@ -33,16 +33,16 @@
     ],
     "formalization_scope": {
       "coverage": "partial",
-      "summary": "The constructive bounds in Theorems 4.1 and 5.1 have qualified statements. Theorem 6.1 has a logarithmic mistake bound. Theorem 6.4 has a counterexample for every proposed family under its printed pointwise quantifiers. Lemma 5.3 proves finite-class tightness. Lemmas 7.1 and 7.2 give their exact noisy bounds, including the vanishing additive budget on the first language in 7.2.",
+      "summary": "Theorem 4.1 holds as printed in ℕ ∪ {∞}, with ⌊log₂(W/0)⌋ = ∞; a finite bound at zero target weight is refuted. Theorem 5.1 has a qualified statement: its unshifted closure clauses are false in the paper's generator-first order and hold in the standard order. Theorem 6.1 has a logarithmic mistake bound. Theorem 6.4 has a counterexample for every proposed family under its printed pointwise quantifiers. Lemma 5.3 proves finite-class tightness. Lemmas 7.1 and 7.2 give their exact noisy bounds, including the vanishing additive budget on the first language in 7.2.",
       "specializations": [
         "The countable class is an explicit Nat-indexed language family, preserving source order and permitting repeated languages.",
         "The source's unique adversarial stream is represented by an injective stream, and the concrete weighted selectors use classical choice rather than an extracted finite-time implementation.",
-        "Theorem 4.1 requires positive initial weight on the target and uses a division-free dyadic upper budget.",
-        "Theorem 5.1 uses the corrected d+1 total- and last-mistake thresholds forced by the source's generator-first order.",
+        "Theorem 4.1 is stated twice: for positive target weight with a division-free dyadic budget, and in the printed form as an inequality in ℕ ∪ {∞} on Definition 3's worst case, with f⁻¹(i) = ∞ for a never-active target and ⌊log₂(W/0)⌋ = ∞.",
+        "Theorem 5.1 uses the corrected d+1 total- and last-mistake thresholds forced by the source's generator-first order; the printed d thresholds are proved for the same algorithm in the standard adversary-first order.",
         "Theorem 6.1 is exposed as an exact natural-valued floor-log bound and as the displayed real-valued inequality, with zero-based target index target corresponding to source index target+1."
       ],
       "gaps": [
-        "The zero-target-weight case in 4.1 lacks a defined finite logarithmic budget. The unshifted closure clauses of 5.1 and the pointwise statement of 6.4 have checked obstructions.",
+        "The unshifted closure clauses of 5.1 are false in the paper's generator-first order, and the pointwise statement of 6.4 is refuted.",
         "The paper’s separate Appendix B results for arbitrary online reward functions and effective implementations are outside these language-generation proofs."
       ]
     },
@@ -110,8 +110,8 @@
         }
       ],
       "source_assessment": {
-        "status": "corrected",
-        "notes": "The printed theorem permits nonnegative priors including zero target weight while displaying log2(W/w0(i)). A finite bound requires w0(i)>0; Lean proves that no finite dyadic budget exists at target weight zero."
+        "status": "accepted-with-qualification",
+        "notes": "The printed theorem permits nonnegative priors including zero target weight while displaying ⌊log₂(W/w₀(i))⌋. The theorem already sets f⁻¹(i) = ∞ for a never-active target; reading ⌊log₂(W/0)⌋ = ∞ likewise, the printed bound holds in ℕ ∪ {∞} for every nonnegative prior, and at zero target weight it is vacuous. A finite bound at zero target weight is false: Lean exhibits a zero-weight target on which Algorithm 1 errs at every round after the first."
       },
       "result_kinds": [
         "generation-guarantee",
@@ -130,12 +130,10 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "partial",
+        "coverage": "full",
         "disposition": "maintained",
-        "reason_codes": [
-          "source-claim-underspecified"
-        ],
-        "notes": "The positive-target-prior case is proved by a concrete semantic Algorithm 1 run and a division-free exact dyadic budget. The source's zero-weight case has no finite logarithmic specialization.",
+        "reason_codes": [],
+        "notes": "The positive-target-prior case is proved by a concrete semantic Algorithm 1 run and a division-free exact dyadic budget. The printed statement, read in ℕ ∪ {∞} with ⌊log₂(W/0)⌋ = ∞ and f⁻¹(i) = ∞ for a never-active target, is proved for every nonnegative prior on Definition 3's worst case; the zero-weight case is vacuous there, and the finite reading at zero weight is refuted.",
         "components": [
           {
             "id": "positive-target-prior-case",
@@ -146,12 +144,10 @@
           },
           {
             "id": "zero-target-prior-case",
-            "summary": "The printed nonnegative-prior wording includes zero target weight, where the displayed finite logarithmic expression is undefined or infinite.",
-            "coverage": "none",
-            "disposition": "not-planned",
-            "reason_codes": [
-              "source-claim-underspecified"
-            ]
+            "summary": "The printed nonnegative-prior wording includes zero target weight. Read with ⌊log₂(W/0)⌋ = ∞ the bound is vacuous and holds; a finite bound there is false.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
           }
         ]
       },
@@ -175,6 +171,45 @@
             "output": "finite-total-mistake-bound"
           },
           "notes": "The positive target-prior guard repairs the undefined/infinite zero-weight case without changing the potential argument for valid priors."
+        },
+        {
+          "declaration": "GenLimit.MistakeBounded.Results.theorem_4_1_extended",
+          "module": "GenLimit.Paper29_MistakeBoundedLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2605-10809-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "positive-target-prior-case",
+            "zero-target-prior-case"
+          ],
+          "interface": {
+            "universe": "arbitrary-infinite-type",
+            "presentation": "injective-target-consistent-stream",
+            "access": "explicit-indexed-semantic-language-family-and-prior",
+            "computability": "classical-semantic",
+            "output": "extended-natural-worst-case-mistake-bound"
+          },
+          "notes": "Printed bound f⁻¹(i) + ⌊log₂(W/w₀(i))⌋ in ℕ ∪ {∞} on Definition 3's supremum over injective streams in the target, for every nonnegative prior with prefix sums at most W. The reading fixed here sets ⌊log₂(W/0)⌋ = ∞, so the zero-weight case is vacuous. Lean index target is source i − 1 and activeCount t is source f(t+1)."
+        },
+        {
+          "declaration": "GenLimit.MistakeBounded.Results.theorem_4_1_zero_weight_unbounded",
+          "module": "GenLimit.Paper29_MistakeBoundedLanguageGeneration.Results.Additional",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2605-10809-v1"
+          ],
+          "source_relationship": "corrected",
+          "covers_components": [],
+          "interface": {
+            "universe": "natural-numbers",
+            "presentation": "injective-exact-presentation",
+            "access": "explicit-indexed-semantic-language-family-and-prior",
+            "computability": "classical-semantic",
+            "output": "unbounded-mistakes-at-zero-weight"
+          },
+          "notes": "Refutes the finite reading at zero target weight: with a monotone schedule, prior mass at most one and an exact injective presentation of an active zero-weight target, Algorithm 1 errs at every round t ≥ 1. It contributes no coverage."
         }
       ],
       "relations": [],
@@ -182,7 +217,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated existence, defining-module, and axiom-allowlist audit for the positive-target-prior Theorem 4.1 Results wrapper; the source's zero-weight wording has no finite logarithmic endpoint."
+          "scope": "Generated existence, defining-module, and axiom-allowlist audit for the positive-target-prior Theorem 4.1 Results wrapper, the extended-natural printed form, and the zero-weight unboundedness diagnostic."
         },
         {
           "kind": "human-correspondence",
@@ -207,7 +242,7 @@
       ],
       "source_assessment": {
         "status": "corrected",
-        "notes": "Under the paper's generator-first order, a closure-dimension bound d yields threshold d+1, not d. Two disjoint infinite languages give a dimension-zero counterexample to the unshifted first-round claim."
+        "notes": "Under the paper's generator-first order, a closure-dimension bound d yields threshold d+1, not d. Two disjoint infinite languages give a dimension-zero counterexample to the unshifted first-round claim. Lean refutes both printed clauses for every generator-first generator. In the standard adversary-first order of Theorem 5.2 the printed unshifted bounds hold for Algorithm 1."
       },
       "result_kinds": [
         "generation-guarantee",
@@ -229,9 +264,9 @@
         "coverage": "partial",
         "disposition": "maintained",
         "reason_codes": [
-          "source-convention-requires-audit"
+          "false-under-source-generator-first-order"
         ],
-        "notes": "The logarithmic component is retained. Lean proves corrected min(log2 N,d+1) total and d+1 no-more-mistakes bounds; the two unshifted closure-dimension clauses are refuted by the first-round diagnostic.",
+        "notes": "The logarithmic component is retained. Lean proves corrected min(log2 N,d+1) total and d+1 no-more-mistakes bounds; the two unshifted closure-dimension clauses are refuted in the paper's generator-first order for every generator. In the standard adversary-first order the same algorithm meets the unshifted bounds min(log2 N,d) and d; that order is not the paper's, so it adds no coverage.",
         "components": [
           {
             "id": "logarithmic-total-mistake-component",
@@ -242,20 +277,20 @@
           },
           {
             "id": "unshifted-closure-total-mistake-component",
-            "summary": "The printed min with closure dimension d gives a total-mistake bound d under generator-first order.",
+            "summary": "The printed min with closure dimension d gives a total-mistake bound d under generator-first order. False for every generator; it holds in the standard adversary-first order.",
             "coverage": "none",
             "disposition": "not-planned",
             "reason_codes": [
-              "source-convention-requires-audit"
+              "false-under-source-generator-first-order"
             ]
           },
           {
             "id": "unshifted-last-mistake-component",
-            "summary": "The printed time of last mistake is at most closure dimension d under generator-first order.",
+            "summary": "The printed time of last mistake is at most closure dimension d under generator-first order. False for every generator; it holds in the standard adversary-first order.",
             "coverage": "none",
             "disposition": "not-planned",
             "reason_codes": [
-              "source-convention-requires-audit"
+              "false-under-source-generator-first-order"
             ]
           }
         ]
@@ -298,6 +333,42 @@
             "output": "off-by-one-obstruction"
           },
           "notes": "Closure dimension is at most zero, yet every initial output is invalid for at least one target."
+        },
+        {
+          "declaration": "GenLimit.MistakeBounded.Results.theorem_5_1_printed_false",
+          "module": "GenLimit.Paper29_MistakeBoundedLanguageGeneration.Results.Additional",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2605-10809-v1"
+          ],
+          "source_relationship": "corrected",
+          "covers_components": [],
+          "interface": {
+            "universe": "natural-numbers",
+            "presentation": "injective-target-consistent-stream",
+            "access": "causal-generator-first-strategy",
+            "computability": "classical-semantic",
+            "output": "printed-clauses-refuted"
+          },
+          "notes": "For the even and odd numbers (closure dimension zero) no generator-first generator meets either printed clause on every target and injective stream. It contributes no coverage."
+        },
+        {
+          "declaration": "GenLimit.MistakeBounded.Results.theorem_5_1_adversary_first",
+          "module": "GenLimit.Paper29_MistakeBoundedLanguageGeneration.Results.Additional",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2605-10809-v1"
+          ],
+          "source_relationship": "corrected",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-infinite-type",
+            "presentation": "injective-target-consistent-stream",
+            "access": "finite-indexed-semantic-language-family",
+            "computability": "classical-semantic",
+            "output": "joint-total-and-last-mistake-bound"
+          },
+          "notes": "Standard adversary-first order: at round t Algorithm 1 answers after t+1 examples with a fresh point, makes at most min(⌊log₂ N⌋, d) mistakes and none from round d on. The printed clauses hold in this order but not in the paper's, so this is a corrected statement and adds no coverage."
         }
       ],
       "relations": [
@@ -311,7 +382,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated existence, defining-module, and axiom-allowlist audits for the corrected Theorem 5.1 Results wrapper and first-round order diagnostic; the printed unshifted d bounds remain excluded."
+          "scope": "Generated existence, defining-module, and axiom-allowlist audits for the corrected Theorem 5.1 Results wrapper, the first-round order diagnostic, the generator-first refutation of the printed clauses, and the adversary-first form with the printed thresholds."
         },
         {
           "kind": "human-correspondence",

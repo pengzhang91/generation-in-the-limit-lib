@@ -3307,6 +3307,7 @@
       "claim:kmv25:subset-oracle-exponential-identification",
       "claim:kmv25:subset-oracle-identification-without-telltales",
       "claim:kmv25:token-by-token-mop-decidable",
+      "claim:kpr26:countable-weighted-mistake-bound",
       "claim:kpr26:finite-class-log-lower",
       "claim:kpr26:finite-class-noisy-mistakes",
       "claim:kpr26:infinite-class-noisy-mistakes",
@@ -3546,7 +3547,6 @@
       "claim:kmsv26:lemma-4-7-sperner-hard-instance",
       "claim:kmsv26:lemma-4-8-sperner-achievability",
       "claim:kmsv26:lemma-a-3-disjoint-cofinal-cells",
-      "claim:kpr26:countable-weighted-mistake-bound",
       "claim:kpr26:finite-class-joint-bound",
       "claim:kw25density:claim-6-11",
       "claim:kw25density:corollary-2-2",
@@ -6178,10 +6178,22 @@
     "GenLimit.MistakeBounded.Results.theorem_4_1": [
       "claim:kpr26:countable-weighted-mistake-bound"
     ],
+    "GenLimit.MistakeBounded.Results.theorem_4_1_extended": [
+      "claim:kpr26:countable-weighted-mistake-bound"
+    ],
+    "GenLimit.MistakeBounded.Results.theorem_4_1_zero_weight_unbounded": [
+      "claim:kpr26:countable-weighted-mistake-bound"
+    ],
     "GenLimit.MistakeBounded.Results.theorem_5_1": [
       "claim:kpr26:finite-class-joint-bound"
     ],
+    "GenLimit.MistakeBounded.Results.theorem_5_1_adversary_first": [
+      "claim:kpr26:finite-class-joint-bound"
+    ],
     "GenLimit.MistakeBounded.Results.theorem_5_1_order_diagnostic": [
+      "claim:kpr26:finite-class-joint-bound"
+    ],
+    "GenLimit.MistakeBounded.Results.theorem_5_1_printed_false": [
       "claim:kpr26:finite-class-joint-bound"
     ],
     "GenLimit.MistakeBounded.Results.theorem_6_1": [
@@ -10091,6 +10103,7 @@
       "claim:kmv25:subset-oracle-best-of-both-worlds-generation",
       "claim:kmv25:subset-oracle-exponential-identification",
       "claim:kmv25:token-by-token-mop-decidable",
+      "claim:kpr26:countable-weighted-mistake-bound",
       "claim:kpr26:infinite-class-noisy-mistakes",
       "claim:kw25density:theorem-4-9",
       "claim:kw26banach:theorem-4-1",
@@ -10159,7 +10172,6 @@
       "claim:cp25pareto:theorem-6-noisy-times",
       "claim:cp25pareto:theorem-8-noisy-exact-pareto",
       "claim:gmdt26:theorem-4",
-      "claim:kpr26:countable-weighted-mistake-bound",
       "claim:kpr26:finite-class-joint-bound",
       "claim:kpr26:logarithmic-nonuniform-bound",
       "claim:kw26banach:claim-4-11",
@@ -16267,7 +16279,7 @@
     "cards": 563,
     "claims": 526,
     "papers": 37,
-    "registered_lean_declarations": 948
+    "registered_lean_declarations": 952
   },
   "coverage_policy": "umbrella-complete",
   "formalization_frontier": [
@@ -16735,30 +16747,6 @@
       "source_assessment": "accepted-with-qualification"
     },
     {
-      "claim_id": "claim:kpr26:countable-weighted-mistake-bound",
-      "coverage": "partial",
-      "disposition": "maintained",
-      "gap_scope": "components",
-      "missing_component_ids": [
-        "zero-target-prior-case"
-      ],
-      "missing_components": [
-        {
-          "coverage": "none",
-          "disposition": "not-planned",
-          "id": "zero-target-prior-case",
-          "reason_codes": [
-            "source-claim-underspecified"
-          ],
-          "summary": "The printed nonnegative-prior wording includes zero target weight, where the displayed finite logarithmic expression is undefined or infinite."
-        }
-      ],
-      "reason_codes": [
-        "source-claim-underspecified"
-      ],
-      "source_assessment": "corrected"
-    },
-    {
       "claim_id": "claim:kpr26:finite-class-joint-bound",
       "coverage": "partial",
       "disposition": "maintained",
@@ -16773,22 +16761,22 @@
           "disposition": "not-planned",
           "id": "unshifted-closure-total-mistake-component",
           "reason_codes": [
-            "source-convention-requires-audit"
+            "false-under-source-generator-first-order"
           ],
-          "summary": "The printed min with closure dimension d gives a total-mistake bound d under generator-first order."
+          "summary": "The printed min with closure dimension d gives a total-mistake bound d under generator-first order. False for every generator; it holds in the standard adversary-first order."
         },
         {
           "coverage": "none",
           "disposition": "not-planned",
           "id": "unshifted-last-mistake-component",
           "reason_codes": [
-            "source-convention-requires-audit"
+            "false-under-source-generator-first-order"
           ],
-          "summary": "The printed time of last mistake is at most closure dimension d under generator-first order."
+          "summary": "The printed time of last mistake is at most closure dimension d under generator-first order. False for every generator; it holds in the standard adversary-first order."
         }
       ],
       "reason_codes": [
-        "source-convention-requires-audit"
+        "false-under-source-generator-first-order"
       ],
       "source_assessment": "corrected"
     },
@@ -17344,7 +17332,6 @@
     "claim:kmsv26:lemma-4-8-sperner-achievability",
     "claim:kmsv26:lemma-a-3-disjoint-cofinal-cells",
     "claim:kmsv26:remark-4-9-and-temporal-density-collapse",
-    "claim:kpr26:countable-weighted-mistake-bound",
     "claim:kpr26:finite-class-joint-bound",
     "claim:kw26banach:theorem-4-1",
     "claim:lhjg26:algorithm-1-absence-count",
@@ -17882,9 +17869,9 @@
         "arxiv-2605-10809-v1": "custom"
       },
       "claims_by_formalization_coverage": {
-        "full": 4,
+        "full": 5,
         "none": 1,
-        "partial": 2
+        "partial": 1
       },
       "entry_kind": "claim-indexed",
       "id": "paper:kleinberg-peale-reingold-mistake-bounded-generation",
