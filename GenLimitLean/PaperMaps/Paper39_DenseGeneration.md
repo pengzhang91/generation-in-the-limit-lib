@@ -609,3 +609,86 @@ Remark 4.14 and its big-O estimate reported only `propext`,
 `Classical.choice` and `Quot.sound`. The human-audit fingerprint checker
 confirmed the v2 Level 1 baseline for Theorems 3.15 and B.3. Four older
 P39 audit scopes retain their previously recorded review flags.
+
+## Public-v1 and earlier-edition additions (11 December 2026)
+
+These declarations are new; no existing declaration was changed. Public v1
+(arXiv:2608.01320v1) states Definition 3.2 with KM criticality: a language is
+critical when it is consistent and contained in every consistent language of
+lower index (`GenLimit.Critical` from #01). Its patient-scope machine is
+therefore a different algorithm from the v2 machine, and the v2 theorems do
+not cover it. `PublicV1/Machine.lean` defines it (`PublicV1.run`,
+`PublicV1.output`), reusing the v2 state record and least-available output
+rule:
+
+- the focus is the highest KM-critical index of the scope, recomputed after
+  every announcement (Definition 3.6), also when the scope does not change;
+- `tau` increases at every focus change and at every backtracking step;
+- after `2 ^ tau` completed rounds with one focus the scope grows by one;
+- backtracking is the printed rule (highest old critical index that is still
+  critical, else lowest consistent index in scope, else grow the scope to the
+  lowest consistent index). Indices are zero-based; scope `s` holds the
+  indices below `s`.
+
+Public v1 also allows repeated announcements (Section 2); every new statement
+below allows them unless it says otherwise.
+
+| Edition item | Lean declaration / file | Coverage | Qualification |
+|---|---|---|---|
+| Earlier manuscript, deterministic upper bound after Definition 2.2 | `Optimality.deterministic_upper_bound`, `Results.theorem_3_15_optimality` | Full | Same argument and proof as v2 Section 2. |
+| v1 Lemma 3.11 | `Results.v1_lemma_3_11`, `PublicV1/Validity.lean` | Full | An index that is critical at all late times enters the scope and never leaves it. Novelty at every round. |
+| v1 Fact 3.12 | `Results.v1_fact_3_12`, `PublicV1.SwitchRound` | Full | Strict comparison with the previous output, which strengthens the printed weak inequality. |
+| v1 Lemma 3.13 | `Results.v1_lemma_3_13_counterexample`, `PublicV1/ChargingCounterexample.lean` | Refuted | See below. Not counted as coverage. |
+| v1 Theorem 3.14, optimality clause | `Optimality.deterministic_upper_bound`, `Results.theorem_3_15_optimality` | Full | Card coverage is partial. |
+| v1 Theorem 3.14, achievability | — | None | The printed proof uses Lemma 3.13. |
+| v1 Example 3.17 | `Results.v1_example_3_17`, `PublicV1/Example317.lean` | Full | Only the first language is KM-critical for every order inside it; the increasing order gives the odd-output trace, no generation in the limit and density zero. |
+| v1 Lemma 3.18 | `Results.v1_lemma_3_18`, `PublicV1/Closure.lean` | Full | Different witness from the printed proof (below). Same closure family as the v2 Appendix B. |
+| v1 Theorem 3.19 | — | None | The printed proof uses Lemma 3.13. |
+| v1 Theorem 5.2 | `Results.v1_theorem_5_2`, `PublicV1/Repetitions.lean` | Full | Presentations with repetitions; see below. |
+
+**Lemma 3.13 is false for the public-v1 machine.** Under KM criticality a
+consistent but non-critical blocker lets the scope grow over a chain of
+languages without any focus change. One announcement makes the whole chain
+critical, the focus jumps to its end, and the adversary then removes the chain
+one language per round. Each removal is a previously unannounced switch loss
+that needed no waiting time. The printed proof assumes the focus spent
+`2 ^ tau'` steps on each language of the chain; here it never did, and all
+the switch losses would be charged to the same outputs. The Lean witness: the
+languages are `ℕ`, `ℕ \ {31}`, `ℕ \ {30}`, `ℕ \ ({31} ∪ {10, ..., 9 + j})` for
+`j = 1, ..., 4`, then `ℕ`; the true language is `ℕ` (index 0, critical and in
+scope at all times, every output valid from round 0); the adversary announces
+`20, ..., 29, 30, 13, 12, 11, 10` and then the other natural numbers in
+increasing order, each once. The values `10, ..., 13` are switch losses in the
+prefix of the 14 smallest values, and `4 > log₂ 14`. The full 15-round run is
+proved in `PublicV1/ChargingCounterexample.lean` (`skel0` to `skel14`).
+
+**Theorem 3.14 and Theorem 3.19 for the public-v1 machine are left open.**
+Their printed proofs combine Fact 3.12 with Lemma 3.13. Finite simulations of
+an epoch version of the counterexample above (outside Lean) give prefix ratios
+between 0.40 and 0.45 at the ends of epochs. This suggests that the literal
+public-v1 machine does not achieve `1/2`, but no proof or refutation is
+formalized. The registry marks both statements disputed. V2 avoids the problem
+by returning to recursive criticality.
+
+**Lemma 3.18, different witness.** The printed proof takes the highest critical
+closure index in a block; under KM criticality that index need not be contained
+in every earlier consistent closure language. Lean uses the closure language
+coded by all original indices `i ≤ z` whose languages contain the enumerated
+set `E` (`PublicV1.containingIndex`). It contains `E`, lies inside `L z`, and
+every closure language of smaller code that stays consistent uses only such
+indices, so it is KM-critical at all late times.
+
+**Theorem 5.2 with repetitions.** `Results.theorem_5_2` assumes a
+repetition-free presentation. `Results.v1_theorem_5_2` wraps the same
+generator with the #12 first-occurrence adapter
+(`NoiseLossFeedback.repetitionAdapter`). The set of values the wrapper
+announces first equals that of the v2 generator on the stream of first
+occurrences, so lower density `1/2` holds in every order for every
+presentation. On repetition-free presentations the wrapper is the v2
+generator and so generates in the limit; with repetitions it repeats its
+previous output at repeated rounds. The printed theorem states only the
+density bound.
+
+The public-v1 files import `GenLimit.Paper01_LanguageGeneration.Critical` and
+`GenLimit.Paper12_NoiseLossAndFeedback.Repetitions`; the v2 files import
+neither.

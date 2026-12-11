@@ -18,7 +18,7 @@
     ],
     "year": 2026,
     "citation_key": "CLSWZ26",
-    "summary": "Develops patient-scope deterministic dense generation and randomized/multi-order extensions. The active formalization follows the supplied arXiv v2, which restores recursive criticality. Earlier-manuscript, public-v1, and v2 source claims remain separate; the v2 deterministic guarantee and its optimality, q-output and accuracy extensions, KM recap, Appendices A and B, the sharp single-order randomized lower and upper bounds for one or multiple outputs, the deterministic and randomized multi-order lower bounds, and the randomized and multi-order density definitions are formalized.",
+    "summary": "Develops patient-scope deterministic dense generation and randomized/multi-order extensions. The active formalization follows the supplied arXiv v2, which restores recursive criticality. Earlier-manuscript, public-v1, and v2 source claims remain separate; the v2 deterministic guarantee and its optimality, q-output and accuracy extensions, KM recap, Appendices A and B, the sharp single-order randomized lower and upper bounds for one or multiple outputs, the deterministic and randomized multi-order lower bounds, and the randomized and multi-order density definitions are formalized. Public-v1 items are formalized for the public-v1 machine with KM criticality where they hold; its charging lemma is refuted by a Lean counterexample.",
     "topics": [
       "dense-generation",
       "lower-density",
@@ -38,7 +38,7 @@
     ],
     "formalization_scope": {
       "coverage": "partial",
-      "summary": "The registry contains 82 edition-specific claims. All 59 active arXiv v2 claims have full semantic proofs, including the deterministic, randomized, partial-enumeration, multi-order, and multiple-output guarantees. Eleven earlier-manuscript and twelve public-v1 cards retain their own assessments. Human review applies only to its recorded statements and checkpoints.",
+      "summary": "The registry contains 82 edition-specific claims: 76 full, 1 partial and 5 none. All 59 active arXiv v2 claims have full semantic proofs, including the deterministic, randomized, partial-enumeration, multi-order, and multiple-output guarantees. All eleven earlier-manuscript cards are full. Of the twelve public-v1 cards, six are full; Theorem 3.14 is partial (only its optimality bound), Lemma 3.13 is refuted by a Lean counterexample, Theorem 3.19 is open because its printed proof uses Lemma 3.13, and the randomized Theorems 4.2, 4.4 and 5.9 are not yet linked. Human review applies only to its recorded statements and checkpoints.",
       "specializations": [
         "V2 Definition 3.2 restores recursive criticality, comparing only earlier critical languages. Public-v1 Definition 3.2 still has a separate all-consistent interface represented by P01's GenLimit.Critical.",
         "Algorithms are semantic and noncomputable: whole-language inclusion, infinitude filtering, and closure reindexing are not finite-query implementations.",
@@ -47,7 +47,8 @@
         "Fact 3.13 includes both clauses and strengthens the comparison to strict inequality, with positive-round and fresh-occurrence conditions made explicit.",
         "The charging bound uses target-prefix counts and distinct positive labels, without assuming pairwise disjoint charge blocks.",
         "The deterministic optimality witness uses target Nat and an arbitrary deterministic function of both finite histories and the current observation. Its sparse catch-up adversary is bijective; no generator validity assumption is needed.",
-        "Remark 4.14 uses one finite-history strategy per slot on a common seed. An auxiliary single-output run maintains reservations and focus. An exhausted priority list passes to the opening block, if any, and then to fresh unreserved focus elements."
+        "Remark 4.14 uses one finite-history strategy per slot on a common seed. An auxiliary single-output run maintains reservations and focus. An exhausted priority list passes to the opening block, if any, and then to fresh unreserved focus elements.",
+        "The public-v1 machine (PublicV1.run) uses KM criticality. Its focus is the highest critical index of the scope after every announcement; tau increases at every focus change and every backtracking step; the scope grows after 2^tau completed rounds with one focus. Public-v1 presentations may repeat values."
       ],
       "gaps": [
         "Archived source editions retain their original coverage. The active semantic formalization follows the supplied arXiv v2.",
@@ -174,7 +175,7 @@
   ],
   "lean_declaration_inventory": {
     "scope": "claim-linked",
-    "scope_description": "Canonical endpoints in the earlier-manuscript inventory, the P01 definition for public v1, and the declarations linked by the fifty-nine-claim v2 custom inventory.",
+    "scope_description": "Canonical endpoints in the earlier-manuscript inventory, the P01 definition for public v1, and the declarations linked by the fifty-nine-claim v2 custom inventory, and the public-v1 declarations in Results.PublicV1 with their machine and switch-round definitions.",
     "completeness": "complete",
     "exclusions": [
       "Unlinked helpers, invariants, historical convenience aliases and duplicate abstract endpoints.",
@@ -380,15 +381,36 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "out-of-current-scope",
-        "reason_codes": [
-          "deterministic-upper-bound-not-formalized"
-        ],
-        "notes": "The adversarial upper bound is not formalized in the current library.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved once for all editions: for every deterministic function of both finite histories and the current observation, an adaptive adversary that enumerates the target Nat as a permutation forces target-relative lower density at most 1/2. The earlier manuscript gives the same one-sentence argument as v2 Section 2. No generator validity or freshness assumption is needed.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.DenseGeneration.Optimality.deterministic_upper_bound",
+          "module": "GenLimit.Paper39_DenseGeneration.Optimality.Main",
+          "role": "formalizes",
+          "source_editions": [
+            "earlier-supplied-manuscript"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "An arbitrary deterministic function of both finite histories and the current observation; the hard target is the full Nat universe and the adaptive adversary is a permutation."
+        },
+        {
+          "declaration": "GenLimit.DenseGeneration.Results.theorem_3_15_optimality",
+          "module": "GenLimit.Paper39_DenseGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "earlier-supplied-manuscript"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Public statement of the same upper bound."
+        }
+      ],
       "relations": [
         {
           "type": "depends-on",
@@ -403,7 +425,19 @@
           "notes": "Together with Theorem 3.14's matching achievability result, this upper bound yields optimality at 1/2."
         }
       ],
-      "audit_refs": []
+      "audit_refs": [
+        {
+          "kind": "other",
+          "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
+          "locator": "Public-v1 and earlier-edition additions (11 December 2026)",
+          "scope": "Edition-specific source comparison for the added public-v1 and earlier-manuscript results; this map does not itself constitute a human audit."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and axiom-allowlist checks; not a source correspondence audit."
+        }
+      ]
     },
     {
       "id": "claim:clswz26:earlier-recursive-criticality",
@@ -722,15 +756,36 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "out-of-current-scope",
-        "reason_codes": [
-          "public-v1-patient-scope-interface-not-formalized"
-        ],
-        "notes": "Although the isolated public-v1 criticality definition has a cross-paper Lean match, the P39 machine and validity proof use the earlier recursive-criticality interface.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved for the public-v1 machine PublicV1.run: KM criticality (GenLimit.Critical), focus recomputed as the highest critical index of the scope after every announcement (Definition 3.6), tau increased at every focus change and every backtracking step, scope growth after 2^tau completed rounds with one focus, and the printed backtracking rule. Exact presentations may repeat values. Freshness and distinctness of outputs hold at every round.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.DenseGeneration.Results.v1_lemma_3_11",
+          "module": "GenLimit.Paper39_DenseGeneration.Results.PublicV1",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Eventual target membership with novelty against both parties, on every presentation of a family member."
+        },
+        {
+          "declaration": "GenLimit.DenseGeneration.PublicV1.output",
+          "module": "GenLimit.Paper39_DenseGeneration.PublicV1.Machine",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The public-v1 patient-scope and backtracking pseudocode with zero-based indices; a scope s contains the indices below s. Semantic and noncomputable."
+        }
+      ],
       "relations": [
         {
           "type": "version-variant-of",
@@ -744,6 +799,17 @@
           "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
           "locator": "Source-version warning",
           "scope": "Explicitly records that the current Lean machine does not formalize public arXiv v1."
+        },
+        {
+          "kind": "other",
+          "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
+          "locator": "Public-v1 and earlier-edition additions (11 December 2026)",
+          "scope": "Edition-specific source comparison for the added public-v1 and earlier-manuscript results; this map does not itself constitute a human audit."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and axiom-allowlist checks; not a source correspondence audit."
         }
       ]
     },
@@ -963,15 +1029,36 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "out-of-current-scope",
-        "reason_codes": [
-          "public-v1-patient-scope-interface-not-formalized"
-        ],
-        "notes": "The earlier-machine Fact 3.12 declarations are not linked because the public-v1 focus is computed from a different criticality predicate.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Both clauses hold for the public-v1 machine at every positive round, for a value first announced by the adversary at its first occurrence that is not a switch loss. The comparison with the previous output is strict, which strengthens the printed weak inequality.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.DenseGeneration.Results.v1_fact_3_12",
+          "module": "GenLimit.Paper39_DenseGeneration.Results.PublicV1",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "notes": "Previous-focus membership and strict comparison with the previous output, without a validity hypothesis."
+        },
+        {
+          "declaration": "GenLimit.DenseGeneration.PublicV1.SwitchRound",
+          "module": "GenLimit.Paper39_DenseGeneration.PublicV1.Validity",
+          "role": "implements-construction",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Definition 3.9: the announcement is outside the focus held at the end of the previous round."
+        }
+      ],
       "relations": [
         {
           "type": "version-variant-of",
@@ -985,6 +1072,17 @@
           "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
           "locator": "Source-version warning",
           "scope": "Documents why earlier-manuscript component declarations do not cover this public-v1 fact."
+        },
+        {
+          "kind": "other",
+          "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
+          "locator": "Public-v1 and earlier-edition additions (11 December 2026)",
+          "scope": "Edition-specific source comparison for the added public-v1 and earlier-manuscript results; this map does not itself constitute a human audit."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and axiom-allowlist checks; not a source correspondence audit."
         }
       ]
     },
@@ -1126,8 +1224,8 @@
         }
       ],
       "source_assessment": {
-        "status": "no-known-issue",
-        "notes": ""
+        "status": "refuted",
+        "notes": "False for the public-v1 machine. Under KM criticality a consistent but non-critical blocker lets the scope grow over a chain of languages without any focus change. One announcement makes the whole chain critical, the focus jumps to its end, and the adversary then removes the chain one language per round. The printed proof's step that the algorithm spent 2^tau' consecutive steps with focus L_i fails (the focus was never L_i), and all these switch losses charge the same outputs. Lean counterexample: K = Nat is critical and in scope at all times and every output is valid from round 0, yet the 14 smallest values contain 4 > log2 14 previously unannounced switch losses."
       },
       "result_kinds": [
         "charging-bound",
@@ -1147,14 +1245,26 @@
       "novelty": "published-result-claim",
       "formalization": {
         "coverage": "none",
-        "disposition": "out-of-current-scope",
+        "disposition": "not-planned",
         "reason_codes": [
-          "public-v1-patient-scope-interface-not-formalized"
+          "source-claim-refuted"
         ],
-        "notes": "The existing charging certificate is proved for the earlier recursive-criticality machine and is not transported to public-v1 criticality.",
+        "notes": "Lean refutes the printed lemma for the public-v1 machine; the refutation is not counted as coverage. The recursive-criticality charging lemma of the earlier manuscript and v2 is proved separately.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.DenseGeneration.Results.v1_lemma_3_13_counterexample",
+          "module": "GenLimit.Paper39_DenseGeneration.Results.PublicV1",
+          "role": "refutes",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "refutation",
+          "covers_components": [],
+          "notes": "Explicit cofinite family and repetition-free presentation of K = Nat; the zero-based prefix of the 14 smallest values corresponds to [14] under the order-preserving shift."
+        }
+      ],
       "relations": [
         {
           "type": "version-variant-of",
@@ -1168,6 +1278,17 @@
           "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
           "locator": "Source-version warning",
           "scope": "Documents the absence of public-v1 P39 machine correspondence."
+        },
+        {
+          "kind": "other",
+          "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
+          "locator": "Public-v1 and earlier-edition additions (11 December 2026)",
+          "scope": "Edition-specific source comparison for the added public-v1 and earlier-manuscript results; this map does not itself constitute a human audit."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and axiom-allowlist checks; not a source correspondence audit."
         }
       ]
     },
@@ -1299,8 +1420,8 @@
         }
       ],
       "source_assessment": {
-        "status": "no-known-issue",
-        "notes": "As in the earlier edition, 'optimal' combines achievability with the separately discussed deterministic upper bound."
+        "status": "disputed",
+        "notes": "As in the earlier edition, 'optimal' combines achievability with the separately discussed deterministic upper bound. The achievability proof uses Lemma 3.13, which is false for the public-v1 machine (Lean counterexample). Finite simulations of an epoch version of that counterexample give prefix ratios 0.40 to 0.45 at epoch ends, which suggests, but does not prove, that the literal public-v1 machine does not achieve 1/2. Neither a proof nor a refutation of the achievability clause is formalized."
       },
       "result_kinds": [
         "achievability",
@@ -1320,35 +1441,59 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "out-of-current-scope",
+        "coverage": "partial",
+        "disposition": "maintained",
         "reason_codes": [
-          "public-v1-patient-scope-interface-not-formalized",
-          "deterministic-optimality-upper-bound-not-formalized"
+          "public-v1-achievability-proof-uses-refuted-lemma"
         ],
-        "notes": "Neither the public-v1 achievability proof nor the general deterministic upper bound is formalized. The earlier patientScope_lowerDensity_half theorem is deliberately non-covering for this edition.",
+        "notes": "The optimality upper bound is formalized. The achievability clause for the public-v1 machine is left open: its printed proof uses the refuted Lemma 3.13. The v2 guarantee for the recursive-criticality machine is a different algorithm and is not counted here.",
         "components": [
           {
             "id": "public-v1-half-density-achievability",
             "summary": "The public-v1 patient-scope machine achieves lower density at least 1/2.",
             "coverage": "none",
-            "disposition": "out-of-current-scope",
+            "disposition": "deferred",
             "reason_codes": [
-              "public-v1-machine-not-formalized"
+              "printed-proof-uses-refuted-lemma-3-13"
             ]
           },
           {
             "id": "deterministic-optimality-upper-bound",
             "summary": "No deterministic algorithm can guarantee more than 1/2 against every adversary.",
-            "coverage": "none",
-            "disposition": "out-of-current-scope",
-            "reason_codes": [
-              "deterministic-upper-bound-not-formalized"
-            ]
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
           }
         ]
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.DenseGeneration.Optimality.deterministic_upper_bound",
+          "module": "GenLimit.Paper39_DenseGeneration.Optimality.Main",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "deterministic-optimality-upper-bound"
+          ],
+          "notes": "Deterministic upper bound 1/2 against an adaptive permutation adversary on the target Nat."
+        },
+        {
+          "declaration": "GenLimit.DenseGeneration.Results.theorem_3_15_optimality",
+          "module": "GenLimit.Paper39_DenseGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "deterministic-optimality-upper-bound"
+          ],
+          "notes": "Public statement of the same upper bound."
+        }
+      ],
       "relations": [
         {
           "type": "version-variant-of",
@@ -1377,6 +1522,17 @@
           "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
           "locator": "Source-version warning",
           "scope": "Explicitly prevents the earlier operational theorem from being counted as public-v1 coverage."
+        },
+        {
+          "kind": "other",
+          "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
+          "locator": "Public-v1 and earlier-edition additions (11 December 2026)",
+          "scope": "Edition-specific source comparison for the added public-v1 and earlier-manuscript results; this map does not itself constitute a human audit."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and axiom-allowlist checks; not a source correspondence audit."
         }
       ]
     },
@@ -1546,7 +1702,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "The source fixes the enumerated set but omits its enumeration order. The existing Lean witness fixes increasing order but is proved for the earlier P39 machine, not the public-v1 machine."
+        "notes": "The source fixes the enumerated set but omits its enumeration order. Lean proves for the public-v1 machine that the first language is the only KM-critical language for every announcement order inside it, and fixes increasing order for the odd-output trace, the failure of generation in the limit and zero lower density."
       },
       "result_kinds": [
         "counterexample",
@@ -1564,15 +1720,25 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "out-of-current-scope",
-        "reason_codes": [
-          "public-v1-patient-scope-interface-not-formalized"
-        ],
-        "notes": "The earlier-edition counterexample is not counted as covering public-v1 machine dynamics, even though the same family likely supports an analogous witness.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved for the public-v1 machine on the zero-based form of the printed family with the increasing enumeration of the multiples of four.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.DenseGeneration.Results.v1_example_3_17",
+          "module": "GenLimit.Paper39_DenseGeneration.Results.PublicV1",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "faithful-specialization",
+          "covers_components": [],
+          "notes": "Only the first language is critical; outputs are exactly the odd numbers; no generation in the limit; lower density zero."
+        }
+      ],
       "relations": [
         {
           "type": "version-variant-of",
@@ -1586,6 +1752,17 @@
           "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
           "locator": "Source-version warning and Example correspondence",
           "scope": "Separates the earlier explicit witness from public-v1 algorithm coverage."
+        },
+        {
+          "kind": "other",
+          "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
+          "locator": "Public-v1 and earlier-edition additions (11 December 2026)",
+          "scope": "Edition-specific source comparison for the added public-v1 and earlier-manuscript results; this map does not itself constitute a human audit."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and axiom-allowlist checks; not a source correspondence audit."
         }
       ]
     },
@@ -1693,7 +1870,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "Under the stronger public-v1 Definition 3.2, the printed proof's assertion that a candidate is consistent and contained in L'_J does not establish containment in every earlier consistent language. The conclusion appears repairable, for example via a suitable maximal-consistent closure candidate, but that repair is not printed or formalized. Infinitude filtering and reindexing are also semantic rather than effective."
+        "notes": "Under the stronger public-v1 Definition 3.2, the printed proof's assertion that a candidate is consistent and contained in L'_J does not establish containment in every earlier consistent language. The conclusion is true: Lean proves it with a different witness, the closure language coded by all original indices up to the target index whose languages contain the enumerated set, which is KM-critical at all late times. Infinitude filtering and reindexing are semantic rather than effective."
       },
       "result_kinds": [
         "construction",
@@ -1713,16 +1890,25 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "out-of-current-scope",
-        "reason_codes": [
-          "public-v1-closure-validity-proof-not-formalized",
-          "public-v1-patient-scope-interface-not-formalized"
-        ],
-        "notes": "The earlier Lemma 3.16 formalization uses recursive criticality and cannot be relabeled as a proof under public-v1 criticality.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Proved for the public-v1 machine run on the filtered finite-intersection closure, for every presentation (repetitions allowed) of an infinite subset of the true language, with novelty at every round.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.DenseGeneration.Results.v1_lemma_3_18",
+          "module": "GenLimit.Paper39_DenseGeneration.Results.PublicV1",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Same closure family as the v2 development; the witness differs from the printed proof."
+        }
+      ],
       "relations": [
         {
           "type": "version-variant-of",
@@ -1741,6 +1927,17 @@
           "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
           "locator": "Source-version warning",
           "scope": "Records that the current partial-enumeration Lean branch was audited only against the earlier manuscript."
+        },
+        {
+          "kind": "other",
+          "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
+          "locator": "Public-v1 and earlier-edition additions (11 December 2026)",
+          "scope": "Edition-specific source comparison for the added public-v1 and earlier-manuscript results; this map does not itself constitute a human audit."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and axiom-allowlist checks; not a source correspondence audit."
         }
       ]
     },
@@ -1851,8 +2048,8 @@
         }
       ],
       "source_assessment": {
-        "status": "accepted-with-qualification",
-        "notes": "No counterexample to the theorem statement is known, but the printed proof inherits the unresolved public-v1 Lemma 3.18 candidate-criticality step. This is a proof-chain qualification, not a refutation or dispute of the conclusion."
+        "status": "disputed",
+        "notes": "The printed proof combines Fact 3.12 and Lemmas 3.13 and 3.18. Lemma 3.13 is false for the public-v1 machine (Lean counterexample), so the proof does not go through for the public-v1 closure machine. Whether the statement holds for that machine is open. The finite-intersection closure is semantic rather than effective."
       },
       "result_kinds": [
         "achievability",
@@ -1873,12 +2070,11 @@
       "novelty": "published-result-claim",
       "formalization": {
         "coverage": "none",
-        "disposition": "out-of-current-scope",
+        "disposition": "deferred",
         "reason_codes": [
-          "public-v1-partial-density-proof-not-formalized",
-          "public-v1-patient-scope-interface-not-formalized"
+          "printed-proof-uses-refuted-lemma-3-13"
         ],
-        "notes": "The earlier Theorem 3.17 endpoint is not source-equivalent under the changed public-v1 criticality interface and therefore contributes no coverage.",
+        "notes": "Lemma 3.18 (validity) and Fact 3.12 are formalized for the public-v1 machine; the density bound is not. The v2 bound alpha/2 for the recursive-criticality closure machine is a different algorithm and is not counted here.",
         "components": []
       },
       "lean_links": [],
@@ -1900,6 +2096,17 @@
           "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
           "locator": "Source-version warning",
           "scope": "Records that no public-v1 partial-enumeration result is formalized by the current P39 branch."
+        },
+        {
+          "kind": "other",
+          "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
+          "locator": "Public-v1 and earlier-edition additions (11 December 2026)",
+          "scope": "Edition-specific source comparison for the added public-v1 and earlier-manuscript results; this map does not itself constitute a human audit."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and axiom-allowlist checks; not a source correspondence audit."
         }
       ]
     },
@@ -2060,15 +2267,36 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "out-of-current-scope",
-        "reason_codes": [
-          "multi-order-density-framework-not-formalized"
-        ],
-        "notes": "Lean has no collection-of-orders density interface or paired patient-scope algorithm.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Public v1 allows the adaptive adversary to repeat announcements. Lean wraps the v2 generator with the #12 first-occurrence adapter; the set of generator-first values equals that of the v2 generator on the repetition-free stream of first occurrences, so the bound 1/2 holds in every order for every presentation. The wrapped generator equals the v2 generator, and is therefore valid, on repetition-free presentations; on presentations with repetitions it repeats its previous output at repeated rounds. The printed theorem states only the density bound.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.DenseGeneration.Results.v1_theorem_5_2",
+          "module": "GenLimit.Paper39_DenseGeneration.Results.PublicV1",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "One deterministic finite-history generator; lower density at least 1/2 in each of the k+1 orders for every presentation of every family member, repetitions allowed."
+        },
+        {
+          "declaration": "GenLimit.DenseGeneration.Results.theorem_5_2",
+          "module": "GenLimit.Paper39_DenseGeneration.Results.Overview",
+          "role": "formalizes-special-case",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [],
+          "notes": "The v2 theorem: repetition-free presentations, with validity and novelty."
+        }
+      ],
       "relations": [
         {
           "type": "generalizes",
@@ -2082,6 +2310,17 @@
           "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
           "locator": "Scope warning",
           "scope": "Multi-order algorithms are explicitly outside the current Lean development."
+        },
+        {
+          "kind": "other",
+          "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
+          "locator": "Public-v1 and earlier-edition additions (11 December 2026)",
+          "scope": "Edition-specific source comparison for the added public-v1 and earlier-manuscript results; this map does not itself constitute a human audit."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and axiom-allowlist checks; not a source correspondence audit."
         }
       ]
     },

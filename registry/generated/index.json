@@ -3083,6 +3083,7 @@
       "claim:bpz25:without-samples-generation-definitions",
       "claim:clswz26:earlier-closure-validity",
       "claim:clswz26:earlier-deterministic-half-density",
+      "claim:clswz26:earlier-deterministic-upper-bound",
       "claim:clswz26:earlier-nonswitch-comparison",
       "claim:clswz26:earlier-partial-enumeration-counterexample",
       "claim:clswz26:earlier-partial-enumeration-density",
@@ -3091,7 +3092,12 @@
       "claim:clswz26:earlier-recursive-criticality",
       "claim:clswz26:earlier-switch-loss-charging",
       "claim:clswz26:earlier-target-relative-lower-density",
+      "claim:clswz26:v1-closure-validity",
       "claim:clswz26:v1-consistent-criticality",
+      "claim:clswz26:v1-multi-order-deterministic-half-density",
+      "claim:clswz26:v1-nonswitch-comparison",
+      "claim:clswz26:v1-partial-enumeration-counterexample",
+      "claim:clswz26:v1-patient-validity",
       "claim:clswz26:v2-4-10-randomized-credit",
       "claim:clswz26:v2-4-11-block-count",
       "claim:clswz26:v2-4-3-randomized-credit",
@@ -3491,15 +3497,8 @@
       "claim:sbc26:theorem-4-3-no-novelty"
     ],
     "none": [
-      "claim:clswz26:earlier-deterministic-upper-bound",
-      "claim:clswz26:v1-closure-validity",
-      "claim:clswz26:v1-deterministic-half-density",
-      "claim:clswz26:v1-multi-order-deterministic-half-density",
       "claim:clswz26:v1-multi-order-randomized-one-minus-inv-e",
-      "claim:clswz26:v1-nonswitch-comparison",
-      "claim:clswz26:v1-partial-enumeration-counterexample",
       "claim:clswz26:v1-partial-enumeration-density",
-      "claim:clswz26:v1-patient-validity",
       "claim:clswz26:v1-randomized-one-minus-inv-e-achievability",
       "claim:clswz26:v1-randomized-one-minus-inv-e-upper-bound",
       "claim:clswz26:v1-switch-loss-charging",
@@ -3537,6 +3536,7 @@
       "claim:rr25:definition-d1-all-observations-prose"
     ],
     "partial": [
+      "claim:clswz26:v1-deterministic-half-density",
       "claim:cp25pareto:theorem-7-representative-times",
       "claim:kmsv26:definition-10-lemma-4-3-partition-bound",
       "claim:kmsv26:definition-5-full-history-generation-interfaces",
@@ -3588,6 +3588,7 @@
       "claim:lhjg26:proposition-b-1-family-shared-presentation"
     ],
     "deferred": [
+      "claim:clswz26:v1-partial-enumeration-density",
       "claim:kw26banach:corollary-5-4",
       "claim:kw26banach:theorem-5-5",
       "claim:kw26banach:theorem-5-9"
@@ -3636,6 +3637,7 @@
       "claim:bpz25:without-samples-generation-definitions",
       "claim:clswz26:earlier-closure-validity",
       "claim:clswz26:earlier-deterministic-half-density",
+      "claim:clswz26:earlier-deterministic-upper-bound",
       "claim:clswz26:earlier-nonswitch-comparison",
       "claim:clswz26:earlier-partial-enumeration-counterexample",
       "claim:clswz26:earlier-partial-enumeration-density",
@@ -3644,7 +3646,13 @@
       "claim:clswz26:earlier-recursive-criticality",
       "claim:clswz26:earlier-switch-loss-charging",
       "claim:clswz26:earlier-target-relative-lower-density",
+      "claim:clswz26:v1-closure-validity",
       "claim:clswz26:v1-consistent-criticality",
+      "claim:clswz26:v1-deterministic-half-density",
+      "claim:clswz26:v1-multi-order-deterministic-half-density",
+      "claim:clswz26:v1-nonswitch-comparison",
+      "claim:clswz26:v1-partial-enumeration-counterexample",
+      "claim:clswz26:v1-patient-validity",
       "claim:clswz26:v2-4-10-randomized-credit",
       "claim:clswz26:v2-4-11-block-count",
       "claim:clswz26:v2-4-3-randomized-credit",
@@ -4078,6 +4086,7 @@
       "claim:sbc26:theorem-4-3-no-novelty"
     ],
     "not-planned": [
+      "claim:clswz26:v1-switch-loss-charging",
       "claim:g67:no-limit-recursive-tester-to-generator-translation",
       "claim:gmdt26:theorem-3",
       "claim:hkmv25:printed-cofinite-negative-uniformity",
@@ -4102,18 +4111,9 @@
       "claim:rr25:definition-d1-all-observations-prose"
     ],
     "out-of-current-scope": [
-      "claim:clswz26:earlier-deterministic-upper-bound",
-      "claim:clswz26:v1-closure-validity",
-      "claim:clswz26:v1-deterministic-half-density",
-      "claim:clswz26:v1-multi-order-deterministic-half-density",
       "claim:clswz26:v1-multi-order-randomized-one-minus-inv-e",
-      "claim:clswz26:v1-nonswitch-comparison",
-      "claim:clswz26:v1-partial-enumeration-counterexample",
-      "claim:clswz26:v1-partial-enumeration-density",
-      "claim:clswz26:v1-patient-validity",
       "claim:clswz26:v1-randomized-one-minus-inv-e-achievability",
-      "claim:clswz26:v1-randomized-one-minus-inv-e-upper-bound",
-      "claim:clswz26:v1-switch-loss-charging"
+      "claim:clswz26:v1-randomized-one-minus-inv-e-upper-bound"
     ]
   },
   "by_lean_declaration": {
@@ -4887,11 +4887,19 @@
       "claim:clswz26:v2-low-crossing-partition"
     ],
     "GenLimit.DenseGeneration.Optimality.deterministic_upper_bound": [
+      "claim:clswz26:earlier-deterministic-upper-bound",
+      "claim:clswz26:v1-deterministic-half-density",
       "claim:clswz26:v2-deterministic-half-density",
       "claim:clswz26:v2-deterministic-upper-bound"
     ],
     "GenLimit.DenseGeneration.PartialOptimality.partial_upper_bound": [
       "claim:clswz26:v2-partial-enumeration-sharpness"
+    ],
+    "GenLimit.DenseGeneration.PublicV1.SwitchRound": [
+      "claim:clswz26:v1-nonswitch-comparison"
+    ],
+    "GenLimit.DenseGeneration.PublicV1.output": [
+      "claim:clswz26:v1-patient-validity"
     ],
     "GenLimit.DenseGeneration.Randomized.blockMove_eq_some_iff": [
       "claim:clswz26:v2-warmup-block-reward"
@@ -4963,6 +4971,8 @@
       "claim:clswz26:v2-deterministic-half-density"
     ],
     "GenLimit.DenseGeneration.Results.theorem_3_15_optimality": [
+      "claim:clswz26:earlier-deterministic-upper-bound",
+      "claim:clswz26:v1-deterministic-half-density",
       "claim:clswz26:v2-deterministic-half-density"
     ],
     "GenLimit.DenseGeneration.Results.theorem_4_2": [
@@ -4975,6 +4985,7 @@
       "claim:clswz26:v2-randomized-one-minus-inv-e-upper-bound"
     ],
     "GenLimit.DenseGeneration.Results.theorem_5_2": [
+      "claim:clswz26:v1-multi-order-deterministic-half-density",
       "claim:clswz26:v2-multi-order-deterministic-half-density"
     ],
     "GenLimit.DenseGeneration.Results.theorem_5_3": [
@@ -4985,6 +4996,24 @@
     ],
     "GenLimit.DenseGeneration.Results.theorem_B_3": [
       "claim:clswz26:v2-partial-enumeration-density"
+    ],
+    "GenLimit.DenseGeneration.Results.v1_example_3_17": [
+      "claim:clswz26:v1-partial-enumeration-counterexample"
+    ],
+    "GenLimit.DenseGeneration.Results.v1_fact_3_12": [
+      "claim:clswz26:v1-nonswitch-comparison"
+    ],
+    "GenLimit.DenseGeneration.Results.v1_lemma_3_11": [
+      "claim:clswz26:v1-patient-validity"
+    ],
+    "GenLimit.DenseGeneration.Results.v1_lemma_3_13_counterexample": [
+      "claim:clswz26:v1-switch-loss-charging"
+    ],
+    "GenLimit.DenseGeneration.Results.v1_lemma_3_18": [
+      "claim:clswz26:v1-closure-validity"
+    ],
+    "GenLimit.DenseGeneration.Results.v1_theorem_5_2": [
+      "claim:clswz26:v1-multi-order-deterministic-half-density"
     ],
     "GenLimit.FeedbackQueries.NoFeedbackLockingGap.appendix_A_8_not_derivable": [
       "claim:hkmv26:appendix-a8-self-locking"
@@ -10040,7 +10069,6 @@
       "claim:clswz26:earlier-partial-enumeration-density",
       "claim:clswz26:v1-closure-validity",
       "claim:clswz26:v1-partial-enumeration-counterexample",
-      "claim:clswz26:v1-partial-enumeration-density",
       "claim:cp24:co-one-two-feedback-separation",
       "claim:cp24:membership-query-lower-bound-overview",
       "claim:cp24:randomized-exhaustive-lower-bound",
@@ -10166,6 +10194,8 @@
       "claim:mvyz25:theorem-5-1"
     ],
     "disputed": [
+      "claim:clswz26:v1-deterministic-half-density",
+      "claim:clswz26:v1-partial-enumeration-density",
       "claim:cp25pareto:theorem-7-representative-times",
       "claim:kmv24b:finite-closure-stable-infinite-coverage",
       "claim:kmv24b:finite-family-stable-exact-corollary",
@@ -10223,14 +10253,12 @@
       "claim:clswz26:earlier-switch-loss-charging",
       "claim:clswz26:earlier-target-relative-lower-density",
       "claim:clswz26:v1-consistent-criticality",
-      "claim:clswz26:v1-deterministic-half-density",
       "claim:clswz26:v1-multi-order-deterministic-half-density",
       "claim:clswz26:v1-multi-order-randomized-one-minus-inv-e",
       "claim:clswz26:v1-nonswitch-comparison",
       "claim:clswz26:v1-patient-validity",
       "claim:clswz26:v1-randomized-one-minus-inv-e-achievability",
       "claim:clswz26:v1-randomized-one-minus-inv-e-upper-bound",
-      "claim:clswz26:v1-switch-loss-charging",
       "claim:clswz26:v2-4-10-randomized-credit",
       "claim:clswz26:v2-4-11-block-count",
       "claim:clswz26:v2-4-3-randomized-credit",
@@ -10542,6 +10570,7 @@
       "claim:lhjg26:appendix-e-random-presentations"
     ],
     "refuted": [
+      "claim:clswz26:v1-switch-loss-charging",
       "claim:g67:no-limit-recursive-tester-to-generator-translation",
       "claim:gmdt26:theorem-3",
       "claim:hkmv25:printed-cofinite-negative-uniformity",
@@ -16267,79 +16296,10 @@
     "cards": 563,
     "claims": 526,
     "papers": 37,
-    "registered_lean_declarations": 948
+    "registered_lean_declarations": 956
   },
   "coverage_policy": "umbrella-complete",
   "formalization_frontier": [
-    {
-      "claim_id": "claim:clswz26:earlier-deterministic-upper-bound",
-      "coverage": "none",
-      "disposition": "out-of-current-scope",
-      "gap_scope": "whole-claim",
-      "missing_component_ids": [],
-      "reason_codes": [
-        "deterministic-upper-bound-not-formalized"
-      ],
-      "source_assessment": "no-known-issue"
-    },
-    {
-      "claim_id": "claim:clswz26:v1-closure-validity",
-      "coverage": "none",
-      "disposition": "out-of-current-scope",
-      "gap_scope": "whole-claim",
-      "missing_component_ids": [],
-      "reason_codes": [
-        "public-v1-closure-validity-proof-not-formalized",
-        "public-v1-patient-scope-interface-not-formalized"
-      ],
-      "source_assessment": "accepted-with-qualification"
-    },
-    {
-      "claim_id": "claim:clswz26:v1-deterministic-half-density",
-      "coverage": "none",
-      "disposition": "out-of-current-scope",
-      "gap_scope": "components",
-      "missing_component_ids": [
-        "deterministic-optimality-upper-bound",
-        "public-v1-half-density-achievability"
-      ],
-      "missing_components": [
-        {
-          "coverage": "none",
-          "disposition": "out-of-current-scope",
-          "id": "deterministic-optimality-upper-bound",
-          "reason_codes": [
-            "deterministic-upper-bound-not-formalized"
-          ],
-          "summary": "No deterministic algorithm can guarantee more than 1/2 against every adversary."
-        },
-        {
-          "coverage": "none",
-          "disposition": "out-of-current-scope",
-          "id": "public-v1-half-density-achievability",
-          "reason_codes": [
-            "public-v1-machine-not-formalized"
-          ],
-          "summary": "The public-v1 patient-scope machine achieves lower density at least 1/2."
-        }
-      ],
-      "reason_codes": [
-        "public-v1-patient-scope-interface-not-formalized",
-        "deterministic-optimality-upper-bound-not-formalized"
-      ],
-      "source_assessment": "no-known-issue"
-    },
-    {
-      "claim_id": "claim:clswz26:v1-multi-order-deterministic-half-density",
-      "coverage": "none",
-      "disposition": "out-of-current-scope",
-      "gap_scope": "whole-claim",
-      "missing_component_ids": [],
-      "reason_codes": [
-        "multi-order-density-framework-not-formalized"
-      ],
-      "source_assessment": "no-known-issue"
-    },
     {
       "claim_id": "claim:clswz26:v1-multi-order-randomized-one-minus-inv-e",
       "coverage": "none",
@@ -16348,51 +16308,6 @@
       "missing_component_ids": [],
       "reason_codes": [
         "multi-order-randomized-density-framework-not-formalized"
-      ],
-      "source_assessment": "no-known-issue"
-    },
-    {
-      "claim_id": "claim:clswz26:v1-nonswitch-comparison",
-      "coverage": "none",
-      "disposition": "out-of-current-scope",
-      "gap_scope": "whole-claim",
-      "missing_component_ids": [],
-      "reason_codes": [
-        "public-v1-patient-scope-interface-not-formalized"
-      ],
-      "source_assessment": "no-known-issue"
-    },
-    {
-      "claim_id": "claim:clswz26:v1-partial-enumeration-counterexample",
-      "coverage": "none",
-      "disposition": "out-of-current-scope",
-      "gap_scope": "whole-claim",
-      "missing_component_ids": [],
-      "reason_codes": [
-        "public-v1-patient-scope-interface-not-formalized"
-      ],
-      "source_assessment": "accepted-with-qualification"
-    },
-    {
-      "claim_id": "claim:clswz26:v1-partial-enumeration-density",
-      "coverage": "none",
-      "disposition": "out-of-current-scope",
-      "gap_scope": "whole-claim",
-      "missing_component_ids": [],
-      "reason_codes": [
-        "public-v1-partial-density-proof-not-formalized",
-        "public-v1-patient-scope-interface-not-formalized"
-      ],
-      "source_assessment": "accepted-with-qualification"
-    },
-    {
-      "claim_id": "claim:clswz26:v1-patient-validity",
-      "coverage": "none",
-      "disposition": "out-of-current-scope",
-      "gap_scope": "whole-claim",
-      "missing_component_ids": [],
-      "reason_codes": [
-        "public-v1-patient-scope-interface-not-formalized"
       ],
       "source_assessment": "no-known-issue"
     },
@@ -16415,17 +16330,6 @@
       "missing_component_ids": [],
       "reason_codes": [
         "randomized-density-upper-bound-not-formalized"
-      ],
-      "source_assessment": "no-known-issue"
-    },
-    {
-      "claim_id": "claim:clswz26:v1-switch-loss-charging",
-      "coverage": "none",
-      "disposition": "out-of-current-scope",
-      "gap_scope": "whole-claim",
-      "missing_component_ids": [],
-      "reason_codes": [
-        "public-v1-patient-scope-interface-not-formalized"
       ],
       "source_assessment": "no-known-issue"
     },
@@ -17321,18 +17225,9 @@
     }
   ],
   "formalization_frontier_claim_ids": [
-    "claim:clswz26:earlier-deterministic-upper-bound",
-    "claim:clswz26:v1-closure-validity",
-    "claim:clswz26:v1-deterministic-half-density",
-    "claim:clswz26:v1-multi-order-deterministic-half-density",
     "claim:clswz26:v1-multi-order-randomized-one-minus-inv-e",
-    "claim:clswz26:v1-nonswitch-comparison",
-    "claim:clswz26:v1-partial-enumeration-counterexample",
-    "claim:clswz26:v1-partial-enumeration-density",
-    "claim:clswz26:v1-patient-validity",
     "claim:clswz26:v1-randomized-one-minus-inv-e-achievability",
     "claim:clswz26:v1-randomized-one-minus-inv-e-upper-bound",
-    "claim:clswz26:v1-switch-loss-charging",
     "claim:kmsv26:countable-approximate-identification-boundaries",
     "claim:kmsv26:definition-10-lemma-4-3-partition-bound",
     "claim:kmsv26:definition-5-full-history-generation-interfaces",
@@ -17606,8 +17501,9 @@
         "earlier-supplied-manuscript": "custom"
       },
       "claims_by_formalization_coverage": {
-        "full": 70,
-        "none": 12
+        "full": 76,
+        "none": 5,
+        "partial": 1
       },
       "entry_kind": "claim-indexed",
       "id": "paper:cai-li-shen-wang-zhang-dense-language-generation",

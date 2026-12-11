@@ -14,6 +14,7 @@ import GenLimit.Paper39_DenseGeneration.MultiOrder.Density
 import GenLimit.Paper39_DenseGeneration.MultiOrder.Pairing
 import GenLimit.Paper39_DenseGeneration.MultiOrder.PatientCredit
 import GenLimit.Paper39_DenseGeneration.Results.Overview
+import GenLimit.Paper39_DenseGeneration.Results.PublicV1
 
 /-!
 # #39 Dense Generation: arXiv:2608.01320v2
@@ -30,6 +31,12 @@ the expected and multi-order density definitions, the low-crossing
 partition theorem, the within-block paired estimates, the incomplete-block counts,
 the small-block and focus bounds, the simultaneous deterministic and randomized guarantees of Theorems 5.2–5.3 and 5.9, and pathwise validity
 of the fixed and variable single-order, paired and grouped machines. Criticality
-follows the recursive definition in the paper. It does not import #01 Language Generation
-criticality, selection, or machine modules.
+follows the recursive definition in the paper.
+
+The public-v1 additions (`PublicV1/`, `Results.PublicV1`) formalize the
+public-v1 patient-scope machine, which uses KM criticality: Lemma 3.11,
+Fact 3.12, a counterexample to Lemma 3.13, Example 3.17, Lemma 3.18 and
+Theorem 5.2 for presentations with repetitions. They import the #01 Language
+Generation criticality module (`GenLimit.Critical`) and the #12 first-occurrence
+adapter; the v2 development imports neither.
 -/

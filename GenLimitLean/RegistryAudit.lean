@@ -331,6 +331,8 @@ import GenLimit.Paper39_DenseGeneration.Patient.Machine
 import GenLimit.Paper39_DenseGeneration.Patient.Main
 import GenLimit.Paper39_DenseGeneration.Patient.Pairing
 import GenLimit.Paper39_DenseGeneration.Patient.Validity
+import GenLimit.Paper39_DenseGeneration.PublicV1.Machine
+import GenLimit.Paper39_DenseGeneration.PublicV1.Validity
 import GenLimit.Paper39_DenseGeneration.Randomized.BlockMatching
 import GenLimit.Paper39_DenseGeneration.Randomized.Constants
 import GenLimit.Paper39_DenseGeneration.Randomized.Density
@@ -344,6 +346,7 @@ import GenLimit.Paper39_DenseGeneration.Recap.Example39
 import GenLimit.Paper39_DenseGeneration.Recap.Machine
 import GenLimit.Paper39_DenseGeneration.Recap.Schedule
 import GenLimit.Paper39_DenseGeneration.Results.Overview
+import GenLimit.Paper39_DenseGeneration.Results.PublicV1
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -622,6 +625,8 @@ assert_registered_decl GenLimit.DenseGeneration.MultiOrder.lowerDensity in GenLi
 assert_registered_decl GenLimit.DenseGeneration.MultiOrder.theorem_2_5 in GenLimit.Paper39_DenseGeneration.MultiOrder.Partition
 assert_registered_decl GenLimit.DenseGeneration.Optimality.deterministic_upper_bound in GenLimit.Paper39_DenseGeneration.Optimality.Main
 assert_registered_decl GenLimit.DenseGeneration.PartialOptimality.partial_upper_bound in GenLimit.Paper39_DenseGeneration.Partial.Optimality
+assert_registered_decl GenLimit.DenseGeneration.PublicV1.SwitchRound in GenLimit.Paper39_DenseGeneration.PublicV1.Validity
+assert_registered_decl GenLimit.DenseGeneration.PublicV1.output in GenLimit.Paper39_DenseGeneration.PublicV1.Machine
 assert_registered_decl GenLimit.DenseGeneration.Randomized.blockMove_eq_some_iff in GenLimit.Paper39_DenseGeneration.Randomized.BlockMatching
 assert_registered_decl GenLimit.DenseGeneration.Randomized.expectedCount_eq_integral in GenLimit.Paper39_DenseGeneration.Randomized.Density
 assert_registered_decl GenLimit.DenseGeneration.Randomized.lemma_4_10 in GenLimit.Paper39_DenseGeneration.Randomized.SingleCredit
@@ -653,6 +658,12 @@ assert_registered_decl GenLimit.DenseGeneration.Results.theorem_5_2 in GenLimit.
 assert_registered_decl GenLimit.DenseGeneration.Results.theorem_5_3 in GenLimit.Paper39_DenseGeneration.Results.Overview
 assert_registered_decl GenLimit.DenseGeneration.Results.theorem_5_9 in GenLimit.Paper39_DenseGeneration.Results.Overview
 assert_registered_decl GenLimit.DenseGeneration.Results.theorem_B_3 in GenLimit.Paper39_DenseGeneration.Results.Overview
+assert_registered_decl GenLimit.DenseGeneration.Results.v1_example_3_17 in GenLimit.Paper39_DenseGeneration.Results.PublicV1
+assert_registered_decl GenLimit.DenseGeneration.Results.v1_fact_3_12 in GenLimit.Paper39_DenseGeneration.Results.PublicV1
+assert_registered_decl GenLimit.DenseGeneration.Results.v1_lemma_3_11 in GenLimit.Paper39_DenseGeneration.Results.PublicV1
+assert_registered_decl GenLimit.DenseGeneration.Results.v1_lemma_3_13_counterexample in GenLimit.Paper39_DenseGeneration.Results.PublicV1
+assert_registered_decl GenLimit.DenseGeneration.Results.v1_lemma_3_18 in GenLimit.Paper39_DenseGeneration.Results.PublicV1
+assert_registered_decl GenLimit.DenseGeneration.Results.v1_theorem_5_2 in GenLimit.Paper39_DenseGeneration.Results.PublicV1
 assert_registered_decl GenLimit.FeedbackQueries.NoFeedbackLockingGap.appendix_A_8_not_derivable in GenLimit.Paper27_FeedbackQueriesAndMistakes.NoFeedbackLockingGap
 assert_registered_decl GenLimit.FeedbackQueries.Results.corollary_3_6 in GenLimit.Paper27_FeedbackQueriesAndMistakes.Results.Overview
 assert_registered_decl GenLimit.FeedbackQueries.Results.corollary_3_7 in GenLimit.Paper27_FeedbackQueriesAndMistakes.Results.Overview
