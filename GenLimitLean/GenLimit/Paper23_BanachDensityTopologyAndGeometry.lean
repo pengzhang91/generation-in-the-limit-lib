@@ -14,6 +14,7 @@ import GenLimit.Paper23_BanachDensityTopologyAndGeometry.FiniteRectangleGame
 import GenLimit.Paper23_BanachDensityTopologyAndGeometry.UnitBoxObstruction
 import GenLimit.Paper23_BanachDensityTopologyAndGeometry.IdentificationCheck
 import GenLimit.Paper23_BanachDensityTopologyAndGeometry.Results.Overview
+import GenLimit.Paper23_BanachDensityTopologyAndGeometry.Results.Additional
 import GenLimit.Paper23_BanachDensityTopologyAndGeometry.DiscrepancyTiers
 import GenLimit.Paper23_BanachDensityTopologyAndGeometry.IntervalLeaks
 import GenLimit.Paper23_BanachDensityTopologyAndGeometry.StripPairing
@@ -32,4 +33,8 @@ perfect-tower topology, finite ranks, repaired Claim 4.11, finite-tree LCA
 Claims 4.18/4.20, and the nice-schedule characterization of Jon Kleinberg and
 Fan Wei, *Validity, Sparse Holes, and Breadth in Language Generation: Banach
 Density, Topology, and Geometry* (arXiv:2604.02385v2).
+
+`Results/Additional.lean` adds the target-rank counterexample to Theorem 4.1
+and, under the later Theorem 8.2 of arXiv:2611.14887v1 as an explicit
+hypothesis, the log-power cases of 5.5–5.6 and the corrected Corollary 5.7.
 -/

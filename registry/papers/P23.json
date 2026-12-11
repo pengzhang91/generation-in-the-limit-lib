@@ -35,10 +35,11 @@
         "One-dimensional densities are valued in extended nonnegative reals so nested infima are total.",
         "Cantor--Bendixson ranks are formalized only at finite natural-number levels.",
         "Claim 4.20 uses Mathlib predecessor-tree assumptions that make ancestor chains comparable.",
-        "Separate Lean replay of the later finite-rank theorem gives 5.5 and 5.6 on unrestricted targets and locations for every filter eventually dominating a fixed positive power of log V. Taking exponent one gives the fixed-shape density clause of 5.7."
+        "Separate Lean replay of the later finite-rank theorem gives 5.5 and 5.6 on unrestricted targets and locations for every filter eventually dominating a fixed positive power of log V. Taking exponent one gives the fixed-shape density clause of 5.7.",
+        "Log-power cases of Theorem 5.5 and Corollary 5.6 and the corrected Corollary 5.7 take the later Theorem 8.2 of arXiv:2611.14887v1 as the explicit named hypothesis LocalBreadth.Theorem82."
       ],
       "gaps": [
-        "Detailed 4.1 has a proved ambient-coordinate version and a counterexample under the target-rank convention.",
+        "Detailed 4.1 has a proved ambient-coordinate version and a counterexample under the target-rank convention. The target-rank counterexample is packaged as Results.theorem_4_1_rank_windows_counterexample.",
         "The filtered-rectangle generation guarantee 5.5 remains open. The geometric-length coloring bound 5.9 is false even on a valid tier. Its lattice-site-length correction is proved. The exact-identification reading of Corollary 5.7 has a finite-rank counterexample."
       ]
     },
@@ -660,8 +661,8 @@
         }
       ],
       "source_assessment": {
-        "status": "accepted-with-qualification",
-        "notes": "The detailed proof ends on the full natural-number target. At the admissible unbounded scale 1+floor(k/8), P39 gives a strictly positive lower bound for every presentation of that target, contradicting this diagonal. The same obstruction applies on every target if windows use target ranks. Overview 2.2 and Corollary 4.2 only ask for unrestricted Banach density. With ambient positions and a target-count denominator, the zero bound on a sparse target has a separate proof by stretching the positions in a periodic family."
+        "status": "disputed",
+        "notes": "The detailed proof ends on the full natural-number target. At the admissible unbounded scale 1+floor(k/8), P39 gives a strictly positive lower bound for every presentation of that target, contradicting this diagonal. The same obstruction applies on every target if windows use target ranks. Overview 2.2 and Corollary 4.2 only ask for unrestricted Banach density. With ambient positions and a target-count denominator, the zero bound on a sparse target has a separate proof by stretching the positions in a periodic family. Section 3.1 measures density inside a target through the indices of its elements. Under that convention the printed theorem is false for the nondecreasing unbounded bound 1+floor(k/8): on every countable family of infinite languages the #39 patient-scope generator, run as a finite-history generator, stays valid and keeps rank-window density at least 1/8 on every member and every presentation."
       },
       "result_kinds": [
         "impossibility",
@@ -679,12 +680,13 @@
       "novelty": "published-result-claim",
       "formalization": {
         "coverage": "partial",
-        "disposition": "in-progress",
+        "disposition": "maintained",
         "reason_codes": [
           "unrestricted-banach-proved",
-          "scale-dependent-diagonal-issue"
+          "scale-dependent-diagonal-issue",
+          "target-rank-reading-refuted"
         ],
-        "notes": "Overview 2.2 and Corollaries 4.2–4.3 hold on ℕ. For unbounded f a sparse target proves the ambient-coordinate, target-count formulation. The source diagonal on ℕ fails, and the target-rank formulation has a counterexample for a linear f.",
+        "notes": "Overview 2.2 and Corollaries 4.2–4.3 hold on ℕ. For unbounded f a sparse target proves the ambient-coordinate, target-count formulation. The source diagonal on ℕ fails, and the target-rank formulation has a counterexample for a linear f. Results.theorem_4_1_rank_windows_counterexample refutes the target-rank reading for every countable family, even when the adversary may repeat inputs; the ambient-coordinate theorem is the proved alternative.",
         "components": [
           {
             "id": "banach",
@@ -704,7 +706,7 @@
             "id": "unbounded-function",
             "summary": "The asserted zero conclusion with target-rank positions, including the terminal natural-number target of the source proof.",
             "coverage": "none",
-            "disposition": "deferred",
+            "disposition": "not-planned",
             "reason_codes": [
               "target-rank-counterexample"
             ]
@@ -757,6 +759,17 @@
             "ambient-coordinate-windows"
           ],
           "notes": "Relative to a sparse target, the window starts and lengths use ambient positions and the denominator is the target count. This explicit interpretation is distinguished from rank-relative windows."
+        },
+        {
+          "declaration": "GenLimit.KleinbergWei.Banach.Results.theorem_4_1_rank_windows_counterexample",
+          "module": "GenLimit.Paper23_BanachDensityTopologyAndGeometry.Results.Additional",
+          "role": "refutes",
+          "source_editions": [
+            "arxiv-2604-02385-v2"
+          ],
+          "source_relationship": "refutation",
+          "covers_components": [],
+          "notes": "For f(k)=1+floor(k/8) no countable family of infinite languages forces zero target-rank window density. The witness generator is the #39 patient-scope machine read on finite histories; it is valid on every presentation and keeps density at least 1/8."
         }
       ],
       "relations": [
@@ -992,7 +1005,7 @@
       "novelty": "published-result-claim",
       "formalization": {
         "coverage": "none",
-        "disposition": "deferred",
+        "disposition": "not-planned",
         "reason_codes": [
           "printed-filter-may-be-empty",
           "corrected-exact-growth-criterion-proved"
@@ -1129,9 +1142,10 @@
           "positive-occupancy-cases-proved",
           "anchor-mass-tests-proved",
           "position-bounded-tests-proved",
+          "log-power-filters-proved-under-later-theorem-8-2",
           "general-filtered-generation-open"
         ],
-        "notes": "The unrestricted higher-dimensional generator existence claims in 2.5, 5.5 and 5.6 remain unproved here. We have no counterexample to those existence claims. RectanglePairingCheck.lean verifies a counterexample to the within-rectangle pairing estimate (28) used in the source proof. IdentificationCheck.lean refutes the additional exact-identification conclusion of 5.7. StripPairing.lean verifies arbitrarily large fixed-phase violations with linear input excess. The static filtered half split and a causal finite-board discrepancy bound have Lean proofs. The finite-board estimate depends on board size. It does not give the required bound in terms of each rectangle’s own volume. The full finite-rank generation conclusion is proved for a family supported on a common monotone lattice chain, simultaneously for all growing filters and with bound one half. There is now a valid online generator for arbitrary finite-rank families with uniform count error q times target count plus η times geometric volume plus a presentation-dependent constant, for every positive q and η with q ≤ 1/2. This yields the headline bound under a positive occupancy floor on cofinal tests. Positive occupancy measured on a common stretched coordinate grid also gives the stronger unfiltered conclusion on large target traces. Exact half also holds on supports with logarithmically many coordinatewise ordered rows per rectangle, including arbitrary finite-rank subfamilies on planar rows whose heights at least double. The separately replayable External/Paper23PowerFilter.lean proof establishes the rectangular and translated-cube conclusions on arbitrary finite-rank families whenever the filter eventually dominates a fixed positive power of log V. It also proves the density clause of 5.7 by taking exponent one. Its fifteen pinned upstream modules and the bridge are checked with the project toolchain.",
+        "notes": "The unrestricted higher-dimensional generator existence claims in 2.5, 5.5 and 5.6 remain unproved here. We have no counterexample to those existence claims. RectanglePairingCheck.lean verifies a counterexample to the within-rectangle pairing estimate (28) used in the source proof. IdentificationCheck.lean refutes the additional exact-identification conclusion of 5.7. StripPairing.lean verifies arbitrarily large fixed-phase violations with linear input excess. The static filtered half split and a causal finite-board discrepancy bound have Lean proofs. The finite-board estimate depends on board size. It does not give the required bound in terms of each rectangle’s own volume. The full finite-rank generation conclusion is proved for a family supported on a common monotone lattice chain, simultaneously for all growing filters and with bound one half. There is now a valid online generator for arbitrary finite-rank families with uniform count error q times target count plus η times geometric volume plus a presentation-dependent constant, for every positive q and η with q ≤ 1/2. This yields the headline bound under a positive occupancy floor on cofinal tests. Positive occupancy measured on a common stretched coordinate grid also gives the stronger unfiltered conclusion on large target traces. Exact half also holds on supports with logarithmically many coordinatewise ordered rows per rectangle, including arbitrary finite-rank subfamilies on planar rows whose heights at least double. The separately replayable External/Paper23PowerFilter.lean proof establishes the rectangular and translated-cube conclusions on arbitrary finite-rank families whenever the filter eventually dominates a fixed positive power of log V. It also proves the density clause of 5.7 by taking exponent one. Its fifteen pinned upstream modules and the bridge are checked with the project toolchain. In the default build, Results.theorem_5_5_log_power and Results.corollary_5_6_log_power prove the rectangular and translated-cube conclusions for every filter eventually dominating a fixed positive power of log V, and Results.corollary_5_7_corrected proves Corollary 5.7 with generation in place of identification. All three take Theorem 8.2 of the later arXiv:2611.14887v1 (Kleinberg and Wei) as the explicit named hypothesis LocalBreadth.Theorem82; it is not proved in this library. Filters growing more slowly than every positive power of log V remain open.",
         "components": [
           {
             "id": "coordinatewise-chain-targets",
@@ -1190,6 +1204,13 @@
             "reason_codes": []
           },
           {
+            "id": "log-power-filters",
+            "summary": "Theorem 5.5 and Corollary 5.6 for every filter eventually dominating a fixed positive power of log V, conditional on Theorem 8.2 of arXiv:2611.14887v1 taken as an explicit hypothesis.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
             "id": "generation",
             "summary": "The unrestricted existence claims for nondegenerate rectangle sequences in 2.5, fixed divergent filters in 5.5, and translated cubes in 5.6.",
             "coverage": "none",
@@ -1202,7 +1223,7 @@
             "id": "identification",
             "summary": "Exact identification of every target in Corollary 5.7.",
             "coverage": "none",
-            "disposition": "deferred",
+            "disposition": "not-planned",
             "reason_codes": [
               "rank-two-counterexample"
             ]
@@ -1390,6 +1411,43 @@
             "output": "valid-rectangular-generation"
           },
           "notes": "With a relative occupancy floor on the grid for all large target counts, the same near-half bound holds without a volume filter."
+        },
+        {
+          "declaration": "GenLimit.KleinbergWei.Banach.Results.theorem_5_5_log_power",
+          "module": "GenLimit.Paper23_BanachDensityTopologyAndGeometry.Results.Additional",
+          "role": "formalizes-special-case",
+          "source_editions": [
+            "arxiv-2604-02385-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "log-power-filters"
+          ],
+          "notes": "Conditional on LocalBreadth.Theorem82, the later finite-rank Theorem 8.2 stated as a named hypothesis. One generator handles every translation, shape, target, full presentation, and filter eventually dominating (log V)^τ for the fixed τ > 0."
+        },
+        {
+          "declaration": "GenLimit.KleinbergWei.Banach.Results.corollary_5_6_log_power",
+          "module": "GenLimit.Paper23_BanachDensityTopologyAndGeometry.Results.Additional",
+          "role": "formalizes-special-case",
+          "source_editions": [
+            "arxiv-2604-02385-v2"
+          ],
+          "source_relationship": "weakened-special-case",
+          "covers_components": [
+            "log-power-filters"
+          ],
+          "notes": "Translated cubes, from the rectangular case. Conditional on LocalBreadth.Theorem82."
+        },
+        {
+          "declaration": "GenLimit.KleinbergWei.Banach.Results.corollary_5_7_corrected",
+          "module": "GenLimit.Paper23_BanachDensityTopologyAndGeometry.Results.Additional",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2604-02385-v2"
+          ],
+          "source_relationship": "corrected",
+          "covers_components": [],
+          "notes": "Corollary 5.7 with generation in place of the refuted identification. One valid generator attains 1/2 − ε in the fixed-shape density (19) for every template on every finite-rank family. Conditional on LocalBreadth.Theorem82."
         },
         {
           "declaration": "GenLimit.KleinbergWei.Banach.rectangular_volume_error",
@@ -1857,7 +1915,7 @@
       "novelty": "published-result-claim",
       "formalization": {
         "coverage": "none",
-        "disposition": "deferred",
+        "disposition": "not-planned",
         "reason_codes": [
           "printed-discrepancy-refuted",
           "lattice-site-length-repair-proved"

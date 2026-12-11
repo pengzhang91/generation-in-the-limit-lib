@@ -152,6 +152,27 @@ Fixed pairings cannot solve the finite game. Place an even n × n grid at spacin
 
 Corollary 5.7 additionally says that the algorithm identifies the target language in the limit. Under exact identification this fails already for the rank-two class consisting of ℕ and its co-singletons. A finite history that locks the learner on ℕ still omits some n. The same history extends to a locking history for ℕ ∖ {n}, forcing two incompatible hypotheses there. Lean proves the counterexample even for duplicate-free complete texts. Embedding the same family on the lattice diagonal gives a generator with density at least one half for every fixed positive-width shape on every full presentation. Equation (19) permits arbitrary translations and positive real dilations. Lean uses ceilings and floors for the lattice endpoints and requires both the scale and the target count divided by its squared logarithm to tend to infinity. [Equation (19) and transfer from rectangles](../GenLimit/Paper23_BanachDensityTopologyAndGeometry/FixedShapeDensity.lean) · [Lean counterexample](../GenLimit/Paper23_BanachDensityTopologyAndGeometry/IdentificationCheck.lean) · [Corollary 5.7](https://arxiv.org/html/2604.02385v2#S5.Thmthm7)
 
+## Added results (December 2026)
+
+These are new declarations only, in [Results/Additional.lean](../GenLimit/Paper23_BanachDensityTopologyAndGeometry/Results/Additional.lean), [PatientHistory.lean](../GenLimit/Paper23_BanachDensityTopologyAndGeometry/PatientHistory.lean) and [LocalBreadth.lean](../GenLimit/Paper23_BanachDensityTopologyAndGeometry/LocalBreadth.lean). No existing statement changed.
+
+| Paper result | Lean declaration(s) | Status |
+|---|---|---|
+| Theorem 4.1, windows in target ranks (Section 3.1 convention) | `Results.theorem_4_1_rank_windows_counterexample`, `PatientHistory.rank_windows` | **Printed reading refuted** for f(k)=1+⌊k/8⌋ on every countable family. The ambient-coordinate `Results.theorem_4_1_ambient` remains the proved alternative. |
+| Theorem 5.5 and Corollary 5.6, filters eventually dominating (log V)^τ for a fixed τ > 0 | `Results.theorem_5_5_log_power`, `Results.corollary_5_6_log_power` | **Proved under the later Theorem 8.2**, taken as the explicit hypothesis `LocalBreadth.Theorem82`. |
+| Corollary 5.7 with generation in place of identification | `Results.corollary_5_7_corrected` | **Corrected statement, proved under the later Theorem 8.2.** The printed identification clause stays refuted by `Results.corollary_5_7_counterexample`. |
+| Later paper, Theorem 8.2 | `LocalBreadth.Theorem82`, `LocalBreadth.filteredDensity` | Named proposition, **not proved in this library**. |
+
+The counterexample to 4.1 runs the #39 patient-scope machine as a finite-history generator. Its round-t output depends only on the first t+1 inputs (`PatientHistory.output_congr`), and every countable family of infinite languages carries a classical membership oracle. Theorem 3.15 of #39 gives prefix density at least one half in target ranks. A window starting at rank at most 1+⌊k/8⌋ therefore keeps at least k/8 outputs for large k, as `patient_rank_windows` already showed for a fixed oracle family. The refuted statement requires validity on every presentation and lets the adversary repeat inputs.
+
+`LocalBreadth.Theorem82` states Theorem 8.2 of Jon Kleinberg and Fan Wei, *Characterizing Local Breadth in Language Generation* ([arXiv:2611.14887v1](https://arxiv.org/abs/2611.14887v1), Section 8). It fixes d ≥ 2, τ > 0, 0 < ε < 1/2 and a countable family of infinite subsets of ℤᵈ, written as images `e '' C z` under an injective `e`. One generator must be fresh against all earlier inputs and outputs, eventually valid on every full enumeration, and attain 1/2 − ε in the density of Definition 1.4 with threshold log^(1+τ)(2+V) at every member of finite Cantor–Bendixson point rank. V counts lattice sites, and rectangles may have singleton sides. `filteredDensity` takes the supremum over integer levels and gives the empty infimum the value ⊤ rather than 1. It is therefore at least the source density, so the published theorem implies the named proposition. Lean then proves the three conditional results by the route of [External/Paper23PowerFilter.lean](../External/Paper23PowerFilter.lean): lift to twice the dimension, apply the hypothesis at q = min(ε/2, 1/4), pass to the P23 filter through `FixedShape.rectangular_of_site_power_tests`, and descend. The external file instead uses the authors' released proof itself.
+
+Still open or not planned:
+
+- **Theorem 5.5, Corollary 5.6 and Overview 2.5 for slower filters.** This is open. No valid proof is known, since the source's step (28) fails, and no counterexample is known. Filters below every positive power of log V, including the purely logarithmic threshold of Overview 2.5, are not covered by the later theorem.
+- **Corollary 5.4 and Theorem 5.9 as printed.** Both are refuted, and their corrections are proved. The registry marks the printed claims not planned.
+- **Exact identification in Corollary 5.7.** This is refuted on a rank-two family and is not planned.
+
 ## Principal qualifications and omissions
 
 The paper writes real-valued ratios; Lean uses `ℝ≥0∞` so the nested infima
