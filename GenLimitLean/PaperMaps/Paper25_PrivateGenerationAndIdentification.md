@@ -40,3 +40,16 @@ The same leading constant also fails in **continual release**, even for algorith
 For every k ≥ 2 and d ≥ 0, the corrected Theorem 1.3 uses h = ⌊k/2⌋ bits. There are two languages per bit, with the universal language added for odd k. Each language contains d common words and all suffix words whose bit has the appropriate value. The intersection of the full family is exactly the d common words. For any other subcollection, one suffix word in its intersection supplies an entire infinite column. [Hard family](../GenLimit/Paper25_PrivateGenerationAndIdentification/PackingFamily.lean)
 
 Fix a column z after the d common inputs. Causality and extension to a complete enumeration force the output to agree with each bit of z with probability at least 2/3. If a decoded output w agrees in a coordinates, give it weight 2ᵃ. Jensen’s inequality bounds the expected weight below by 2^(2h/3). For each fixed w, the sum of these weights over all columns is 3ʰ. Comparing the output law for each column to one reference law by group privacy gives ε(m−d) ≥ ((5/3) ln 2 − ln 3)h. This proves the headline order bound with a positive universal constant, using only the individual bit guarantees. [Marginal packing inequality](../GenLimit/Paper25_PrivateGenerationAndIdentification/MarginalPacking.lean) · [Continual-release reduction](../GenLimit/Paper25_PrivateGenerationAndIdentification/PrivateGenerationLower.lean)
+
+## Added results (2026-12-11)
+
+These declarations are new. No earlier declaration was changed. [Size-one diagnostics](../GenLimit/Paper25_PrivateGenerationAndIdentification/Results/SizeOne.lean)
+
+| Declaration | What it proves |
+|---|---|
+| `Results.theorem_1_3_size_one_no_dimension` | A finite collection of at most one infinite language has infinite intersection on every subcollection, including the empty one. Its Definition 2 dimension is −1, so no natural d is attained. |
+| `Results.theorem_1_3_printed_size_range_false` | The printed range "for any k, d ∈ ℕ" fails at k = 1: no collection of one infinite language has an exact natural closure dimension, whatever conclusion is attached. |
+| `Results.theorem_1_3_size_one_private_generator` | For a single infinite language L and every budget ε ≥ 0, a continual release that ignores its input is ε-private. At time t it outputs a uniform word among the first 8(t+1)2ᵗ words of L. The chance of any error from the first observation on is at most 1/4, and almost surely only finitely many outputs fail. |
+| `Results.theorem_1_3_size_one_lower_bound_false` | Take the source's own dimension d = −1 at k = 1. For every constant c > 0, at ε = c/3 every singleton collection has such a generator succeeding uniformly from m = 1, while −1 + c·1/ε = 2 > 1. The same generator also beats d + c/ε for every natural upper bound d. |
+
+So the guard k ≥ 2 in `theorem_1_3_corrected` is needed under both readings of the dimension at k = 1. The registry keeps the singleton component at coverage none as a false literal reading and links the two diagnostics with role `corrects`, which adds no coverage. The sharper coefficient of C.3 at a fixed small ε is still undecided; it is a research question rather than a printed claim, and it is not attempted here.

@@ -36,7 +36,7 @@
         "Natural numbers encode words and hypothesis indices."
       ],
       "gaps": [
-        "The singleton quantifier in 1.3 fails. For unrestricted positive privacy budgets the sharper coefficient in Appendix C.3 fails in both the one-shot and continual-release models.",
+        "The singleton quantifier in 1.3 fails: no collection of at most one infinite language has a natural closure dimension, and with the source's dimension −1 a data-independent private generator succeeds from the first observation at every budget. For unrestricted positive privacy budgets the sharper coefficient in Appendix C.3 fails in both the one-shot and continual-release models.",
         "The mathematical existence proofs of 1.1 and 1.6 use alternative algorithms."
       ]
     },
@@ -73,7 +73,7 @@
   ],
   "lean_declaration_inventory": {
     "scope": "claim-linked",
-    "scope_description": "Public main results and the two counterexamples to the sharper Appendix C.3 coefficient.",
+    "scope_description": "Public main results, the two counterexamples to the sharper Appendix C.3 coefficient, and the size-one diagnostics for Theorem 1.3.",
     "completeness": "complete",
     "exclusions": [
       "Auxiliary group-privacy and diagonal arguments and counterexamples to intermediate claims."
@@ -208,7 +208,7 @@
       ],
       "source_assessment": {
         "status": "accepted-with-qualification",
-        "notes": "Definition 2 gives dimension −1 to a singleton infinite language. After (6) the proof infers success on an intersection from separate success probabilities. LowerBoundChecks gives a counterexample to this inference. MaskedRelease gives a private single-observation generator for every zero-dimensional family of size 4h with budget 3h log 2 + log 128. This refutes the stronger one-shot coefficient following C.3 when the privacy budget may grow with h. A continual generator pays one additional unit of privacy and satisfies both uniform success from the first observation and almost-sure eventual success. A separate packing argument proves the headline order lower bound for every k ≥ 2."
+        "notes": "Definition 2 gives dimension −1 to a singleton infinite language. After (6) the proof infers success on an intersection from separate success probabilities. LowerBoundChecks gives a counterexample to this inference. MaskedRelease gives a private single-observation generator for every zero-dimensional family of size 4h with budget 3h log 2 + log 128. This refutes the stronger one-shot coefficient following C.3 when the privacy budget may grow with h. A continual generator pays one additional unit of privacy and satisfies both uniform success from the first observation and almost-sure eventual success. A separate packing argument proves the headline order lower bound for every k ≥ 2. At sizes k ≤ 1 every subcollection of infinite languages has infinite intersection, so no natural dimension is attained (SizeOne.lean). With the source's dimension −1 at k = 1, a stream-independent continual release is private at every budget, succeeds from the first observation with probability at least three quarters and generates almost surely in the limit, so the order bound also fails at k = 1."
       },
       "result_kinds": [
         "lower-bound",
@@ -222,11 +222,11 @@
       "novelty": "published-result-claim",
       "formalization": {
         "coverage": "partial",
-        "disposition": "in-progress",
+        "disposition": "maintained",
         "reason_codes": [
           "source-size-quantifier-fails"
         ],
-        "notes": "Both bounds in the headline hold for every k ≥ 2 and every natural d. The singleton counterexample prevents the unrestricted statement.",
+        "notes": "Both bounds in the headline hold for every k ≥ 2 and every natural d. The guard k ≥ 2 is necessary under both readings of the size-one dimension: Lean refutes the printed size range (no natural dimension at k ≤ 1) and shows that, with dimension −1, the private lower bound fails at k = 1 for every positive constant. The remaining component is a false literal reading, not a proof target.",
         "components": [
           {
             "id": "private-lower",
@@ -244,7 +244,7 @@
           },
           {
             "id": "singleton-size",
-            "summary": "The unrestricted statement also asks for arbitrary natural dimensions at k = 1.",
+            "summary": "The unrestricted statement also asks for k = 1 with a natural dimension d. No such collection exists, and with the source's dimension −1 the private bound fails at k = 1.",
             "coverage": "none",
             "disposition": "not-planned",
             "reason_codes": [
@@ -279,6 +279,28 @@
             "nonprivate-upper"
           ],
           "notes": "Applies to any collection satisfying the upper bound of Definition 2, using the P02 closure generator."
+        },
+        {
+          "declaration": "GenLimit.PrivateLimit.Results.theorem_1_3_printed_size_range_false",
+          "module": "GenLimit.Paper25_PrivateGenerationAndIdentification.Results.SizeOne",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2604-08504-v1"
+          ],
+          "source_relationship": "corrected",
+          "covers_components": [],
+          "notes": "Diagnostic for the singleton-size component: for k = 1 no collection of k infinite languages has an exact natural closure dimension in the sense of Definition 2, whatever conclusion is attached. It contributes no coverage."
+        },
+        {
+          "declaration": "GenLimit.PrivateLimit.Results.theorem_1_3_size_one_lower_bound_false",
+          "module": "GenLimit.Paper25_PrivateGenerationAndIdentification.Results.SizeOne",
+          "role": "corrects",
+          "source_editions": [
+            "arxiv-2604-08504-v1"
+          ],
+          "source_relationship": "corrected",
+          "covers_components": [],
+          "notes": "With the source's dimension −1 at k = 1, for every positive constant c some budget ε admits a private generator on every singleton collection succeeding uniformly from m = 1 although m < −1 + c/ε. The generator ignores the input stream (SingletonRelease.mechanism) and also generates almost surely in the limit."
         }
       ],
       "relations": [],
@@ -286,7 +308,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Checks the repaired size range and both sample bounds."
+          "scope": "Checks the repaired size range, both sample bounds, and the two size-one diagnostics."
         }
       ]
     },
