@@ -15,6 +15,8 @@ Most declarations use the PredictionToGeneration namespace. Module names in the 
 
 GenLimitLib’s [`Results/Overview.lean`](../GenLimit/Paper43_NoRegretLanguageGeneration/Results/Overview.lean) provides one numbered wrapper for each of the paper's 15 main theorems. Each wrapper uses the authors' original Lean results, grouping them under the paper's theorem number when a theorem has several parts.
 
+[`Results/Additional.lean`](../GenLimit/Paper43_NoRegretLanguageGeneration/Results/Additional.lean) does the same in the same namespace for the other numbered items and two prose claims: Assumption 1 and the definitions as aliases of the authors' definitions, the corollaries, propositions and appendix lemmas as restatements of the authors' theorems, and `theorem_5_1_countable`, which repeats the authors' Theorem 5.1 proof and records that the separating example types are countable.
+
 
 | Manuscript label | Status | Proof entry points |
 | --- | --- | --- |

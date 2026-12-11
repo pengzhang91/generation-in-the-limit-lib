@@ -31,17 +31,17 @@
     ],
     "formalization_scope": {
       "coverage": "partial",
-      "summary": "54 claim cards cover every numbered definition and result of arXiv v1 (Assumption 1, 20 numbered definitions and 31 numbered results) and two prose claims mapped in the PaperMap. The 15 Overview wrappers in GenLimit.NoRegretLanguageGeneration.Results fully cover 14 main-text theorems and partly cover Theorem 5.1. The other 39 cards are proved or defined only in the authors' PredictionToGeneration namespace, which the registry cannot link, so they are recorded with none coverage and their declarations are named in the notes.",
+      "summary": "54 claim cards cover every numbered definition and result of arXiv v1 (Assumption 1, 20 numbered definitions and 31 numbered results) and two prose claims mapped in the PaperMap. All links go to GenLimit.NoRegretLanguageGeneration.Results: the 15 Overview wrappers state the main-text theorems, and the 59 declarations of Results/Additional.lean alias the authors' definitions, restate their other results, and give a Theorem 5.1 variant with countable separating example types. 52 cards are fully covered and 2 partly: Definitions 3.5 and 6.1 do not define MF_unif and Ldim as numbers.",
       "specializations": [
         "Universal statements quantify over arbitrary Lean example types; constructions use explicit countable types. Hypotheses are Bool-valued, histories are newest-first lists, and generators are total functions whose output avoids every earlier demonstration.",
-        "Generator-complete trajectory trees are encoded by the recursive predicate Forces (horizon T) and the inductive predicate WellFoundedForces (well-founded); MF and SMF are the largest forceable thresholds up to T.",
+        "Generator-complete trajectory trees are encoded by the recursive predicate Forces (horizon T) and the inductive predicate WellFoundedForces (well-founded), which state that a tree exists; MF and SMF are the largest forceable thresholds up to T.",
         "Uniform minimax (Theorem 3.2 and MF_unif) is stated at every natural threshold; no extended-natural MF_unif value is defined.",
         "Theorem 3.4's wrapper adds the zero-reserve endpoint MF_T = 0; the paper's N excludes 0.",
-        "Littlestone dimension appears only through the LdimLE and Shatters predicates; capacity weights are ENNReal-valued."
+        "Littlestone dimension appears only through the LdimLE and Shatters predicates; capacity weights are ENNReal-valued.",
+        "Results/Additional.lean restates the authors' theorems with their own hypotheses. Three conclusions are short derivations from the authors' theorems: the one-mistake horizon-T generators of Lemma C.2 and the no-regret conclusions of Propositions 5.4 and F.1."
       ],
       "gaps": [
-        "39 cards (all numbered definitions and Assumption 1, Corollaries 3.7 and 4.6, Propositions 4.3, 5.2, 5.4 and F.1, Lemmas A.1, B.1, B.2, C.1, C.2, D.1--D.3, E.1 and E.2, and both prose claims) are proved or defined only in the PredictionToGeneration namespace. The declaration index exports only GenLimit-namespace declarations, so these cards stay at none coverage until GenLimit-namespace wrappers are added.",
-        "Theorem 5.1's wrapper does not state that its separating example spaces are countable.",
+        "MF_unif (Definition 3.5) and Ldim (Definition 6.1) are not defined as values in N_0 or infinity; statements use the threshold predicates WellFoundedForces and LdimLE.",
         "No P43 human or AI correspondence audit has been recorded."
       ]
     },
@@ -49,12 +49,12 @@
       {
         "kind": "kernel-audit",
         "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
-        "scope": "Checks the original public and private project theorems for dependencies on axioms outside the standard logical allowlist."
+        "scope": "Checks the original public and private project theorems, and the private helper of Results/Additional.lean, for dependencies on axioms outside the standard logical allowlist."
       },
       {
         "kind": "kernel-audit",
         "path": "GenLimitLean/RegistryAudit.lean",
-        "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the 15 linked Overview wrappers. No human correspondence audit is asserted."
+        "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the 74 linked declarations (15 Overview wrappers and 59 Results/Additional declarations). No human correspondence audit is asserted."
       }
     ]
   },
@@ -87,12 +87,13 @@
   ],
   "lean_declaration_inventory": {
     "scope": "claim-linked",
-    "scope_description": "The 15 Overview wrappers in GenLimit.NoRegretLanguageGeneration.Results, each linked to its main-text theorem.",
+    "scope_description": "The 15 Overview wrappers and the 59 public declarations of Results/Additional.lean in GenLimit.NoRegretLanguageGeneration.Results, each linked to a claim card.",
     "completeness": "complete",
     "exclusions": [
-      "The authors' PredictionToGeneration declarations (about 1,300 theorems and the definitions they use) lie outside the GenLimit namespace exported to the declaration index, so they cannot carry claim links; claim notes name the relevant ones."
+      "The authors' PredictionToGeneration declarations (about 1,300 theorems and the definitions they use) lie outside the GenLimit namespace exported to the declaration index, so they carry no claim links; the linked wrappers and claim notes name the ones used.",
+      "The private helper countable_counterexample_of_no_path in Results/Additional.lean is not exported."
     ],
-    "notes": "Every GenLimit-namespace declaration of P43 is linked."
+    "notes": "Every public GenLimit-namespace declaration of P43 is linked."
   },
   "claims": [
     {
@@ -124,17 +125,57 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.UUS in GenLimit.Paper43_NoRegretLanguageGeneration.Basic by finite avoidance: for every finite list of examples some positive example of h lies outside it. uus_iff_infinite_support (Support) proves equivalence with infinite support. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "UniformlyUnboundedSupport aliases the authors' UUS (Basic), which uses finite avoidance: for every finite list of examples some positive example of h lies outside it. uniformlyUnboundedSupport_iff_infinite_support restates uus_iff_infinite_support (Support): this is equivalent to |supp(h)| = infinity for every h in H. The alias is stated for an arbitrary example type.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.UniformlyUnboundedSupport",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Alias of the authors' finite-avoidance UUS."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.uniformlyUnboundedSupport_iff_infinite_support",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Equivalence with infinite support for every hypothesis."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -170,17 +211,75 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.Trajectory (a list of pairs, newest round first), demonstrations, Fresh and Legal in Basic. Legality forbids only earlier demonstrations, as in the paper. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "GameTrajectory, revealedDemonstrations and LegalTrajectory alias the authors' Trajectory (a list of pairs, newest round first), demonstrations and Legal (Basic). Legality forbids only earlier demonstrations, as in the paper, so outputs may repeat and a demonstration may equal the current output.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.GameTrajectory",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Trajectories as lists of (output, demonstration) pairs, newest first."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.revealedDemonstrations",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The revealed demonstrations D(tau)."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.LegalTrajectory",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Legality of a trajectory."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -216,17 +315,75 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.Generator (a total function on lists whose output avoids the list) with Generator.play in Basic. Horizon-T generators appear as anytime generators or as finite Strategy trees (Forcing); strategy_iff_generator (FiniteMinimax) shows that both attain the same finite-horizon bounds. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "AnytimeGenerator aliases the authors' Generator (Basic): a total function on lists whose output avoids the list; its values on lists with repetitions are never used. generatedTrajectory is Generator.play. HorizonGenerator X T aliases Strategy X T [] (Forcing), a depth-T strategy tree whose moves see only the revealed demonstrations; strategy_iff_generator (FiniteMinimax) shows that strategy trees and anytime generators attain the same finite-horizon guarantees.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.AnytimeGenerator",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Deterministic anytime generators."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.HorizonGenerator",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Horizon-T generators as finite strategy trees."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.generatedTrajectory",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The trajectory a generator produces on a demonstration list."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -262,17 +419,75 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.Realizes, loss and mistakes in Basic. Infinite realizable plays are PositiveContinuation values, and InfiniteMistakeBound (Uniform) bounds all of their prefix mistake counts. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "RealizableBy and realizableMistakeCount alias the authors' Realizes and mistakes (Basic). InfiniteRealizablePlay h aliases PositiveContinuation h [] (Uniform): an infinite sequence of distinct demonstrations positive for h, given by its prefixes. M_infinity is not a separate number; it appears through its finite bounds (every prefix mistake count is at most B), as in InfiniteMistakeBound and Theorem 3.2.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.RealizableBy",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Realizability of a trajectory by h."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.realizableMistakeCount",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The realizable mistake count M_T."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.InfiniteRealizablePlay",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Infinite realizable demonstration sequences for h."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -308,17 +523,75 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.demonstrationLoss and the integer-valued regret in Basic; regret_eq_mistakes proves the realizable reduction. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "invalidDemonstrationCount and agnosticRegret alias the authors' demonstrationLoss and integer-valued regret (Basic). agnosticRegret_eq_realizableMistakeCount restates regret_eq_mistakes: the regret equals M_T when h realizes the demonstrations.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.invalidDemonstrationCount",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Number of demonstrations outside supp(h)."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.agnosticRegret",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The integer-valued regret Reg_T."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.agnosticRegret_eq_realizableMistakeCount",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The realizable reduction Reg_T = M_T."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -354,17 +627,75 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.UniformMistakeBound (all finite realizable prefixes) and InfiniteMistakeBound (infinite realizable plays) in Uniform, which uniform_iff_infinite proves equivalent under UUS; UniformMistakeBounded (Comparisons) packages the existential criterion. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "UniformlyMistakeBoundedGeneratable aliases the authors' UniformMistakeBounded (Comparisons): some generator G and some B satisfy UniformMistakeBound G H B, the bound on every finite realizable prefix (MistakeBoundOnFinitePlays). MistakeBoundOnInfinitePlays aliases InfiniteMistakeBound (Uniform), the paper's bound sup M_infinity <= B over infinite realizable plays; uniform_iff_infinite, part of Theorem 3.2's Overview wrapper, proves the two bounds equivalent under UUS.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.UniformlyMistakeBoundedGeneratable",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The existential criterion."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.MistakeBoundOnFinitePlays",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "A uniform bound B on finite realizable plays of one generator."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.MistakeBoundOnInfinitePlays",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "A uniform bound B on infinite realizable plays of one generator."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -400,17 +731,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.RealizableNoRegret (AnytimeRealizable) in arithmetic form: for every k, eventually k times the mistake count is at most the horizon. natSublinear_iff_isLittleO (AsymptoticBridge) relates the arithmetic criterion to Mathlib's little-o. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "RealizablyNoRegretGeneratable aliases the authors' RealizableNoRegret (AnytimeRealizable) in arithmetic form: one generator such that, for every k, eventually k times the worst-case realizable mistake count is at most the horizon. This is the paper's o(T) condition; natSublinear_iff_isLittleO (AsymptoticBridge) relates the arithmetic form to Mathlib's little-o.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.RealizablyNoRegretGeneratable",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Realizable no-regret generation in arithmetic o(T) form."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -446,17 +799,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.AgnosticNoRegret (AnytimeAgnostic): one generator and one natural-valued sublinear envelope bound the regret on every distinct sequence for every h. For nonempty H the worst-case regret is an integer in [0, T] (copying the output gives zero regret), so this matches the paper's o(T) condition. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "AgnosticallyNoRegretGeneratable aliases the authors' AgnosticNoRegret (AnytimeAgnostic): one generator and one natural-valued sublinear envelope bound the regret on every distinct sequence for every h. For nonempty H the worst-case regret is an integer in [0, T] (copying the output gives zero regret), so this matches the paper's o(T) condition.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.AgnosticallyNoRegretGeneratable",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Agnostic no-regret generation with a sublinear envelope."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -492,17 +867,57 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "No tree datatype is defined. Horizon-T generator-complete trees with prescribed leaves are encoded by the recursive predicate PredictionToGeneration.Forces (Forcing): for every fresh output there is a fresh response with a subtree. Well-founded trees are encoded by the inductive predicate WellFoundedForces (Uniform), which allows arbitrary branching and path-dependent depth. These capture the existence of trees, which is how the paper uses them. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "No tree datatype is defined. HorizonTreeForces bad T tau aliases the authors' recursive predicate Forces (Forcing): a generator-complete trajectory tree of horizon T rooted at tau whose leaves all satisfy bad exists (for every fresh output there is a fresh response with such a subtree). WellFoundedTreeForces aliases the inductive predicate WellFoundedForces (Uniform), the well-founded analogue, which allows arbitrary branching and path-dependent depth. These capture the existence of trees, which is how the paper uses them.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.HorizonTreeForces",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Existence of a generator-complete horizon-T tree with prescribed leaves."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.WellFoundedTreeForces",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Existence of a well-founded generator-complete tree with prescribed leaves."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -538,17 +953,57 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Patterns are represented through a witnessing hypothesis. PredictionToGeneration.mistakeIndices and realizableBad_iff_index_pattern (Representation) give the explicit index-set form of a feasible pattern. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "mistakePattern h tau aliases the authors' mistakeIndices (Representation): the zero-based indices of h's invalid generated examples, newest round first. A pattern is feasible iff it is mistakePattern h tau for some h in H realizing tau, so S_H(tau) is the set of these patterns. mBadTrajectory_iff_feasible_pattern restates realizableBad_iff_index_pattern, the pattern form used by Definition 3.3.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.mistakePattern",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The mistake pattern of a witnessing hypothesis."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.mBadTrajectory_iff_feasible_pattern",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "m-bad iff some feasible pattern has at least m mistakes."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -583,17 +1038,57 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.RealizableBad H m (Forcing): some h in H realizes the trajectory and makes at least m mistakes on it; realizableBad_iff_index_pattern (Representation) gives the pattern form. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "MBadTrajectory aliases the authors' RealizableBad H m (Forcing): some h in H realizes the trajectory and makes at least m mistakes on it. mBadTrajectory_iff_feasible_pattern restates realizableBad_iff_index_pattern (Representation), the feasible-pattern form.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.MBadTrajectory",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "m-bad trajectories."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.mBadTrajectory_iff_feasible_pattern",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The feasible-pattern form of m-badness."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -629,17 +1124,57 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as Forces (RealizableBad H m) T tau and WellFoundedForces (RealizableBad H m) tau, with MFForces H T m := Forces (RealizableBad H m) T [] (Forcing, Uniform). The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "MistakeForcingTree H m T tau aliases Forces (RealizableBad H m) T tau, and WellFoundedMistakeForcingTree H m tau aliases WellFoundedForces (RealizableBad H m) tau (Forcing, Uniform); the authors' MFForces H T m is the case tau = []. As for Definition 3.1, these predicates state that such a tree exists.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.MistakeForcingTree",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Existence of an m-mistake-forcing tree of horizon T."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.WellFoundedMistakeForcingTree",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Existence of a well-founded m-mistake-forcing tree."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -675,18 +1210,60 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
+        "coverage": "partial",
+        "disposition": "maintained",
         "reason_codes": [
-          "authors-definition-outside-genlimit-namespace",
           "numeric-uniform-dimension-not-packaged"
         ],
-        "notes": "MF_T is encoded as PredictionToGeneration.MF H T := thresholdMax (MFForces H T) T (FiniteMinimax), the largest forceable m up to T. MF_unif is not defined as a number; it appears only through the threshold predicates WellFoundedForces (RealizableBad H m) [], which determine it. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
-        "components": []
+        "notes": "mistakeForcingDimension aliases the authors' MF H T := thresholdMax (MFForces H T) T (FiniteMinimax), the largest forceable m up to T; Theorem 3.1's Overview wrapper proves that this threshold is forceable and maximal. MF_unif is not defined as a number; it appears only through the threshold predicates WellFoundedMistakeForcingTree H m [], which determine it.",
+        "components": [
+          {
+            "id": "finite-horizon-dimension",
+            "summary": "MF_T(H), the largest m in {0,...,T} with an m-mistake-forcing tree of horizon T rooted at the empty trajectory.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "uniform-dimension",
+            "summary": "MF_unif(H) in N_0 or infinity, the supremum of the m with a well-founded m-mistake-forcing tree.",
+            "coverage": "none",
+            "disposition": "candidate",
+            "reason_codes": [
+              "numeric-uniform-dimension-not-packaged"
+            ]
+          }
+        ]
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.mistakeForcingDimension",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "finite-horizon-dimension"
+          ],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The horizon-T dimension MF_T."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -760,7 +1337,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -842,7 +1419,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -883,17 +1460,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved for every T >= 0 by PredictionToGeneration.mf_mono_succ and mf_succ_le, packaged with the agnostic case in finite_profile_regularity (FiniteMinimax). The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_A_1 restates mf_mono_succ and mf_succ_le (FiniteMinimax) for every nonempty UUS class and every T >= 0; finite_profile_regularity packages the same bounds with Lemma B.1.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.lemma_A_1",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Both inequalities, for every natural T."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -980,7 +1579,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -1060,7 +1659,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -1133,7 +1732,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -1206,7 +1805,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -1246,15 +1845,32 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved by PredictionToGeneration.CommonProfiles.logarithmic_profile, power_profile, powerLog_profile and nearLinear_profile (NamedProfiles, NearLinearProfile), each through realize_real_profile (CommonProfiles): the regularized profile min(T, max(1, floor(r(max(N, T))))) yields a countable UUS realizably no-regret class with MF_T = Theta(r) in Mathlib's sense. The natural logarithm replaces the base-two logarithm, which changes only constants. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "corollary_3_7 restates logarithmic_profile, power_profile, powerLog_profile and nearLinear_profile (NamedProfiles, NearLinearProfile) for the full parameter ranges. Each gives a countable UUS realizably no-regret class with MF_T = Theta(r) in Mathlib's sense, through realize_real_profile (CommonProfiles): the regularized profile min(T, max(1, floor(r(max(N, T))))) feeds Theorem 3.6. The natural logarithm replaces the base-two logarithm, which changes only constants.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.corollary_3_7",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "All four families, each with a countable UUS realizably no-regret class."
+        }
+      ],
       "relations": [
         {
           "type": "corollary-of",
@@ -1264,6 +1880,11 @@
         }
       ],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -1299,17 +1920,57 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Represented through a witnessing hypothesis: PredictionToGeneration.demonstrationIndices, regret_eq_index_score and signedBad_iff_index_pattern (Representation) give the explicit signed index-set form. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "signedMistakePattern h tau pairs the authors' mistakeIndices and demonstrationIndices (Representation): the zero-based indices of h's invalid generated examples and of its invalid demonstrations. A signed pattern is feasible iff it is the signed pattern of some h in H. agnosticRegret_eq_signed_score restates regret_eq_index_score: the regret is the signed score |I| - |J|.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.signedMistakePattern",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The signed pattern (I, J) of a witnessing hypothesis."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.agnosticRegret_eq_signed_score",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Regret equals the signed score."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -1345,17 +2006,57 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.SignedBad H m tau := some h in H has regret at least m on tau (Forcing), with an integer threshold m. This is rho_H(tau) >= m, because the maximum ranges over finitely many feasible patterns. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "SignedBadTrajectory aliases the authors' SignedBad H m tau := some h in H has regret at least m on tau (Forcing), with an integer threshold m. This is rho_H(tau) >= m, because the maximum ranges over finitely many feasible patterns; rho_H appears only through these thresholds. signedBadTrajectory_iff_signed_pattern restates signedBad_iff_index_pattern (Representation), the signed-pattern form.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.SignedBadTrajectory",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "m-signed-bad trajectories."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.signedBadTrajectory_iff_signed_pattern",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The signed-pattern form of m-signed-badness."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -1391,17 +2092,57 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.SMFForces H T m := Forces (SignedBad H m) T [] and SMF H T := thresholdMax over natural thresholds up to T (Forcing, FiniteMinimax). The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "SignedMistakeForcingTree H T m aliases the authors' SMFForces H T m := Forces (SignedBad H m) T [] (Forcing), and signedMistakeForcingDimension aliases SMF H T, the largest natural threshold up to T with such a tree (FiniteMinimax); Theorem 4.1's Overview wrapper proves that it is forceable and maximal among integer thresholds.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.SignedMistakeForcingTree",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Existence of an m-signed-mistake-forcing tree of horizon T."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.signedMistakeForcingDimension",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The signed dimension SMF_T."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -1475,7 +2216,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -1516,17 +2257,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved for every T >= 0 by PredictionToGeneration.smf_mono_succ and smf_succ_le (FiniteMinimax). Nonnegativity is built into the natural-valued SMF, and smf_spec shows that no larger integer threshold is forceable. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_B_1 restates smf_mono_succ and smf_succ_le (FiniteMinimax) for every nonempty UUS class and every T >= 0. Nonnegativity is built into the natural-valued SMF, and smf_spec shows that no larger integer threshold is forceable.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.lemma_B_1",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Both inequalities, for every natural T."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -1613,7 +2376,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -1654,17 +2417,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved for every T by PredictionToGeneration.mf_le_smf (FiniteMinimax) through realizable_forcing_implies_signed (Forcing): every realizable forcing tree is a signed forcing tree. The Overview states the inequality only for the Theorem 4.5 block classes. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "proposition_4_3 restates mf_le_smf (FiniteMinimax) for every nonempty UUS class and every T, proved through realizable_forcing_implies_signed (Forcing): every realizable forcing tree is a signed forcing tree.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.proposition_4_3",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "MF_T <= SMF_T for every natural T."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -1708,15 +2493,32 @@
       ],
       "novelty": "published-informal-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved by PredictionToGeneration.agnostic_no_regret_implies_realizable (NoRegretImplication), which shows that the same agnostic generator is realizably no-regret (PaperMap label prop:necessary). The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "agnostic_no_regret_implies_realizable_no_regret restates agnostic_no_regret_implies_realizable (NoRegretImplication), which shows that the same agnostic generator is realizably no-regret (PaperMap label prop:necessary).",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.agnostic_no_regret_implies_realizable_no_regret",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The implication for every class, with the same generator."
+        }
+      ],
       "relations": [
         {
           "type": "related-to",
@@ -1726,6 +2528,11 @@
         }
       ],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -1805,7 +2612,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -1843,17 +2650,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved by PredictionToGeneration.CaroWei.caro_wei and CaroWei.sparse_vertex_cover (CaroWei) for Mathlib simple graphs on finite types, via the weighted greedy bound weighted_independent instead of the random-ordering argument. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_B_2 restates CaroWei.caro_wei and CaroWei.sparse_vertex_cover (CaroWei) for Mathlib simple graphs on finite types, proved via the weighted greedy bound weighted_independent instead of the random-ordering argument.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.lemma_B_2",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Both the independent-set bound and the sparse vertex cover."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -1938,7 +2767,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -1978,15 +2807,32 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved by PredictionToGeneration.CommonProfiles.agnostic_logarithmic_profile, agnostic_power_profile, agnostic_powerLog_profile and agnostic_nearLinear_profile (CommonAgnosticProfiles) through the same regularization as Corollary 3.7; the quantitative_agnostic_*_profile theorems (CommonAnytimeProfiles) add one generator with a uniform eventual regret rate. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "corollary_4_6 restates agnostic_logarithmic_profile, agnostic_power_profile, agnostic_powerLog_profile and agnostic_nearLinear_profile (CommonAgnosticProfiles) for the full parameter ranges, through the same regularization as Corollary 3.7. Each gives a countable UUS agnostically no-regret class with SMF_T = Theta(r). The quantitative_agnostic_*_profile theorems (CommonAnytimeProfiles), which add one generator with a uniform eventual regret rate, are not wrapped.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.corollary_4_6",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "All four families, each with a countable UUS agnostically no-regret class."
+        }
+      ],
       "relations": [
         {
           "type": "corollary-of",
@@ -1996,6 +2842,11 @@
         }
       ],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -2031,15 +2882,50 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.UniformGeneration with LastMistakeBound on finite realizable prefixes (Comparisons); lastMistakeBound_iff_infinite proves the prefix form equal to the cutoff over infinite realizable plays under UUS. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "UniformlyGeneratable aliases the authors' UniformGeneration (Comparisons): one generator and one B with LastMistakeBound G h B for every h in H, checked on finite realizable prefixes. lastMistakeBound_iff_infinite_plays restates lastMistakeBound_iff_infinite: under UUS this is the paper's cutoff on every infinite realizable play.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.UniformlyGeneratable",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Uniform generation."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.lastMistakeBound_iff_infinite_plays",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Finite-prefix and infinite-play cutoffs agree under UUS."
+        }
+      ],
       "relations": [
         {
           "type": "related-to",
@@ -2049,6 +2935,11 @@
         }
       ],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -2084,15 +2975,50 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.NonuniformGeneration with target-dependent LastMistakeBound (Comparisons). The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "NonuniformlyGeneratable aliases the authors' NonuniformGeneration (Comparisons), with a target-dependent LastMistakeBound on finite realizable prefixes. lastMistakeBound_iff_infinite_plays restates lastMistakeBound_iff_infinite: under UUS this is the paper's cutoff on every infinite realizable play.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.NonuniformlyGeneratable",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Non-uniform generation."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.lastMistakeBound_iff_infinite_plays",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Finite-prefix and infinite-play cutoffs agree under UUS."
+        }
+      ],
       "relations": [
         {
           "type": "related-to",
@@ -2102,6 +3028,11 @@
         }
       ],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -2137,15 +3068,32 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.GenerationInLimit, with enumerations as PositiveContinuation values satisfying Enumerates (Comparisons). The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "GeneratableInTheLimit aliases the authors' GenerationInLimit (Comparisons), with enumerations of supp(h) as PositiveContinuation values satisfying Enumerates.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.GeneratableInTheLimit",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Generation in the limit."
+        }
+      ],
       "relations": [
         {
           "type": "related-to",
@@ -2155,6 +3103,11 @@
         }
       ],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -2190,17 +3143,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-definition-outside-genlimit-namespace"
-        ],
-        "notes": "Encoded as PredictionToGeneration.ZeroRateGeneration, with NatSublinear mistake counts along every enumeration (Comparisons). The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "ZeroRateGeneratable aliases the authors' ZeroRateGeneration (Comparisons), with NatSublinear mistake counts along every enumeration of supp(h); natSublinear_iff_isLittleO (AsymptoticBridge) identifies this with limsup M_T/T = 0.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.ZeroRateGeneratable",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Zero-rate generation in the limit."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -2250,12 +3225,10 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "partial",
+        "coverage": "full",
         "disposition": "maintained",
-        "reason_codes": [
-          "witness-countability-not-stated"
-        ],
-        "notes": "theorem_5_1 proves, for the Lean encodings of the six criteria (GenerationCriterion.Holds) and the reflexive path relation Reaches: implication over nonempty UUS classes on every example type holds iff there is a directed path (comparison_diagram_complete); a separating nonempty UUS class exists for every missing path (criterion_counterexample_of_no_path); and every nontrivial path is strict (comparison_path_strict). The separating example type is existentially quantified without a countability clause. The witnesses in the proof are N (cofinite class), N x N (row class) and Transversal.X, all countable, but the statement does not record this, so that component is left uncovered.",
+        "reason_codes": [],
+        "notes": "theorem_5_1 proves, for the Lean encodings of the six criteria (GenerationCriterion.Holds) and the reflexive path relation Reaches: implication over nonempty UUS classes on every example type holds iff there is a directed path (comparison_diagram_complete); a separating nonempty UUS class exists for every missing path (criterion_counterexample_of_no_path); and every nontrivial path is strict (comparison_path_strict). Its separating example type is existentially quantified without a countability clause. theorem_5_1_countable repeats the authors' proof of criterion_counterexample_of_no_path with the same witnesses, N (cofinite class), N x N (row class) and Transversal.X = (n : N) x Fin (n + 2), and adds Countable X to both separation clauses.",
         "components": [
           {
             "id": "directed-path-implications",
@@ -2274,11 +3247,9 @@
           {
             "id": "countable-witness-example-spaces",
             "summary": "The separating classes live on countable example spaces, as the paper's standing assumption on X requires.",
-            "coverage": "none",
-            "disposition": "candidate",
-            "reason_codes": [
-              "witness-countability-not-stated"
-            ]
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
           }
         ]
       },
@@ -2303,6 +3274,28 @@
             "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
           },
           "notes": "Implications on every example type and separations on an unspecified example type."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_5_1_countable",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "directed-path-implications",
+            "missing-path-separating-classes",
+            "countable-witness-example-spaces"
+          ],
+          "interface": {
+            "universe": "arbitrary-type-for-implications-countable-type-for-witnesses",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Implications on every example type and separations on countable example types."
         }
       ],
       "relations": [
@@ -2335,7 +3328,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -2378,17 +3371,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved for PredictionToGeneration.Rows.H on N x N by Rows.uus, Rows.uniform_two_mistakes and Rows.not_nonuniform (Rows). The Overview's theorem_5_1 implies the qualitative separation (M without N) on some example type but does not state the bound two. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_C_1 restates Rows.uus, Rows.uniform_two_mistakes and Rows.not_nonuniform (Rows) for the row class Rows.H on N x N, with nonemptiness from the authors' witness in criterion_counterexample_of_no_path.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.lemma_C_1",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Nonempty, UUS, two mistakes on every realizable play, not non-uniformly generatable."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -2430,17 +3445,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved for PredictionToGeneration.Transversal.H (blocks of sizes 2, 3, ..., at most one excluded point per block) by Transversal.uus, nonempty_class, mf_le_one, no_regret and not_limit (Transversal); mf_le_one gives the one-mistake horizon-T generators through Theorem 3.1. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_C_2 restates Transversal.nonempty_class, uus, mf_le_one, no_regret and not_limit (Transversal) for Transversal.H (blocks of sizes 2, 3, ..., at most one excluded point per block). Its horizon-T generators with at most one mistake combine mf_generator_attained (Theorem 3.1) with mf_le_one.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.lemma_C_2",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "All parts, including one-mistake horizon-T generators."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -2478,17 +3515,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved by PredictionToGeneration.contamination_transfer_real (the pointwise inequality for one trajectory and any real bound) and contamination_transfer_littleO (Contamination). The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "proposition_5_2 restates contamination_transfer_real and contamination_transfer_littleO (Contamination). Both hold for arbitrary trajectories and any real bound or rate, not only for plays of one generator with worst-case regret at most r(T), so they imply the paper's statement.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.proposition_5_2",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-generalization",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Pointwise inequality and little-o transfer for arbitrary trajectories."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -2575,7 +3634,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -2617,17 +3676,39 @@
       ],
       "novelty": "published-informal-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved directly by PredictionToGeneration.countable_uus_nonuniform (CountableGeneration) for a countable nonempty UUS class on an arbitrary example type; its generator receives no membership feedback. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "countable_uus_nonuniformly_generatable restates countable_uus_nonuniform (CountableGeneration), proved directly for a countable nonempty UUS class on an arbitrary example type; its generator receives no membership feedback.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.countable_uus_nonuniformly_generatable",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Every countable nonempty UUS class."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -2668,15 +3749,32 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved for the cofinite class PredictionToGeneration.Cofinite.H on N by Cofinite.countable_class, Cofinite.uus, Cofinite.nonuniform_generation and Cofinite.dimensions_eq_horizon (Cofinite); cofinite_nonuniform_not_no_regret (Comparisons) gives the realizable consequence. theorem_5_1 uses this class as a witness but does not state these properties. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "proposition_5_4 restates Cofinite.countable_class, Cofinite.uus and Cofinite.dimensions_eq_horizon (Cofinite) and cofinite_nonuniform_not_no_regret (Comparisons) for the cofinite class Cofinite.H on N, for every natural T. Its last conjunct, no agnostic no-regret generation, combines cofinite_nonuniform_not_no_regret with agnostic_no_regret_implies_realizable.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.proposition_5_4",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Countable, UUS, MF_T = SMF_T = T, non-uniform but neither realizably nor agnostically no-regret."
+        }
+      ],
       "relations": [
         {
           "type": "depends-on",
@@ -2686,6 +3784,11 @@
         }
       ],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -2720,18 +3823,80 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
+        "coverage": "partial",
+        "disposition": "maintained",
         "reason_codes": [
-          "authors-definition-outside-genlimit-namespace",
           "numeric-littlestone-dimension-not-packaged"
         ],
-        "notes": "Encoded as PredictionToGeneration.Shatters H n (some point splits H into two label restrictions that each shatter depth n - 1; depth 0 means H is nonempty) and LdimLE H d := not Shatters H (d+1) (Littlestone). No numeric Ldim is defined; statements use LdimLE and Shatters. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
-        "components": []
+        "notes": "ShattersTreeOfDepth aliases the authors' Shatters H d (Littlestone): some point splits H into two label restrictions that each shatter depth d - 1, and depth 0 means H is nonempty. LittlestoneDimensionAtMost aliases LdimLE H d := not Shatters H (d+1). No numeric Ldim is defined; statements use LdimLE and Shatters.",
+        "components": [
+          {
+            "id": "shattered-trees-and-dimension-bounds",
+            "summary": "Shattering of depth-d binary instance trees, and the bounds Ldim(H) <= d.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "numeric-littlestone-dimension",
+            "summary": "Ldim(H) as a value in N_0 or infinity.",
+            "coverage": "none",
+            "disposition": "candidate",
+            "reason_codes": [
+              "numeric-littlestone-dimension-not-packaged"
+            ]
+          }
+        ]
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.ShattersTreeOfDepth",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "shattered-trees-and-dimension-bounds"
+          ],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Shattering of a depth-d tree."
+        },
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.LittlestoneDimensionAtMost",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "shattered-trees-and-dimension-bounds"
+          ],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Ldim(H) <= d."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -2819,7 +3984,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -2908,7 +4073,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -2948,17 +4113,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved by PredictionToGeneration.capacity_sauer (CapacityBounds) for the ENNReal-valued recursive capacity, from sequential_sauer (Littlestone) on query-tree leaf counts and sauer_eq_truncated_choose (SauerBinomial); CapacityTrees identifies the recursion with the supremum over adaptive query trees. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_D_1 restates capacity_sauer_binomial (CapacityBounds) for the ENNReal-valued recursive capacity; it combines capacity_sauer, proved from sequential_sauer (Littlestone) on query-tree leaf counts, with sauer_eq_truncated_choose (SauerBinomial). CapacityTrees identifies the recursion with the supremum over adaptive query trees.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.lemma_D_1",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Unit-weight capacity at most the truncated binomial sum."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -2995,17 +4182,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved by PredictionToGeneration.capacity_maximizer (Capacity) and capacity_realizable_update (CapacityBounds), with ENNReal weights extending the paper's nonnegative bounded weights and the depth written as n + 2. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_D_2 restates capacity_maximizer (Capacity) and capacity_realizable_update (CapacityBounds), with ENNReal weights extending the paper's nonnegative bounded weights and the depth written as n + 2.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.lemma_D_2",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The maximizer and the reweighted capacity bound."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -3042,17 +4251,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved by PredictionToGeneration.capacity_agnostic_update (CapacityAgnostic); the four-way split and the factors 1 + eta, 1 - eta and 1 are encoded by signedFactor in ENNReal. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_D_3 restates capacity_agnostic_update (CapacityAgnostic); the four-way split and the factors 1 + eta, 1 - eta and 1 are encoded by signedFactor in ENNReal.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.lemma_D_3",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "The signed reweighting bound for eta in [0, 1]."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -3091,17 +4322,39 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved by PredictionToGeneration.SharpnessComponent.single_component (finite, UUS, LdimLE 1, Shatters 1, and m <= MF at horizon 2^m - 1) and component_forces (SharpnessComponent). The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_E_1 restates SharpnessComponent.component_forces and SharpnessComponent.single_component (SharpnessComponent): for m >= 1 the class is finite, UUS, of Littlestone dimension exactly one (LdimLE 1 and Shatters 1), and m <= MF at horizon 2^m - 1.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.lemma_E_1",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Finite UUS class with Ldim one forcing m mistakes by horizon 2^m - 1."
+        }
+      ],
       "relations": [],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -3140,15 +4393,32 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved for SharpnessProduct.H q (2^m) by PredictionToGeneration.SharpnessProduct.finite_class, uus and exact_dimension (SharpnessProduct) and product_forces and product_lower (SharpnessProductForcing). The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "lemma_E_2 restates SharpnessProduct.finite_class, uus and exact_dimension (SharpnessProduct) and product_forces and product_lower (SharpnessProductForcing). B_{q,m} is SharpnessProduct.H q (2^m), and exact_dimension applies because 2^m >= 2.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.lemma_E_2",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Finite UUS product classes with Ldim q forcing qm mistakes."
+        }
+      ],
       "relations": [
         {
           "type": "depends-on",
@@ -3158,6 +4428,11 @@
         }
       ],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
@@ -3244,7 +4519,7 @@
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
-          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
         },
         {
           "kind": "kernel-audit",
@@ -3294,15 +4569,32 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "candidate",
-        "reason_codes": [
-          "authors-proof-outside-genlimit-namespace"
-        ],
-        "notes": "Proved for the path class PredictionToGeneration.VCCounterexample.H on nonempty binary strings by VCCounterexample.vc_one, uus, countable_class, dimensions_eq_horizon and every_generator_linear (VCCounterexample); vc_dimension_eq_one (ClassicalDimensions) and vcOne_iff_finite_shattering (Representation) relate the singleton and pair test to the numeric VC dimension. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "proposition_F_1 restates VCCounterexample.vc_dimension_eq_one (ClassicalDimensions) and VCCounterexample.vc_one, countable_class, uus, dimensions_eq_horizon and every_generator_linear (VCCounterexample) for the path class on nonempty binary strings, for every natural T. Its no-regret conclusions combine dimensions_eq_horizon with realizable_no_regret_iff_sublinear and agnostic_no_regret_implies_realizable, as the authors do for the cofinite class; vcOne_iff_finite_shattering (Representation) relates the singleton and pair test to finite-set shattering.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.proposition_F_1",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Additional",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "VC dimension one, countable, UUS, MF_T = SMF_T = T, and neither realizable nor agnostic no-regret."
+        }
+      ],
       "relations": [
         {
           "type": "related-to",
@@ -3312,6 +4604,11 @@
         }
       ],
       "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked GenLimit-namespace declarations. No human correspondence audit is asserted."
+        },
         {
           "kind": "kernel-audit",
           "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
