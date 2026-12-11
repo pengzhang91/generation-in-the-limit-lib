@@ -6,8 +6,10 @@ a Lean declaration.  A claim may have several Lean realizations, a partial
 realization, a counterexample, a correction, or no Lean counterpart at all.
 
 The current `0.2.0` registry covers all 37 paper umbrellas imported by
-`GenLimit.lean`. P43 has an identity card and a theorem-by-theorem PaperMap.
-The other papers have claim inventories for their declared scopes.
+`GenLimit.lean`. Every paper has claim inventories for its declared scope.
+P43's cards link only its 15 Overview wrappers: its other proofs live in the
+authors' `PredictionToGeneration` namespace, which the declaration index does
+not export, so those cards record the declarations in their notes.
 [`registry.json`](registry.json) declares `umbrella-complete`, and CI enforces
 exact agreement with those imports.
 Claim-level coverage is always relative to each card's explicit source-claim

@@ -30,13 +30,19 @@
       "PredictionToGeneration"
     ],
     "formalization_scope": {
-      "coverage": "unknown",
-      "summary": "The Overview presents the fifteen main-text theorems in source order. The PaperMap documents canonical declarations, scope, and qualifications. This identity card does not assess individual claims.",
+      "coverage": "partial",
+      "summary": "54 claim cards cover every numbered definition and result of arXiv v1 (Assumption 1, 20 numbered definitions and 31 numbered results) and two prose claims mapped in the PaperMap. The 15 Overview wrappers in GenLimit.NoRegretLanguageGeneration.Results fully cover 14 main-text theorems and partly cover Theorem 5.1. The other 39 cards are proved or defined only in the authors' PredictionToGeneration namespace, which the registry cannot link, so they are recorded with none coverage and their declarations are named in the notes.",
       "specializations": [
-        "Uniform minimax is expressed at each forcing threshold. Theorem 3.4 has separate positive, infinite, and corrected zero cases."
+        "Universal statements quantify over arbitrary Lean example types; constructions use explicit countable types. Hypotheses are Bool-valued, histories are newest-first lists, and generators are total functions whose output avoids every earlier demonstration.",
+        "Generator-complete trajectory trees are encoded by the recursive predicate Forces (horizon T) and the inductive predicate WellFoundedForces (well-founded); MF and SMF are the largest forceable thresholds up to T.",
+        "Uniform minimax (Theorem 3.2 and MF_unif) is stated at every natural threshold; no extended-natural MF_unif value is defined.",
+        "Theorem 3.4's wrapper adds the zero-reserve endpoint MF_T = 0; the paper's N excludes 0.",
+        "Littlestone dimension appears only through the LdimLE and Shatters predicates; capacity weights are ENNReal-valued."
       ],
       "gaps": [
-        "Individual source claims have not been entered in the machine-readable registry."
+        "39 cards (all numbered definitions and Assumption 1, Corollaries 3.7 and 4.6, Propositions 4.3, 5.2, 5.4 and F.1, Lemmas A.1, B.1, B.2, C.1, C.2, D.1--D.3, E.1 and E.2, and both prose claims) are proved or defined only in the PredictionToGeneration namespace. The declaration index exports only GenLimit-namespace declarations, so these cards stay at none coverage until GenLimit-namespace wrappers are added.",
+        "Theorem 5.1's wrapper does not state that its separating example spaces are countable.",
+        "No P43 human or AI correspondence audit has been recorded."
       ]
     },
     "audit_refs": [
@@ -44,6 +50,11 @@
         "kind": "kernel-audit",
         "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
         "scope": "Checks the original public and private project theorems for dependencies on axioms outside the standard logical allowlist."
+      },
+      {
+        "kind": "kernel-audit",
+        "path": "GenLimitLean/RegistryAudit.lean",
+        "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the 15 linked Overview wrappers. No human correspondence audit is asserted."
       }
     ]
   },
@@ -55,25 +66,3258 @@
       "identifier": "arXiv:2610.23641v1",
       "url": "https://arxiv.org/abs/2610.23641v1",
       "version_date": "2026-10-16",
+      "pdf_sha256": "3e9ae0483945cb09e74ee3890acf9163846fe0a36ba769a496568367a1bfc677",
       "relations": []
     }
   ],
   "claim_inventory": [
     {
       "source_edition": "arxiv-2610-23641-v1",
-      "scope": "headline-results",
-      "scope_description": "The main theorems in Sections 3 through 6 of arXiv v1.",
-      "completeness": "not-started",
-      "exclusions": [],
-      "notes": "Readers can find the paper-to-Lean correspondence in the Overview and PaperMap."
+      "scope": "custom",
+      "scope_description": "Every numbered definition and result of arXiv v1: Assumption 1; Definitions 2.1--2.7, 3.1--3.5, 4.1--4.3, 6.1 and C.1--C.4; Theorems 3.1--3.6, 4.1, 4.2, 4.4, 4.5, 5.1, 5.3 and 6.1--6.3; Corollaries 3.7 and 4.6; Propositions 4.3, 5.2, 5.4 and F.1; Lemmas A.1, B.1, B.2, C.1, C.2, D.1--D.3, E.1 and E.2. It adds two prose claims mapped in the PaperMap: agnostic no-regret generation implies realizable no-regret generation, and the cited theorem that countable UUS classes are non-uniformly generatable.",
+      "completeness": "complete",
+      "exclusions": [
+        "The informal theorems in Section 1.1 restate Theorems 3.2, 3.3, 3.6, 4.2, 4.5 and 6.1--6.3 and have no separate cards.",
+        "Motivating Examples 1 and 2 in Section 1 illustrate the classes of Lemma C.2 and Proposition 5.4; the Section 1 remark on other agnostic formulations is discussion.",
+        "Unnumbered consequences are folded into numbered cards or left out: the Section 2.4 implications (Theorem 5.1), the Section 3.3 inequality sup_T MF_T(H) <= MF_unif(H), and the Section 6.2 VC remark (Proposition F.1).",
+        "The Section 6.1 background on online prediction, the unnumbered capacity recursion and its homogeneity and subadditivity in Appendix D.1, proof-internal steps, and the open problems in Sections 6.3 and 7 are outside this inventory."
+      ],
+      "notes": "Complete relative to this custom scope."
     }
   ],
   "lean_declaration_inventory": {
-    "scope": "paper-facing",
-    "scope_description": "Numbered theorems in GenLimit.NoRegretLanguageGeneration.Results.",
-    "completeness": "not-started",
-    "exclusions": [],
-    "notes": "Public theorem declarations are available through the numbered umbrella."
+    "scope": "claim-linked",
+    "scope_description": "The 15 Overview wrappers in GenLimit.NoRegretLanguageGeneration.Results, each linked to its main-text theorem.",
+    "completeness": "complete",
+    "exclusions": [
+      "The authors' PredictionToGeneration declarations (about 1,300 theorems and the definitions they use) lie outside the GenLimit namespace exported to the declaration index, so they cannot carry claim links; claim notes name the relevant ones."
+    ],
+    "notes": "Every GenLimit-namespace declaration of P43 is linked."
   },
-  "claims": []
+  "claims": [
+    {
+      "id": "claim:lrt26noregret:assumption-1-uniformly-unbounded-support",
+      "kind": "definition",
+      "title": "Uniformly unbounded support (UUS)",
+      "statement_summary": "A class H of {0,1}-valued hypotheses on a countable example space satisfies UUS when every hypothesis has infinite support; the paper imposes it throughout, so a fresh positive example of any target always remains available.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Assumption 1",
+          "item_kind": "other",
+          "pages": "7",
+          "section": "Section 2.1",
+          "notes": "A numbered assumption that defines the UUS condition."
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "uus-condition",
+        "language-class"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.UUS in GenLimit.Paper43_NoRegretLanguageGeneration.Basic by finite avoidance: for every finite list of examples some positive example of h lies outside it. uus_iff_infinite_support (Support) proves equivalence with infinite support. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-2-1-trajectory",
+      "kind": "definition",
+      "title": "Trajectories, revealed demonstrations and legality",
+      "statement_summary": "A length-T trajectory is the sequence of pairs (generated example, revealed demonstration); it is legal when every generated example and every demonstration avoids all earlier demonstrations. Outputs may repeat, and a demonstration may equal the current output.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 2.1",
+          "item_kind": "definition",
+          "pages": "8",
+          "section": "Section 2.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "generation-game",
+        "trajectory"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.Trajectory (a list of pairs, newest round first), demonstrations, Fresh and Legal in Basic. Legality forbids only earlier demonstrations, as in the paper. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-2-2-generator",
+      "kind": "definition",
+      "title": "Deterministic anytime and horizon-T generators",
+      "statement_summary": "A deterministic anytime generator maps every finite sequence of distinct demonstrations to an example outside that sequence and outputs G(x_{1:t-1}) at round t; a horizon-T generator is defined only on histories shorter than T and may depend on T.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 2.2",
+          "item_kind": "definition",
+          "pages": "8",
+          "section": "Section 2.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "generation-game",
+        "anytime-generator"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.Generator (a total function on lists whose output avoids the list) with Generator.play in Basic. Horizon-T generators appear as anytime generators or as finite Strategy trees (Forcing); strategy_iff_generator (FiniteMinimax) shows that both attain the same finite-horizon bounds. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-2-3-realizable-generation",
+      "kind": "definition",
+      "title": "Realizable plays and realizable mistake counts",
+      "statement_summary": "A length-T play is realizable by h when every demonstration lies in supp(h); the realizable mistake count M_T(G,h;x_{1:T}) counts generated examples outside supp(h), and M_infinity is its supremum over T along an infinite realizable play.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 2.3",
+          "item_kind": "definition",
+          "pages": "9",
+          "section": "Section 2.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "realizable-generation",
+        "mistake-count"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.Realizes, loss and mistakes in Basic. Infinite realizable plays are PositiveContinuation values, and InfiniteMistakeBound (Uniform) bounds all of their prefix mistake counts. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-2-4-agnostic-generation",
+      "kind": "definition",
+      "title": "Agnostic regret against a comparator language",
+      "statement_summary": "For an arbitrary distinct demonstration sequence and any h in H, the regret Reg_T(G,h;x_{1:T}) is the number of generated examples invalid for h minus the number of demonstrations invalid for h; it equals M_T when h realizes the demonstrations.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 2.4",
+          "item_kind": "definition",
+          "pages": "9",
+          "section": "Section 2.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "agnostic-generation",
+        "regret"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.demonstrationLoss and the integer-valued regret in Basic; regret_eq_mistakes proves the realizable reduction. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-2-5-uniform-mistake-bounded-generation",
+      "kind": "definition",
+      "title": "Uniform mistake-bounded generation",
+      "statement_summary": "H is uniformly mistake-bounded generatable if one deterministic anytime generator and one finite B bound M_infinity over all infinite realizable plays and compatible targets.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 2.5",
+          "item_kind": "definition",
+          "pages": "10",
+          "section": "Section 2.4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "uniform-mistake-bound",
+        "realizable-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.UniformMistakeBound (all finite realizable prefixes) and InfiniteMistakeBound (infinite realizable plays) in Uniform, which uniform_iff_infinite proves equivalent under UUS; UniformMistakeBounded (Comparisons) packages the existential criterion. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-2-6-realizable-no-regret-generation",
+      "kind": "definition",
+      "title": "Realizable no-regret generation",
+      "statement_summary": "H is realizably no-regret generatable if one deterministic anytime generator has worst-case realizable mistake count o(T), uniformly over distinct length-T demonstration sequences and targets that realize them.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 2.6",
+          "item_kind": "definition",
+          "pages": "10",
+          "section": "Section 2.4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "no-regret-generation",
+        "realizable-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.RealizableNoRegret (AnytimeRealizable) in arithmetic form: for every k, eventually k times the mistake count is at most the horizon. natSublinear_iff_isLittleO (AsymptoticBridge) relates the arithmetic criterion to Mathlib's little-o. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-2-7-agnostic-no-regret-generation",
+      "kind": "definition",
+      "title": "Agnostic no-regret generation",
+      "statement_summary": "H is agnostically no-regret generatable if one deterministic anytime generator has worst-case regret o(T) over all distinct length-T demonstration sequences and all comparators h in H.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 2.7",
+          "item_kind": "definition",
+          "pages": "10",
+          "section": "Section 2.4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "no-regret-generation",
+        "agnostic-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.AgnosticNoRegret (AnytimeAgnostic): one generator and one natural-valued sublinear envelope bound the regret on every distinct sequence for every h. For nonempty H the worst-case regret is an integer in [0, T] (copying the output gives zero regret), so this matches the paper's o(T) condition. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-3-1-trajectory-tree",
+      "kind": "definition",
+      "title": "Trajectory trees: generator-complete, horizon-T and well-founded",
+      "statement_summary": "A trajectory tree rooted at a legal trajectory labels edges by legal generator outputs and children by legal adversary responses; it is generator-complete if every legal output labels an edge at each nonleaf, has horizon T if every leaf has depth T, and is well-founded if it has no infinite branch.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 3.1",
+          "item_kind": "definition",
+          "pages": "10--11",
+          "section": "Section 3.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "mistake-forcing-dimension",
+        "trajectory-tree"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "No tree datatype is defined. Horizon-T generator-complete trees with prescribed leaves are encoded by the recursive predicate PredictionToGeneration.Forces (Forcing): for every fresh output there is a fresh response with a subtree. Well-founded trees are encoded by the inductive predicate WellFoundedForces (Uniform), which allows arbitrary branching and path-dependent depth. These capture the existence of trees, which is how the paper uses them. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-3-2-mistake-pattern",
+      "kind": "definition",
+      "title": "Feasible mistake patterns",
+      "statement_summary": "For a legal trajectory, a mistake pattern I is feasible if some h in H realizes every demonstration and is invalid exactly on the generated examples indexed by I; S_H(tau) is the set of feasible patterns.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 3.2",
+          "item_kind": "definition",
+          "pages": "11",
+          "section": "Section 3.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "mistake-forcing-dimension",
+        "mistake-pattern"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Patterns are represented through a witnessing hypothesis. PredictionToGeneration.mistakeIndices and realizableBad_iff_index_pattern (Representation) give the explicit index-set form of a feasible pattern. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-3-3-m-bad-trajectory",
+      "kind": "definition",
+      "title": "m-bad trajectories",
+      "statement_summary": "A legal trajectory is m-bad for H if it admits a feasible mistake pattern with at least m mistakes.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 3.3",
+          "item_kind": "definition",
+          "pages": "11",
+          "section": "Section 3.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "mistake-forcing-dimension"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.RealizableBad H m (Forcing): some h in H realizes the trajectory and makes at least m mistakes on it; realizableBad_iff_index_pattern (Representation) gives the pattern form. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-3-4-mistake-forcing-tree",
+      "kind": "definition",
+      "title": "m-mistake-forcing trees of horizon T and well-founded forcing trees",
+      "statement_summary": "An m-mistake-forcing tree of horizon T rooted at a legal trajectory is a generator-complete horizon-T trajectory tree whose leaves are all m-bad; the well-founded version replaces the horizon by well-foundedness.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 3.4",
+          "item_kind": "definition",
+          "pages": "11",
+          "section": "Section 3.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "mistake-forcing-dimension",
+        "trajectory-tree"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as Forces (RealizableBad H m) T tau and WellFoundedForces (RealizableBad H m) tau, with MFForces H T m := Forces (RealizableBad H m) T [] (Forcing, Uniform). The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-3-5-mistake-forcing-dimensions",
+      "kind": "definition",
+      "title": "Finite-horizon and uniform mistake-forcing dimensions",
+      "statement_summary": "MF_T(H) is the largest m in {0,...,T} with an m-mistake-forcing tree of horizon T rooted at the empty trajectory; MF_unif(H), in N_0 or infinity, is the supremum of the m with a well-founded m-mistake-forcing tree.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 3.5",
+          "item_kind": "definition",
+          "pages": "12",
+          "section": "Section 3.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "mistake-forcing-dimension",
+        "minimax"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace",
+          "numeric-uniform-dimension-not-packaged"
+        ],
+        "notes": "MF_T is encoded as PredictionToGeneration.MF H T := thresholdMax (MFForces H T) T (FiniteMinimax), the largest forceable m up to T. MF_unif is not defined as a number; it appears only through the threshold predicates WellFoundedForces (RealizableBad H m) [], which determine it. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-3-1-finite-horizon-realizable-minimax",
+      "kind": "theorem",
+      "title": "MF_T(H) equals the realizable minimax mistake count at horizon T",
+      "statement_summary": "For every nonempty UUS class and every T >= 1, MF_T(H) equals the minimum over horizon-T generators of the worst-case realizable mistake count over distinct length-T demonstration sequences and compatible targets; a horizon-dependent generator attains the minimum.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 3.1",
+          "item_kind": "theorem",
+          "pages": "12; proof 25--26",
+          "section": "Section 3.2; Appendix A.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "characterization",
+        "minimax-value",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class"
+      ],
+      "tags": [
+        "mistake-forcing-dimension",
+        "realizable-generation",
+        "finite-horizon",
+        "minimax"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_3_1 states that MF H T is the largest forceable threshold (mf_spec), that one generator makes at most MF H T mistakes on every legal realizable length-T play (mf_generator_attained), and that every generator has a legal length-T play and a compatible target with at least MF H T mistakes (mf_generator_lower_bound). Anytime generators stand in for horizon-T generators, which changes nothing because the value reads only histories shorter than T. The statement also holds at T = 0 and on arbitrary example types.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_3_1",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Threshold, attainment and lower-bound form of the min-sup equality."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-3-2-uniform-realizable-mistake-bound",
+      "kind": "theorem",
+      "title": "MF_unif(H) equals the optimal uniform total-mistake bound",
+      "statement_summary": "For every nonempty UUS class, MF_unif(H) equals the minimum over deterministic anytime generators of the worst-case total mistake count M_infinity over infinite realizable plays and compatible targets; in particular MF_unif(H) is finite iff some generator has a finite uniform total-mistake bound.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 3.2",
+          "item_kind": "theorem",
+          "pages": "12--13; proof 26--27",
+          "section": "Section 3.2; Appendix A.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "characterization",
+        "minimax-value",
+        "mistake-bound"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class"
+      ],
+      "tags": [
+        "mistake-forcing-dimension",
+        "uniform-mistake-bound",
+        "realizable-generation",
+        "minimax"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_3_2 states the threshold form: for every natural B, no well-founded (B+1)-mistake-forcing tree exists iff some generator makes at most B mistakes on every finite realizable play (realizable_uniform_characterization); bounds on finite prefixes and on infinite realizable plays coincide (uniform_iff_infinite); and a well-founded m-forcing tree gives, against every generator, one target and one infinite realizable play whose mistake counts are eventually at least m (wellFounded_infinite_lower_bound). Forceability is downward closed, so these thresholds determine the extended-natural equality, including the unbounded case; MF_unif itself is not defined as a number.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_3_2",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Threshold form of the extended-natural minimax equality."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:lrt26noregret:definition-3-5-mistake-forcing-dimensions",
+          "provenance": "lean-derived",
+          "notes": "Gives MF_unif its operational meaning."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:lemma-a-1-realizable-profile-regularity",
+      "kind": "lemma",
+      "title": "Regularity of the realizable profile",
+      "statement_summary": "For every nonempty UUS class and every T >= 1, MF_T(H) <= MF_{T+1}(H) <= MF_T(H) + 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Lemma A.1",
+          "item_kind": "lemma",
+          "pages": "27",
+          "section": "Appendix A.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "monotonicity",
+        "combinatorial-bound"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class"
+      ],
+      "tags": [
+        "mistake-forcing-dimension",
+        "realizable-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved for every T >= 0 by PredictionToGeneration.mf_mono_succ and mf_succ_le, packaged with the agnostic case in finite_profile_regularity (FiniteMinimax). The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-3-3-realizable-no-regret-characterization",
+      "kind": "theorem",
+      "title": "Realizable no-regret generation iff MF_T(H) = o(T), with factor-four anytime envelopes",
+      "statement_summary": "For every nonempty UUS class, H is realizably no-regret generatable iff MF_T(H) = o(T). Moreover, if MF_T(H) <= b(T) for every T >= 1, where b: N -> [1, infinity) is nondecreasing and unbounded, one anytime generator makes at most 4b(T) mistakes on every realizable length-T play, for every T >= 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 3.3",
+          "item_kind": "theorem",
+          "pages": "13; proof 27--29",
+          "section": "Section 3.2; Appendix A.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "characterization",
+        "equivalence",
+        "upper-bound"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class"
+      ],
+      "tags": [
+        "no-regret-generation",
+        "mistake-forcing-dimension",
+        "realizable-generation",
+        "anytime-generator"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_3_3 combines realizable_no_regret_iff_isLittleO (RealizableNoRegret, an arithmetic o(T) criterion for one generator, iff (MF H t : R) =o[atTop] t) and horizon_to_anytime_real (a real envelope b, monotone and unbounded on N with b(t) >= 1 for t >= 1; at most 4 b(T) mistakes on every legal realizable play of positive length T). Every paper envelope extends to N by b(0) := b(1).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_3_3",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Both the equivalence and the quantitative anytime bound, with the paper's factor four."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:theorem-3-1-finite-horizon-realizable-minimax",
+          "provenance": "paper-explicit",
+          "notes": "The anytime generator combines horizon-dependent minimax generators."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:lemma-a-1-realizable-profile-regularity",
+          "provenance": "paper-explicit",
+          "notes": "The proof uses that the profile is nondecreasing."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-3-4-compactness-gap",
+      "kind": "theorem",
+      "title": "Mistake count one at every horizon with arbitrarily large uniform dimension",
+      "statement_summary": "For every k in N or k = infinity there is a countable UUS class H_k with MF_T(H_k) = 1 for every T >= 1; MF_unif(H_k) = k for finite k and MF_unif(H_infinity) = infinity.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 3.4",
+          "item_kind": "theorem",
+          "pages": "13; proof 30--31",
+          "section": "Section 3.3; Appendix A.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The paper sets N_0 := N together with 0, so N = {1, 2, ...} and the printed statement is correct. If N is read as containing 0, the case k = 0 cannot hold, because sup_T MF_T(H) <= MF_unif(H) would force MF_T = 0. Lean records this endpoint separately: the zero-reserve class has MF_T = 0 for every T (the PaperMap's corrected endpoint)."
+      },
+      "result_kinds": [
+        "existence",
+        "separation",
+        "construction"
+      ],
+      "assumptions": [
+        "countable-example-space"
+      ],
+      "tags": [
+        "mistake-forcing-dimension",
+        "uniform-mistake-bound",
+        "compactness-gap"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_3_4 proves, for every k >= 1, that the block class Blocks.BoundedClass (n -> n+1) k is countable and UUS, has MF_T = 1 for every T >= 1, and admits a well-founded m-forcing tree exactly when m <= k (compactness_gap_finite); that the class Blocks.Class (n -> n+1) (n -> 1) of finite exclusion sets has MF_T = 1 and well-founded m-forcing trees for every m (compactness_gap_infinite); and, as an extra conjunct, that every zero-reserve class has MF_T = 0 (compactness_zero). The threshold statements express MF_unif = k and MF_unif = infinity as in Theorem 3.2.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_3_4",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Positive finite and infinite reserve cases as printed, plus the zero-reserve endpoint."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:theorem-3-2-uniform-realizable-mistake-bound",
+          "provenance": "lean-derived",
+          "notes": "MF_unif is read through well-founded forcing thresholds."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-3-5-slow-growth-anytime",
+      "kind": "theorem",
+      "title": "Bounded MF_T(H) gives anytime mistakes at most d r(T) for every unbounded r",
+      "statement_summary": "If d := sup_{T>=1} MF_T(H) is finite, then for every nondecreasing unbounded r: N -> N with r >= 1 one anytime generator makes at most d r(T) mistakes on every realizable length-T play, for every T >= 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 3.5",
+          "item_kind": "theorem",
+          "pages": "14; proof 29--30",
+          "section": "Section 3.4; Appendix A.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "achievability"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class"
+      ],
+      "tags": [
+        "mistake-forcing-dimension",
+        "anytime-generator",
+        "generation-rate-profile"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_3_5 (slow_growth_anytime) assumes the paper's standing nonempty UUS hypotheses and any natural d with MF_T(H) <= d for every T, which includes the paper's d = sup_T MF_T(H); r is monotone on N, unbounded and at least one at positive times.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_3_5",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Exact statement for any bound d on the profile."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-3-6-arbitrary-realizable-profiles",
+      "kind": "theorem",
+      "title": "Every admissible nondecreasing profile is a realizable MF profile up to rescaling",
+      "statement_summary": "For every nondecreasing f: N -> N with 1 <= f(T) <= T there is a countable UUS class H_f with f(floor(T/4)) <= MF_T(H_f) <= f(8T) for every T >= 4; if f is stable under constant rescaling, MF_T(H_f) = Theta(f(T)).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 3.6",
+          "item_kind": "theorem",
+          "pages": "14; proof 31--33",
+          "section": "Section 3.4; Appendix A.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "construction",
+        "characterization"
+      ],
+      "assumptions": [
+        "countable-example-space"
+      ],
+      "tags": [
+        "generation-rate-profile",
+        "mistake-forcing-dimension",
+        "block-construction"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_3_6 proves both parts for the explicit block class ArbitraryProfiles.H f (blocks of size 4^n with reserve f(4^n)): countability, UUS and the two-sided bound for T >= 4 (arbitrary_profile), and the Theta statement from f(t) <= t and one eventual bound f(8t) <= C f(t), which the paper's stability implies (theta_of_rescaling). f must be monotone on all of N, which holds for any paper profile after setting f(0) := 0.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_3_6",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Both the two-sided profile bound and the Theta consequence for the same class."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:corollary-3-7-common-realizable-profiles",
+      "kind": "corollary",
+      "title": "Logarithmic, polynomial and near-linear realizable profiles",
+      "statement_summary": "Each of (log(1+T))^beta, T^alpha, T^alpha (log(1+T))^beta and T/(log(1+T))^beta, for alpha in (0,1) and beta > 0, is the asymptotic order of MF_T(H) for some realizably no-regret generatable class H.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Corollary 3.7",
+          "item_kind": "corollary",
+          "pages": "14; proof 33",
+          "section": "Section 3.4; Appendix A.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The corollary is true, but its printed proof applies Theorem 3.6 directly to the displayed functions, which are real-valued and can leave [1, T] at small T (for example T/(log2(1+T))^beta < 1 at T = 2 when beta >= 2, and (log2(1+T))^beta > T at T = 2 when beta > 1.6). A rounding and finite-prefix regularization is needed first; it does not change the asymptotic order (PaperMap: checked, regularized)."
+      },
+      "result_kinds": [
+        "existence",
+        "construction"
+      ],
+      "assumptions": [
+        "countable-example-space"
+      ],
+      "tags": [
+        "generation-rate-profile",
+        "mistake-forcing-dimension"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved by PredictionToGeneration.CommonProfiles.logarithmic_profile, power_profile, powerLog_profile and nearLinear_profile (NamedProfiles, NearLinearProfile), each through realize_real_profile (CommonProfiles): the regularized profile min(T, max(1, floor(r(max(N, T))))) yields a countable UUS realizably no-regret class with MF_T = Theta(r) in Mathlib's sense. The natural logarithm replaces the base-two logarithm, which changes only constants. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:lrt26noregret:theorem-3-6-arbitrary-realizable-profiles",
+          "provenance": "paper-explicit",
+          "notes": "Applies Theorem 3.6 to regularized versions of the displayed profiles."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-4-1-signed-mistake-pattern",
+      "kind": "definition",
+      "title": "Signed mistake patterns",
+      "statement_summary": "For a legal trajectory, a signed pattern (I, J) is feasible if some h in H is invalid exactly on the generated examples indexed by I and on the demonstrations indexed by J; its signed score is |I| - |J|.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 4.1",
+          "item_kind": "definition",
+          "pages": "15",
+          "section": "Section 4.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "signed-mistake-forcing-dimension",
+        "mistake-pattern"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Represented through a witnessing hypothesis: PredictionToGeneration.demonstrationIndices, regret_eq_index_score and signedBad_iff_index_pattern (Representation) give the explicit signed index-set form. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-4-2-signed-bad-trajectory",
+      "kind": "definition",
+      "title": "Maximal signed score and m-signed-bad trajectories",
+      "statement_summary": "rho_H(tau) is the maximum signed score over feasible signed patterns of tau, and tau is m-signed-bad if rho_H(tau) >= m.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 4.2",
+          "item_kind": "definition",
+          "pages": "15",
+          "section": "Section 4.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "signed-mistake-forcing-dimension",
+        "regret"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.SignedBad H m tau := some h in H has regret at least m on tau (Forcing), with an integer threshold m. This is rho_H(tau) >= m, because the maximum ranges over finitely many feasible patterns. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-4-3-signed-mistake-forcing-dimension",
+      "kind": "definition",
+      "title": "Signed mistake-forcing dimension",
+      "statement_summary": "An m-signed-mistake-forcing tree of horizon T is a generator-complete horizon-T trajectory tree rooted at the empty trajectory whose leaves are m-signed-bad; SMF_T(H) is the largest such m in {0,...,T}.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 4.3",
+          "item_kind": "definition",
+          "pages": "16",
+          "section": "Section 4.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "signed-mistake-forcing-dimension",
+        "minimax"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.SMFForces H T m := Forces (SignedBad H m) T [] and SMF H T := thresholdMax over natural thresholds up to T (Forcing, FiniteMinimax). The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-4-1-finite-horizon-agnostic-minimax",
+      "kind": "theorem",
+      "title": "SMF_T(H) equals the agnostic minimax regret at horizon T",
+      "statement_summary": "For every nonempty UUS class and every T >= 1, SMF_T(H) equals the minimum over horizon-T generators of the worst-case regret over distinct length-T demonstration sequences and comparators h in H; a horizon-dependent generator attains the minimum.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 4.1",
+          "item_kind": "theorem",
+          "pages": "16; proof 33--35",
+          "section": "Section 4.2; Appendix B.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "characterization",
+        "minimax-value",
+        "regret-bound"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class"
+      ],
+      "tags": [
+        "signed-mistake-forcing-dimension",
+        "agnostic-generation",
+        "finite-horizon",
+        "minimax"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_4_1 states that SMF H T is the largest integer threshold with a signed forcing tree (smf_spec, over all integers), that one generator has regret at most SMF H T on every legal length-T play against every h in H (smf_generator_attained), and that every generator has a legal length-T play and a comparator with regret at least SMF H T (smf_generator_lower_bound). The statement also holds at T = 0 and on arbitrary example types.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_4_1",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Threshold, attainment and lower-bound form of the min-sup equality."
+        }
+      ],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:lemma-b-1-agnostic-profile-regularity",
+      "kind": "lemma",
+      "title": "Regularity of the agnostic profile",
+      "statement_summary": "For every nonempty UUS class and every T >= 1, 0 <= SMF_T(H) <= SMF_{T+1}(H) <= SMF_T(H) + 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Lemma B.1",
+          "item_kind": "lemma",
+          "pages": "35",
+          "section": "Appendix B.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "monotonicity",
+        "combinatorial-bound"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class"
+      ],
+      "tags": [
+        "signed-mistake-forcing-dimension",
+        "agnostic-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved for every T >= 0 by PredictionToGeneration.smf_mono_succ and smf_succ_le (FiniteMinimax). Nonnegativity is built into the natural-valued SMF, and smf_spec shows that no larger integer threshold is forceable. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-4-2-agnostic-no-regret-characterization",
+      "kind": "theorem",
+      "title": "Agnostic no-regret generation iff SMF_T(H) = o(T), with factor-four anytime envelopes",
+      "statement_summary": "For every nonempty UUS class, H is agnostically no-regret generatable iff SMF_T(H) = o(T). Moreover, if SMF_T(H) <= b(T) for every T >= 1, where b: N -> [1, infinity) is nondecreasing and unbounded, one anytime generator has regret at most 4b(T) against every h in H on every length-T sequence, for every T >= 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 4.2",
+          "item_kind": "theorem",
+          "pages": "16--17; proof 35--37",
+          "section": "Section 4.2; Appendix B.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "characterization",
+        "equivalence",
+        "upper-bound"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class"
+      ],
+      "tags": [
+        "no-regret-generation",
+        "signed-mistake-forcing-dimension",
+        "agnostic-generation",
+        "anytime-generator"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_4_2 combines agnostic_no_regret_iff_isLittleO and agnostic_horizon_to_anytime_real. The Lean envelope hypothesis also requires SMF_0(H) = 0 <= b(0), with b monotone on N and at least one at positive times; every paper envelope extends by b(0) := 1, so the Lean statement implies the printed one. The anytime generator uses the virtual copy-response simulation of AnytimeAgnostic.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_4_2",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Both the equivalence and the quantitative anytime bound, with the paper's factor four."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:theorem-4-1-finite-horizon-agnostic-minimax",
+          "provenance": "paper-explicit",
+          "notes": "The anytime generator combines horizon-dependent minimax generators."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:lemma-b-1-agnostic-profile-regularity",
+          "provenance": "paper-explicit",
+          "notes": "The proof uses that the profile is nondecreasing."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:proposition-4-3-mf-le-smf",
+      "kind": "proposition",
+      "title": "Realizable forcing is dominated by signed forcing",
+      "statement_summary": "For every nonempty UUS class and every T >= 1, MF_T(H) <= SMF_T(H).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Proposition 4.3",
+          "item_kind": "proposition",
+          "pages": "17; proof 37",
+          "section": "Section 4.3; Appendix B.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "comparison"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class"
+      ],
+      "tags": [
+        "mistake-forcing-dimension",
+        "signed-mistake-forcing-dimension"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved for every T by PredictionToGeneration.mf_le_smf (FiniteMinimax) through realizable_forcing_implies_signed (Forcing): every realizable forcing tree is a signed forcing tree. The Overview states the inequality only for the Theorem 4.5 block classes. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:agnostic-no-regret-implies-realizable",
+      "kind": "claim",
+      "title": "Agnostic no-regret generation implies realizable no-regret generation",
+      "statement_summary": "If H is agnostically no-regret generatable, it is realizably no-regret generatable: against a comparator that contains every demonstration, regret equals the realizable mistake count.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Prose after Definition 2.7",
+          "item_kind": "prose",
+          "pages": "10",
+          "section": "Section 2.4"
+        },
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Prose after Proposition 4.3",
+          "item_kind": "prose",
+          "pages": "17",
+          "section": "Section 4.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "implication"
+      ],
+      "assumptions": [],
+      "tags": [
+        "no-regret-generation",
+        "agnostic-generation",
+        "realizable-generation"
+      ],
+      "novelty": "published-informal-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved by PredictionToGeneration.agnostic_no_regret_implies_realizable (NoRegretImplication), which shows that the same agnostic generator is realizably no-regret (PaperMap label prop:necessary). The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:lrt26noregret:proposition-4-3-mf-le-smf",
+          "provenance": "paper-explicit",
+          "notes": "The paper states the implication as a consequence of Proposition 4.3 and the two characterizations."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-4-4-realizable-agnostic-separation",
+      "kind": "theorem",
+      "title": "A class with uniform realizable bound two but linear agnostic regret",
+      "statement_summary": "There is a countable UUS class H_pair with MF_unif(H_pair) <= 2 and SMF_T(H_pair) >= T/3 for every T >= 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 4.4",
+          "item_kind": "theorem",
+          "pages": "17; proof 37--39",
+          "section": "Section 4.3; Appendix B.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "separation",
+        "construction",
+        "lower-bound"
+      ],
+      "assumptions": [
+        "countable-example-space"
+      ],
+      "tags": [
+        "signed-mistake-forcing-dimension",
+        "uniform-mistake-bound",
+        "agnostic-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_4_4 proves, for the explicit class PairedPoints.H on PairedPoints.Point: an injective code into N (countability), UUS, one generator with at most two mistakes on every finite realizable play (MF_unif <= 2 by Theorem 3.2), and MF_T <= 2 and T <= 3 SMF_T for every T (paired_separation, through a vertex-cover bound).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_4_4",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Countability, UUS, the uniform bound two and the T/3 signed lower bound."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:lemma-b-2-caro-wei-bound",
+          "provenance": "paper-explicit",
+          "notes": "The signed lower bound uses the sparse vertex cover."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:lemma-b-2-caro-wei-bound",
+      "kind": "lemma",
+      "title": "Caro-Wei bound and sparse vertex covers",
+      "statement_summary": "Every finite simple graph (V, E) has an independent set of size at least |V|^2/(2|E| + |V|); hence if |E| <= |V| it has a vertex cover of size at most 2|V|/3.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Lemma B.2",
+          "item_kind": "lemma",
+          "pages": "39",
+          "section": "Appendix B.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Classical result [Car79, Wei81] restated with a proof in the paper. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "combinatorial-bound",
+        "existence"
+      ],
+      "assumptions": [],
+      "tags": [
+        "graph-theory",
+        "vertex-cover"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved by PredictionToGeneration.CaroWei.caro_wei and CaroWei.sparse_vertex_cover (CaroWei) for Mathlib simple graphs on finite types, via the weighted greedy bound weighted_independent instead of the random-ordering argument. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-4-5-arbitrary-agnostic-profiles",
+      "kind": "theorem",
+      "title": "Every admissible nondecreasing profile is an agnostic SMF profile up to rescaling",
+      "statement_summary": "For every nondecreasing f: N -> N with 1 <= f(T) <= T there is a countable UUS class H_f with f(floor(T/4)) <= MF_T(H_f) <= SMF_T(H_f) <= f(8T) for every T >= 4; if f is stable under constant rescaling, SMF_T(H_f) = Theta(f(T)).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 4.5",
+          "item_kind": "theorem",
+          "pages": "17; proof 39--40",
+          "section": "Section 4.4; Appendix B.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "construction",
+        "characterization"
+      ],
+      "assumptions": [
+        "countable-example-space"
+      ],
+      "tags": [
+        "generation-rate-profile",
+        "signed-mistake-forcing-dimension",
+        "block-construction"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_4_5 uses the class ArbitraryProfiles.H f of Theorem 3.6 (arbitrary_agnostic_profile, agnostic_theta_of_rescaling). As there, the Theta part assumes only f(t) <= t and one eventual bound f(8t) <= C f(t), which the paper's stability implies.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_4_5",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Both the chain of profile bounds and the Theta consequence for the same class."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:proposition-4-3-mf-le-smf",
+          "provenance": "paper-explicit",
+          "notes": "The lower bound passes through MF_T <= SMF_T."
+        },
+        {
+          "type": "shares-witness-with",
+          "target": "claim:lrt26noregret:theorem-3-6-arbitrary-realizable-profiles",
+          "provenance": "paper-explicit",
+          "notes": "Both use the block class H_f."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:corollary-4-6-common-agnostic-profiles",
+      "kind": "corollary",
+      "title": "Logarithmic, polynomial and near-linear agnostic profiles",
+      "statement_summary": "Each of (log(1+T))^beta, T^alpha, T^alpha (log(1+T))^beta and T/(log(1+T))^beta, for alpha in (0,1) and beta > 0, is the asymptotic order of SMF_T(H) for some agnostically no-regret generatable class H.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Corollary 4.6",
+          "item_kind": "corollary",
+          "pages": "18; proof 40",
+          "section": "Section 4.4; Appendix B.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "True, but the printed proof refers to Corollary 3.7's argument, which applies the profile theorem to real-valued functions that can leave [1, T] at small T; a rounding and finite-prefix regularization is needed first (PaperMap: checked, regularized)."
+      },
+      "result_kinds": [
+        "existence",
+        "construction"
+      ],
+      "assumptions": [
+        "countable-example-space"
+      ],
+      "tags": [
+        "generation-rate-profile",
+        "signed-mistake-forcing-dimension"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved by PredictionToGeneration.CommonProfiles.agnostic_logarithmic_profile, agnostic_power_profile, agnostic_powerLog_profile and agnostic_nearLinear_profile (CommonAgnosticProfiles) through the same regularization as Corollary 3.7; the quantitative_agnostic_*_profile theorems (CommonAnytimeProfiles) add one generator with a uniform eventual regret rate. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "corollary-of",
+          "target": "claim:lrt26noregret:theorem-4-5-arbitrary-agnostic-profiles",
+          "provenance": "paper-explicit",
+          "notes": "Applies Theorem 4.5 to regularized versions of the displayed profiles."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-c-1-uniform-generation",
+      "kind": "definition",
+      "title": "Uniform generation",
+      "statement_summary": "H is uniformly generatable if one generator G and one B in N_0 make every output after round B valid, for every h in H and every infinite play realizable by h.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition C.1",
+          "item_kind": "definition",
+          "pages": "41",
+          "section": "Appendix C.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "generation-criteria",
+        "uniform-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.UniformGeneration with LastMistakeBound on finite realizable prefixes (Comparisons); lastMistakeBound_iff_infinite proves the prefix form equal to the cutoff over infinite realizable plays under UUS. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:lrt25:uniform-generatability-definition",
+          "provenance": "paper-explicit",
+          "notes": "The paper attributes this criterion to KM24 and RLT25."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-c-2-nonuniform-generation",
+      "kind": "definition",
+      "title": "Non-uniform generation",
+      "statement_summary": "H is non-uniformly generatable if one generator G has, for every h in H, a cutoff B_h after which every output is valid on every infinite play realizable by h.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition C.2",
+          "item_kind": "definition",
+          "pages": "41",
+          "section": "Appendix C.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "generation-criteria",
+        "nonuniform-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.NonuniformGeneration with target-dependent LastMistakeBound (Comparisons). The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:lrt25:nonuniform-generatability-definition",
+          "provenance": "paper-explicit",
+          "notes": "The paper attributes this criterion to RLT25."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-c-3-generation-in-the-limit",
+      "kind": "definition",
+      "title": "Generation in the limit",
+      "statement_summary": "H is generatable in the limit if one generator G has, for every h in H and every enumeration of supp(h), a cutoff after which every output is valid.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition C.3",
+          "item_kind": "definition",
+          "pages": "41",
+          "section": "Appendix C.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "generation-criteria",
+        "generation-in-the-limit"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.GenerationInLimit, with enumerations as PositiveContinuation values satisfying Enumerates (Comparisons). The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:lrt25:generation-in-limit-definition",
+          "provenance": "paper-inferred",
+          "notes": "The same criterion; the paper cites KM24."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-c-4-zero-rate-generation",
+      "kind": "definition",
+      "title": "Zero-rate generation in the limit",
+      "statement_summary": "H is zero-rate generatable in the limit if one generator G satisfies limsup_T M_T(G,h;x_{1:T})/T = 0 for every h in H and every enumeration of supp(h).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition C.4",
+          "item_kind": "definition",
+          "pages": "41",
+          "section": "Appendix C.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "generation-criteria",
+        "zero-rate-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace"
+        ],
+        "notes": "Encoded as PredictionToGeneration.ZeroRateGeneration, with NatSublinear mistake counts along every enumeration (Comparisons). The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-5-1-comparison-of-generation-criteria",
+      "kind": "theorem",
+      "title": "Completeness of the six-criterion implication diagram",
+      "statement_summary": "For nonempty UUS classes, U => M => R => Z, U => N => L => Z and M => L, where U, M, N, R, L and Z are uniform, uniform mistake-bounded, non-uniform, realizable no-regret, limit and zero-rate generation; for any two criteria without a directed path, some nonempty UUS class satisfies the first but not the second, so every arrow is strict and unconnected pairs are incomparable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 5.1",
+          "item_kind": "theorem",
+          "pages": "19",
+          "section": "Section 5.1",
+          "notes": "Labelled informal in the main text."
+        },
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Formal statement of Theorem 5.1",
+          "item_kind": "theorem",
+          "pages": "42--43",
+          "section": "Appendix C.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "characterization",
+        "implication",
+        "separation"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class"
+      ],
+      "tags": [
+        "generation-criteria",
+        "no-regret-generation",
+        "uniform-mistake-bound"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "partial",
+        "disposition": "maintained",
+        "reason_codes": [
+          "witness-countability-not-stated"
+        ],
+        "notes": "theorem_5_1 proves, for the Lean encodings of the six criteria (GenerationCriterion.Holds) and the reflexive path relation Reaches: implication over nonempty UUS classes on every example type holds iff there is a directed path (comparison_diagram_complete); a separating nonempty UUS class exists for every missing path (criterion_counterexample_of_no_path); and every nontrivial path is strict (comparison_path_strict). The separating example type is existentially quantified without a countability clause. The witnesses in the proof are N (cofinite class), N x N (row class) and Transversal.X, all countable, but the statement does not record this, so that component is left uncovered.",
+        "components": [
+          {
+            "id": "directed-path-implications",
+            "summary": "Along every directed path of Figure 1, every nonempty UUS class satisfying the first criterion satisfies the second.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "missing-path-separating-classes",
+            "summary": "For every ordered pair of criteria without a directed path, some nonempty UUS class satisfies the first but not the second.",
+            "coverage": "full",
+            "disposition": "maintained",
+            "reason_codes": []
+          },
+          {
+            "id": "countable-witness-example-spaces",
+            "summary": "The separating classes live on countable example spaces, as the paper's standing assumption on X requires.",
+            "coverage": "none",
+            "disposition": "candidate",
+            "reason_codes": [
+              "witness-countability-not-stated"
+            ]
+          }
+        ]
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_5_1",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [
+            "directed-path-implications",
+            "missing-path-separating-classes"
+          ],
+          "interface": {
+            "universe": "arbitrary-type-for-implications-unspecified-type-for-witnesses",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Implications on every example type and separations on an unspecified example type."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:lemma-c-1-row-class",
+          "provenance": "paper-explicit",
+          "notes": "Separates M from N."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:lemma-c-2-transversal-class",
+          "provenance": "paper-explicit",
+          "notes": "Separates R from L."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:theorem-3-4-compactness-gap",
+          "provenance": "paper-explicit",
+          "notes": "The classes H_1 and H_infinity witness strictness of U => M, U => N, M => R and M => L."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:proposition-5-4-cofinite-linear-profiles",
+          "provenance": "paper-explicit",
+          "notes": "The cofinite class separates N from R."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:lemma-c-1-row-class",
+      "kind": "lemma",
+      "title": "A uniform mistake bound without non-uniform generation",
+      "statement_summary": "There is a nonempty UUS class H_row that admits a generator with at most two mistakes on every realizable play but is not non-uniformly generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Lemma C.1",
+          "item_kind": "lemma",
+          "pages": "43",
+          "section": "Appendix C.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "separation",
+        "construction"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class"
+      ],
+      "tags": [
+        "generation-criteria",
+        "uniform-mistake-bound",
+        "nonuniform-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved for PredictionToGeneration.Rows.H on N x N by Rows.uus, Rows.uniform_two_mistakes and Rows.not_nonuniform (Rows). The Overview's theorem_5_1 implies the qualitative separation (M without N) on some example type but does not state the bound two. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:lemma-c-2-transversal-class",
+      "kind": "lemma",
+      "title": "Realizable no-regret generation without generation in the limit",
+      "statement_summary": "There is a nonempty UUS class H_tr that is realizably no-regret generatable but not generatable in the limit; for every T >= 1 it admits a generator with at most one mistake on every realizable length-T play.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Lemma C.2",
+          "item_kind": "lemma",
+          "pages": "44",
+          "section": "Appendix C.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "separation",
+        "construction"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class"
+      ],
+      "tags": [
+        "generation-criteria",
+        "no-regret-generation",
+        "generation-in-the-limit"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved for PredictionToGeneration.Transversal.H (blocks of sizes 2, 3, ..., at most one excluded point per block) by Transversal.uus, nonempty_class, mf_le_one, no_regret and not_limit (Transversal); mf_le_one gives the one-mistake horizon-T generators through Theorem 3.1. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:proposition-5-2-contamination-transfer",
+      "kind": "proposition",
+      "title": "Agnostic regret bounds transfer to contaminated demonstrations",
+      "statement_summary": "If a generator's worst-case regret is at most r(T) for every T >= 1, then for every h in H and every demonstration sequence, M_T(G,h;x_{1:T}) <= r(T) plus the number of demonstrations invalid for h; hence o(T) regret and o(T) invalid demonstrations relative to a target give o(T) invalid outputs relative to it.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Proposition 5.2",
+          "item_kind": "proposition",
+          "pages": "19; proof 44--45",
+          "section": "Section 5.2; Appendix C.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "transfer"
+      ],
+      "assumptions": [],
+      "tags": [
+        "agnostic-generation",
+        "noisy-generation",
+        "regret"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved by PredictionToGeneration.contamination_transfer_real (the pointwise inequality for one trajectory and any real bound) and contamination_transfer_littleO (Contamination). The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-5-3-finite-class-bounds",
+      "kind": "theorem",
+      "title": "Finite classes: logarithmic uniform mistake bound and square-root agnostic regret",
+      "statement_summary": "If H is a UUS class with 1 <= |H| = N < infinity, then MF_unif(H) <= floor(log2 N) and SMF_T(H) <= sqrt(8 T log2 N) for every T >= 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 5.3",
+          "item_kind": "theorem",
+          "pages": "19; proof 45",
+          "section": "Section 5.3; Appendix C.4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "mistake-bound",
+        "regret-bound"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class",
+        "finite-class"
+      ],
+      "tags": [
+        "finite-class",
+        "uniform-mistake-bound",
+        "signed-mistake-forcing-dimension"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_5_3 proves, for a nonempty finite set of hypotheses with UUS: one generator with at most floor(log2 N) mistakes on every finite realizable play (finite_class_uniform_floor; MF_unif <= floor(log2 N) by Theorem 3.2), SMF_T <= sqrt(8 T log2 N) for every T (finite_class_agnostic_bound), and SMF_T = o(T). The paper derives both bounds from Kleinberg, Peale and Reingold (Theorem 5.1 and Lemma 7.1); the Lean proofs are self-contained.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_5_3",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Both bounds with the paper's real floor and constants, plus the o(T) consequence."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:kpr26:finite-class-joint-bound",
+          "provenance": "paper-explicit",
+          "notes": "The paper's realizable bound uses KPR26 Theorem 5.1; the Lean proof does not."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:kpr26:finite-class-noisy-mistakes",
+          "provenance": "paper-explicit",
+          "notes": "The paper's agnostic bound uses KPR26 Lemma 7.1; the Lean proof does not."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:countable-uus-classes-nonuniformly-generatable",
+      "kind": "claim",
+      "title": "Every countable UUS class is non-uniformly generatable",
+      "statement_summary": "For every countable nonempty UUS class there is one generator that, for each target, makes no mistake after a target-dependent cutoff on every realizable play of that target.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Prose in Section 5.3 citing RLT25",
+          "item_kind": "prose",
+          "pages": "19--20",
+          "section": "Section 5.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Cited from Li, Raman and Tewari [RLT25]; the paper gives no proof. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "achievability"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class",
+        "countable-class"
+      ],
+      "tags": [
+        "nonuniform-generation",
+        "countable-class"
+      ],
+      "novelty": "published-informal-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved directly by PredictionToGeneration.countable_uus_nonuniform (CountableGeneration) for a countable nonempty UUS class on an arbitrary example type; its generator receives no membership feedback. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:proposition-5-4-cofinite-linear-profiles",
+      "kind": "proposition",
+      "title": "The cofinite class is non-uniformly generatable but has linear MF and SMF profiles",
+      "statement_summary": "The cofinite class H_cof is countable, UUS and non-uniformly generatable, yet MF_T(H_cof) = SMF_T(H_cof) = T for every T >= 1; hence it is neither realizably nor agnostically no-regret generatable.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Proposition 5.4",
+          "item_kind": "proposition",
+          "pages": "20; proof 46",
+          "section": "Section 5.3; Appendix C.4"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "separation",
+        "lower-bound"
+      ],
+      "assumptions": [
+        "countable-example-space"
+      ],
+      "tags": [
+        "mistake-forcing-dimension",
+        "nonuniform-generation",
+        "countable-class"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved for the cofinite class PredictionToGeneration.Cofinite.H on N by Cofinite.countable_class, Cofinite.uus, Cofinite.nonuniform_generation and Cofinite.dimensions_eq_horizon (Cofinite); cofinite_nonuniform_not_no_regret (Comparisons) gives the realizable consequence. theorem_5_1 uses this class as a witness but does not state these properties. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:proposition-4-3-mf-le-smf",
+          "provenance": "paper-explicit",
+          "notes": "SMF_T = T follows from MF_T = T and Proposition 4.3."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:definition-6-1-littlestone-dimension",
+      "kind": "definition",
+      "title": "Littlestone dimension",
+      "statement_summary": "A binary instance tree of depth d is shattered by H if every root-to-leaf label sequence is realized by some h in H on the node labels; Ldim(H) is the largest depth of a shattered tree, or infinity.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Definition 6.1",
+          "item_kind": "definition",
+          "pages": "20",
+          "section": "Section 6.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "definition"
+      ],
+      "assumptions": [],
+      "tags": [
+        "littlestone-dimension"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-definition-outside-genlimit-namespace",
+          "numeric-littlestone-dimension-not-packaged"
+        ],
+        "notes": "Encoded as PredictionToGeneration.Shatters H n (some point splits H into two label restrictions that each shatter depth n - 1; depth 0 means H is nonempty) and LdimLE H d := not Shatters H (d+1) (Littlestone). No numeric Ldim is defined; statements use LdimLE and Shatters. The registry links only GenLimit-namespace declarations, and P43 has no GenLimit-namespace aliases for its definitions.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-6-1-finite-littlestone-realizable-bounds",
+      "kind": "theorem",
+      "title": "Finite Littlestone dimension gives O(d log(1+T/d)) realizable mistakes",
+      "statement_summary": "If H is nonempty and UUS with 0 < d := Ldim(H) < infinity, then MF_T(H) <= log2 of sum_{i=0}^{min(d,2T)} C(2T,i) for every T, hence MF_T(H) = O(d log(1+T/d)) = o(T); moreover one anytime generator makes O(d log(1+T/d)) mistakes on every realizable length-T play, for every T >= 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 6.1",
+          "item_kind": "theorem",
+          "pages": "21; proof 49--51",
+          "section": "Section 6.2; Appendix D.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "mistake-bound",
+        "achievability"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class",
+        "finite-littlestone-dimension"
+      ],
+      "tags": [
+        "littlestone-dimension",
+        "mistake-forcing-dimension",
+        "prediction-to-generation",
+        "anytime-generator"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_6_1 assumes only Ldim(H) <= d (LdimLE H d), which includes the exact dimension. It proves the floor form MF_T <= floor(log2 sum_{i <= min(d,2T)} C(2T,i)), equivalent for the natural number MF_T; MF_T <= 4 d log2(1+T/d) for d > 0; an anytime generator with at most 4 + 16 d log2(1+T/d) mistakes at every positive horizon; and MF_T = o(T). Since d log2(1+T/d) >= 1 for T, d >= 1, the additive 4 is absorbed into a universal constant.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_6_1",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "All four parts, with explicit constants for the O-bounds."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:lemma-d-1-sequential-sauer-shelah",
+          "provenance": "paper-explicit",
+          "notes": "Bounds the initial capacity."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:lemma-d-2-realizable-capacity-update",
+          "provenance": "paper-explicit",
+          "notes": "Controls the capacity after each realizable round."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-6-2-finite-littlestone-agnostic-bounds",
+      "kind": "theorem",
+      "title": "Finite Littlestone dimension gives O(sqrt(dT log(1+T/d))) agnostic regret",
+      "statement_summary": "If H is nonempty and UUS with 0 < d := Ldim(H) < infinity, then for every T and every eta in (0, 1/2], SMF_T(H) <= (1/eta) log2 of sum_{i=0}^{min(d,2T)} C(2T,i) + eta T, hence SMF_T(H) = O(sqrt(dT log(1+T/d))) = o(T); moreover one anytime generator has regret O(sqrt(dT log(1+T/d))) against every h in H, for every T >= 1.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 6.2",
+          "item_kind": "theorem",
+          "pages": "21; proof 52--54",
+          "section": "Section 6.2; Appendix D.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The printed first claim reads 'there is a deterministic generator such that SMF_T(H) <= ...', although SMF_T(H) does not depend on a generator; it is read as a bound on SMF_T(H), which a horizon-T generator attains by Theorem 4.1. Checked against the pinned arXiv v1 PDF; not a human audit."
+      },
+      "result_kinds": [
+        "upper-bound",
+        "regret-bound",
+        "achievability"
+      ],
+      "assumptions": [
+        "nonempty-class",
+        "uus-class",
+        "finite-littlestone-dimension"
+      ],
+      "tags": [
+        "littlestone-dimension",
+        "signed-mistake-forcing-dimension",
+        "prediction-to-generation",
+        "anytime-generator"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_6_2 assumes LdimLE H d. It proves SMF_T <= log2(sauer(2T, d))/eta + eta T for every eta in (0, 1/2], where sauer(2T, d) is the truncated binomial sum (sauer_eq_truncated_choose); SMF_T <= 4 sqrt(d T log2(1+T/d)) for d > 0; an anytime generator with regret at most 4 + 16 sqrt(d T log2(1+T/d)) at every positive horizon; and SMF_T = o(T).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_6_2",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "arbitrary-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "All four parts, with explicit constants for the O-bounds."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:lemma-d-1-sequential-sauer-shelah",
+          "provenance": "paper-explicit",
+          "notes": "Bounds the initial capacity."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:lemma-d-3-agnostic-capacity-update",
+          "provenance": "paper-explicit",
+          "notes": "Controls the weighted capacity after each agnostic round."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:lemma-d-1-sequential-sauer-shelah",
+      "kind": "lemma",
+      "title": "Sequential Sauer-Shelah bound for leaf capacity",
+      "statement_summary": "If Ldim(V) <= d, then the unit-weight sequential leaf capacity satisfies Cap_n(V, 1) <= sum_{i=0}^{min(d,n)} C(n,i).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Lemma D.1",
+          "item_kind": "lemma",
+          "pages": "47--48",
+          "section": "Appendix D.1"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "combinatorial-bound",
+        "upper-bound"
+      ],
+      "assumptions": [
+        "finite-littlestone-dimension"
+      ],
+      "tags": [
+        "littlestone-dimension",
+        "sequential-capacity"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved by PredictionToGeneration.capacity_sauer (CapacityBounds) for the ENNReal-valued recursive capacity, from sequential_sauer (Littlestone) on query-tree leaf counts and sauer_eq_truncated_choose (SauerBinomial); CapacityTrees identifies the recursion with the supremum over adaptive query trees. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:lemma-d-2-realizable-capacity-update",
+      "kind": "lemma",
+      "title": "Realizable capacity update",
+      "statement_summary": "For n >= 2, a nonempty set D of examples and a weight with finitely many values, some z in D maximizes Cap_{n-1}(V^1(z), w), and for every x in D, doubling the weights of hypotheses in V^1(x) that label z negative gives Cap_{n-2}(V^1(x), w') <= Cap_n(V, w).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Lemma D.2",
+          "item_kind": "lemma",
+          "pages": "48--49",
+          "section": "Appendix D.2"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "combinatorial-bound",
+        "potential-argument"
+      ],
+      "assumptions": [],
+      "tags": [
+        "littlestone-dimension",
+        "sequential-capacity"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved by PredictionToGeneration.capacity_maximizer (Capacity) and capacity_realizable_update (CapacityBounds), with ENNReal weights extending the paper's nonnegative bounded weights and the depth written as n + 2. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:lemma-d-3-agnostic-capacity-update",
+      "kind": "lemma",
+      "title": "Agnostic capacity update",
+      "statement_summary": "Under the hypotheses of Lemma D.2 and for eta in [0, 1], the reweighting w'(h) = w(h)(1 + eta(h(x) - h(z))) satisfies Cap_{n-2}(V, w') <= Cap_n(V, w).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Lemma D.3",
+          "item_kind": "lemma",
+          "pages": "51--52",
+          "section": "Appendix D.3"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "combinatorial-bound",
+        "potential-argument"
+      ],
+      "assumptions": [],
+      "tags": [
+        "littlestone-dimension",
+        "sequential-capacity"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved by PredictionToGeneration.capacity_agnostic_update (CapacityAgnostic); the four-way split and the factors 1 + eta, 1 - eta and 1 are encoded by signedFactor in ENNReal. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:lemma-e-1-single-component",
+      "kind": "lemma",
+      "title": "A Littlestone-dimension-one component forcing m mistakes",
+      "statement_summary": "For every integer m >= 1 there is a finite UUS class C_m with Ldim(C_m) = 1 and MF_{2^m - 1}(C_m) >= m.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Lemma E.1",
+          "item_kind": "lemma",
+          "pages": "54--56",
+          "section": "Appendix E"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "construction",
+        "lower-bound"
+      ],
+      "assumptions": [],
+      "tags": [
+        "littlestone-dimension",
+        "mistake-forcing-dimension",
+        "sharpness"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved by PredictionToGeneration.SharpnessComponent.single_component (finite, UUS, LdimLE 1, Shatters 1, and m <= MF at horizon 2^m - 1) and component_forces (SharpnessComponent). The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:lemma-e-2-product-construction",
+      "kind": "lemma",
+      "title": "Product components with Littlestone dimension q forcing qm mistakes",
+      "statement_summary": "For every q, m >= 1 there is a finite UUS class B_{q,m} with Ldim(B_{q,m}) = q and MF_{2q(2^m - 1)}(B_{q,m}) >= qm.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Lemma E.2",
+          "item_kind": "lemma",
+          "pages": "56--60",
+          "section": "Appendix E"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "construction",
+        "lower-bound"
+      ],
+      "assumptions": [],
+      "tags": [
+        "littlestone-dimension",
+        "mistake-forcing-dimension",
+        "sharpness"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved for SharpnessProduct.H q (2^m) by PredictionToGeneration.SharpnessProduct.finite_class, uus and exact_dimension (SharpnessProduct) and product_forces and product_lower (SharpnessProductForcing). The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:lemma-e-1-single-component",
+          "provenance": "paper-explicit",
+          "notes": "Runs the Lemma E.1 adversary independently in each coordinate."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:theorem-6-3-sharp-realizable-littlestone-bound",
+      "kind": "theorem",
+      "title": "The realizable finite-Littlestone bound is sharp",
+      "statement_summary": "For every integer d >= 2 there is a countable UUS class H_d^sharp with Ldim(H_d^sharp) = d and MF_T(H_d^sharp) = Theta(d log(1+T/d)) for every T >= 3, with universal constants.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Theorem 6.3",
+          "item_kind": "theorem",
+          "pages": "22; proof 60--61",
+          "section": "Section 6.3; Appendix E"
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "optimality",
+        "lower-bound",
+        "upper-bound",
+        "construction"
+      ],
+      "assumptions": [
+        "countable-example-space"
+      ],
+      "tags": [
+        "littlestone-dimension",
+        "mistake-forcing-dimension",
+        "sharpness",
+        "prediction-to-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "theorem_6_3 proves, for the explicit marked union Sharpness.H d of product components: countability, UUS, LdimLE d and Shatters d (Ldim exactly d), and d log2(1+T/d)/16 <= MF_T <= 8 d log2(1+T/d) for every T >= 3 (sharpness_base_two), plus the asymptotic Theta statement for fixed d with the natural logarithm (Sharpness.sharpness_theta).",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.NoRegretLanguageGeneration.Results.theorem_6_3",
+          "module": "GenLimit.Paper43_NoRegretLanguageGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2610-23641-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "interface": {
+            "universe": "explicit-countable-example-type",
+            "presentation": "distinct-demonstrations-as-finite-lists",
+            "access": "entire-demonstration-history-no-validity-feedback",
+            "computability": "classical-deterministic-semantic",
+            "output": "one-example-fresh-relative-to-demonstrations-repetitions-allowed"
+          },
+          "notes": "Exact Littlestone dimension and two-sided bounds with universal constants 1/16 and 8."
+        }
+      ],
+      "relations": [
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:lemma-e-2-product-construction",
+          "provenance": "paper-explicit",
+          "notes": "Each marked component is a product class."
+        },
+        {
+          "type": "depends-on",
+          "target": "claim:lrt26noregret:theorem-6-1-finite-littlestone-realizable-bounds",
+          "provenance": "paper-explicit",
+          "notes": "The matching upper bound is Theorem 6.1."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and logical-axiom allowlist checks for the linked Overview wrapper. No human correspondence audit is asserted."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    },
+    {
+      "id": "claim:lrt26noregret:proposition-f-1-vc-one-linear-regret",
+      "kind": "proposition",
+      "title": "VC dimension one does not imply no-regret generation",
+      "statement_summary": "There is a countable UUS class H with VCdim(H) = 1 and MF_T(H) = SMF_T(H) = T for every T >= 1, so finite VC dimension implies neither realizable nor agnostic no-regret generation.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Proposition F.1",
+          "item_kind": "proposition",
+          "pages": "62--63",
+          "section": "Appendix F"
+        },
+        {
+          "edition": "arxiv-2610-23641-v1",
+          "locator": "Prose after Theorem 6.2",
+          "item_kind": "prose",
+          "pages": "22",
+          "section": "Section 6.2",
+          "notes": "Announces the same counterexample."
+        }
+      ],
+      "source_assessment": {
+        "status": "no-known-issue",
+        "notes": "Checked against the arXiv v1 PDF pinned by SHA-256 on the source edition. This assessment is not a human audit."
+      },
+      "result_kinds": [
+        "existence",
+        "counterexample",
+        "lower-bound"
+      ],
+      "assumptions": [
+        "countable-example-space"
+      ],
+      "tags": [
+        "vc-dimension",
+        "mistake-forcing-dimension",
+        "no-regret-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "candidate",
+        "reason_codes": [
+          "authors-proof-outside-genlimit-namespace"
+        ],
+        "notes": "Proved for the path class PredictionToGeneration.VCCounterexample.H on nonempty binary strings by VCCounterexample.vc_one, uus, countable_class, dimensions_eq_horizon and every_generator_linear (VCCounterexample); vc_dimension_eq_one (ClassicalDimensions) and vcOne_iff_finite_shattering (Representation) relate the singleton and pair test to the numeric VC dimension. The declaration index exports only GenLimit-namespace declarations, so the registry cannot link these until a GenLimit-namespace wrapper is added; no Results/Overview wrapper states this claim.",
+        "components": []
+      },
+      "lean_links": [],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:lrt26noregret:theorem-6-1-finite-littlestone-realizable-bounds",
+          "provenance": "paper-explicit",
+          "notes": "Shows that finite Littlestone dimension in Theorems 6.1 and 6.2 cannot be weakened to finite VC dimension."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/GenLimit/Paper43_NoRegretLanguageGeneration/Audit.lean",
+          "scope": "Checks every public and private PredictionToGeneration theorem, including those named in this card's notes, for axioms outside propext, Classical.choice and Quot.sound. It does not check correspondence with the source."
+        }
+      ]
+    }
+  ]
 }
