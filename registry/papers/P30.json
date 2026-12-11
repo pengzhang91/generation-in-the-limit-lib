@@ -35,7 +35,7 @@
     ],
     "formalization_scope": {
       "coverage": "partial",
-      "summary": "Theorems 1 and 2 have independent almost-sure proofs. The uniform rate in Theorem 3 has a kernel-checked refutation. A repaired, queue-totalized GCG witnesses the sharp worst-case upper timely density of one half in Theorem 4.",
+      "summary": "Theorems 1 and 2 have independent almost-sure proofs, and Lemma 1, the hallucination barrier behind both, has an independent proof of a stronger form. The uniform rate in Theorem 3 has a kernel-checked refutation; the same counterexample defeats the uniform clause of Lemma 3. A repaired, queue-totalized GCG witnesses the sharp worst-case upper timely density of one half in Theorem 4.",
       "specializations": [
         "Timely lower and upper densities are currently instance-level quantities; the paper's outer infima over targets, enumerations, and collections are not separately packaged.",
         "Deadline and feasible-profile constructions use natural-valued zero-based prefixes and explicit unboundedness witnesses.",
@@ -43,7 +43,7 @@
         "Theorem 4 is stated as the logically equivalent universal lower guarantee plus a concrete exact-presentation equality witness; a separately named real-valued sInf aggregate is not introduced."
       ],
       "gaps": [
-        "The uniform expected hallucination rate in Theorem 3 is refuted. A pointwise variant and separate probabilistic appendix claims require independent analysis."
+        "The uniform expected hallucination rate in Theorem 3 is refuted, and Lemma 3 is disputed for the same reason. A pointwise variant, Lemma 2's randomized wrapper, and separate probabilistic appendix claims require independent analysis."
       ]
     },
     "audit_refs": [
@@ -80,19 +80,20 @@
   "claim_inventory": [
     {
       "source_edition": "arxiv-2605-11302-v2",
-      "scope": "headline-results",
-      "scope_description": "The four numbered headline theorems in the main text: Theorems 1--4.",
+      "scope": "custom",
+      "scope_description": "The four numbered headline theorems in the main text, Theorems 1--4, and the main-text Lemmas 1 and 3.",
       "completeness": "complete",
       "exclusions": [
-        "Definitions 1--4, Lemmas 1--3, examples, and Appendix results are mapped in the PaperMap rather than given independent registry cards.",
-        "Appendix Theorem 12 is a restatement of Theorem 4 and is represented by the Theorem 4 card."
+        "Definitions 1--4, Lemma 2, examples, and Appendix results are mapped in the PaperMap rather than given independent registry cards.",
+        "Appendix Theorem 12 is a restatement of Theorem 4 and is represented by the Theorem 4 card.",
+        "Appendix Lemmas 4 and 9 restate Lemmas 1 and 3 and are represented by their cards."
       ],
-      "notes": "The cards distinguish proofs of 1, 2, and repaired 4 from the counterexample to the uniform clause of 3."
+      "notes": "The cards distinguish proofs of Theorems 1, 2, the repaired Theorem 4 and the strengthened Lemma 1 from the counterexample to the uniform clause of Theorem 3, which also defeats the uniform clause of Lemma 3."
     }
   ],
   "lean_declaration_inventory": {
     "scope": "claim-linked",
-    "scope_description": "Probabilistic main results, the uniform-rate refutation, deterministic density and rate components, and the repaired GCG with its matching online adversary.",
+    "scope_description": "Probabilistic main results, the strengthened Lemma 1, the uniform-rate refutation, deterministic density and rate components, and the repaired GCG with its matching online adversary.",
     "completeness": "complete",
     "exclusions": [
       "Instance-level definitions, concrete measure-zero examples, and internal finite-prefix and asymptotic helper lemmas are mapped only in the PaperMap.",
@@ -315,6 +316,80 @@
       ]
     },
     {
+      "id": "claim:gmdt26:lemma-1",
+      "kind": "lemma",
+      "title": "Hallucination barrier",
+      "statement_summary": "For every nondecreasing deadline there is a language family on which every randomized generator whose worst-case expected hallucination rate is o(D⁻¹(t)/t) has lower timely density zero almost surely.",
+      "source_refs": [
+        {
+          "edition": "arxiv-2605-11302-v2",
+          "locator": "Lemma 1",
+          "item_kind": "lemma",
+          "section": "Section 2 and Appendix C (Lemma 4)"
+        }
+      ],
+      "source_assessment": {
+        "status": "accepted-with-qualification",
+        "notes": "The generalized inverse D⁻¹(t) = min{n : D(n) ≥ t} is undefined for a bounded deadline; there the conclusion holds for every generator with no rate condition. The printed proof in Appendix C needs repair: its prefix comparison uses the reverse inclusion from t ≤ D(D⁻¹(t)), and it picks low-density indices from an unrestricted liminf. The statement itself holds, in a stronger form, by an independent proof."
+      },
+      "result_kinds": [
+        "density-impossibility",
+        "generation-lower-bound"
+      ],
+      "assumptions": [
+        "monotone-deadline",
+        "small-hallucination-rate"
+      ],
+      "tags": [
+        "hallucination-barrier",
+        "measure-zero-chain",
+        "timely-lower-density"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "One fixed family works for every nondecreasing deadline. The rate condition is needed only on each exact presentation separately, and not at all for a bounded deadline. The proof cuts every rank at the common horizon T = max_{j<n} D(j), uses D⁻¹(T) < n to bound the expected hallucination term by ε, and then reuses the sparse presentation diagonal and Fatou argument of Theorems 1 and 2. The bad presentation is chosen before the random tape.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.TimeSensitive.Results.lemma_1",
+          "module": "GenLimit.Paper30_TimeSensitiveLanguageGeneration.Results.Additional",
+          "role": "formalizes-stronger-result",
+          "source_editions": [
+            "arxiv-2605-11302-v2"
+          ],
+          "source_relationship": "strengthened",
+          "covers_components": [],
+          "interface": {
+            "universe": "countably-infinite-natural-number-family",
+            "presentation": "exact-presentation-with-repetitions",
+            "access": "measurable-causal-random-tape-generator",
+            "computability": "classical-semantic",
+            "output": "almost-sure-zero-lower-timely-density"
+          },
+          "notes": "Stronger than printed: one family for all deadlines, the o(D⁻¹(t)/t) rate bound only per presentation rather than for the supremum over targets and presentations, no rate condition for a bounded deadline, and a single presentation of the target ℕ fixed before the tape. Its conclusion gives μ_low(A, D) = 0 almost surely."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:gmdt26:theorem-2",
+          "provenance": "paper-inferred",
+          "notes": "The paper derives Theorems 1 and 2 from this lemma. Lean proves the three independently: Theorem 1 assumes only almost-sure eventual consistency with a tape-dependent burn-in, which does not directly give this lemma's expected-rate hypothesis."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, module-ownership, and axiom-allowlist check for the strengthened Lemma 1."
+        }
+      ]
+    },
+    {
       "id": "claim:gmdt26:theorem-3",
       "kind": "theorem",
       "title": "Dense generation in nearly-linear time",
@@ -423,6 +498,81 @@
           "kind": "kernel-audit",
           "path": "GenLimitLean/RegistryAudit.lean",
           "scope": "Generated existence, module-ownership, and axiom-allowlist check for the deterministic Appendix D rate endpoint."
+        }
+      ]
+    },
+    {
+      "id": "claim:gmdt26:lemma-3",
+      "kind": "lemma",
+      "title": "Black-box reduction",
+      "statement_summary": "For every feasible profile and every deterministic eventually consistent generator with limit lower density ρ, a randomized algorithm calling it as a black box has prefix-wise timely lower density at least ρ almost surely and, on every countable collection, worst-case expected hallucination rate eventually at most H(t).",
+      "source_refs": [
+        {
+          "edition": "arxiv-2605-11302-v2",
+          "locator": "Lemma 3",
+          "item_kind": "lemma",
+          "section": "Section 3.2 and Appendix D.2 (Lemma 9)"
+        }
+      ],
+      "source_assessment": {
+        "status": "disputed",
+        "notes": "The conclusion contains Theorem 3's uniform clause: for every countable collection, the supremum over targets and enumerations of the expected hallucination rate is eventually at most the vanishing H. On the shared-root collection no randomized generator meets this clause, by the counterexample to Theorem 3. So the lemma can hold only if no admissible black box exists, while the paper applies it to Kleinberg and Wei's generator. Lean does not encode μ_low(B, ∞) or the existence of such a B, so the status is disputed rather than refuted."
+      },
+      "result_kinds": [
+        "density-guarantee",
+        "hallucination-bound"
+      ],
+      "assumptions": [
+        "eventual-consistency",
+        "feasible-profile"
+      ],
+      "tags": [
+        "black-box-reduction",
+        "randomized-generation"
+      ],
+      "novelty": "published-result-claim",
+      "formalization": {
+        "coverage": "none",
+        "disposition": "not-planned",
+        "reason_codes": [
+          "uniform-rate-unattainable"
+        ],
+        "notes": "The uniform clause is unattainable for every algorithm (Theorem 3 counterexample). A pointwise reduction with the rate bound for each presentation separately would need the randomized mixture, expectations, concentration and almost-sure density argument of Appendix D.2; it is not formalized.",
+        "components": []
+      },
+      "lean_links": [
+        {
+          "declaration": "GenLimit.TimeSensitive.Results.theorem_3_uniform_bound_false",
+          "module": "GenLimit.Paper30_TimeSensitiveLanguageGeneration.Results.Overview",
+          "role": "refutes",
+          "source_editions": [
+            "arxiv-2605-11302-v2"
+          ],
+          "source_relationship": "refutation",
+          "covers_components": [],
+          "interface": {
+            "universe": "countably-infinite-natural-number-family",
+            "presentation": "exact-presentation-with-repetitions",
+            "access": "measurable-causal-random-tape-generator",
+            "computability": "classical-semantic",
+            "output": "uniform-expected-rate-counterexample"
+          },
+          "notes": "No randomized generator meets the uniform clause in Lemma 3's conclusion for any vanishing H on the shared-root collection. This refutes the lemma once an admissible black box B exists; that existence is not encoded."
+        }
+      ],
+      "relations": [
+        {
+          "type": "related-to",
+          "target": "claim:gmdt26:theorem-3",
+          "provenance": "lean-derived",
+          "notes": "Lemma 3's uniform clause is the uniform clause of Theorem 3, and one counterexample defeats both."
+        }
+      ],
+      "audit_refs": [
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated existence, module-ownership, and axiom-allowlist check for the uniform-clause counterexample shared with Theorem 3."
         }
       ]
     },

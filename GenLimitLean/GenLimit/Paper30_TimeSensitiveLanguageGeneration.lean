@@ -23,6 +23,7 @@ import GenLimit.Paper30_TimeSensitiveLanguageGeneration.AdaptiveUpperBound
 import GenLimit.Paper30_TimeSensitiveLanguageGeneration.TotalizedGCGMain
 import GenLimit.Paper30_TimeSensitiveLanguageGeneration.TheoremFour
 import GenLimit.Paper30_TimeSensitiveLanguageGeneration.Results.Overview
+import GenLimit.Paper30_TimeSensitiveLanguageGeneration.Results.Additional
 
 /-!
 # Time-sensitive language generation
