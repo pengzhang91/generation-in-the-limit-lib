@@ -692,3 +692,23 @@ density bound.
 The public-v1 files import `GenLimit.Paper01_LanguageGeneration.Critical` and
 `GenLimit.Paper12_NoiseLossAndFeedback.Repetitions`; the v2 files import
 neither.
+
+### Randomized public-v1 theorems
+
+The public-v1 statements of Theorems 4.2, 4.4 and 5.9 coincide with v2 and
+are covered by the existing v2 declarations; no new Lean code was needed.
+
+| Edition item | Lean declaration | Coverage | Qualification |
+|---|---|---|---|
+| v1 Theorem 4.2 | `Results.theorem_4_2` | Full | Oblivious adversary read as a repetition-free presentation fixed before the seed. |
+| v1 Theorem 4.4 | `Results.theorem_4_4` | Full | One bijective hard presentation for every measurable causal strategy and probability law. |
+| v1 Theorem 5.9 | `Results.theorem_5_9` | Full | Shared strategy, law and priorities across the `k + 1` orders. |
+
+Probability model. `Randomized.Strategy Ω` is a causal history operator
+whose round output is a measurable function of one seed in `Ω`, shared by all
+rounds; the presentation is chosen outside the random experiment.
+`Randomized.lowerDensity` takes the expectation of each prefix count before
+the liminf, which is v1 Definition 4.1 (and Definition 5.8 in each order).
+Public v1 Section 4 lets the oblivious adversary "fix in advance a
+deterministic announcement order" of `K`; Lean reads this as a
+repetition-free presentation, as v2 does.

@@ -38,7 +38,7 @@
     ],
     "formalization_scope": {
       "coverage": "partial",
-      "summary": "The registry contains 82 edition-specific claims: 76 full, 1 partial and 5 none. All 59 active arXiv v2 claims have full semantic proofs, including the deterministic, randomized, partial-enumeration, multi-order, and multiple-output guarantees. All eleven earlier-manuscript cards are full. Of the twelve public-v1 cards, six are full; Theorem 3.14 is partial (only its optimality bound), Lemma 3.13 is refuted by a Lean counterexample, Theorem 3.19 is open because its printed proof uses Lemma 3.13, and the randomized Theorems 4.2, 4.4 and 5.9 are not yet linked. Human review applies only to its recorded statements and checkpoints.",
+      "summary": "The registry contains 82 edition-specific claims: 79 full, 1 partial and 2 none. All 59 active arXiv v2 claims have full semantic proofs, including the deterministic, randomized, partial-enumeration, multi-order, and multiple-output guarantees. All eleven earlier-manuscript cards are full. Of the twelve public-v1 cards, nine are full; Theorem 3.14 is partial (only its optimality bound), Lemma 3.13 is refuted by a Lean counterexample, and Theorem 3.19 is open because its printed proof uses Lemma 3.13. Human review applies only to its recorded statements and checkpoints.",
       "specializations": [
         "V2 Definition 3.2 restores recursive criticality, comparing only earlier critical languages. Public-v1 Definition 3.2 still has a separate all-consistent interface represented by P01's GenLimit.Critical.",
         "Algorithms are semantic and noncomputable: whole-language inclusion, infinitude filtering, and closure reindexing are not finite-query implementations.",
@@ -2144,15 +2144,25 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "out-of-current-scope",
-        "reason_codes": [
-          "randomized-density-framework-not-formalized"
-        ],
-        "notes": "The P39 Lean development contains no randomized generator, probability distribution, expectation, or oblivious-adversary density theorem.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Section 4 of public v1 lets the oblivious adversary fix in advance a deterministic announcement order of K; Lean reads it as a repetition-free presentation fixed before the seed. The statement coincides with v2 Theorem 4.2 and is covered by the same proof: one measurable strategy on a single seed, valid for every seed, with expected lower density (Definition 4.1) at least 1 - 1/e.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.DenseGeneration.Results.theorem_4_2",
+          "module": "GenLimit.Paper39_DenseGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Expected count of generator-first target values in each target prefix, divided by the prefix count, before the liminf."
+        }
+      ],
       "relations": [
         {
           "type": "limits",
@@ -2171,6 +2181,17 @@
           "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
           "locator": "Relation to prior work and scope warning",
           "scope": "The map explicitly records randomized results as outside the current Lean development."
+        },
+        {
+          "kind": "other",
+          "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
+          "locator": "Public-v1 and earlier-edition additions (11 December 2026)",
+          "scope": "Edition-specific source comparison for the added public-v1 and earlier-manuscript results; this map does not itself constitute a human audit."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and axiom-allowlist checks; not a source correspondence audit."
         }
       ]
     },
@@ -2208,15 +2229,25 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "out-of-current-scope",
-        "reason_codes": [
-          "randomized-density-upper-bound-not-formalized"
-        ],
-        "notes": "No probabilistic adversarial upper-bound framework is present in the P39 Lean development.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "The statement coincides with v2 Theorem 4.4. For every measurable causal randomized strategy on any probability space, one bijective presentation of the target Nat, fixed before the seed, gives expected lower density at most 1 - 1/e.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.DenseGeneration.Results.theorem_4_4",
+          "module": "GenLimit.Paper39_DenseGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "Existence of a single hard bijective presentation for every strategy and probability law."
+        }
+      ],
       "relations": [
         {
           "type": "limits",
@@ -2230,6 +2261,17 @@
           "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
           "locator": "Scope warning",
           "scope": "Randomized upper bounds are explicitly outside the Lean scope."
+        },
+        {
+          "kind": "other",
+          "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
+          "locator": "Public-v1 and earlier-edition additions (11 December 2026)",
+          "scope": "Edition-specific source comparison for the added public-v1 and earlier-manuscript results; this map does not itself constitute a human audit."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and axiom-allowlist checks; not a source correspondence audit."
         }
       ]
     },
@@ -2360,15 +2402,25 @@
       ],
       "novelty": "published-result-claim",
       "formalization": {
-        "coverage": "none",
-        "disposition": "out-of-current-scope",
-        "reason_codes": [
-          "multi-order-randomized-density-framework-not-formalized"
-        ],
-        "notes": "Neither randomized density nor multi-order density is represented in the P39 Lean development.",
+        "coverage": "full",
+        "disposition": "maintained",
+        "reason_codes": [],
+        "notes": "Section 4 of public v1 lets the oblivious adversary fix in advance a deterministic announcement order of K; Lean reads it as a repetition-free presentation fixed before the seed. The statement coincides with v2 Theorem 5.9: one measurable strategy, valid for every seed, with expected lower density (Definition 5.8) at least 1 - 1/e simultaneously in each of the k+1 orders.",
         "components": []
       },
-      "lean_links": [],
+      "lean_links": [
+        {
+          "declaration": "GenLimit.DenseGeneration.Results.theorem_5_9",
+          "module": "GenLimit.Paper39_DenseGeneration.Results.Overview",
+          "role": "formalizes",
+          "source_editions": [
+            "arxiv-2608-01320-v1"
+          ],
+          "source_relationship": "faithful-equivalent",
+          "covers_components": [],
+          "notes": "The strategy, its law and all sampled priorities are shared across the orders."
+        }
+      ],
       "relations": [
         {
           "type": "generalizes",
@@ -2387,6 +2439,17 @@
           "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
           "locator": "Scope warning",
           "scope": "Randomized and multi-order algorithms are explicitly outside the current Lean development."
+        },
+        {
+          "kind": "other",
+          "path": "GenLimitLean/PaperMaps/Paper39_DenseGeneration.md",
+          "locator": "Public-v1 and earlier-edition additions (11 December 2026)",
+          "scope": "Edition-specific source comparison for the added public-v1 and earlier-manuscript results; this map does not itself constitute a human audit."
+        },
+        {
+          "kind": "kernel-audit",
+          "path": "GenLimitLean/RegistryAudit.lean",
+          "scope": "Generated declaration-existence, defining-module, and axiom-allowlist checks; not a source correspondence audit."
         }
       ]
     },
